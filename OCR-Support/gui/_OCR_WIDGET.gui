@@ -194,19 +194,19 @@ window = {
 
 
 				text_single = {
-					raw_text = "Right click here to send the army to [GetVariableSystem.Get('sending_army_county')], [GetVariableSystem.Get('sending_army')]."
+					raw_text = "Rechtsklick hier, um die Armee nach [GetVariableSystem.Get('sending_army_county')], [GetVariableSystem.Get('sending_army')] zu schicken."
 					autoresize = yes
 				}
 
 				text_single = {
-					raw_text = "Or press Control 2 to use Autohotkey."
+					raw_text = "Oder drücke Strg 2 über AutoHotkey (Tipp: Alt Minus im Armeefenster sendet direkt in einem Schritt)."
 				}
 				text_single = {
-					raw_text = "Press Shift 3 to add this move order, without replacing the current one."
+					raw_text = "Drücke Umschalt 3, um diesen Marschbefehl als Wegpunkt anzuhängen."
 				}
 
 				text_single = {
-					raw_text = "Cancel with Escape."
+					raw_text = "Abbrechen mit Escape."
 				}
 			}
 		}

@@ -284,4 +284,47 @@ Sleep, 150
 mousemove, % ScaleX("1919"), 0, 0
 return
 
+; Alt + - : Armee in EINEM Schritt zum ausgewählten Ort im Armeefenster schicken
+; (klickt das Ziel an -> wartet auf Kameraschwenk -> Rechtsklick in Bildschirmmitte -> OCR-Scan)
+!-::
+RouteMouse()
+Sleep, 50
+Click
+Sleep, 700
+mousemove, % ScaleX("960"), ScaleY("540"), 0
+Sleep, 50
+Click, Right
+if !T
+{
+  SoundPlay, C:\Windows\media\Windows Ding.wav
+}
+Sleep, 150
+mousemove, % ScaleX("1919"), 0, 0
+Sleep, 250
+Send, {Escape}
+OCR()
+return
+
+; Alt + # : Marsch-Wegpunkt in EINEM Schritt zum ausgewählten Ort hinzufügen (Umschalt + Rechtsklick)
+!SC02B::
+RouteMouse()
+Sleep, 50
+Click
+Sleep, 700
+mousemove, % ScaleX("960"), ScaleY("540"), 0
+Sleep, 50
+SendInput {ShiftDown}
+Click, Right
+SendInput {ShiftUp}
+if !T
+{
+  SoundPlay, C:\Windows\media\Windows Default.wav
+}
+Sleep, 150
+mousemove, % ScaleX("1919"), 0, 0
+Sleep, 250
+Send, {Escape}
+OCR()
+return
+
 #ifWinActive

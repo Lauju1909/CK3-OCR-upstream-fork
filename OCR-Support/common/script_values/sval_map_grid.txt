@@ -1,11 +1,23 @@
-﻿rounded_x = {
-  value = var:pos_x
-  divide = 100 # going from 2348 to 23.48
-  floor = yes # 23
+rounded_x = {
+  if = {
+    limit = { exists = var:pos_x }
+    value = var:pos_x
+    divide = 100 # going from 2348 to 23.48
+    floor = yes # 23
+  }
+  else = {
+    value = 0
+  }
 }
 
 rounded_y = {
-  value = var:pos_y
-  divide = 100
-  floor = yes
+  if = {
+    limit = { exists = var:pos_y }
+    value = var:pos_y
+    divide = 100
+    floor = yes
+  }
+  else = {
+    value = 0
+  }
 }
