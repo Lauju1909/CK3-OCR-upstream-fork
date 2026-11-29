@@ -1,7 +1,6 @@
-version="1.0"
+version="4.3-de"
 tags={
 	"Utilities"
 }
-name="OCR Support"
+name="OCR Support Deutsch (1.18+)"
 supported_version="1.*.*"
-remote_file_id="2848213069"
