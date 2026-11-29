@@ -1,21 +1,68 @@
-name: Release with commit
+name: Validate & Release
 
 on:
   push:
     branches:
       - main
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
 jobs:
-  release:
+  validate:
+    name: Validate German localization
     runs-on: ubuntu-latest
     steps:
-      - uses: ChanTsune/release-with-commit@v3.0.0
-        with:
-          regexp: "((\\d+([.]\\d+)*)\\d*)((\\s|\\S)*)"
-          regexp_options: "us"
-          release_name: "OCR-Support $1"
-          tag_name: "v$1"
-          body: "$4"
-          draft: false
-          prerelease: false
+      - uses: actions/checkout@v4
+
+      - name: Check UTF-8 BOM and YAML syntax for German localization
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          root = pathlib.Path("OCR-Support/localization")
+          de_files = sorted(root.glob("german/**/*.yml"))
+          errors = []
+          for de_path in de_files:
+              raw = de_path.read_bytes()
+              if not raw.startswith(b'\xef\xbb\xbf'):
+                  errors.append(f"{de_path}: missing UTF-8 BOM")
+              text = raw.decode("utf-8-sig")
+              for idx, line in enumerate(text.splitlines(), 1):
+                  s = line.strip()
+                  if not s or s.startswith("#") or s == "l_german:":
+                      continue
+                  if ":" in s and not re.match(r'^[A-Za-z0-9_.-]+\s*:\d*\s*"(.*)"(\s*#.*)?$', s):
+                      errors.append(f"{de_path}:{idx}: malformed line: {s[:80]}")
+          if errors:
+              print("\n".join(errors))
+              raise SystemExit(1)
+          print(f"OK: {len(de_files)} German localization files valid.")
+          PY
+
+  release:
+    name: Build & Publish ZIP Release
+    needs: validate
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Package CK3-OCR-Deutsch.zip
+        run: |
+          zip -r CK3-OCR-Deutsch.zip \
+            OCR-Support \
+            OCR-Support.mod \
+            "AHK Script German.ahk" \
+            pdx_settings.txt \
+            README.md
+
+      - name: Create GitHub Release
         env:
-          GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" CK3-OCR-Deutsch.zip \
+            --title "OCR-Support Deutsch ${GITHUB_REF_NAME}" \
+            --generate-notes
