@@ -1574,7 +1574,7 @@ widget = {
 						layoutpolicy_vertical = expanding
 
 						hbox = {
-							spacing = 3
+							spacing = 6
 
 							text_single = {
 								raw_text = "Gold:"
@@ -1587,17 +1587,18 @@ widget = {
 								text_single = {
 									name = "gold_value_positive"
 									raw_text = "[GetPlayer.GetGold|0],"
-									max_width = 50
+									max_width = 120
 								}
 
 								flowcontainer = {
+									spacing = 4
 									text_single = {
 										name = "balance_positive"
 										raw_text = "[GetPlayer.GetBalance|1=]"
-										max_width = 80
+										max_width = 100
 									}
 									text_single = {
-										raw_text = " [Localize('ocr_gui_per_month')]"
+										raw_text = "[Localize('ocr_gui_per_month')]"
 									}
 								}
 							}
@@ -1623,6 +1624,7 @@ widget = {
 				#TODO influence levels
 				hbox = {
 					layoutpolicy_horizontal = expanding
+					spacing = 6
 					datacontext = "[InGameTopbar.GetInfluenceItem]"
 					name = "influence"
 					visible = "[GetPlayer.GetGovernment.HasRule( 'administrative' )]"
@@ -1631,7 +1633,7 @@ widget = {
 						raw_text = "[Localize('ocr_gui_0237')] [GetPlayer.GetInfluence|0],"
 					}
 					text_single = {
-						raw_text = "[PlayerValueItem.GetBalance|1=]."
+						raw_text = "[PlayerValueItem.GetBalance|1=] [Localize('ocr_gui_per_month')]"
 					}
 
 					text_single = {
@@ -1640,7 +1642,7 @@ widget = {
 
 					text_single = {
 						visible = "[PlayerValueItem.HasNextLevel]"
-						raw_text = " [PlayerValueItem.GetProgressTooltip]."
+						raw_text = "[PlayerValueItem.GetProgressTooltip]."
 					}
 
 					tooltipwidget = {
@@ -1703,7 +1705,7 @@ widget = {
 					#TODO remove progress form localization instead of this weird scissoring
 
 					flowcontainer = {
-						spacing = 3
+						spacing = 6
 						text_single = {
 							raw_text = "Prestige:"
 						}
@@ -1713,7 +1715,10 @@ widget = {
 							raw_text = "[GetPlayer.GetPrestige|0],"
 						}
 
-						container_resource_balance = { }
+						text_single = {
+							datacontext = "[InGameTopbar.GetPrestigeItem]"
+							raw_text = "[PlayerValueItem.GetBalance|1=] [Localize('ocr_gui_per_month')]"
+						}
 
 						text_single = {
 							raw_text = "[GetPrestigeLevelName(GetPlayer.GetPrestigeLevel)],"
@@ -1759,9 +1764,9 @@ widget = {
 					flowcontainer = {
 						ignoreinvisible = yes
 						resizeparent = yes
-						spacing = 3
+						spacing = 6
 						text_single = {
-							raw_text = "Piety:"
+							raw_text = "[Localize('ocr_gui_piety')]:"
 						}
 
 						text_single = {
@@ -1769,8 +1774,10 @@ widget = {
 							raw_text = "[GetPlayer.GetPiety|0],"
 						}
 
-						container_resource_balance = { }
-
+						text_single = {
+							datacontext = "[InGameTopbar.GetPietyItem]"
+							raw_text = "[PlayerValueItem.GetBalance|1=] [Localize('ocr_gui_per_month')]"
+						}
 
 						text_single = {
 							raw_text = "[GetPietyLevelName(GetPlayer.GetPietyLevel)],"
@@ -1845,10 +1852,10 @@ widget = {
 					flowcontainer = {
 						resizeparent = yes
 						ignoreinvisible = yes
-						spacing = 3
+						spacing = 6
 
 						text_single = {
-							raw_text = "Renown:"
+							raw_text = "[Localize('ocr_gui_renown')]:"
 						}
 
 						flowcontainer = {
@@ -1859,8 +1866,6 @@ widget = {
 								name = "prestige_value"
 								raw_text = "[GetPlayer.GetDynasty.GetPrestige|0],"
 							}
-
-							# container_resource_balance = { }
 						}
 
 						flowcontainer = {
@@ -1871,20 +1876,12 @@ widget = {
 								name = "prestige_value_nodynast"
 								raw_text = "[GetPlayer.GetDynasty.GetPrestige|0],"
 							}
-
-							# container_resource_balance = { }
 						}
 
-						widget = {
-							scissor = yes
-							visible = "[ValueBreakdown.ShouldShowValue]"
-
-							text_single = {
-								resizeparent = yes
-								margin_left = -56
-								name = "gained_value"
-								raw_text = "[ValueBreakdown.GetValue]."
-							}
+						text_single = {
+							datacontext = "[InGameTopbar.GetDynastyPrestigeItem]"
+							name = "gained_value"
+							raw_text = "[PlayerValueItem.GetBalance|2=] [Localize('ocr_gui_per_month')]"
 						}
 
 
@@ -1988,9 +1985,9 @@ widget = {
 
 					flowcontainer = {
 						resizeparent = yes
-						spacing = 5
+						spacing = 6
 						text_single = {
-							raw_text = "Domain:"
+							raw_text = "[Localize('ocr_gui_domain')]:"
 						}
 
 						text_single = {
@@ -2024,7 +2021,7 @@ widget = {
 					}
 
 					text_single = {
-						raw_text = "intimidating [Sval('intimidated_or_terrified_vassals', Character)] [Localize('ocr_gui_0250')] [Sval('intimidated_or_terrified_vassals_strength', Character)] [Localize('ocr_gui_0251')]"
+						raw_text = "[Localize('ocr_gui_intimidating')] [Sval('intimidated_or_terrified_vassals', Character)] [Localize('ocr_gui_0250')] [Sval('intimidated_or_terrified_vassals_strength', Character)] [Localize('ocr_gui_0251')]"
 					}
 				}
 			}

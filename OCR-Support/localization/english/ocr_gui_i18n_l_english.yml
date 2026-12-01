@@ -1903,3 +1903,7 @@
  ocr_gui_1902:0 "Click to select, right click to view."
  ocr_gui_1903:0 "Reset."
  ocr_gui_per_month:0 "per month."
+ ocr_gui_piety:0 "Piety"
+ ocr_gui_renown:0 "Renown"
+ ocr_gui_domain:0 "Domain"
+ ocr_gui_intimidating:0 "intimidating"
