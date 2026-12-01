@@ -1550,7 +1550,7 @@ widget = {
 										size = { 5 0 }
 									}
 									text_single = {
-										raw_text = "CURRENT_BALANCE"
+										raw_text = "[GetPlayer.GetBalance|1=]"
 									}
 									text_single = {
 										raw_text = "."
@@ -1593,11 +1593,11 @@ widget = {
 								flowcontainer = {
 									text_single = {
 										name = "balance_positive"
-										text = "CURRENT_BALANCE"
-										max_width = 50
+										raw_text = "[GetPlayer.GetBalance|1=]"
+										max_width = 80
 									}
 									text_single = {
-										raw_text = " per month."
+										raw_text = " [Localize('ocr_gui_per_month')]"
 									}
 								}
 							}
