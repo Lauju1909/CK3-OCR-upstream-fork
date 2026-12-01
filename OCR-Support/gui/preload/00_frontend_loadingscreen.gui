@@ -108,7 +108,7 @@
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						raw_text = "Mod ändern notes:"
+						raw_text = "[Localize('ocr_gui_1831')]"
 					}
 
 

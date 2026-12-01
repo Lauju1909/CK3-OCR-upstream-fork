@@ -109,7 +109,7 @@
 					button_text = {
 						layoutpolicy_horizontal = expanding
 					    blockoverride "text" {
-					        raw_text = "Ausblenden server id."
+					        raw_text = "[Localize('ocr_gui_0475')]"
 					    }
 						onclick = "[GetVariableSystem.Clear('server_ID')]"
 					}
@@ -119,7 +119,7 @@
 				button_text = {
 					layoutpolicy_horizontal = expanding
 				    blockoverride "text" {
-				        raw_text = "Paste server id von clipboard if du were sent one."
+				        raw_text = "[Localize('ocr_gui_0476')]"
 				    }
 					onclick = "[JominiServerBrowserGui.SetServerId]"
 					onclick = "[GetVariableSystem.Set('server_ID', 'yes')]"
@@ -149,7 +149,7 @@
 
 						text_single = {
 							layoutpolicy_horizontal = expanding
-							raw_text = "Sortieren nach:"
+							raw_text = "[Localize('ocr_gui_0477')]"
 						}
 
 						### SERVER/GAME NAME ###
@@ -302,7 +302,7 @@
 								margin_left = 10
 
 								text_single = {
-									raw_text = "Hat password"
+									raw_text = "[Localize('ocr_gui_0478')]"
 								}
 
 								expand = { }
@@ -334,7 +334,7 @@
 							layoutpolicy_horizontal = expanding
 							blockoverride "pre" {
 								text_single = {
-									raw_text = "[Select_CString(JominiServerBrowserGui.IsHasPasswordFilterSet, 'Deaktiviert', 'Aktiviert')],"
+									raw_text = "[Select_CString(JominiServerBrowserGui.IsHasPasswordFilterSet, 'Disabled', 'Enabled')],"
 								}
 							}
 					    blockoverride "text" {
@@ -347,7 +347,7 @@
 							layoutpolicy_horizontal = expanding
 						    blockoverride "pre" {
 								text_single = {
-									raw_text = "[Select_CString(JominiServerBrowserGui.IsSameVersionFilterSet, 'Aktiviert', 'Deaktiviert')],"
+									raw_text = "[Select_CString(JominiServerBrowserGui.IsSameVersionFilterSet, 'Enabled', 'Disabled')],"
 								}
 					    }
 							blockoverride "text" {
@@ -361,7 +361,7 @@
 							visible = "[JominiMultiplayerIsCrossplayFilterAvailable]"
 						    blockoverride "pre" {
 								text_single = {
-									raw_text = "[Select_CString(JominiServerBrowserGui.IsCrossPlatformFilterSet, 'Deaktiviert', 'Aktiviert')],"
+									raw_text = "[Select_CString(JominiServerBrowserGui.IsCrossPlatformFilterSet, 'Disabled', 'Enabled')],"
 								}
 					    }
 							blockoverride "text" {
@@ -382,7 +382,7 @@
 								text_single = {
 									margin_left = 5
 									name = "text"
-									raw_text = "Enter text hier zu Filter von name."
+									raw_text = "[Localize('ocr_gui_0479')]"
 								}
 							}
 						}
@@ -400,7 +400,7 @@
 				button_text = {
 					layoutpolicy_horizontal = expanding
 				    blockoverride "text" {
-				        raw_text = "[Select_CString(GetVariableSystem.Exists('mp_sorting'), 'Ausblenden', 'Anzeigen')] sorting Optionen, Umschalt S."
+				        raw_text = "[Select_CString(GetVariableSystem.Exists('mp_sorting'), 'Hide', 'Show')] [Localize('ocr_gui_0480')]"
 				    }
 					onclick = "[GetVariableSystem.Toggle('mp_sorting')]"
 					shortcut = mapmode_culture_secondary
@@ -440,7 +440,7 @@
 													spacing = 3
 
 													text_single = {
-														raw_text = "Nicht möglich"
+														raw_text = "[Localize('ocr_gui_0457')]"
 														visible = "[Not(JominiServer.IsSameVersion)]"
 
 													}
@@ -454,7 +454,7 @@
 													}
 
 													text_single = {
-														raw_text = "[JominiServer.GetNumPlayers] players von [JominiServer.GetMaxPlayers],"
+														raw_text = "[JominiServer.GetNumPlayers] [Localize('ocr_gui_0481')] [JominiServer.GetMaxPlayers],"
 													}
 													text_single = {
 														raw_text = "[JominiServer.GetStatus],"
@@ -465,7 +465,7 @@
 													}
 
 													text_single = {
-														raw_text = "hat password,"
+														raw_text = "[Localize('ocr_gui_0482')]"
 														visible = "[JominiServer.GetHasPassword]"
 													}
 												}
@@ -1201,7 +1201,7 @@ types JominiMultiplayerLobby
 			layoutpolicy_horizontal = expanding
 			blockoverride "pre" {
 				text_single = {
-					raw_text = "Deaktiviert"
+					raw_text = "[Localize('ocr_gui_0222')]"
 					margin_right = 3
 					visible = "[Not(LobbyView.IsAutoAccept)]"
 				}
@@ -1212,7 +1212,7 @@ types JominiMultiplayerLobby
 			}
 			blockoverride "extra" {
 				text_single = {
-					raw_text = ", Aktiviert"
+					raw_text = "[Localize('ocr_gui_0223')]"
 					visible = "[LobbyView.IsAutoAccept]"
 				}
 				dot = { }
@@ -1236,7 +1236,7 @@ types JominiMultiplayerLobby
 			blockoverride "extra" {
 				text_single = {
 					visible = "[LobbyView.IsInvite]"
-					raw_text = ", Ausgewählt"
+					raw_text = "[Localize('ocr_gui_0043')]"
 				}
 				dot = { }
 			}
@@ -1254,7 +1254,7 @@ types JominiMultiplayerLobby
 			}
 			blockoverride "extra" {
 				text_single = {
-					raw_text = ", Ausgewählt"
+					raw_text = "[Localize('ocr_gui_0043')]"
 					visible = "[LobbyView.IsPublicNoCrossplay]"
 				}
 				dot = { }
@@ -1271,7 +1271,7 @@ types JominiMultiplayerLobby
 			}
 			blockoverride "extra" {
 				text_single = {
-					raw_text = ", Ausgewählt"
+					raw_text = "[Localize('ocr_gui_0043')]"
 					visible = "[LobbyView.IsPublicCrossplay]"
 				}
 				dot = { }
@@ -1347,7 +1347,7 @@ types JominiMultiplayerLobby
 
 						text_single = {
 							margin_left = 5
-							raw_text = "Passwort hier eingeben."
+							raw_text = "[Localize('ocr_gui_0221')]"
 							name = pass
 						}
 					}
@@ -1695,7 +1695,7 @@ types JominiMultiplayerLobby
 			button_text = {
 				layoutpolicy_horizontal = expanding
 			    blockoverride "text" {
-			        raw_text = "Copy server ID. Du kannst send it zu invite players."
+			        raw_text = "[Localize('ocr_gui_0483')]"
 			    }
 				onclick = "[LobbyView.CopyServerID]"
 			}
@@ -1820,7 +1820,7 @@ types JominiMultiplayerLobby
 								visible = "[Not( IsPreparationLobby )]"
 								# And( LobbyView.CanControl( Character.GetPlayable ), Character.IsRuler )
 								blockoverride "text" {
-									raw_text = "Start game as [Character.GetUINameNoTooltip], [Character.GetAge] Jahre"
+									raw_text = "Start game as [Character.GetUINameNoTooltip], [Character.GetAge] [Localize('ocr_gui_0484')]"
 								}
 
 								blockoverride "disabled" {
@@ -1841,7 +1841,7 @@ types JominiMultiplayerLobby
 							button_text = {
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
-									raw_text = "Fehler: [NumberOrErrors]"
+									raw_text = "[Localize('ocr_gui_0485')] [NumberOrErrors]"
 								}
 								onclick = "[ClearErrorLog]"
 								visible = "[Not(ReleaseMode)]"
@@ -1980,7 +1980,7 @@ types JominiMultiplayerLobby
 								text_single = {
 									datacontext = "[Character.GetHouse]"
 									visible = "[Character.HasDynasty]"
-									raw_text = "Haus [DynastyHouse.GetBaseNameNoTooltip]."
+									raw_text = "[Localize('ocr_gui_0152')] [DynastyHouse.GetBaseNameNoTooltip]."
 								}
 
 								expand = { }
@@ -1996,7 +1996,7 @@ types JominiMultiplayerLobby
 									visible = "[Character.HasLandedTitles]"
 
 									text_single = {
-										raw_text = "[Character.GetMilitaryStrengthText] Soldaten, [Character.RealmSize] Grafschaften."
+										raw_text = "[Character.GetMilitaryStrengthText] [Localize('ocr_gui_0031')] [Character.RealmSize] [Localize('ocr_gui_0486')]"
 									}
 
 									text_single = {
@@ -2057,7 +2057,7 @@ types JominiMultiplayerLobby
 								visible = "[And(Character.IsValid, Not(Character.IsSelected))]"
 								blockoverride "pre" {
 									text_single = {
-										raw_text = "Lehnsherr:"
+										raw_text = "[Localize('ocr_gui_0487')]"
 									}
 								}
 							}
@@ -2073,7 +2073,7 @@ types JominiMultiplayerLobby
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "[GuiScope.SetRoot(Character.MakeScope).ScriptValue('playable_vassals')] playable Vasallen, Taste E."
+								raw_text = "[GuiScope.SetRoot(Character.MakeScope).ScriptValue('playable_vassals')] [Localize('ocr_gui_0488')]"
 							}
 							shortcut = map_mode_realms
 							visible = "[GreaterThan_CFixedPoint(GuiScope.SetRoot(Character.MakeScope).ScriptValue('playable_vassals'), '(CFixedPoint)0')]"
@@ -2085,7 +2085,7 @@ types JominiMultiplayerLobby
 							visible = "[Not(Character.GetGovernment.IsType('landless_adventurer_government'))]"
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "Anzeigen playable neighbours, Taste Steuerung A."
+								raw_text = "[Localize('ocr_gui_0489')]"
 							}
 							shortcut = map_mode_dejure_counties
 							onclick = "[GetVariableSystem.Set('sub_selection', 'playable_neighbours')]"
@@ -2095,7 +2095,7 @@ types JominiMultiplayerLobby
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "Wähle another, Taste B oder Escape."
+								raw_text = "[Localize('ocr_gui_0490')]"
 							}
 							onclick = "[GetVariableSystem.Set('selected_character', 'yes')]"
 							shortcut = go_back
@@ -2125,7 +2125,7 @@ types JominiMultiplayerLobby
 							blockoverride "extra" {
 								visible = "[LobbyView.CanTryStartRulerDesigning( Character.Self )]"
 								text_single = {
-									raw_text = " und start in [Character.GetCurrentLocation.GetNameNoTooltip]"
+									raw_text = " [Localize('ocr_gui_0491')] [Character.GetCurrentLocation.GetNameNoTooltip]"
 								}
 							}
 							blockoverride "dot" {
@@ -2152,11 +2152,11 @@ types JominiMultiplayerLobby
 							blockoverride "extra" {
 								visible = "[LobbyView.CanTryStartRulerDesigning( Character.Self )]"
 								text_single = {
-									raw_text = " und replace [Character.GetFirstNameNoTooltip]"
+									raw_text = " [Localize('ocr_gui_0492')] [Character.GetFirstNameNoTooltip]"
 									align = left
 								}
 								text_single = {
-									raw_text = ", Taste Tab"
+									raw_text = "[Localize('ocr_gui_0493')]"
 									align = left
 								}
 							}
@@ -2211,7 +2211,7 @@ types JominiMultiplayerLobby
 							button_text = {
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
-									raw_text = "Vasallen von [Character.GetTitledFirstNameNoTooltip]. Schließen mit Escape oder E."
+									raw_text = "[Localize('ocr_gui_0494')] [Character.GetTitledFirstNameNoTooltip][Localize('ocr_gui_0495')]"
 								}
 								onclick = "[GetVariableSystem.Clear('sub_selection')]"
 								shortcut = map_mode_realms
@@ -2245,7 +2245,7 @@ types JominiMultiplayerLobby
 							button_text = {
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
-									raw_text = "Neighbours von [Character.GetTitledFirstNameNoTooltip]. Schließen mit Escape oder Steuerung A."
+									raw_text = "[Localize('ocr_gui_0496')] [Character.GetTitledFirstNameNoTooltip][Localize('ocr_gui_0497')]"
 								}
 								onclick = "[GetVariableSystem.Clear('sub_selection')]"
 								shortcut = map_mode_dejure_counties
@@ -2518,10 +2518,10 @@ types JominiMultiplayerLobby
 							    }
 									blockoverride "extra" {
 										text_single = {
-											raw_text = ", Reiter 1"
+											raw_text = "[Localize('ocr_gui_0042')]"
 										}
 										text_single = {
-											raw_text = ", ausgewählt"
+											raw_text = "[Localize('ocr_gui_0218')]"
 											visible = "[GetVariableSystem.HasValue( 'mp_lobby_tabs', 'show_players' )]"
 										}
 										dot = { }
@@ -2540,10 +2540,10 @@ types JominiMultiplayerLobby
 								    }
 									blockoverride "extra" {
 										text_single = {
-											raw_text = ", Reiter 2"
+											raw_text = "[Localize('ocr_gui_0044')]"
 										}
 										text_single = {
-											raw_text = ", ausgewählt"
+											raw_text = "[Localize('ocr_gui_0218')]"
 											visible = "[GetVariableSystem.HasValue( 'mp_lobby_tabs', 'show_settings' )]"
 										}
 										dot = { }
@@ -2588,7 +2588,7 @@ types JominiMultiplayerLobby
 
 			button_text = {
 				blockoverride "text" {
-					raw_text = "Fehler: [NumberOrErrors]"
+					raw_text = "[Localize('ocr_gui_0485')] [NumberOrErrors]"
 				}
 				onclick = "[ClearErrorLog]"
 				visible = "[Not(ReleaseMode)]"
@@ -2598,17 +2598,17 @@ types JominiMultiplayerLobby
 				visible = "[Character.IsValid]"
 				datacontext = "[LobbyView.GetSelectedPlayable.GetCharacter]"
 				blockoverride "text" {
-					raw_text = "Zurück zu [Character.GetFirstNameNoTooltip]"
+					raw_text = "[Localize('ocr_gui_0498')] [Character.GetFirstNameNoTooltip]"
 				}
 				blockoverride "extra" {
 					text_single = {
 						align = left
 						visible = "[Character.HasLandedTitles]"
-						raw_text = " von [Character.GetPrimaryTitle.GetNameNoTierNoTooltip]"
+						raw_text = " [Localize('ocr_gui_0199')] [Character.GetPrimaryTitle.GetNameNoTierNoTooltip]"
 					}
 					text_single = {
 						align = left
-						raw_text = ", Taste B."
+						raw_text = "[Localize('ocr_gui_0499')]"
 					}
 				}
 				onclick = "[GetVariableSystem.Clear('selected_character')]"
@@ -2619,7 +2619,7 @@ types JominiMultiplayerLobby
 
 			button_text = {
 				blockoverride "text" {
-					raw_text = "Find Charakter, Taste C."
+					raw_text = "[Localize('ocr_gui_0500')]"
 				}
 				onclick = "[ToggleGameView( 'character_finder' )]"
 				shortcut = "character_finder"
@@ -2628,7 +2628,7 @@ types JominiMultiplayerLobby
 			text_single = {
 				margin_left = 5
 				background = { using = Background_Area_Border_Solid }
-				raw_text = "Make sure zu ändern Relation Filter zu Anzeigen Alle und Herrscher zu Herrscher. Then apply sorting."
+				raw_text = "[Localize('ocr_gui_0501')]"
 				align = left
 			}
 
@@ -2638,7 +2638,7 @@ types JominiMultiplayerLobby
 				}
 				blockoverride "extra" {
 					text_single = {
-						raw_text = ", Taste V"
+						raw_text = "[Localize('ocr_gui_0502')]"
 						align = left
 					}
 				}
@@ -2653,7 +2653,7 @@ types JominiMultiplayerLobby
 				onclick = "[Set('landless_rulers', 'yes')]"
 				shortcut = explore_legends
 				blockoverride "text" {
-					raw_text = "Wähle a landless adventurer, L."
+					raw_text = "[Localize('ocr_gui_0503')]"
 				}
 			}
 
@@ -2768,7 +2768,7 @@ types JominiMultiplayerLobby
 
 			text_single = {
 				layoutpolicy_horizontal = expanding
-				raw_text = "[GetDataModelSize(CharacterSelectionList.GetList)] landless Herrscher."
+				raw_text = "[GetDataModelSize(CharacterSelectionList.GetList)] [Localize('ocr_gui_0504')]"
 			}
 
 			name = "tab_landless_rulers"
@@ -2792,7 +2792,7 @@ types JominiMultiplayerLobby
 				using = close_window_ocr
 				shortcut = go_back
 				blockoverride "text" {
-					raw_text = "Zurück, escape oder B."
+					raw_text = "[Localize('ocr_gui_0505')]"
 				}
 			}
 
@@ -2899,7 +2899,7 @@ types JominiMultiplayerGameTypes
 					spacing = 3
 
 					text_single = {
-						raw_text = "[Character.RealmSize] Grafschaften."
+						raw_text = "[Character.RealmSize] [Localize('ocr_gui_0486')]"
 					}
 					block "direction" { }
 					text_single = {
@@ -2997,7 +2997,7 @@ types JominiMultiplayerGameTypes
 
 	type button_regions = button_text {
 		blockoverride "text" {
-			raw_text = "Wähle region, Taste G."
+			raw_text = "[Localize('ocr_gui_0506')]"
 		}
 		onclick = "[GetVariableSystem.Toggle('regions')]"
 		onclick = "[GetScriptedGui('regions').Execute( GuiScope.End )]"
@@ -3029,19 +3029,19 @@ types JominiMultiplayerGameTypes
 				text_single = {
 					layoutpolicy_horizontal = expanding
 					block "count" {
-						raw_text = "Es gibt [GetGlobalVariable('all_playable_rulers').GetValue] independent Herrscher who sind nicht theocratic oder republican."
+						raw_text = "[Localize('ocr_gui_0124')] [GetGlobalVariable('all_playable_rulers').GetValue] [Localize('ocr_gui_0507')]"
 					}
 				}
 				text_single = {
 					layoutpolicy_horizontal = expanding
 					margin_left = 5
-					raw_text = "Du kannst use number keys zu wählen."
+					raw_text = "[Localize('ocr_gui_0508')]"
 				}
 				# major regions
 				button_text = {
 					layoutpolicy_horizontal = expanding
 					blockoverride "text" {
-						raw_text = "1. [Localize('world_europe')], [GetDataModelSize(GetGlobalList('world_europe'))] Herrscher."
+						raw_text = "1. [Localize('world_europe')], [GetDataModelSize(GetGlobalList('world_europe'))] [Localize('ocr_gui_0509')]"
 					}
 					onclick = "[GetVariableSystem.Set('major_region', 'world_europe')]"
 					shortcut = speed_1
@@ -3120,7 +3120,7 @@ types JominiMultiplayerGameTypes
 					button_text = {
 						layoutpolicy_horizontal = expanding
 						blockoverride "text" {
-							raw_text = "Schließen regions, Escape oder G."
+							raw_text = "[Localize('ocr_gui_0510')]"
 						}
 						onclick = "[GetVariableSystem.Clear('regions')]"
 						shortcut = army_merge
@@ -3137,7 +3137,7 @@ types JominiMultiplayerGameTypes
 				button_text = {
 					layoutpolicy_horizontal = expanding
 					blockoverride "text" {
-						raw_text = "[Localize(GetVariableSystem.Get('major_region'))], [GetDataModelSize(GetGlobalList(GetVariableSystem.Get('major_region')))] Herrscher. Zurück, Taste B."
+						raw_text = "[Localize(GetVariableSystem.Get('major_region'))], [GetDataModelSize(GetGlobalList(GetVariableSystem.Get('major_region')))] [Localize('ocr_gui_0511')]"
 					}
 					onclick = "[GetVariableSystem.Clear('major_region')]"
 					onclick = "[GetVariableSystem.Clear('second_region')]"
@@ -3368,7 +3368,7 @@ types JominiMultiplayerGameTypes
 				button_text = {
 					layoutpolicy_horizontal = expanding
 					blockoverride "text" {
-						raw_text = "[Localize(GetVariableSystem.Get('second_region'))], [GetDataModelSize(GetGlobalList(GetVariableSystem.Get('second_region')))] Herrscher. Zurück, Taste B."
+						raw_text = "[Localize(GetVariableSystem.Get('second_region'))], [GetDataModelSize(GetGlobalList(GetVariableSystem.Get('second_region')))] [Localize('ocr_gui_0511')]"
 					}
 					onclick = "[GetVariableSystem.Clear('second_region')]"
 					onclick = "[GetVariableSystem.Clear('region')]"
@@ -3431,7 +3431,7 @@ types JominiMultiplayerGameTypes
 			button_text = {
 				layoutpolicy_horizontal = expanding
 				blockoverride "text" {
-					raw_text = "[Localize(GetVariableSystem.Get('region'))], [GetDataModelSize(GetGlobalList(GetVariableSystem.Get('region')))] Herrscher. Zurück, Taste B."
+					raw_text = "[Localize(GetVariableSystem.Get('region'))], [GetDataModelSize(GetGlobalList(GetVariableSystem.Get('region')))] [Localize('ocr_gui_0511')]"
 				}
 				onclick = "[GetVariableSystem.Clear('region')]"
 				shortcut = go_back

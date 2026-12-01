@@ -15,7 +15,7 @@
 
 			blockoverride "header_text"
 			{
-				raw_text = "[Localize('FIND_TITLE')]. Du kannst start typing."
+				raw_text = "[Localize('FIND_TITLE')][Localize('ocr_gui_1285')]"
 			}
 
 			blockoverride "button_close"
@@ -97,7 +97,7 @@
 									button_text = {
 										# layoutpolicy_horizontal = expanding
 										blockoverride "text" {
-											raw_text = "[AddTextIf(Not(Title.GetHolder.IsValid), 'Nicht erstellt: ')][Title.GetNameNoTooltip]."
+											raw_text = "[AddTextIf(Not(Title.GetHolder.IsValid), 'Not created: ')][Title.GetNameNoTooltip]."
 										}
 										onclick = "[FindTitleView.Close]"
 										onclick = "[ToggleOnCoatOfArmsClick(Title.GetID)]"
@@ -106,7 +106,7 @@
 									}
 									button_text = {
 										blockoverride "text" {
-											raw_text = "Wähle Grafschaft."
+											raw_text = "[Localize('ocr_gui_1286')]"
 										}
 										visible = "[Or(Title.IsCounty, Title.IsBarony)]"
 										onclick = "[FindTitleView.Close]"
@@ -115,7 +115,7 @@
 									}
 									button_text = {
 										blockoverride "text" {
-											raw_text = "Wähle de-jure Hauptstadt."
+											raw_text = "[Localize('ocr_gui_1287')]"
 										}
 										visible = "[And(Not(Or(Title.IsCounty, Title.IsBarony)), Title.GetPreferredCapital.IsValid)]"
 										onclick = "[FindTitleView.Close]"
@@ -149,7 +149,7 @@
 									}
 									blockoverride "extra" {
 										text_single = {
-											raw_text = "[Title.GetHolder.GetMilitaryStrengthText] Mann."
+											raw_text = "[Title.GetHolder.GetMilitaryStrengthText] [Localize('ocr_gui_0361')]"
 										}
 									}
 									onclick = "[DefaultOnCharacterClick(Character.GetID)]"

@@ -59,7 +59,7 @@
 
 								text_single = {
 									margin_left = 5
-									raw_text = "Namen hier eingeben."
+									raw_text = "[Localize('ocr_gui_0877')]"
 									visible = "[StringIsEmpty(RulerDesignerSaveWindow.GetDefaultSaveName)]"
 								}
 							}
@@ -73,7 +73,7 @@
 					button_text = {
 						layoutpolicy_horizontal = expanding
 					    blockoverride "text" {
-							raw_text = "[Localize('CANCEL')], Taste Escape."
+							raw_text = "[Localize('CANCEL')][Localize('ocr_gui_0177')]"
 					    }
 						onclick = "[RulerDesignerSaveWindow.Cancel]"
 						using = close_window_ocr
@@ -163,7 +163,7 @@ types SaveLoadRulers
 							}
 
 							text_single = {
-								raw_text = ", Ausgewählt"
+								raw_text = "[Localize('ocr_gui_0043')]"
 								block "selected" {
 									visible = "[RulerDesignerSaveWindow.IsSelectedItem(SaveRulerItem.Self)]"
 								}

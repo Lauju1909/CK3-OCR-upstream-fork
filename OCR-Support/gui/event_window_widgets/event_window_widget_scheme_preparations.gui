@@ -41,7 +41,7 @@
 			spacing = 3
 
 			text_single = {
-				raw_text = "Success chance ist"
+				raw_text = "[Localize('ocr_gui_1813')]"
 			}
 
 			text_single = {

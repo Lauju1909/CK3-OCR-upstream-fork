@@ -24,7 +24,7 @@
 					blockoverride "extra" {
 						comma = {}
 						text_single = {
-							raw_text = "Beschreibung [Collapse('agent_desc')] Umschalt D."
+							raw_text = "[Localize('ocr_gui_1361')] [Collapse('agent_desc')] [Localize('ocr_gui_0146')]"
 						}
 					}
 				}

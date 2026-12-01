@@ -46,7 +46,7 @@
 			using = close_window_ocr
 			onclick = "[GetVariableSystem.Clear('escape_menu')]"
 			blockoverride "text" {
-				raw_text = "Zeige [GetVariableSystem.Get('escape_menu')]. Schließen mit Escape."
+				raw_text = "[Localize('ocr_gui_0046')] [GetVariableSystem.Get('escape_menu')][Localize('ocr_gui_0157')]"
 			}
 		}
 
@@ -66,10 +66,10 @@
 				}
 				blockoverride "extra" {
 					text_single = {
-						raw_text = "[Select_CString(GetScriptedGui('daily_sound').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'aktiviert', 'deaktiviert')]."
+						raw_text = "[Select_CString(GetScriptedGui('daily_sound').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'enabled', 'disabled')]."
 					}
 					text_single = {
-						raw_text = "3 Optionen:"
+						raw_text = "[Localize('ocr_gui_0158')]"
 					}
 				}
 				onclick = "[GetScriptedGui('daily_sound').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -119,10 +119,10 @@
 				}
 				blockoverride "extra" {
 					text_single = {
-						raw_text = "[Select_CString(GetScriptedGui('monthly_sound').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'aktiviert', 'deaktiviert')]."
+						raw_text = "[Select_CString(GetScriptedGui('monthly_sound').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'enabled', 'disabled')]."
 					}
 					text_single = {
-						raw_text = "2 Optionen:"
+						raw_text = "[Localize('ocr_gui_0159')]"
 					}
 				}
 				onclick = "[GetScriptedGui('monthly_sound').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -130,7 +130,7 @@
 
 			button_text = {
 				blockoverride "text" {
-					raw_text = "Gold sound, based on dein income."
+					raw_text = "[Localize('ocr_gui_0160')]"
 				}
 				blockoverride "selected" {
 					visible = "[Not(GetPlayer.MakeScope.Var('monthly_sound_confirm').IsSet)]"
@@ -141,7 +141,7 @@
 
 			button_text = {
 				blockoverride "text" {
-					raw_text = "Bestätigen sound."
+					raw_text = "[Localize('ocr_gui_0161')]"
 				}
 				blockoverride "selected" {
 					visible = "[GetPlayer.MakeScope.Var('monthly_sound_confirm').IsSet]"
@@ -157,33 +157,33 @@
 				visible = "[GetPlayer.IsValid]"
 
 				blockoverride "text" {
-					raw_text = "Ausblenden the map completely, H,"
+					raw_text = "[Localize('ocr_gui_0162')]"
 				}
 				blockoverride "extra" {
 					text_single = {
-						raw_text = "[Select_CString(GetScriptedGui('hide_map').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'Aktiviert', 'Deaktiviert')]."
+						raw_text = "[Select_CString(GetScriptedGui('hide_map').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'Enabled', 'Disabled')]."
 					}
 				}
 			}
 
 			text_single = {
-				raw_text = "This might help mit OCR auto-aktualisieren."
+				raw_text = "[Localize('ocr_gui_0163')]"
 			}
 
 			button_text = {
 				visible = "[GetPlayer.IsValid]"
 
 				blockoverride "text" {
-					raw_text = "Interactions schließen Charakter,"
+					raw_text = "[Localize('ocr_gui_0164')]"
 				}
 				blockoverride "extra" {
 					text_single = {
-						raw_text = " Aktiviert."
+						raw_text = " [Localize('ocr_gui_0165')]"
 						visible = "[GetScriptedGui('close_interactions').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						align = left
 					}
 					text_single = {
-						raw_text = " Deaktiviert."
+						raw_text = " [Localize('ocr_gui_0166')]"
 						visible = "[Not(GetScriptedGui('close_interactions').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ))]"
 						align = left
 					}
@@ -194,7 +194,7 @@
 
 			button_text = {
 				blockoverride "text" {
-					raw_text = "Tooltips cover the screen, [AddTextIf(GetVariableSystem.Exists('tooltip_focus'), 'Deaktiviert.')][AddTextIf(Not(GetVariableSystem.Exists('tooltip_focus')), 'Aktiviert.')]"
+					raw_text = "Tooltips cover the screen, [AddTextIf(GetVariableSystem.Exists('tooltip_focus'), 'Disabled.')][AddTextIf(Not(GetVariableSystem.Exists('tooltip_focus')), 'Enabled.')]"
 				}
 				down = "[Not(GetVariableSystem.Exists('tooltip_focus'))]"
 
@@ -204,7 +204,7 @@
 			button_text = {
 				shortcut = undo
 				blockoverride "text" {
-					raw_text = "Map Tooltips, [Select_CString(Not(GetVariableSystem.Exists('hide_tooltips')), 'Hidden', 'Visible')], Steuerung Z."
+					raw_text = "[Localize('ocr_gui_0167')] [Select_CString(Not(GetVariableSystem.Exists('hide_tooltips')), 'Hidden', 'Visible')][Localize('ocr_gui_0168')]"
 				}
 				down = "[GetVariableSystem.Exists('hide_tooltips')]"
 
@@ -213,7 +213,7 @@
 
 			button_text = {
 				blockoverride "text" {
-					raw_text = "Numbered Charakter lists[Select_CString(Not(GetVariableSystem.Exists('index')), ', Disabled.', ', Enabled.')]"
+					raw_text = "[Localize('ocr_gui_0169')][Select_CString(Not(GetVariableSystem.Exists('index')), ', Disabled.', ', Enabled.')]"
 				}
 				down = "[GetVariableSystem.Exists('index')]"
 
@@ -222,7 +222,7 @@
 
 			button_text = {
 				blockoverride "text" {
-					raw_text = "Text Ansicht [AddTextIf(GetVariableSystem.Exists('ocr'), 'Deaktiviert')][AddTextIf(Not(GetVariableSystem.Exists('ocr')), 'Aktiviert')], Taste Umschalt F 11."
+					raw_text = "[Localize('ocr_gui_0170')] [AddTextIf(GetVariableSystem.Exists('ocr'), 'Disabled')][AddTextIf(Not(GetVariableSystem.Exists('ocr')), 'Enabled')][Localize('ocr_gui_0171')]"
 				}
 				visible = "[Not(GetVariableSystem.Exists('ocr'))]"
 				onclick = "[GetVariableSystem.Set('ocr', 'yes')]"
@@ -233,7 +233,7 @@
 
 			button_text = {
 				blockoverride "text" {
-					raw_text = "Text Ansicht [AddTextIf(GetVariableSystem.Exists('ocr'), 'Deaktiviert')][AddTextIf(Not(GetVariableSystem.Exists('ocr')), 'Aktiviert')], Taste Umschalt F 11."
+					raw_text = "[Localize('ocr_gui_0170')] [AddTextIf(GetVariableSystem.Exists('ocr'), 'Disabled')][AddTextIf(Not(GetVariableSystem.Exists('ocr')), 'Enabled')][Localize('ocr_gui_0171')]"
 				}
 				visible = "[GetVariableSystem.Exists('ocr')]"
 				onclick = "[GetVariableSystem.Clear('ocr')]"
@@ -244,14 +244,14 @@
 
 			button_text = {
 				blockoverride "text" {
-					raw_text = "Zoom far away when switching text Ansicht, [Select_CString(GetPlayer.MakeScope.Var('ocr_zoom').IsSet, 'Deaktiviert', 'Aktiviert')]."
+					raw_text = "[Localize('ocr_gui_0172')] [Select_CString(GetPlayer.MakeScope.Var('ocr_zoom').IsSet, 'Disabled', 'Enabled')]."
 				}
 				visible = "[GetPlayer.IsValid]"
 				onclick = "[Click('ocr_zoom')]"
 			}
 
 			text_single = {
-				raw_text = "This ist intended zu anzeigen the whole map when streaming."
+				raw_text = "[Localize('ocr_gui_0173')]"
 			}
 
 			flowcontainer = {
@@ -267,7 +267,7 @@
 					}
 					blockoverride "extra" {
 						text_single = {
-							raw_text = "[Select_CString(Is('darken_map'), 'Deaktiviert', 'Aktiviert')]."
+							raw_text = "[Select_CString(Is('darken_map'), 'Disabled', 'Enabled')]."
 						}
 					}
 				}
@@ -314,7 +314,7 @@
 
 			text_single = {
 				visible = "[InDebugMode]"
-				raw_text = "Debug Modus on."
+				raw_text = "[Localize('ocr_gui_0174')]"
 			}
 
 		    expand = { }
@@ -326,7 +326,7 @@
 			shortcut = action_list
 			visible = no
 			blockoverride "text" {
-				raw_text = "[Select_CString( GetVariableSystem.Exists('console'), 'Schließen', 'Open' )] console, Tab."
+				raw_text = "[Select_CString( GetVariableSystem.Exists('console'), 'Close', 'Open' )] console, Tab."
 			}
 			onclick = "[GetVariableSystem.Toggle('console')]"
 		}
@@ -355,7 +355,7 @@
 
 				button_text = {
 					blockoverride "text" {
-						raw_text = "Observe as [Character.GetFirstNameNoTooltip]. Klicke this mit Steuerung slash."
+						raw_text = "Observe as [Character.GetFirstNameNoTooltip][Localize('ocr_gui_0175')]"
 					}
 					onclick = "[DefaultOnCharacterClick( Character.GetID)]"
 					visible = "[And(And(GetGlobalVariable('player').IsSet, IsObserver), Not(GetPlayer.IsValid))]"
@@ -365,7 +365,7 @@
 				button_text = {
 					visible = "[And(IsObserver, GetPlayer.IsValid)]"
 					blockoverride "text" {
-						raw_text = "Exit observer Modus."
+						raw_text = "[Localize('ocr_gui_0176')]"
 					}
 
 					onclick = "[ExecuteConsoleCommand('ob')]"
@@ -379,7 +379,7 @@
 				}
 				blockoverride "extra" {
 					text_single = {
-						raw_text = ", Taste Escape."
+						raw_text = "[Localize('ocr_gui_0177')]"
 						align = left
 					}
 				}
@@ -606,7 +606,7 @@
 			button_text = {
 				layoutpolicy_horizontal = expanding
 				blockoverride "text" {
-					raw_text = "Anzeigen hotkeys, H."
+					raw_text = "[Localize('ocr_gui_0178')]"
 				}
 				shortcut = army_create_new
 				onclick = "[GetVariableSystem.Set('escape_menu', 'hotkeys')]"
@@ -636,7 +636,7 @@
 				blockoverride "extra" {
 					text_single = {
 						align = left
-						raw_text = ", du benötigt zu log in."
+						raw_text = "[Localize('ocr_gui_0179')]"
 					}
 				}
 				onclick = "[OnToggleLoginWindow]"
@@ -659,7 +659,7 @@
 				visible = "[Not(IsObserver)]"
 				blockoverride "text" {
 					margin_left = 10
-					raw_text = "Wechseln zu observer Modus."
+					raw_text = "[Localize('ocr_gui_0180')]"
 				}
 				# onclick = "[GetVariableSystem.Set('player', GetPlayer.GetID)]"
 				onclick = "[ExecuteConsoleCommand('effect set_global_variable = { name = player value = root }')]"
@@ -684,7 +684,7 @@
 				onclick = "[Clear('hide_event')]"
 				onclick = "[Clear('event_active')]"
 				blockoverride "text" {
-					raw_text = "Anzeigen any hidden Ereignisse, E"
+					raw_text = "[Localize('ocr_gui_0181')]"
 				}
 			}
 
@@ -714,7 +714,7 @@
 					blockoverride "extra" {
 						text_single = {
 							margin_left = -3
-							raw_text = ", Steuerung A"
+							raw_text = "[Localize('ocr_gui_0182')]"
 						}
 					}
 					shortcut = map_mode_dejure_counties
@@ -731,7 +731,7 @@
 
 				button_text = {
 				    blockoverride "text" {
-				        raw_text = "[Select_CString( GetVariableSystem.Exists('ocr'), 'Aktivieren', 'Deaktivieren' )] text Modus, Umschalt F11."
+				        raw_text = "[Select_CString( GetVariableSystem.Exists('ocr'), 'Enable', 'Disable' )] [Localize('ocr_gui_0183')]"
 				    }
 					onclick = "[GetVariableSystem.Toggle('ocr')]"
 				}
@@ -740,7 +740,7 @@
 				button_text = {
 					visible = "[Not(GameIsMultiplayer)]"
 				    blockoverride "text" {
-				        raw_text = "[Select_CString( InDebugMode, 'Deaktivieren', 'Aktivieren' )] debug Modus, F11"
+				        raw_text = "[Select_CString( InDebugMode, 'Disable', 'Enable' )] [Localize('ocr_gui_0184')]"
 				    }
 					onclick = "[ExecuteConsoleCommand('debug_mode')]"
 				}

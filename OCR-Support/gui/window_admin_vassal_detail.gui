@@ -43,7 +43,7 @@
 						raw_text = "[DistanceTo(MyCapital, Province)|0] [DaysTo(MyCapital, Province)] [Direction(MyCapital, Province)],"
 					}
 					text_single = {
-						raw_text = "klicken zum öffnen Titel Ansicht."
+						raw_text = "[Localize('ocr_gui_0613')]"
 					}
 				}
 			}
@@ -84,7 +84,7 @@
 								margin_left = 1
 								text_single = {
 									visible = "[Not(IsIndexFirst)]"
-									raw_text = "und"
+									raw_text = "[Localize('ocr_gui_0241')]"
 								}
 							}
 							blockoverride "text" {
@@ -96,7 +96,7 @@
 
 				text_single = {
 					visible = "[GreaterThan_int32(GetDataModelSize(Title.MakeScope.GetList('bordering_realms')), '(int32)2')]"
-					raw_text = "und [Subtract_int32( GetDataModelSize(Title.MakeScope.GetList('bordering_realms')), '(int32)2')] mehr"
+					raw_text = "[Localize('ocr_gui_0241')] [Subtract_int32( GetDataModelSize(Title.MakeScope.GetList('bordering_realms')), '(int32)2')] [Localize('ocr_gui_0614')]"
 				}
 
 				dot = {}
@@ -224,7 +224,7 @@
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "Ändern nicht möglich."
+									raw_text = "[Localize('ocr_gui_0615')]"
 									visible = "[Not(Character.IsPlayerInteractionValid('give_vassal_directive_interaction'))]"
 								}
 							}
@@ -234,7 +234,7 @@
 					button_text = {
 						using = title_click
 						blockoverride "text" {
-							raw_text = "[Character.GetTitleAsNameNoTooltip] holds [GuiScope.SetRoot( Title.MakeScope ).AddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title')] von [Title.MakeScope.ScriptValue('counties_in_title')] de-jure Grafschaften."
+							raw_text = "[Character.GetTitleAsNameNoTooltip] holds [GuiScope.SetRoot( Title.MakeScope ).AddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title')] [Localize('ocr_gui_0081')] [Title.MakeScope.ScriptValue('counties_in_title')] [Localize('ocr_gui_0616')]"
 						}
 					}
 
@@ -256,23 +256,23 @@
 						shortcut = army_create_new
 						blockoverride "pre" {
 							text_single = {
-								raw_text = "Gehalten von"
+								raw_text = "[Localize('ocr_gui_0370')]"
 							}
 							text_single = {
 								raw_text = "[Character.GetNameNoTooltip], [Character.GetAge],"
 							}
 							text_single = {
-								raw_text = "[Character.Custom('BaseRankName')] von [Character.RealmSize] Grafschaften."
+								raw_text = "[Character.Custom('BaseRankName')] [Localize('ocr_gui_0199')] [Character.RealmSize] [Localize('ocr_gui_0486')]"
 							}
 							text_single = {
-								raw_text = "h Taste."
+								raw_text = "[Localize('ocr_gui_0617')]"
 							}
 						}
 					}
 
 					text_single = {
 						visible = "[Not(Character.IsLocalPlayer)]"
-						raw_text = "[Character.GetSheHe|U] ist [Character.GetRelationToString(GetPlayer)]."
+						raw_text = "[Character.GetSheHe|U] [Localize('ocr_gui_0083')] [Character.GetRelationToString(GetPlayer)]."
 					}
 
 					flowcontainer = {
@@ -296,7 +296,7 @@
 							blockoverride "extra" {
 								comma = {}
 								text_single = {
-									raw_text = "Steuerung R."
+									raw_text = "[Localize('ocr_gui_0070')]"
 								}
 							}
 
@@ -426,7 +426,7 @@
 						spacing = 3
 
 						text_single = {
-							raw_text = "[Character.MakeScope.ScriptValue( 'governor_efficiency_presented')|0]% Effizienz,"
+							raw_text = "[Character.MakeScope.ScriptValue( 'governor_efficiency_presented')|0][Localize('ocr_gui_0618')]"
 							tooltip = ADMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY_TT
 						}
 
@@ -436,13 +436,13 @@
 							visible = "[Character.HasTraitByKey('governor')]"
 
 							text_single = {
-								raw_text = "[GetTrait('governor').GetName(Character.Self)] trait Stufe [Character.MakeScope.ScriptValue('governor_level')|0], [Character.MakeScope.ScriptValue('governor_xp')] Erfahrung."
+								raw_text = "[GetTrait('governor').GetName(Character.Self)] [Localize('ocr_gui_0619')] [Character.MakeScope.ScriptValue('governor_level')|0], [Character.MakeScope.ScriptValue('governor_xp')] [Localize('ocr_gui_0620')]"
 							}
 						}
 
 						text_single = {
 							visible = "[Not(Character.HasTraitByKey('governor'))]"
-							raw_text = "keine [GetTrait('governor').GetName(Character.Self)] trait."
+							raw_text = "[Localize('ocr_gui_0621')] [GetTrait('governor').GetName(Character.Self)] trait."
 						}
 					}
 
@@ -458,12 +458,12 @@
 
 					text_single = {
 						visible = "[And(Not(Character.IsLocalPlayer), Not(Character.IsIndependentRuler))]"
-						raw_text = "[Character.GetFirstName] provides zu [Character.GetLiege.GetNameOrMeNoTooltip], affected von [Character.GetHerHis] Effizienz:"
+						raw_text = "[Character.GetFirstName] [Localize('ocr_gui_0622')] [Character.GetLiege.GetNameOrMeNoTooltip][Localize('ocr_gui_0623')] [Character.GetHerHis] [Localize('ocr_gui_0624')]"
 					}
 
 					text_single = {
 						visible = "[And(Character.IsLocalPlayer, Not(Character.IsIndependentRuler))]"
-						raw_text = "Du provide zu dein Lehnsherr, [Character.GetLiege.GetFirstName], affected von dein Effizienz:"
+						raw_text = "[Localize('ocr_gui_0625')] [Character.GetLiege.GetFirstName][Localize('ocr_gui_0626')]"
 					}
 
 					flowcontainer = {
@@ -481,7 +481,7 @@
 							}
 
 							text_single = {
-								raw_text = "Gold,"
+								raw_text = "[Localize('ocr_gui_0441')]"
 							}
 
 							text_single = {
@@ -490,7 +490,7 @@
 
 							text_single = {
 								visible = "[GreaterThan_CFixedPoint(SubjectContract.GetTaxRatioForLiege, '(CFixedPoint)0')]"
-								raw_text = "von [Divide_CFixedPoint(AdminVassalDetailView.GetTaxContribution, SubjectContract.GetTaxRatioForLiege)|1] max"
+								raw_text = "[Localize('ocr_gui_0199')] [Divide_CFixedPoint(AdminVassalDetailView.GetTaxContribution, SubjectContract.GetTaxRatioForLiege)|1] max"
 							}
 
 							dot_l = {}
@@ -505,7 +505,7 @@
 							}
 
 							text_single = {
-								raw_text = "Aufgebote,"
+								raw_text = "[Localize('ocr_gui_0444')]"
 							}
 
 							text_single = {
@@ -514,7 +514,7 @@
 
 							text_single = {
 								visible = "[GreaterThan_CFixedPoint(SubjectContract.GetLevyRatioForLiege, '(CFixedPoint)0')]"
-								raw_text = "von [Divide_CFixedPoint(AdminVassalDetailView.GetLevyContribution, SubjectContract.GetLevyRatioForLiege)|0] max"
+								raw_text = "[Localize('ocr_gui_0199')] [Divide_CFixedPoint(AdminVassalDetailView.GetLevyContribution, SubjectContract.GetLevyRatioForLiege)|0] max"
 							}
 
 							dot_l = {}
@@ -528,20 +528,20 @@
 
 						text_single = {
 							visible = "[Character.IsLocalPlayer]"
-							raw_text = "Du hast"
+							raw_text = "[Localize('ocr_gui_0273')]"
 						}
 						text_single = {
 							visible = "[Not(Character.IsLocalPlayer)]"
-							raw_text = "[Character.GetSheHe|U] hat"
+							raw_text = "[Character.GetSheHe|U] [Localize('ocr_gui_0627')]"
 						}
 						text_single = {
-							raw_text = "[Character.GetGold|0] Gold,"
+							raw_text = "[Character.GetGold|0] [Localize('ocr_gui_0441')]"
 						}
 						text_single = {
-							raw_text = "[Character.GetBalance|1=] pro Monat"
+							raw_text = "[Character.GetBalance|1=] [Localize('ocr_gui_0628')]"
 						}
 						text_single = {
-							raw_text = "und [Character.GetMilitaryStrengthText] Soldaten."
+							raw_text = "[Localize('ocr_gui_0241')] [Character.GetMilitaryStrengthText] [Localize('ocr_gui_0629')]"
 						}
 					}
 
@@ -550,7 +550,7 @@
 						spacing = 3
 
 						text_single = {
-							raw_text = "[Character.MakeScope.ScriptValue('ruler_num_buildings')] insgesamt Gebäude, [Character.MakeScope.ScriptValue('ruler_num_free_building_slots')] empty Plätze, [Character.MakeScope.ScriptValue('ruler_num_empty_holdings')] empty Besitztümer."
+							raw_text = "[Character.MakeScope.ScriptValue('ruler_num_buildings')] [Localize('ocr_gui_0630')] [Character.MakeScope.ScriptValue('ruler_num_free_building_slots')] [Localize('ocr_gui_0631')] [Character.MakeScope.ScriptValue('ruler_num_empty_holdings')] [Localize('ocr_gui_0632')]"
 						}
 					}
 
@@ -582,7 +582,7 @@
 						}
 
 						text_single = {
-							raw_text = "von [Add_CFixedPoint(Character.MakeScope.ScriptValue('bav_maa_title_cap'), Select_CFixedPoint(EqualTo_string(Character.GetHouse.GetHousePowerBonus.GetName, GetHousePowerBonus('army_quartermasters').GetName), '(CFixedPoint)1', '(CFixedPoint)0'))],"
+							raw_text = "[Localize('ocr_gui_0081')] [Add_CFixedPoint(Character.MakeScope.ScriptValue('bav_maa_title_cap'), Select_CFixedPoint(EqualTo_string(Character.GetHouse.GetHousePowerBonus.GetName, GetHousePowerBonus('army_quartermasters').GetName), '(CFixedPoint)1', '(CFixedPoint)0'))],"
 						}
 
 						text_single = {
@@ -607,7 +607,7 @@
 						blockoverride "extra" {
 							comma = {}
 							text_single = {
-								raw_text = "Kosten [GuiScope.SetRoot(Title.MakeScope).AddScope('actor', GetPlayer.MakeScope).ScriptValue('admin_title_troop_command_cost_value')] Einfluss,"
+								raw_text = "[Localize('ocr_gui_0633')] [GuiScope.SetRoot(Title.MakeScope).AddScope('actor', GetPlayer.MakeScope).ScriptValue('admin_title_troop_command_cost_value')] [Localize('ocr_gui_0634')]"
 							}
 							text_single = {
 								raw_text = "C."
@@ -691,7 +691,7 @@
 					}
 					blockoverride "extra" {
 						text_single = {
-							raw_text = "von [Character.GetNameNoTooltip], i."
+							raw_text = "[Localize('ocr_gui_0199')] [Character.GetNameNoTooltip], i."
 						}
 					}
 					blockoverride "disabled" {
@@ -716,7 +716,7 @@
 					}
 					blockoverride "extra" {
 						text_single = {
-							raw_text = "von somebody,"
+							raw_text = "[Localize('ocr_gui_0635')]"
 						}
 						text_single = {
 							raw_text = "i."
@@ -745,7 +745,7 @@
 					blockoverride "extra" {
 						comma = {}
 						text_single = {
-							raw_text = "Umschalt S."
+							raw_text = "[Localize('ocr_gui_0636')]"
 						}
 					}
 				}
@@ -1039,15 +1039,15 @@ types OCR
 				raw_text = "ADMIN_VASSAL_DETAILS_SUCCESSOR_SCORES"
 			}
 			text_single = {
-				raw_text = "Punktestand,"
+				raw_text = "[Localize('ocr_gui_0637')]"
 			}
 			text_single = {
 				visible = "[AdminVassalSuccessorCandidate.IsLocalPlayerInvested]"
-				raw_text = "du invested in"
+				raw_text = "[Localize('ocr_gui_0638')]"
 			}
 			text_single = {
 				visible = "[AdminVassalSuccessorCandidate.IsLocalPlayerCandidate]"
-				raw_text = "dein candidate,"
+				raw_text = "[Localize('ocr_gui_0639')]"
 			}
 
 			###

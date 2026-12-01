@@ -79,7 +79,7 @@
 							}
 						}
 						blockoverride "text" {
-							raw_text = "[Scope.Title.GetNameNoTierNoTooltip], [Scope.ScriptValue('title_maa_size_ocr')] Mann."
+							raw_text = "[Scope.Title.GetNameNoTierNoTooltip], [Scope.ScriptValue('title_maa_size_ocr')] [Localize('ocr_gui_0361')]"
 						}
 						blockoverride "extra" {
 							datacontext = "[Scope.Title.GetPreferredCapital.GetProvince]"
@@ -89,7 +89,7 @@
 							}
 							text_single = {
 								visible = "[ObjectsEqual(Province.Self, GetPlayer.GetCapitalLocation)]"
-								raw_text = "Deine Hauptstadt, Taste Home."
+								raw_text = "[Localize('ocr_gui_1340')]"
 							}
 							text_single = {
 								raw_text = "F."
@@ -113,7 +113,7 @@
 					onclick = "[GetScriptedGui('save_last_assigned_title').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('title', Scope.Title.MakeScope).End )]"
 				}
 				blockoverride "province_text" {
-					raw_text = "[Scope.Title.GetNameNoTierNoTooltip], [Scope.ScriptValue('title_maa_size_ocr')|0] Mann."
+					raw_text = "[Scope.Title.GetNameNoTierNoTooltip], [Scope.ScriptValue('title_maa_size_ocr')|0] [Localize('ocr_gui_0361')]"
 				}
 				blockoverride "order" {
 					onclick = "[GetScriptedGui('order_title_armies').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -122,7 +122,7 @@
 					raw_text = "[GetDataModelSize( GetPlayer.MakeScope.GetList('title_armies_temp'))] temp targets"
 				}
 				blockoverride "targets" {
-					raw_text = "[GetDataModelSize( GetPlayer.MakeScope.GetList('title_armies'))] Titel, wählen where zu assign."
+					raw_text = "[GetDataModelSize( GetPlayer.MakeScope.GetList('title_armies'))] [Localize('ocr_gui_1624')]"
 				}
 				blockoverride "model" {
 					datamodel = "[GetPlayer.MakeScope.GetList('title_armies')]"
@@ -137,7 +137,7 @@
 					}
 					text_single = {
 						visible = "[ObjectsEqual(Province.Self, GetPlayer.GetCapitalLocation)]"
-						raw_text = "Deine Hauptstadt, Taste Home."
+						raw_text = "[Localize('ocr_gui_1340')]"
 					}
 				}
 			}

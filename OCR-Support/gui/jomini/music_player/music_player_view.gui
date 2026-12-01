@@ -33,7 +33,7 @@
 			text_single = {
 				layoutpolicy_horizontal = expanding
 				visible = "[MusicPlayer.IsPlayingTrackSelectable]"
-				raw_text = "[AddTextIf(MusicPlayer.IsPlaying, 'Spielt: ')][MusicPlayer.GetPlayingTrackName]."
+				raw_text = "[AddTextIf(MusicPlayer.IsPlaying, 'Playing: ')][MusicPlayer.GetPlayingTrackName]."
 			}
 
 			flowcontainer = {
@@ -54,7 +54,7 @@
 					shortcut = find_title_shortcut
 					onclick = "[MusicPlayer.OnNextTrack]"
 					blockoverride "text" {
-						raw_text = "Nächste track, V."
+						raw_text = "[Localize('ocr_gui_1823')]"
 					}
 				}
 
@@ -96,7 +96,7 @@
 							size = { 200 25 }
 							text_single = {
 								position = { 5 2 }
-								raw_text = "Verringern volume,"
+								raw_text = "[Localize('ocr_gui_1824')]"
 							}
 						}
 					}
@@ -106,21 +106,21 @@
 							size = { 200 25 }
 							text_single = {
 								position = { 5 2 }
-								raw_text = "Erhöhen volume,"
+								raw_text = "[Localize('ocr_gui_1825')]"
 							}
 						}
 					}
 				}
 
 				text_single = {
-					raw_text = "[GetDataModelSize(MusicPlayer.AccessCategories)] Kategorien, klicken zum öffnen, right-klicken zum disable."
+					raw_text = "[GetDataModelSize(MusicPlayer.AccessCategories)] [Localize('ocr_gui_1826')]"
 				}
 			}
 
 			text_single = {
 				layoutpolicy_horizontal = expanding
 				visible = "[Is('focused_album')]"
-				raw_text = "Klicken zum play, right-klicken zum disable."
+				raw_text = "[Localize('ocr_gui_1827')]"
 			}
 		}
 		blockoverride "ocr_content" {

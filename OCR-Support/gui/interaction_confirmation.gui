@@ -63,15 +63,15 @@ window = {
 							spacing = 3
 							visible = "[And(And(CharacterInteractionConfirmationWindow.ShowThreeCharacters, Character.IsValid), CharacterInteractionConfirmationWindow.ShouldShowSecondaryRecipient)]"
 							text_single = {
-								raw_text = "für [Character.GetNameNoTooltip],"
+								raw_text = "[Localize('ocr_gui_0269')] [Character.GetNameNoTooltip],"
 							}
 							text_single = {
 								visible = "[CharacterInteractionConfirmationWindow.CanChangeRecipientCharacter]"
-								raw_text = "Ändern, C."
+								raw_text = "[Localize('ocr_gui_0363')]"
 							}
 							text_single = {
 								visible = "[CharacterInteractionConfirmationWindow.CanRevertRecipientCharacter]"
-								raw_text = "Abbrechen, C."
+								raw_text = "[Localize('ocr_gui_0364')]"
 							}
 						}
 					}
@@ -133,7 +133,7 @@ window = {
 						}
 
 						blockoverride "text" {
-							raw_text = "Bestätigen [CharacterInteractionConfirmationWindow.GetSendName]"
+							raw_text = "[Localize('ocr_gui_0365')] [CharacterInteractionConfirmationWindow.GetSendName]"
 						}
 
 						blockoverride "disabled" {
@@ -185,11 +185,11 @@ window = {
 							datacontext = "[CharacterInteractionConfirmationWindow.GetSelectedTitle]"
 							blockoverride "pre" {
 								text_single = {
-									raw_text = "Ausgewählt: [Title.GetNameNoTooltip|U]."
+									raw_text = "[Localize('ocr_gui_0041')] [Title.GetNameNoTooltip|U]."
 								}
 							}
 							blockoverride "text" {
-								raw_text = "Klicken zum Ändern Titel, Tab."
+								raw_text = "[Localize('ocr_gui_0366')]"
 							}
 							datacontext = "[GetVariableSystem]"
 							visible = "[CharacterInteractionConfirmationWindow.CanChangeTitle]"
@@ -248,7 +248,7 @@ window = {
 
 						text_single = {
 							layoutpolicy_horizontal = expanding
-							raw_text = "Ausgewählt, [Artifact.GetName], [Select_CString( StringIsEmpty(Artifact.GetRarity), 'common', Artifact.GetRarity)], Stufe [Artifact.MakeScope.ScriptValue('artifact_rarity_UI_svalue')] rarity."
+							raw_text = "[Localize('ocr_gui_0038')] [Artifact.GetName], [Select_CString( StringIsEmpty(Artifact.GetRarity), 'common', Artifact.GetRarity)][Localize('ocr_gui_0367')] [Artifact.MakeScope.ScriptValue('artifact_rarity_UI_svalue')] rarity."
 
 							tooltipwidget = {
 								artifact_tooltip = {}
@@ -315,7 +315,7 @@ window = {
 						name = "change"
 						datacontext = "[GetVariableSystem]"
 						blockoverride "text" {
-							raw_text = "Ändern MAA."
+							raw_text = "[Localize('ocr_gui_0368')]"
 						}
 						onclick = "[VariableSystem.Toggle( 'character_interaction_change_maa' )]"
 

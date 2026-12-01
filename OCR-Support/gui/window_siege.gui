@@ -218,12 +218,12 @@ window = {
 					spacing = 3
 
 					text_single = {
-						raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope( 'province', Province.MakeScope ).ScriptValue('enemies_total_nearby_combat')] Feinde in der Nähe."
+						raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope( 'province', Province.MakeScope ).ScriptValue('enemies_total_nearby_combat')] [Localize('ocr_gui_0666')]"
 						visible = "[GreaterThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope( 'province', Province.MakeScope ).ScriptValue('enemies_total_nearby_combat'), '(CFixedPoint)0')]"
 					}
 
 					text_single = {
-						raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope( 'province', Province.MakeScope ).ScriptValue('allies_total_nearby_combat')] Verbündete in der Nähe."
+						raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope( 'province', Province.MakeScope ).ScriptValue('allies_total_nearby_combat')] [Localize('ocr_gui_0669')]"
 						visible = "[GreaterThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope( 'province', Province.MakeScope ).ScriptValue('allies_total_nearby_combat'), '(CFixedPoint)0')]"
 					}
 
@@ -254,7 +254,7 @@ window = {
 					spacing = 3
 
 					text_single = {
-						raw_text = "Keine breach,"
+						raw_text = "[Localize('ocr_gui_1625')]"
 						visible = "[EqualTo_int32(SiegeWindow.GetBreachStateFrame, '(int32)1')]"
 					}
 
@@ -274,7 +274,7 @@ window = {
 						}
 						blockoverride "extra" {
 							text_single = {
-								raw_text = ", siehe Tooltip, Taste F."
+								raw_text = "[Localize('ocr_gui_1626')]"
 								align = left
 								visible = "[Siege.EnableAssaultButton]"
 							}
@@ -296,7 +296,7 @@ window = {
 
 					text_single = {
 						tooltip = "[Province.GetFortLevelTooltip]"
-						raw_text = "Fort Stufe [SiegeWindow.GetSiege.GetProvince.GetFortLevel]."
+						raw_text = "[Localize('ocr_gui_1048')] [SiegeWindow.GetSiege.GetProvince.GetFortLevel]."
 					}
 
 					text_single = {
@@ -316,7 +316,7 @@ window = {
 						}
 
 						text_single = {
-							raw_text = " [Siege.GetProvince.GetRaidLoot|0] Gold."
+							raw_text = " [Siege.GetProvince.GetRaidLoot|0] [Localize('ocr_gui_0383')]"
 						}
 
 						expand = { }
@@ -330,7 +330,7 @@ window = {
 					layoutpolicy_horizontal = expanding
 					visible = "[And(SiegeWindow.GetSiege.FortLevelHasImpact, SiegeWindow.GetSiege.IsPlayerInAttackerSide)]"
 					tooltip = "[SiegeWindow.GetFortLevelImpactTooltip]"
-					raw_text = "Fort Stufe ist too high. Siehe Tooltip."
+					raw_text = "[Localize('ocr_gui_1627')]"
 				}
 
 				hbox = {
@@ -338,12 +338,12 @@ window = {
 					spacing = 3
 
 					text_single = {
-						raw_text = "Keine disease,"
+						raw_text = "[Localize('ocr_gui_1628')]"
 						visible = "[EqualTo_int32(SiegeWindow.GetDiseaseStateFrame, '(int32)1')]"
 					}
 
 					text_single = {
-						raw_text = "Keine starvation."
+						raw_text = "[Localize('ocr_gui_1629')]"
 						visible = "[EqualTo_int32(SiegeWindow.GetStarvationStateFrame, '(int32)1')]"
 					}
 
@@ -370,7 +370,7 @@ window = {
 					}
 					blockoverride "extra" {
 						text_single = {
-							raw_text = "Anzeigen Besitztum, Taste V."
+							raw_text = "[Localize('ocr_gui_1512')]"
 						}
 					}
 					shortcut = find_title_shortcut
@@ -490,12 +490,12 @@ window = {
 			text_single = {
 				datacontext = "[SiegeWindow.GetSiege]"
 				layoutpolicy_horizontal = expanding
-				raw_text = "Last Ereignis: [SiegeWindow.GetActionHistoryTooltip('0')]."
+				raw_text = "[Localize('ocr_gui_1630')] [SiegeWindow.GetActionHistoryTooltip('0')]."
 			}
 
 			text_single = {
 				layoutpolicy_horizontal = expanding
-				raw_text = "Nächste siege Ereignis: [SiegeWindow.GetSiegePhaseLength]."
+				raw_text = "[Localize('ocr_gui_1631')] [SiegeWindow.GetSiegePhaseLength]."
 				raw_tooltip = "[SiegeWindow.GetSiegePhaseTooltip]."
 			}
 
@@ -505,17 +505,17 @@ window = {
 				text_single = {
 					datacontext = "[SiegeWindow.GetSiege.GetProvince]"
 					visible = "[Province.HasWinterLevel( '(int32)1' )]"
-					raw_text = "Milder Winter."
+					raw_text = "[Localize('ocr_gui_0703')]"
 					tooltip = "PROVINCE_VIEW_TOOLTIP_WINTER"
 				}
 				text_single = {
-					raw_text = "Normaler Winter."
+					raw_text = "[Localize('ocr_gui_1632')]"
 					datacontext = "[SiegeWindow.GetSiege.GetProvince]"
 					visible = "[Province.HasWinterLevel( '(int32)2' )]"
 					tooltip = "PROVINCE_VIEW_TOOLTIP_WINTER"
 				}
 				text_single = {
-					raw_text = "Strenger Winter."
+					raw_text = "[Localize('ocr_gui_0704')]"
 					datacontext = "[SiegeWindow.GetSiege.GetProvince]"
 					visible = "[Province.HasWinterLevel( '(int32)3' )]"
 					tooltip = "PROVINCE_VIEW_TOOLTIP_WINTER"

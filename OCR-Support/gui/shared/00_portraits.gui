@@ -8,7 +8,7 @@
 
       datacontext = "[GetRelation( 'lover' )]"
 
-      raw_text = "Lover, Tooltip."
+      raw_text = "[Localize('ocr_gui_1869')]"
 
       block "icon_template" {
           using = Portrait_Relation_Text
@@ -21,7 +21,7 @@
 
       datacontext = "[GetRelation( 'friend' )]"
 
-      raw_text = "Friend, Tooltip."
+      raw_text = "[Localize('ocr_gui_1870')]"
 
 
       block "icon_template" {
@@ -35,7 +35,7 @@
 
       datacontext = "[GetRelation( 'rival' )]"
 
-      raw_text = "Rival, Tooltip."
+      raw_text = "[Localize('ocr_gui_1871')]"
 
 
       block "icon_template" {
@@ -49,7 +49,7 @@
 
       datacontext = "[GetRelation( 'soulmate' )]"
 
-      raw_text = "Soulmate, Tooltip."
+      raw_text = "[Localize('ocr_gui_1872')]"
 
 
       block "icon_template" {
@@ -63,7 +63,7 @@
 
       datacontext = "[GetRelation( 'best_friend' )]"
 
-      raw_text = "Best friend, Tooltip."
+      raw_text = "[Localize('ocr_gui_1873')]"
 
 
       block "icon_template" {
@@ -77,7 +77,7 @@
 
       datacontext = "[GetRelation( 'nemesis' )]"
 
-      raw_text = "Nemesis, Tooltip."
+      raw_text = "[Localize('ocr_gui_1874')]"
 
 
       block "icon_template" {
@@ -91,7 +91,7 @@
 
     datacontext = "[GetRelation( 'grudge' )]"
 
-    raw_text = "Grudge, Tooltip"
+    raw_text = "[Localize('ocr_gui_1875')]"
 
     block "icon_template" {
       using = Portrait_Relation_Text

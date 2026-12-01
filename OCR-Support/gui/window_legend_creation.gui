@@ -64,7 +64,7 @@
 					shortcut = army_merge
 					onclick = "[Toggle('change_protagonist')]"
 					blockoverride "text" {
-						raw_text = "Ändern protagonist, G."
+						raw_text = "[Localize('ocr_gui_1392')]"
 					}
 				}
 
@@ -181,7 +181,7 @@
 						hbox_tab_buttons_ocr = {
 							name = "quality_tabs"
 							blockoverride "showing" {
-								raw_text = "Zeige Effekte von"
+								raw_text = "[Localize('ocr_gui_1393')]"
 							}
 							blockoverride "tab_click" {
 								onclick = "[Set('hide_create_legend_tip', 'yes')]"

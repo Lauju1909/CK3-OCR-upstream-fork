@@ -61,7 +61,7 @@ window = {
 							}
 
 							text_single = {
-								raw_text = "gegen [BattleSummaryWindow.GetRightSideMainParticipant.GetPrimaryTitle.GetNameNoTierNoTooltip]"
+								raw_text = "[Localize('ocr_gui_0329')] [BattleSummaryWindow.GetRightSideMainParticipant.GetPrimaryTitle.GetNameNoTierNoTooltip]"
 							}
 
 							text_single = {
@@ -206,7 +206,7 @@ window = {
 							layoutpolicy_horizontal = expanding
 
 							text_single = {
-								raw_text = "Du lost [Subtract_float('(float)100', BattleSummaryWindow.GetLeftSideResult.GetLossPercent)|0]% von troops und"
+								raw_text = "[Localize('ocr_gui_0823')] [Subtract_float('(float)100', BattleSummaryWindow.GetLeftSideResult.GetLossPercent)|0][Localize('ocr_gui_0824')]"
 								tooltip = "[BattleSummaryWindow.GetLeftTotalTooltip]"
 							}
 
@@ -224,7 +224,7 @@ window = {
 							layoutpolicy_horizontal = expanding
 
 							text_single = {
-								raw_text = "Du started mit"
+								raw_text = "[Localize('ocr_gui_0825')]"
 							}
 
 							space = { }
@@ -234,7 +234,7 @@ window = {
 							}
 
 							text_single = {
-								raw_text = " und lost [BattleSummaryWindow.GetLeftSideResult.GetNumberOfLostSoldiers|0]."
+								raw_text = " [Localize('ocr_gui_0826')] [BattleSummaryWindow.GetLeftSideResult.GetNumberOfLostSoldiers|0]."
 							}
 
 							text_single = {
@@ -248,7 +248,7 @@ window = {
 							layoutpolicy_horizontal = expanding
 
 							text_single = {
-								raw_text = "They started mit"
+								raw_text = "[Localize('ocr_gui_0827')]"
 							}
 
 							space = { }
@@ -258,7 +258,7 @@ window = {
 							}
 
 							text_single = {
-								raw_text = " und lost [BattleSummaryWindow.GetRightSideResult.GetNumberOfLostSoldiers|0]."
+								raw_text = " [Localize('ocr_gui_0826')] [BattleSummaryWindow.GetRightSideResult.GetNumberOfLostSoldiers|0]."
 							}
 
 							text_single = {
@@ -282,19 +282,19 @@ window = {
 								datacontext = "[BattleSummaryWindow.GetLeftSideResult.GetCommander]"
 								blockoverride "pre" {
 									text_single = {
-										raw_text = "Dein Befehlshaber,"
+										raw_text = "[Localize('ocr_gui_0828')]"
 										margin_right = 3
 									}
 								}
 								blockoverride "extra" {
 									text_single = {
-										raw_text = "[Character.GetCommanderAdvantage] Vorteil."
+										raw_text = "[Character.GetCommanderAdvantage] [Localize('ocr_gui_0654')]"
 									}
 								}
 							}
 
 							text_single = {
-								raw_text = "Du had keine Befehlshaber."
+								raw_text = "[Localize('ocr_gui_0829')]"
 								datacontext = "[BattleSummaryWindow.GetLeftSideResult.GetCommander]"
 								visible = "[Not(Character.IsValid)]"
 							}
@@ -321,19 +321,19 @@ window = {
 								datacontext = "[BattleSummaryWindow.GetRightSideResult.GetCommander]"
 								blockoverride "pre" {
 									text_single = {
-										raw_text = "Their Befehlshaber,"
+										raw_text = "[Localize('ocr_gui_0830')]"
 										margin_right = 3
 									}
 								}
 								blockoverride "extra" {
 									text_single = {
-										raw_text = "[Character.GetCommanderAdvantage] Vorteil."
+										raw_text = "[Character.GetCommanderAdvantage] [Localize('ocr_gui_0654')]"
 									}
 								}
 							}
 
 							text_single = {
-								raw_text = "They had keine Befehlshaber."
+								raw_text = "[Localize('ocr_gui_0831')]"
 								datacontext = "[BattleSummaryWindow.GetRightSideResult.GetCommander]"
 								visible = "[Not(Character.IsValid)]"
 							}
@@ -372,10 +372,10 @@ window = {
 								blockoverride "extra" {
 									comma = {}
 									text_single = {
-										raw_text = "Reiter 1,"
+										raw_text = "[Localize('ocr_gui_0832')]"
 									}
 									text_single = {
-										raw_text = "Ausgewählt."
+										raw_text = "[Localize('ocr_gui_0456')]"
 										visible = "[BattleSummaryWindow.IsSoldiersShown]"
 									}
 								}
@@ -393,10 +393,10 @@ window = {
 								blockoverride "extra" {
 									comma = {}
 									text_single = {
-										raw_text = "Reiter 2,"
+										raw_text = "[Localize('ocr_gui_0833')]"
 									}
 									text_single = {
-										raw_text = "Ausgewählt."
+										raw_text = "[Localize('ocr_gui_0456')]"
 										visible = "[BattleSummaryWindow.IsKnightsShown]"
 									}
 								}
@@ -432,7 +432,7 @@ window = {
 
 									blockoverride "dropdown_active_item_properties"
 									{
-										raw_text = "Sortiert nach [CString.GetString]."
+										raw_text = "[Localize('ocr_gui_0834')] [CString.GetString]."
 									}
 
 									blockoverride "dropdown_item_properties"
@@ -448,7 +448,7 @@ window = {
 							button_text = {
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
-									raw_text = "In [Select_CString(BattleSummaryWindow.IsSortDescending, 'absteigend', 'aufsteigend')] Reihenfolge."
+									raw_text = "In [Select_CString(BattleSummaryWindow.IsSortDescending, 'descending', 'ascending')] [Localize('ocr_gui_0835')]"
 								}
 								onclick = "[BattleSummaryWindow.ToggleSortOrder]"
 								onclick = "[BattleSummaryWindow.RestoreSort]"
@@ -469,7 +469,7 @@ window = {
 									}
 									blockoverride "extra" {
 										text_single = {
-											raw_text = ", Ausgewählt"
+											raw_text = "[Localize('ocr_gui_0043')]"
 											visible = "[GetVariableSystem.HasValue( 'regiment_tab', 'total' )]"
 										}
 										dot = { }
@@ -488,7 +488,7 @@ window = {
 									}
 									blockoverride "extra" {
 										text_single = {
-											raw_text = ", Ausgewählt"
+											raw_text = "[Localize('ocr_gui_0043')]"
 											visible = "[GetVariableSystem.HasValue( 'regiment_tab', 'main' )]"
 										}
 										dot = { }
@@ -507,7 +507,7 @@ window = {
 									}
 									blockoverride "extra" {
 										text_single = {
-											raw_text = ", Ausgewählt"
+											raw_text = "[Localize('ocr_gui_0043')]"
 											visible = "[GetVariableSystem.HasValue( 'regiment_tab', 'pursuit' )]"
 										}
 										dot = { }
@@ -536,7 +536,7 @@ window = {
 											layoutpolicy_horizontal = expanding
 											text_single = {
 												layoutpolicy_horizontal = expanding
-												raw_text = "Dein Soldaten:"
+												raw_text = "[Localize('ocr_gui_0836')]"
 											}
 
 											vbox = {
@@ -552,7 +552,7 @@ window = {
 
 											text_single = {
 												layoutpolicy_horizontal = expanding
-												raw_text = "Enemy Soldaten:"
+												raw_text = "[Localize('ocr_gui_0837')]"
 											}
 
 											vbox = {
@@ -581,7 +581,7 @@ window = {
 
 								button_text = {
 									blockoverride "text" {
-										raw_text = "Anzeigen [GetDataModelSize(BattleSummaryWindow.GetBattleEvents)] Ereignisse, Taste 3."
+										raw_text = "[Localize('ocr_gui_0047')] [GetDataModelSize(BattleSummaryWindow.GetBattleEvents)] [Localize('ocr_gui_0838')]"
 									}
 
 									onclick = "[GetVariableSystem.Set( 'knight_tab', 'events' )]"
@@ -595,7 +595,7 @@ window = {
 
 								button_text = {
 									blockoverride "text" {
-										raw_text = "Anzeigen stats, Taste 3."
+										raw_text = "[Localize('ocr_gui_0839')]"
 									}
 									onclick = "[GetVariableSystem.Set( 'knight_tab', 'stats' )]"
 									onclick = "[BattleSummaryWindow.RestoreSort]"
@@ -627,19 +627,19 @@ window = {
 
 									blockoverride "dropdown_active_item_properties"
 									{
-										raw_text = "Sortiert nach [CString.GetString]."
+										raw_text = "[Localize('ocr_gui_0834')] [CString.GetString]."
 									}
 
 									blockoverride "dropdown_item_properties"
 									{
-										raw_text = "Sortieren nach [CString.GetString]."
+										raw_text = "[Localize('ocr_gui_0840')] [CString.GetString]."
 									}
 								}
 
 								button_text = {
 									layoutpolicy_horizontal = expanding
 									blockoverride "text" {
-										raw_text = "In [Select_CString(BattleSummaryWindow.IsSortDescending, 'absteigend', 'aufsteigend')] Reihenfolge."
+										raw_text = "In [Select_CString(BattleSummaryWindow.IsSortDescending, 'descending', 'ascending')] [Localize('ocr_gui_0835')]"
 									}
 									onclick = "[BattleSummaryWindow.ToggleSortOrder]"
 									onclick = "[BattleSummaryWindow.RestoreSort]"
@@ -662,7 +662,7 @@ window = {
 
 											text_single = {
 												layoutpolicy_horizontal = expanding
-												raw_text = "Dein [GetDataModelSize( BattleSummaryWindow.GetLeftKnightsStats )] [BattleSummaryWindow.GetLeftSideMainParticipant.Custom('KnightCulturePlural')]."
+												raw_text = "[Localize('ocr_gui_0266')] [GetDataModelSize( BattleSummaryWindow.GetLeftKnightsStats )] [BattleSummaryWindow.GetLeftSideMainParticipant.Custom('KnightCulturePlural')]."
 											}
 
 											vbox = {
@@ -792,7 +792,7 @@ window = {
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "[Select_CString(GetVariableSystem.Exists('battle_details'), 'Ausblenden', 'See')] Details, Taste E."
+								raw_text = "[Select_CString(GetVariableSystem.Exists('battle_details'), 'Hide', 'See')] [Localize('ocr_gui_0841')]"
 							}
 							# visible = "[Not(Or(BattleSummaryWindow.IsSoldiersShown, BattleSummaryWindow.IsKnightsShown))]"
 							name = "show_more"
@@ -826,7 +826,7 @@ window = {
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "Pan zu location, Umschalt Q."
+								raw_text = "[Localize('ocr_gui_0842')]"
 							}
 							onclick = "[BattleSummaryWindow.GoToProvince]"
 							shortcut = map_mode_dejure_duchies
@@ -856,7 +856,7 @@ types BattleSummary
 			}
 
 			text_single = {
-				raw_text = "[Character.GetProwess|0] Kampfgeschick,"
+				raw_text = "[Character.GetProwess|0] [Localize('ocr_gui_0422')]"
 				tooltip = "[Character.GetProwessBreakdown]"
 			}
 
@@ -1060,12 +1060,12 @@ types BattleSummary
 					space = { }
 
 					text_single = {
-						raw_text = "Mann"
+						raw_text = "[Localize('ocr_gui_0404')]"
 					}
 				}
 
 				text_single = {
-					raw_text = "und lost"
+					raw_text = "[Localize('ocr_gui_0826')]"
 				}
 
 				hbox = {
@@ -1107,7 +1107,7 @@ types BattleSummary
 
 
 					text_single = {
-						raw_text = "Had Vorteil."
+						raw_text = "[Localize('ocr_gui_0843')]"
 						visible = "[EqualTo_int32( BattleSummaryWindow.GetBonusLeft( MenAtArmsType.Self ), '(int32)1' )]"
 					}
 

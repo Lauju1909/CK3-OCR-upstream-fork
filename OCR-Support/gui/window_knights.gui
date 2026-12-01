@@ -12,7 +12,7 @@ types KnightTypes {
 				raw_text = "[Select_CString(ScriptedGui.IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End), 'Allowed', 'Not allowed')]"
 			}
 			text_single = {
-				raw_text = ", Tooltip"
+				raw_text = "[Localize('ocr_gui_1379')]"
 				block "tooltip" { }
 			}
 		}
@@ -128,12 +128,12 @@ window = {
 							tooltip = "[Character.GetNumAccoladeSlotsBreakdown]"
 
 							name = "accolades_limit"
-							raw_text = "[GetDataModelSize(Character.GetActiveAccolades)] accolades von [Character.GetNumAccoladeSlots]."
+							raw_text = "[GetDataModelSize(Character.GetActiveAccolades)] [Localize('ocr_gui_1380')] [Character.GetNumAccoladeSlots]."
 						}
 
 						text_single = {
 							layoutpolicy_horizontal = expanding
-							raw_text = "Max ist [GetDefine('NGui', 'KNIGHTS_VIEW_NUM_ACCOLADES')]."
+							raw_text = "[Localize('ocr_gui_0701')] [GetDefine('NGui', 'KNIGHTS_VIEW_NUM_ACCOLADES')]."
 						}
 
 						text_single = {
@@ -158,7 +158,7 @@ window = {
 								blockoverride "pre" {
 									text_single = {
 										alwaystransparent = yes
-										raw_text = "Rang [Accolade.GetCurrentRankNumber], [Accolade.GetName],"
+										raw_text = "[Localize('ocr_gui_1145')] [Accolade.GetCurrentRankNumber], [Accolade.GetName],"
 									}
 								}
 								datacontext = "[Accolade.GetAcclaimedKnight]"
@@ -182,7 +182,7 @@ window = {
 						}
 						blockoverride "extra" {
 							text_single = {
-								raw_text = "Taste C."
+								raw_text = "[Localize('ocr_gui_1381')]"
 							}
 						}
 						shortcut = character_finder
@@ -210,7 +210,7 @@ window = {
 							}
 							comma = {}
 							text_single = {
-								raw_text = "Taste i."
+								raw_text = "[Localize('ocr_gui_0531')]"
 							}
 						}
 						shortcut = mapmode_kingdoms_secondary
@@ -280,7 +280,7 @@ window = {
 											layoutpolicy_horizontal = expanding
 											blockoverride "extra3" {
 												text_single = {
-													raw_text = "[Character.GetSkill( 'prowess' )] Kampfgeschick,"
+													raw_text = "[Character.GetSkill( 'prowess' )] [Localize('ocr_gui_0422')]"
 												}
 											}
 										}
@@ -288,7 +288,7 @@ window = {
 										text_single = {
 											layoutpolicy_horizontal = expanding
 											visible = "[Not(Character.IsValid)]"
-											raw_text = "Keine acclaimed knight."
+											raw_text = "[Localize('ocr_gui_1382')]"
 										}
 									}
 
@@ -359,18 +359,18 @@ window = {
 						layoutpolicy_horizontal = expanding
 						blockoverride "pre" {
 							text_single = {
-								raw_text = "Anzeigen"
+								raw_text = "[Localize('ocr_gui_0047')]"
 								visible = "[Not(GetVariableSystem.Exists('hide_km'))]"
 							}
 						}
 
 						blockoverride "text" {
-							raw_text = "Ritter manager."
+							raw_text = "[Localize('ocr_gui_1383')]"
 							align = left
 						}
 						blockoverride "extra" {
 							text_single = {
-								raw_text = "Ausblenden."
+								raw_text = "[Localize('ocr_gui_1384')]"
 								visible = "[GetVariableSystem.Exists('hide_km')]"
 							}
 						}
@@ -385,7 +385,7 @@ window = {
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						raw_text = "Disallow a group zu entfernen them von the Liste von Ritter."
+						raw_text = "[Localize('ocr_gui_1385')]"
 					}
 					visible = "[GetVariableSystem.Exists('hide_km')]"
 
@@ -537,21 +537,21 @@ window = {
 													visible = "[Not(Character.IsGuest)]"
 
 													text_single = {
-														raw_text = "[Select_CString(Character.IsKnightForced, 'Erzwungen', '')]"
+														raw_text = "[Select_CString(Character.IsKnightForced, 'Forced', '')]"
 													}
 
 													text_single = {
-														raw_text = "[Select_CString(Character.IsKnightDisallowed, 'Verboten,', '')]"
+														raw_text = "[Select_CString(Character.IsKnightDisallowed, 'Forbidden,', '')]"
 													}
 												}
 
 												text_single = {
-													raw_text = "Ritter,"
+													raw_text = "[Localize('ocr_gui_1386')]"
 													visible = "[Character.IsKnight]"
 												}
 
 												text_single = {
-													raw_text = "[Character.GetSkill( 'prowess' )] Kampfgeschick,"
+													raw_text = "[Character.GetSkill( 'prowess' )] [Localize('ocr_gui_0422')]"
 												}
 												text_single = {
 													raw_text = "[Character.GetNameNoTooltip],"
@@ -575,7 +575,7 @@ window = {
 											visible = "[Not(Character.IsKnightForced)]"
 											onclick = "[MilitaryView.SetKnightForced( Character.Self )]"
 											blockoverride "text" {
-												raw_text = "[Select_CString(Character.IsKnightForced, 'Ist erzwungen', 'Force')],"
+												raw_text = "[Select_CString(Character.IsKnightForced, 'Is forced', 'Force')],"
 											}
 											# tooltip = "KNIGHTS_VIEW_TITLE_FORCE_TT"
 										}
@@ -584,7 +584,7 @@ window = {
 											visible = "[Not(Character.IsKnightDefault)]"
 											onclick = "[MilitaryView.SetKnightDefault( Character.Self )]"
 											blockoverride "text" {
-												raw_text = "[Select_CString(Character.IsKnightForced, 'Zwang aufheben', 'Erlauben')],"
+												raw_text = "[Select_CString(Character.IsKnightForced, 'Unforce', 'Allow')],"
 											}
 											# tooltip = "KNIGHTS_VIEW_TITLE_BY_PROWESS_TT"
 										}
@@ -593,7 +593,7 @@ window = {
 											onclick = "[MilitaryView.SetKnightDisallowed( Character.Self )]"
 											visible = "[Not(Character.IsKnightDisallowed)]"
 											blockoverride "text" {
-												raw_text = "[Select_CString(Character.IsKnightDisallowed, '', 'Verbieten')]."
+												raw_text = "[Select_CString(Character.IsKnightDisallowed, '', 'Forbid')]."
 											}
 											# tooltip = "KNIGHTS_VIEW_TITLE_FORBID_TT"
 										}
@@ -607,7 +607,7 @@ window = {
 
 											blockoverride "text"
 											{
-												raw_text = "[Select_CString( ScriptedGui.IsShown( GuiScope.SetRoot( Character.MakeScope ).End), 'Exclude', 'Is excluded')] von manager."
+												raw_text = "[Select_CString( ScriptedGui.IsShown( GuiScope.SetRoot( Character.MakeScope ).End), 'Exclude', 'Is excluded')] [Localize('ocr_gui_1387')]"
 											}
 										}
 

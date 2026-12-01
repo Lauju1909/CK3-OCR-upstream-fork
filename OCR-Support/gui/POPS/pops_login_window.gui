@@ -106,7 +106,7 @@ types POPS
 
 								text_single = {
 									name = "email"
-									raw_text = "Enter e-mail hier."
+									raw_text = "[Localize('ocr_gui_1828')]"
 									visible = "[StringIsEmpty(POPSLoginView.GetEmail)]"
 									margin_left = 5
 								}
@@ -134,7 +134,7 @@ types POPS
 
 								text_single = {
 									name = "pass"
-									raw_text = "Passwort hier eingeben."
+									raw_text = "[Localize('ocr_gui_0221')]"
 									visible = "[StringIsEmpty(POPSLoginView.GetPassword)]"
 									margin_left = 5
 								}
@@ -451,7 +451,7 @@ types POPS
 									layoutpolicy_horizontal = expanding
 									onclick = "[POPSLoginView.SetState( 'change_username' )]"
 									blockoverride "text" {
-										raw_text = "Ändern user name."
+										raw_text = "[Localize('ocr_gui_1829')]"
 									}
 								}
 
@@ -470,7 +470,7 @@ types POPS
 									visible = "[And( POPSStatusIsLoggedIn, POPSStatusIsSupportConnectedAccount )]"
 									blockoverride "pre" {
 										text_single = {
-											raw_text = "[Select_CString(POPSStatusIsAccountConnected, 'Aktiviert', 'Deaktiviert')],"
+											raw_text = "[Select_CString(POPSStatusIsAccountConnected, 'Enabled', 'Disabled')],"
 										}
 										space = { }
 									}
@@ -556,7 +556,7 @@ types POPS
 									layoutpolicy_horizontal = expanding
 									blockoverride "editbox_label"
 									{
-										raw_text = "Du kannst start typing, drücke Enter zu bestätigen."
+										raw_text = "[Localize('ocr_gui_1830')]"
 										layoutpolicy_horizontal = expanding
 									}
 									blockoverride "bg" {

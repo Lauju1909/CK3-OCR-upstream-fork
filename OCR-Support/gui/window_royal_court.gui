@@ -211,7 +211,7 @@
 								}
 
 								text_single = {
-									raw_text = "von [Character.GetNameNoTooltip]."
+									raw_text = "[Localize('ocr_gui_0199')] [Character.GetNameNoTooltip]."
 								}
 
 								text_single = {
@@ -227,7 +227,7 @@
 								layoutpolicy_horizontal = expanding
 								shortcut = map_mode_realms
 								blockoverride "text" {
-									raw_text = "[Select_CString(Is('hide_event'), 'Anzeigen', 'Ausblenden')] Ereignis Fenster, Taste E."
+									raw_text = "[Select_CString(Is('hide_event'), 'Show', 'Hide')] [Localize('ocr_gui_0272')]"
 								}
 							}
 
@@ -256,7 +256,7 @@
 												shortcut = map_mode_realms
 												layoutpolicy_horizontal = expanding
 												blockoverride "text" {
-													raw_text = "An Ereignis ist verfügbar. E."
+													raw_text = "[Localize('ocr_gui_1531')]"
 												}
 												blockoverride "extra" {
 													text_single = {
@@ -319,7 +319,7 @@
 									}
 
 									text_single = {
-										raw_text = "Stufe [CourtGrandeurData.GetCurrentLevel]."
+										raw_text = "[Localize('ocr_gui_0240')] [CourtGrandeurData.GetCurrentLevel]."
 									}
 
 									text_single = {
@@ -352,17 +352,17 @@
 
 									text_single = {
 										visible = "[LessThan_int32(CourtGrandeurData.GetCurrentLevel, CourtGrandeurData.GetMinimumExpectedLevel)]"
-										raw_text = "Unten"
+										raw_text = "[Localize('ocr_gui_1532')]"
 									}
 
 									text_single = {
 										visible = "[EqualTo_int32(CourtGrandeurData.GetCurrentLevel, CourtGrandeurData.GetMinimumExpectedLevel)]"
-										raw_text = "At expected Stufe."
+										raw_text = "[Localize('ocr_gui_1533')]"
 									}
 
 									text_single = {
 										visible = "[Not(EqualTo_int32(CourtGrandeurData.GetCurrentLevel, CourtGrandeurData.GetMinimumExpectedLevel))]"
-										raw_text = "expected Stufe von [CourtGrandeurData.GetMinimumExpectedLevel],"
+										raw_text = "[Localize('ocr_gui_1534')] [CourtGrandeurData.GetMinimumExpectedLevel],"
 									}
 
 									text_single = {
@@ -377,7 +377,7 @@
 
 									text_single = {
 										visible = "[Not(EqualTo_int32(CourtGrandeurData.GetCurrentLevel, CourtGrandeurData.GetMinimumExpectedLevel))]"
-										raw_text = "Siehe Tooltip."
+										raw_text = "[Localize('ocr_gui_1535')]"
 									}
 
 								    expand = { }
@@ -390,7 +390,7 @@
 									visible = "[Not(EqualTo_CFixedPoint(CourtGrandeurData.GetCurrent, CourtGrandeurData.GetBase))]"
 
 									text_single = {
-										raw_text = "Baseline ist [CourtGrandeurData.GetBase]."
+										raw_text = "[Localize('ocr_gui_1536')] [CourtGrandeurData.GetBase]."
 									}
 
 									text_single = {
@@ -401,7 +401,7 @@
 									}
 
 									text_single = {
-										raw_text = "at [CourtGrandeurData.GetChangeTowardsBase] pro Monat."
+										raw_text = "at [CourtGrandeurData.GetChangeTowardsBase] [Localize('ocr_gui_0923')]"
 									}
 
 
@@ -551,7 +551,7 @@
 						button_text = {
 							shortcut = find_title_shortcut
 							blockoverride "text" {
-								raw_text = "Anzeigen Effekte für alle Stufen, V."
+								raw_text = "[Localize('ocr_gui_1537')]"
 							}
 							onclick = "[Set('royal_details', 'levels')]"
 							visible = "[Isnt('grandeur')]"
@@ -566,7 +566,7 @@
 							shortcut = map_mode_dejure_empires
 							onclick = "[Toggle('grandeur')]"
 							blockoverride "text" {
-								raw_text = "[Select_CString(Is('grandeur'), 'Anzeigen', 'Ausblenden')] Details, Umschalt E."
+								raw_text = "[Select_CString(Is('grandeur'), 'Show', 'Hide')] [Localize('ocr_gui_1538')]"
 							}
 						}
 
@@ -642,11 +642,11 @@
 									text = "[Inventory.GetNumOfArtifactInCategory( 'court' )]"
 								}
 								text_single = {
-									raw_text = "Hof Artefakte,"
+									raw_text = "[Localize('ocr_gui_1539')]"
 								}
 								text_single = {
 									visible = "[Isnt('royal_details')]"
-									raw_text = "Umschalt A."
+									raw_text = "[Localize('ocr_gui_1540')]"
 								}
 							}
 						}
@@ -674,7 +674,7 @@
 						datacontext = "[RoyalCourtWindow.GetCharacter.GetInventory]"
 						# [Select_CString(Has('artifacts_tab', 'artifact_slots'), 'Close', 'Open')]
 					    blockoverride "text" {
-					        raw_text = "Artefakte Plätze, Umschalt S."
+					        raw_text = "[Localize('ocr_gui_1541')]"
 					    }
 					}
 
@@ -717,7 +717,7 @@
 								}
 							}
 							blockoverride "text" {
-								raw_text = "Anzeigen Details."
+								raw_text = "[Localize('ocr_gui_1378')]"
 							}
 							blockoverride "extra" {
 								flowcontainer = {
@@ -727,7 +727,7 @@
 									visible = "[Artifact.IsValid]"
 									tooltip = "[Artifact.GetDurabilityTooltip]"
 									text_single = {
-										raw_text = "Verfällt nicht."
+										raw_text = "[Localize('ocr_gui_0801')]"
 										visible = "[Not(Artifact.ShouldDecay)]"
 									}
 
@@ -740,7 +740,7 @@
 
 									text_single = {
 										visible = "[And( Artifact.ShouldDecay, GreaterThanOrEqualTo_int32( Artifact.GetYearsUntilDecay, '(int32)0' ) )]"
-										raw_text = "von Haltbarkeit übrig."
+										raw_text = "[Localize('ocr_gui_0802')]"
 									}
 
 									text_single = {
@@ -749,12 +749,12 @@
 
 									# in case a unique gets damaged
 									text_single = {
-										raw_text = ", Haltbarkeit [Artifact.GetDurability]"
+										raw_text = "[Localize('ocr_gui_0803')] [Artifact.GetDurability]"
 										visible = "[And(GreaterThan_CFixedPoint(Artifact.GetMaxDurability, Artifact.GetDurability), Not(Artifact.ShouldDecay))]"
 									}
 
 									text_single = {
-										raw_text = " Maximum ist [Artifact.GetMaxDurability]."
+										raw_text = " [Localize('ocr_gui_0804')] [Artifact.GetMaxDurability]."
 										visible = "[GreaterThan_CFixedPoint(Artifact.GetMaxDurability, Artifact.GetDurability)]"
 									}
 								}
@@ -814,7 +814,7 @@
 
 								text_single = {
 									layoutpolicy_horizontal = expanding
-									raw_text = "[CountItems] Plätze can hold dein Artefakte."
+									raw_text = "[CountItems] [Localize('ocr_gui_1542')]"
 
 									hbox = {
 										name = "items"
@@ -850,7 +850,7 @@
 
 								text_single = {
 									layoutpolicy_horizontal = expanding
-									raw_text = "[CountItems] Plätze mit keine Artefakte verfügbar."
+									raw_text = "[CountItems] [Localize('ocr_gui_1543')]"
 
 									hbox = {
 										name = "items"
@@ -886,7 +886,7 @@
 
 							text_single = {
 								layoutpolicy_horizontal = expanding
-								raw_text = "[CountItems] Plätze:"
+								raw_text = "[CountItems] [Localize('ocr_gui_1544')]"
 
 								hbox = {
 									name = "items"
@@ -1197,7 +1197,7 @@
 
 								blockoverride "header_text"
 								{
-									raw_text = "Hof Artefakte"
+									raw_text = "[Localize('ocr_gui_1545')]"
 								}
 
 								blockoverride "extra" {
@@ -1221,7 +1221,7 @@
 										# visible = "[Has('royal_details', 'artifacts')]"
 										shortcut = map_mode_realms
 										blockoverride "text" {
-											raw_text = "[Select_CString(GetVariableSystem.Exists('artifact_effects'), 'Ausblenden', 'Anzeigen')] Effekte, E."
+											raw_text = "[Select_CString(GetVariableSystem.Exists('artifact_effects'), 'Hide', 'Show')] [Localize('ocr_gui_1546')]"
 										}
 										onclick = "[GetVariableSystem.Toggle('artifact_effects')]"
 									}
@@ -1248,7 +1248,7 @@
 										# visible = "[Has('royal_details', 'artifacts')]"
 										shortcut = map_mode_realms
 										blockoverride "text" {
-											raw_text = "[Select_CString(GetVariableSystem.Exists('artifact_effects'), 'Ausblenden', 'Anzeigen')] Effekte, E."
+											raw_text = "[Select_CString(GetVariableSystem.Exists('artifact_effects'), 'Hide', 'Show')] [Localize('ocr_gui_1546')]"
 										}
 										onclick = "[GetVariableSystem.Toggle('artifact_effects')]"
 									}
@@ -1303,7 +1303,7 @@
 
 									blockoverride "dropdown_active_item_properties"
 									{
-										raw_text = "Sortiert nach [Localize( CString.GetString )]"
+										raw_text = "[Localize('ocr_gui_0834')] [Localize( CString.GetString )]"
 									}
 
 									blockoverride "dropdown_item_properties"
@@ -1324,7 +1324,7 @@
 
 								blockoverride "text" {
 									margin_left = 10
-									raw_text = "[Select_CString(RoyalCourtWindow.IsArtifactSortOrderDescending, 'In absteigender Reihenfolge', 'In aufsteigender Reihenfolge')]."
+									raw_text = "[Select_CString(RoyalCourtWindow.IsArtifactSortOrderDescending, 'In descending order', 'In ascending order')]."
 								}
 								blockoverride "extra" {
 									# text_single = {
@@ -1387,7 +1387,7 @@
 										# visible = "[Has('royal_details', 'artifacts')]"
 										shortcut = map_mode_realms
 										blockoverride "text" {
-											raw_text = "[Select_CString(GetVariableSystem.Exists('artifact_effects'), 'Ausblenden', 'Anzeigen')] Effekte, E."
+											raw_text = "[Select_CString(GetVariableSystem.Exists('artifact_effects'), 'Hide', 'Show')] [Localize('ocr_gui_1546')]"
 										}
 										onclick = "[GetVariableSystem.Toggle('artifact_effects')]"
 									}
@@ -1420,7 +1420,7 @@
 
 									blockoverride "dropdown_active_item_properties"
 									{
-										raw_text = "Sortiert nach [Localize( CString.GetString )]"
+										raw_text = "[Localize('ocr_gui_0834')] [Localize( CString.GetString )]"
 									}
 
 									blockoverride "dropdown_item_properties"
@@ -1434,7 +1434,7 @@
 									onclick = "[ArtifactClaimsList.ToggleSortOrder]"
 									blockoverride "text" {
 										margin_left = 10
-										raw_text = "[Select_CString(ArtifactClaimsList.IsSortOrderDescending, 'In absteigender Reihenfolge', 'In aufsteigender Reihenfolge')]."
+										raw_text = "[Select_CString(ArtifactClaimsList.IsSortOrderDescending, 'In descending order', 'In ascending order')]."
 									}
 								}
 
@@ -1497,7 +1497,7 @@
 						spacing = 3
 
 						text_single = {
-							raw_text = "[PdxGuiWidget.FindChild('levels').CountVisibleChildren] Stufen."
+							raw_text = "[PdxGuiWidget.FindChild('levels').CountVisibleChildren] [Localize('ocr_gui_1547')]"
 
 							hbox = {
 								name = "levels"
@@ -1512,7 +1512,7 @@
 						}
 
 						text_single = {
-							raw_text = "First [CourtGrandeurData.GetCurrentLevel] sind aktiv."
+							raw_text = "First [CourtGrandeurData.GetCurrentLevel] [Localize('ocr_gui_1548')]"
 						}
 
 
@@ -1531,11 +1531,11 @@
 
 								text_single = {
 									visible = "[EqualTo_int32( CourtGrandeurLevel.GetValue, CourtGrandeurData.GetCurrentLevel )]"
-									raw_text = "Aktuell"
+									raw_text = "[Localize('ocr_gui_0862')]"
 								}
 
 								text_single = {
-									raw_text = "Stufe,"
+									raw_text = "[Localize('ocr_gui_1549')]"
 								}
 
 								text_single = {
@@ -1625,7 +1625,7 @@
 							tooltip = "[CourtAmenitiesWindow.GetMonthlyCostBreakdown]"
 
 							text_single = {
-								raw_text = "Upkeep will ändern zu"
+								raw_text = "[Localize('ocr_gui_1550')]"
 							}
 
 							text_single = {
@@ -1633,7 +1633,7 @@
 							}
 
 							text_single = {
-								raw_text = "von"
+								raw_text = "[Localize('ocr_gui_0131')]"
 							}
 
 							text_single = {
@@ -1744,7 +1744,7 @@
 						shortcut = action_list
 
 						blockoverride "click to change" {
-							raw_text = "Tab zu ändern."
+							raw_text = "[Localize('ocr_gui_1551')]"
 						}
 
 						blockoverride "component_label"
@@ -1797,7 +1797,7 @@
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						raw_text = "Hall Beschreibung:"
+						raw_text = "[Localize('ocr_gui_1552')]"
 					}
 
 					text_multi_wide = {
@@ -1817,7 +1817,7 @@
 					layoutpolicy_horizontal = expanding
 					shortcut = army_split_half
 				    blockoverride "text" {
-				        raw_text = "Screenshot Modus, F."
+				        raw_text = "[Localize('ocr_gui_1553')]"
 				    }
 				}
 			}
@@ -1927,7 +1927,7 @@
 
 										text_single = {
 											layoutpolicy_horizontal = expanding
-											raw_text = "Charakter:"
+											raw_text = "[Localize('ocr_gui_1554')]"
 										}
 										char_name = {
 											layoutpolicy_horizontal = expanding
@@ -1959,11 +1959,11 @@
 															visible = "[Not(Character.IsLocalPlayer)]"
 
 															text_single = {
-																raw_text = "[Character.GetOpinionOf( GetPlayer )] Meinung,"
+																raw_text = "[Character.GetOpinionOf( GetPlayer )] [Localize('ocr_gui_0290')]"
 															}
 															text_single = {
 																visible = "[Character.HasLandedTitles]"
-																raw_text = "[Character.GetMilitaryStrengthText] Mann,"
+																raw_text = "[Character.GetMilitaryStrengthText] [Localize('ocr_gui_0358')]"
 															}
 															text_single = {
 																raw_text = "[Character.GetRelationToString(GetPlayer)]."
@@ -2540,19 +2540,19 @@
 					ignoreinvisible = yes
 
 					button_tertiary = {
-						raw_text = "#D Umschalten scene#!"
+						raw_text = "#D [Localize('ocr_gui_1555')]#!"
 						onclick = "[VariableSystem.Toggle( 'court_scene' )]"
 					}
 
 					button_tertiary = {
-						raw_text = "#D Öffne editor settings#!"
+						raw_text = "#D [Localize('ocr_gui_1556')]#!"
 						visible = "[Not(VariableSystem.Exists('scene_editor'))]"
 						onclick = "[VariableSystem.Toggle('scene_editor')]"
 						onclick = "[RoyalCourtWindow.ShowEditor]"
 					}
 
 					button_tertiary = {
-						raw_text = "#D Ausblenden editor settings#!"
+						raw_text = "#D [Localize('ocr_gui_1557')]#!"
 						visible = "[VariableSystem.Exists('scene_editor')]"
 						onclick = "[VariableSystem.Toggle('scene_editor')]"
 						onclick = "[RoyalCourtWindow.HideEditor]"
@@ -2570,13 +2570,13 @@
 					name = "court_hint_cam_control"
 					max_width = 500
 					autoresize = yes
-					raw_text = "#D Hold RMB und use WASD/Q/E/Umschalt zu move the current camera. Drücke C zu umschalten between developer camera und an in-game camera.#!"
+					raw_text = "#D [Localize('ocr_gui_1558')]#!"
 				}
 
 				text_single = {
 					visible = "[VariableSystem.Exists('scene_editor')]"
 					name = "court_hint_current_cam"
-					raw_text = "#D Aktuell Camera: [Select_CString( StringIsEmpty( CourtSceneEditorWindow.GetCameraDescription( CourtSceneEditorWindow.GetCurrentCamera ) ), 'Camera', CourtSceneEditorWindow.GetCameraDescription( CourtSceneEditorWindow.GetCurrentCamera ) )] #!"
+					raw_text = "#D [Localize('ocr_gui_1559')] [Select_CString( StringIsEmpty( CourtSceneEditorWindow.GetCameraDescription( CourtSceneEditorWindow.GetCurrentCamera ) ), 'Camera', CourtSceneEditorWindow.GetCameraDescription( CourtSceneEditorWindow.GetCurrentCamera ) )] #!"
 				}
 			}
 		}
@@ -2640,7 +2640,7 @@ types OCR {
 		blockoverride "extra" {
 			text_single = {
 				block "unequipped" {}
-				raw_text = "[Inventory.GetNumberOfArtifactsForSlotTypeString( InventorySlot.GetSlotTypeString)] Optionen."
+				raw_text = "[Inventory.GetNumberOfArtifactsForSlotTypeString( InventorySlot.GetSlotTypeString)] [Localize('ocr_gui_0791')]"
 			}
 			text_single = {
 				block "enter" {

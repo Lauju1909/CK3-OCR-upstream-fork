@@ -78,7 +78,7 @@ window = {
 									comma = {}
 
 									text_single = {
-										raw_text = "[GetDataModelSize(SuccessionLawChangeWindow.GetPartitionLaws)] Gesetze:"
+										raw_text = "[GetDataModelSize(SuccessionLawChangeWindow.GetPartitionLaws)] [Localize('ocr_gui_1649')]"
 									}
 								}
 							}
@@ -127,7 +127,7 @@ window = {
 									comma = {}
 
 									text_single = {
-										raw_text = "[GetDataModelSize(SuccessionLawChangeWindow.GetSingleHeirLaws)] Gesetze:"
+										raw_text = "[GetDataModelSize(SuccessionLawChangeWindow.GetSingleHeirLaws)] [Localize('ocr_gui_1649')]"
 									}
 								}
 							}
@@ -172,12 +172,12 @@ window = {
 										raw_text = "3, "
 									}
 									text_single = {
-										raw_text = "Andere"
+										raw_text = "[Localize('ocr_gui_1002')]"
 									}
 									comma = {}
 
 									text_single = {
-										raw_text = "[GetDataModelSize(SuccessionLawChangeWindow.GetOtherLaws)] Gesetze:"
+										raw_text = "[GetDataModelSize(SuccessionLawChangeWindow.GetOtherLaws)] [Localize('ocr_gui_1649')]"
 									}
 								}
 							}
@@ -226,7 +226,7 @@ window = {
 									comma = {}
 
 									text_single = {
-										raw_text = "[GetDataModelSize(SuccessionLawChangeWindow.GetAppointmentLaws)] Gesetze:"
+										raw_text = "[GetDataModelSize(SuccessionLawChangeWindow.GetAppointmentLaws)] [Localize('ocr_gui_1649')]"
 									}
 								}
 							}
@@ -313,7 +313,7 @@ window = {
 									}
 									blockoverride "extra" {
 										text_single = {
-											raw_text = "[CountItems] powerful Vasallen approve,"
+											raw_text = "[CountItems] [Localize('ocr_gui_1650')]"
 											hbox = {
 												name = "items"
 												datamodel = "[SuccessionLawChangeWindow.GetPowerfulVassals]"
@@ -398,7 +398,7 @@ window = {
 						hbox = {
 							layoutpolicy_horizontal = expanding
 							text_multi_wide = {
-								raw_text = "Ändern nicht möglich law. It's ausgewählt automatically based on house unity Stufe, unless using a single Reich succession."
+								raw_text = "[Localize('ocr_gui_1651')]"
 							}
 
 							expand = {}
@@ -431,7 +431,7 @@ window = {
 				text_single = {
 					margin_top = 10
 					layoutpolicy_horizontal = expanding
-					raw_text = "Ausgewählt law preview:"
+					raw_text = "[Localize('ocr_gui_1652')]"
 				}
 				## Right Side
 				vbox_law_desc_ocr = {
@@ -499,17 +499,17 @@ types OCR
 		}
 		blockoverride "pre" {
 			text_single = {
-				raw_text = "Ändern zu"
+				raw_text = "[Localize('ocr_gui_0156')]"
 
 				visible = "[GuiLaw.CanEnact]"
 			}
 			text_single = {
-				raw_text = "Aktuell,"
+				raw_text = "[Localize('ocr_gui_0462')]"
 
 				visible = "[GuiLaw.IsEnacted]"
 			}
 			text_single = {
-				raw_text = "Ausgewählt"
+				raw_text = "[Localize('ocr_gui_0034')]"
 				visible = "[GuiLaw.IsSelected]"
 			}
 		}
@@ -519,7 +519,7 @@ types OCR
 		}
 		blockoverride "extra" {
 			text_single = {
-				raw_text = "nicht verfügbar."
+				raw_text = "[Localize('ocr_gui_1653')]"
 				visible = "[And( Not( GuiLaw.IsEnacted ), Not( GuiLaw.CanEnact ) )]"
 			}
 		}

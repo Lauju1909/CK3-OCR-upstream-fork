@@ -115,7 +115,7 @@
 				blockoverride "pre" {
 					text_single = {
 						align = left
-						raw_text = "Öffne"
+						raw_text = "[Localize('ocr_gui_0270')]"
 						margin_right = 3
 					}
 				}
@@ -143,7 +143,7 @@
 				}
 				blockoverride "extra" {
 					text_single = {
-						raw_text = ": Aktiviert."
+						raw_text = "[Localize('ocr_gui_0148')]"
 					}
 				}
 			}
@@ -158,7 +158,7 @@
 				}
 				blockoverride "extra" {
 					text_single = {
-						raw_text = ": Deaktiviert."
+						raw_text = "[Localize('ocr_gui_0149')]"
 					}
 				}
 			}
@@ -379,7 +379,7 @@ types LobbyWindowTypes {
 
 
 					text_single = {
-						raw_text = "Filtered von:"
+						raw_text = "[Localize('ocr_gui_0473')]"
 					}
 
 					text_single = {
@@ -437,7 +437,7 @@ types OCR {
 		text_single = {
 			layoutpolicy_horizontal = expanding
 			visible = "[Not(CharacterListItem.IsSelectable)]"
-			raw_text = "Cannot wählen, siehe Tooltip."
+			raw_text = "[Localize('ocr_gui_0474')]"
 		}
 
 		button_text = {

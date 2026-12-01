@@ -78,7 +78,7 @@ vbox = {
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						raw_text = "[CountItems] aktiviert petitions:"
+						raw_text = "[CountItems] [Localize('ocr_gui_1794')]"
 
 						hbox = {
 							name = "items"
@@ -107,7 +107,7 @@ vbox = {
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						raw_text = "[CountItems] deaktiviert petitions:"
+						raw_text = "[CountItems] [Localize('ocr_gui_1795')]"
 
 						hbox = {
 							name = "items"
@@ -155,10 +155,10 @@ types OCR {
 				block "enabled" {
 					visible = no
 				}
-				raw_text = "Deaktiviert,"
+				raw_text = "[Localize('ocr_gui_0461')]"
 			}
 			text_single = {
-				raw_text = "Ausgewählt,"
+				raw_text = "[Localize('ocr_gui_0038')]"
 				visible = "[Entry.IsSelected]"
 			}
 		}

@@ -59,7 +59,7 @@
 				visible = "[GetVariableSystem.HasValue( 'tax_slot_vassal_tab', 'assign_vassals' )]"
 				blockoverride "pre" {
 					text_single = {
-						raw_text = "Andere"
+						raw_text = "[Localize('ocr_gui_1002')]"
 					}
 					text_single = {
 						raw_text = "Tab 1,"
@@ -80,7 +80,7 @@
 				onclick = "[GetVariableSystem.Set( 'tax_slot_vassal_tab', 'assign_vassals' )]"
 				blockoverride "pre" {
 					text_single = {
-						raw_text = "Andere"
+						raw_text = "[Localize('ocr_gui_1002')]"
 					}
 					text_single = {
 						raw_text = "Tab 2,"
@@ -110,7 +110,7 @@
 						spacing = 3
 
 						text_single = {
-							raw_text = "Aktuell taxpayers: [TaxSlot.GetTaxedVassalsAmount] von [TaxSlot.GetVassalLimit],"
+							raw_text = "[Localize('ocr_gui_1678')] [TaxSlot.GetTaxedVassalsAmount] [Localize('ocr_gui_0081')] [TaxSlot.GetVassalLimit],"
 						}
 
 						text_single = {
@@ -140,7 +140,7 @@
 									spacing = 3
 
 									text_single = {
-										raw_text = "Effekte:"
+										raw_text = "[Localize('ocr_gui_1136')]"
 									}
 
 									text_single = {
@@ -157,12 +157,12 @@
 									datacontext = "[TaxSlotVassalWindow.GetRemoveChanges]"
 
 									text_single = {
-										raw_text = "Führt zu:"
+										raw_text = "[Localize('ocr_gui_0640')]"
 									}
 									spacing = 3
 
 									text_single = {
-										raw_text = "Steuern:"
+										raw_text = "[Localize('ocr_gui_0641')]"
 									}
 
 									text_single = {
@@ -184,7 +184,7 @@
 									comma = {}
 
 									text_single = {
-										raw_text = "Aufgebote:"
+										raw_text = "[Localize('ocr_gui_0642')]"
 									}
 
 									text_single = {
@@ -434,7 +434,7 @@
 									spacing = 3
 
 									text_single = {
-										raw_text = "Effekte:"
+										raw_text = "[Localize('ocr_gui_1136')]"
 									}
 
 									text_single = {
@@ -451,12 +451,12 @@
 									datacontext = "[TaxSlotVassalWindow.GetAssignChanges]"
 
 									text_single = {
-										raw_text = "Führt zu:"
+										raw_text = "[Localize('ocr_gui_0640')]"
 									}
 									spacing = 3
 
 									text_single = {
-										raw_text = "Steuern:"
+										raw_text = "[Localize('ocr_gui_0641')]"
 									}
 
 									text_single = {
@@ -478,7 +478,7 @@
 									comma = {}
 
 									text_single = {
-										raw_text = "Aufgebote:"
+										raw_text = "[Localize('ocr_gui_0642')]"
 									}
 
 									text_single = {
@@ -557,7 +557,7 @@
 									visible = "[Isnt('unassigned_vassals')]"
 								}
 								blockoverride "text" {
-									raw_text = "anzeigen nur [CountItems] unassigned, shift D."
+									raw_text = "[Localize('ocr_gui_1636')] [CountItems] unassigned, shift D."
 									hbox = {
 										name = "items"
 										datacontext = "[TaxSlotVassalWindow.AccessUnassignedVassalsBase]"
@@ -787,7 +787,7 @@ types OCR
 					spacing =3
 
 					text_single = {
-						raw_text = "Ausgewählt,"
+						raw_text = "[Localize('ocr_gui_0038')]"
 						alwaystransparent = yes
 						block "selected_icon" {}
 					}
@@ -827,11 +827,11 @@ types OCR
 				}
 				text_single = {
 					alwaystransparent = yes
-					raw_text = "Gold [UnassignedVassalList.GetTaxableIncome( CharacterListItem.Self )|=2],"
+					raw_text = "[Localize('ocr_gui_0401')] [UnassignedVassalList.GetTaxableIncome( CharacterListItem.Self )|=2],"
 				}
 
 				text_single = {
-					raw_text = "Aufgebote"
+					raw_text = "[Localize('ocr_gui_1493')]"
 				}
 
 				text_single = {
@@ -845,7 +845,7 @@ types OCR
 			block "taxes" {}
 
 			text_single = {
-				raw_text = "[Character.GetOpinionOf(GetPlayer)|=] Meinung,"
+				raw_text = "[Character.GetOpinionOf(GetPlayer)|=] [Localize('ocr_gui_0290')]"
 				tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 			}
 

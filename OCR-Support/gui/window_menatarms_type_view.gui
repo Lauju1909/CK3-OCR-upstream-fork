@@ -230,7 +230,7 @@ window = {
 
 									text_single = {
 										tooltip = "[MenAtArmsTypeViewTypeItem.GetCreateWarning]"
-										raw_text = ", nicht enough"
+										raw_text = "[Localize('ocr_gui_1404')]"
 										visible = "[Not(MenAtArmsTypeViewTypeItem.CanCreate)]"
 									}
 
@@ -294,7 +294,7 @@ types MenAtArms
 				using = tooltip_se
 
 				text_single = {
-					raw_text = "Belagerungsfortschritt"
+					raw_text = "[Localize('ocr_gui_1405')]"
 				}
 
 				space = { }
@@ -341,7 +341,7 @@ types MenAtArms
 		using = tooltip_se
 
 		text_single = {
-			raw_text = "Belagerungsfortschritt"
+			raw_text = "[Localize('ocr_gui_1405')]"
 		}
 
 		space = { }
@@ -612,7 +612,7 @@ types MenAtArms
 		using = tooltip_se
 
 		text_single = {
-			raw_text = "Belagerungsfortschritt"
+			raw_text = "[Localize('ocr_gui_1405')]"
 		}
 
 		text_single = {
@@ -813,13 +813,13 @@ types MenAtArms
 				tooltip = "REGIMENT_WINTER_HARSH_MODIFIER_TOOLTIP"
 
 				text_single = {
-					raw_text = "[Select_CString(MenAtArmsType.GetWinterHarshModifier.IsPositive, 'Bonus', 'Malus')] in"
+					raw_text = "[Select_CString(MenAtArmsType.GetWinterHarshModifier.IsPositive, 'Bonus', 'Penalty')] in"
 				}
 
 				space = { }
 
 				text_single = {
-					raw_text = "harsh Winter"
+					raw_text = "[Localize('ocr_gui_1406')]"
 				}
 
 				dot = { }
@@ -834,13 +834,13 @@ types MenAtArms
 				tooltip = "REGIMENT_WINTER_NORMAL_MODIFIER_TOOLTIP"
 
 				text_single = {
-					raw_text = "[Select_CString(MenAtArmsType.GetWinterNormalModifier.IsPositive, 'Bonus', 'Malus')] in"
+					raw_text = "[Select_CString(MenAtArmsType.GetWinterNormalModifier.IsPositive, 'Bonus', 'Penalty')] in"
 				}
 
 				space = { }
 
 				text_single = {
-					raw_text = "normal Winter"
+					raw_text = "[Localize('ocr_gui_1407')]"
 				}
 
 				dot = { }
@@ -945,7 +945,7 @@ types MenAtArms
 				visible = "[Title.IsValid]"
 				using = title_click
 				blockoverride "text" {
-					raw_text = "belongs zu [Title.GetNameNoTooltip]."
+					raw_text = "[Localize('ocr_gui_1408')] [Title.GetNameNoTooltip]."
 				}
 			}
 

@@ -61,17 +61,17 @@ window = {
 				datacontext = "[CallAllyInteractionNotificationWindow.GetPrimaryAlly]"
 				blockoverride "extra" {
 					text_single = {
-						raw_text = " [Character.GetMilitaryStrengthText] Mann,"
+						raw_text = " [Character.GetMilitaryStrengthText] [Localize('ocr_gui_0358')]"
 					}
 					text_single = {
-						raw_text = " Meinung [Character.GetOpinionOf( GetPlayer )]."
+						raw_text = " [Localize('ocr_gui_0310')] [Character.GetOpinionOf( GetPlayer )]."
 					}
 				}
 			}
 
 			text_single = {
 				layoutpolicy_horizontal = expanding
-				raw_text = "Und [GetDataModelSize(CallAllyInteractionNotificationWindow.GetSecondaryAllies)] mehr. Siehe Tooltip."
+				raw_text = "[Localize('ocr_gui_0359')] [GetDataModelSize(CallAllyInteractionNotificationWindow.GetSecondaryAllies)] [Localize('ocr_gui_0360')]"
 				visible = "[DataModelHasItems(CallAllyInteractionNotificationWindow.GetSecondaryAllies)]"
 
 				tooltipwidget = {
@@ -92,7 +92,7 @@ window = {
 									blockoverride "pre" {
 										spacing = 3
 										text_single = {
-											raw_text = "[Character.GetMilitaryStrengthText] Mann,"
+											raw_text = "[Character.GetMilitaryStrengthText] [Localize('ocr_gui_0358')]"
 										}
 									}
 								}
@@ -120,14 +120,14 @@ window = {
 				datacontext = "[CallAllyInteractionNotificationWindow.GetPrimaryEnemy]"
 				blockoverride "extra" {
 					text_single = {
-						raw_text = " [Character.GetMilitaryStrengthText] Mann."
+						raw_text = " [Character.GetMilitaryStrengthText] [Localize('ocr_gui_0361')]"
 					}
 				}
 			}
 
 			text_single = {
 				layoutpolicy_horizontal = expanding
-				raw_text = "Und [GetDataModelSize(CallAllyInteractionNotificationWindow.GetSecondaryEnemies)] mehr. Siehe Tooltip."
+				raw_text = "[Localize('ocr_gui_0359')] [GetDataModelSize(CallAllyInteractionNotificationWindow.GetSecondaryEnemies)] [Localize('ocr_gui_0360')]"
 				visible = "[DataModelHasItems(CallAllyInteractionNotificationWindow.GetSecondaryEnemies)]"
 
 				tooltipwidget = {
@@ -148,7 +148,7 @@ window = {
 									blockoverride "pre" {
 										spacing = 3
 										text_single = {
-											raw_text = "[Character.GetMilitaryStrengthText] Mann,"
+											raw_text = "[Character.GetMilitaryStrengthText] [Localize('ocr_gui_0358')]"
 										}
 									}
 								}
@@ -202,7 +202,7 @@ window = {
 		button_text = {
 			layoutpolicy_horizontal = expanding
 			blockoverride "text" {
-				raw_text = "Miniminze Fenster, Escape"
+				raw_text = "[Localize('ocr_gui_0362')]"
 			}
 			using = close_window_ocr
 			onclick = "[CallAllyInteractionNotificationWindow.Close]"

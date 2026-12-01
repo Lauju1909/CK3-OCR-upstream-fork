@@ -76,7 +76,7 @@
 									}
 
 									text_single = {
-										raw_text = "[AddTextIf(StringIsEmpty(Artifact.GetNameNoTooltip), 'Unbenannt')]"
+										raw_text = "[AddTextIf(StringIsEmpty(Artifact.GetNameNoTooltip), 'Unnamed')]"
 									}
 									text_single = {
 										raw_text = ", [Artifact.GetRarityAndSlotType]."
@@ -90,7 +90,7 @@
 								layoutpolicy_horizontal = expanding
 								shortcut = map_mode_realms
 								blockoverride "text" {
-									raw_text = "Umbenennen artifact, E."
+									raw_text = "[Localize('ocr_gui_0798')]"
 								}
 								visible = "[Artifact.GetOwner.IsLocalPlayer]"
 								onclick = "[Artifact.OpenRenameWindow]"
@@ -99,7 +99,7 @@
 							button_text = {
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
-									raw_text = "Anzeigen [GetDataModelSize(Artifact.GetKills)] kills."
+									raw_text = "[Localize('ocr_gui_0201')] [GetDataModelSize(Artifact.GetKills)] kills."
 								}
 								visible = "[DataModelHasItems( Artifact.GetKills )]"
 								onclick = "[ToggleGameViewData( 'artifact_kill_list', Artifact.GetID  )]"
@@ -137,7 +137,7 @@
 
 						text_single = {
 							layoutpolicy_horizontal = expanding
-							raw_text = "Du hast a Anspruch."
+							raw_text = "[Localize('ocr_gui_0799')]"
 							align = left
 						}
 
@@ -160,7 +160,7 @@
 								visible = "[Not(Artifact.GetOwner.IsPlayerInteractionValid('declare_war_interaction'))]"
 							}
 							blockoverride "text" {
-								raw_text = "Declare Krieg."
+								raw_text = "[Localize('ocr_gui_0800')]"
 							}
 							enabled = "[Artifact.GetOwner.IsPlayerInteractionValid('declare_war_interaction')]"
 							onclick = "[Artifact.GetOwner.OpenDeclareWarViewWithArtifactCB]"
@@ -218,7 +218,7 @@
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = ", Taste Tab"
+									raw_text = "[Localize('ocr_gui_0493')]"
 									visible = "[Artifact.CanReforgeOrRepair( Artifact.GetOwner.Self )]"
 								}
 								dot = { }
@@ -234,7 +234,7 @@
 						}
 
 						text_single = {
-							raw_text = "Verfällt nicht."
+							raw_text = "[Localize('ocr_gui_0801')]"
 							visible = "[Not(Artifact.ShouldDecay)]"
 						}
 
@@ -248,7 +248,7 @@
 
 						text_single = {
 							visible = "[And( Artifact.ShouldDecay, GreaterThanOrEqualTo_int32( Artifact.GetYearsUntilDecay, '(int32)0' ) )]"
-							raw_text = "von Haltbarkeit übrig."
+							raw_text = "[Localize('ocr_gui_0802')]"
 						}
 
 						text_single = {
@@ -257,12 +257,12 @@
 
 						# in case a unique gets damaged
 						text_single = {
-							raw_text = ", Haltbarkeit [Artifact.GetDurability]"
+							raw_text = "[Localize('ocr_gui_0803')] [Artifact.GetDurability]"
 							visible = "[And(GreaterThan_CFixedPoint(Artifact.GetMaxDurability, Artifact.GetDurability), Not(Artifact.ShouldDecay))]"
 						}
 
 						text_single = {
-							raw_text = " Maximum ist [Artifact.GetMaxDurability]."
+							raw_text = " [Localize('ocr_gui_0804')] [Artifact.GetMaxDurability]."
 							visible = "[GreaterThan_CFixedPoint(Artifact.GetMaxDurability, Artifact.GetDurability)]"
 						}
 					}
@@ -275,7 +275,7 @@
 						blockoverride "extra" {
 							text_single = {
 								margin_left = -3
-								raw_text = ", Taste X"
+								raw_text = "[Localize('ocr_gui_0805')]"
 								visible = "[Artifact.GetOwner.IsPlayerInteractionWithTargetArtifactValid( 'destroy_artifact_interaction', Artifact.Self )]"
 							}
 						}
@@ -313,11 +313,11 @@
 						shortcut = speed_1
 						shortcut = _kp_1
 						blockoverride "text" {
-							raw_text = "Details, Reiter 1"
+							raw_text = "[Localize('ocr_gui_0806')]"
 						}
 						blockoverride "extra" {
 							text_single = {
-								raw_text = ", ausgewählt"
+								raw_text = "[Localize('ocr_gui_0218')]"
 								align = left
 								visible = "[GetVariableSystem.HasValue('artifact_tabs', 'desc')]"
 							}
@@ -331,11 +331,11 @@
 						shortcut = speed_2
 						shortcut = _kp_2
 						blockoverride "text" {
-							raw_text = "[GetDataModelSize(ArtifactDetailsView.GetClaimants)] Ansprüche, Reiter 2"
+							raw_text = "[GetDataModelSize(ArtifactDetailsView.GetClaimants)] [Localize('ocr_gui_0807')]"
 						}
 						blockoverride "extra" {
 							text_single = {
-								raw_text = ", ausgewählt"
+								raw_text = "[Localize('ocr_gui_0218')]"
 								align = left
 								visible = "[GetVariableSystem.HasValue('artifact_tabs', 'claims')]"
 							}
@@ -348,11 +348,11 @@
 						shortcut = speed_3
 						shortcut = _kp_3
 						blockoverride "text" {
-							raw_text = "[GetDataModelSize(Artifact.GetHistory.GetEntries)] history Ereignisse, Reiter 3"
+							raw_text = "[GetDataModelSize(Artifact.GetHistory.GetEntries)] [Localize('ocr_gui_0808')]"
 						}
 						blockoverride "extra" {
 							text_single = {
-								raw_text = ", ausgewählt"
+								raw_text = "[Localize('ocr_gui_0218')]"
 								align = left
 								visible = "[GetVariableSystem.HasValue('artifact_tabs', 'history')]"
 							}
@@ -461,7 +461,7 @@
 								layoutpolicy_horizontal = expanding
 								datacontext = "[ClaimantEntry.GetArmyComposition]"
 								visible = "[And(GreaterThan_int32(ArmyComposition.GetCurrentNumberOfSoldiers, '(int32)0' ), ClaimantEntry.CanDeclareWarForClaim)]"
-								raw_text = "Hat [ArmyComposition.GetSoldierCountString] Soldaten."
+								raw_text = "[Localize('ocr_gui_0809')] [ArmyComposition.GetSoldierCountString] [Localize('ocr_gui_0629')]"
 								tooltip = "[ArmyComposition.GetArmyCompositionTooltip]"
 							}
 						}

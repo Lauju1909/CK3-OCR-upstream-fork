@@ -26,7 +26,7 @@ window = {
 					blockoverride "extra" {
 						text_single = {
 							visible = "[Not(FamilyAttributeWindow.CanEdit)]"
-							raw_text = "von house [DynastyHouse.GetNameNoTooltip]."
+							raw_text = "[Localize('ocr_gui_1280')] [DynastyHouse.GetNameNoTooltip]."
 						}
 						flowcontainer = {
 							ignoreinvisible = yes
@@ -35,11 +35,11 @@ window = {
 							comma = {}
 							text_single = {
 								visible = "[Isnt('change_fam_attribute')]"
-								raw_text = "Öffne Liste, Taste Tab."
+								raw_text = "[Localize('ocr_gui_1281')]"
 							}
 							text_single = {
 								visible = "[Is('change_fam_attribute')]"
-								raw_text = "[GetDataModelSize(GetAllHousePowerBonuss)] Optionen:"
+								raw_text = "[GetDataModelSize(GetAllHousePowerBonuss)] [Localize('ocr_gui_1100')]"
 							}
 						}
 					}
@@ -87,7 +87,7 @@ window = {
 									button_text = {
 										shortcut = decrease_speed_2
 										blockoverride "text" {
-											raw_text = "Vorherige, Z."
+											raw_text = "[Localize('ocr_gui_1282')]"
 										}
 
 										onclick = "[FamilyAttributeWindow.SelectHousePowerBonus( HousePowerBonus.Self )]"
@@ -109,7 +109,7 @@ window = {
 									button_text = {
 										shortcut = increase_speed_2
 										blockoverride "text" {
-											raw_text = "Nächste, X."
+											raw_text = "[Localize('ocr_gui_1283')]"
 										}
 
 										onclick = "[FamilyAttributeWindow.SelectHousePowerBonus( HousePowerBonus.Self )]"
@@ -132,7 +132,7 @@ window = {
 					onclick = "[Toggle('fam_attribute_desc')]"
 					shortcut = mapmode_house_secondary
 					blockoverride "text" {
-						raw_text = "Effekte [Collapse('fam_attribute_desc')] Umschalt D."
+						raw_text = "[Localize('ocr_gui_1284')] [Collapse('fam_attribute_desc')] [Localize('ocr_gui_0146')]"
 					}
 				}
 
@@ -220,7 +220,7 @@ window = {
 						blockoverride "pre" {
 							text_single = {
 								visible = "[ObjectsEqual( HousePowerBonus.Self, DynastyHouse.GetHousePowerBonus )]"
-								raw_text = "Aktuell:"
+								raw_text = "[Localize('ocr_gui_0533')]"
 							}
 						}
 						blockoverride "num" {

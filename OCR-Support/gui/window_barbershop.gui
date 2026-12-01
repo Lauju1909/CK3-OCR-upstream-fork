@@ -85,7 +85,7 @@
 							layoutpolicy_horizontal = expanding
 							background = { using = Background_Area_Border_Solid }
 							blockoverride "text" {
-								raw_text = "[Select_CString( GetVariableSystem.Exists('barber'), 'Anzeigen', 'Ausblenden')] alle controls, Taste C."
+								raw_text = "[Select_CString( GetVariableSystem.Exists('barber'), 'Show', 'Hide')] [Localize('ocr_gui_0817')]"
 							}
 							shortcut = character_finder
 							onclick = "[GetVariableSystem.Toggle('barber')]"
@@ -96,25 +96,25 @@
 							shortcut = mapmode_culture_secondary
 							onclick = "[BarbershopScreenshotHandler.TakeScreenshot]"
 							blockoverride "text" {
-								raw_text = "Drücke Umschalt S zu take a screenshot."
+								raw_text = "[Localize('ocr_gui_0818')]"
 							}
 						}
 
 						text_single = {
 							layoutpolicy_horizontal = expanding
-							raw_text = "It's saved zu Documents/Paradox Interactive/Crusader Kings III/screenshots."
+							raw_text = "[Localize('ocr_gui_0819')]"
 						}
 
 						text_single = {
 							layoutpolicy_horizontal = expanding
-							raw_text = "Use ChatGPT oder Bing AI oder llava.hliu.cc zu describe it."
+							raw_text = "[Localize('ocr_gui_0820')]"
 						}
 
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							background = { using = Background_Area_Border_Solid }
 							blockoverride "text" {
-								raw_text = "[Select_CString( GetVariableSystem.Exists('barber_head'), 'Ganzen Körper zeigen', 'Nur Kopf zeigen')], Taste H."
+								raw_text = "[Select_CString( GetVariableSystem.Exists('barber_head'), 'Show the whole body', 'Show head only')][Localize('ocr_gui_0821')]"
 							}
 							shortcut = army_create_new
 							onclick = "[GetVariableSystem.Toggle('barber_head')]"
@@ -125,7 +125,7 @@
 							layoutpolicy_horizontal = expanding
 							background = { using = Background_Area_Border_Solid }
 							blockoverride "text" {
-								raw_text = "[Select_CString( GetVariableSystem.Exists('barber_bg'), 'Ausblenden', 'Anzeigen')] background, Taste B."
+								raw_text = "[Select_CString( GetVariableSystem.Exists('barber_bg'), 'Hide', 'Show')] [Localize('ocr_gui_0822')]"
 							}
 							shortcut = go_back
 							onclick = "[GetVariableSystem.Toggle('barber_bg')]"
@@ -263,7 +263,7 @@
 				layoutpolicy_horizontal = expanding
 				background = { using = Background_Area_Border_Solid }
 				blockoverride "text" {
-					raw_text = "[Select_CString( GetVariableSystem.Exists('barber'), 'Anzeigen', 'Ausblenden')] alle controls, Taste C."
+					raw_text = "[Select_CString( GetVariableSystem.Exists('barber'), 'Show', 'Hide')] [Localize('ocr_gui_0817')]"
 				}
 				shortcut = character_finder
 				onclick = "[GetVariableSystem.Toggle('barber')]"
@@ -274,7 +274,7 @@
 				shortcut = mapmode_culture_secondary
 				onclick = "[BarbershopScreenshotHandler.TakeScreenshot]"
 				blockoverride "text" {
-					raw_text = "Drücke Umschalt S zu take a screenshot."
+					raw_text = "[Localize('ocr_gui_0818')]"
 				}
 			}
 
@@ -282,7 +282,7 @@
 				layoutpolicy_horizontal = expanding
 				background = { using = Background_Area_Border_Solid }
 				blockoverride "text" {
-					raw_text = "[Select_CString( GetVariableSystem.Exists('barber_head'), 'Ganzen Körper zeigen', 'Nur Kopf zeigen')], Taste H."
+					raw_text = "[Select_CString( GetVariableSystem.Exists('barber_head'), 'Show the whole body', 'Show head only')][Localize('ocr_gui_0821')]"
 				}
 				shortcut = army_create_new
 				onclick = "[GetVariableSystem.Toggle('barber_head')]"
@@ -292,7 +292,7 @@
 				layoutpolicy_horizontal = expanding
 				background = { using = Background_Area_Border_Solid }
 				blockoverride "text" {
-					raw_text = "[Select_CString( GetVariableSystem.Exists('barber_bg'), 'Ausblenden', 'Anzeigen')] background, Taste B."
+					raw_text = "[Select_CString( GetVariableSystem.Exists('barber_bg'), 'Hide', 'Show')] [Localize('ocr_gui_0822')]"
 				}
 				shortcut = go_back
 				onclick = "[GetVariableSystem.Toggle('barber_bg')]"

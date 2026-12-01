@@ -48,7 +48,7 @@ window = {
 
 				text_single = {
 					margin_left = 5
-					raw_text = "[CharacterInteractionConfirmationWindow.GetSendName] Fenster."
+					raw_text = "[CharacterInteractionConfirmationWindow.GetSendName] [Localize('ocr_gui_0356')]"
 				}
 			}
 		}

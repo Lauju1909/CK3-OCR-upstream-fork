@@ -28,7 +28,7 @@ window = {
 			}
 			text_single = {
 				layoutpolicy_horizontal = expanding
-				raw_text = "[Localize(Get('focused_auto_setting'))] Optionen."
+				raw_text = "[Localize(Get('focused_auto_setting'))] [Localize('ocr_gui_0791')]"
 				visible = "[Is('focused_auto_setting')]"
 			}
 			button_checked_text = {
@@ -40,7 +40,7 @@ window = {
 					visible = "[Isnt('auto_desc')]"
 				}
 				blockoverride "text" {
-					raw_text = "anzeigen Option Beschreibungen, Umschalt D. Du kannst also use Tooltips."
+					raw_text = "[Localize('ocr_gui_0792')]"
 				}
 			}
 			button = {
@@ -332,7 +332,7 @@ window = {
 						clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_confirm"
 						shortcut = map_mode_dejure_kingdoms
 						blockoverride "text" {
-							raw_text = "Enable automation, Umschalt W."
+							raw_text = "[Localize('ocr_gui_0793')]"
 						}
 					}
 
@@ -343,7 +343,7 @@ window = {
 						clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_checkbox"
 						shortcut = map_mode_dejure_kingdoms
 						blockoverride "text" {
-							raw_text = "Automation ist aktiviert, Umschalt W."
+							raw_text = "[Localize('ocr_gui_0794')]"
 						}
 					}
 
@@ -356,7 +356,7 @@ window = {
 						blockoverride "extra" {
 							, = {}
 							text_single = {
-								raw_text = "Steuerung R."
+								raw_text = "[Localize('ocr_gui_0070')]"
 							}
 						}
 						visible = "[Not(ArmyAutomationOptionsView.AreDisplayedSettingsDefault)]"

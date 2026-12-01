@@ -132,12 +132,12 @@
 
 			text_single = {
 				margin_left = 5
-				raw_text = "Du kannst wählen mit number keys."
+				raw_text = "[Localize('ocr_gui_1611')]"
 			}
 
 			button_text = {
 				blockoverride "text" {
-					raw_text = "Schließen, Taste Escape oder B,"
+					raw_text = "[Localize('ocr_gui_1612')]"
 				}
 				using = close_window_ocr
 				shortcut = go_back

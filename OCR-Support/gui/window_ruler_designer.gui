@@ -52,7 +52,7 @@
 			parentanchor = hcenter
 			visible = no
 			blockoverride "text" {
-				raw_text = "Fehler: [NumberOrErrors]"
+				raw_text = "[Localize('ocr_gui_0485')] [NumberOrErrors]"
 			}
 			onclick = "[ClearErrorLog]"
 			shortcut = army_split_half
@@ -158,7 +158,7 @@
 											button_text = {
 												layoutpolicy_horizontal = expanding
 												blockoverride "text" {
-													raw_text = "[Religion.GetNameNoTooltip], Schließen, Taste B."
+													raw_text = "[Religion.GetNameNoTooltip][Localize('ocr_gui_1560')]"
 													align = left
 												}
 												visible = "[CollapsibleReligionListGroup.AreChildrenVisible]"
@@ -186,7 +186,7 @@
 													blockoverride "extra" {
 														text_single = {
 															visible = "[EqualTo_int32(GetDataModelSize(Religion.GetFaiths), '(int32)1')]"
-															raw_text = "[Faith.GetReligion.GetAdjectiveNoTooltip] Glaube,"
+															raw_text = "[Faith.GetReligion.GetAdjectiveNoTooltip] [Localize('ocr_gui_1561')]"
 														}
 													}
 													enabled = "[Not( ObjectsEqual( Faith.Self, RulerDesignerWindow.GetFaith ) )]"
@@ -200,7 +200,7 @@
 										text_multi = {
 											layoutpolicy_horizontal = expanding
 											visible = "[CollapsibleReligionListGroup.AreChildrenVisible]"
-											raw_text = "Faiths haben Tooltips mit Beschreibungen. Drücke X zu anzeigen them."
+											raw_text = "[Localize('ocr_gui_1562')]"
 										}
 									}
 								}
@@ -278,7 +278,7 @@
 											button_text = {
 												layoutpolicy_horizontal = expanding
 												blockoverride "text" {
-													raw_text = "[CulturePillar.GetNameNoTooltip], Schließen, Taste B."
+													raw_text = "[CulturePillar.GetNameNoTooltip][Localize('ocr_gui_1560')]"
 													align = left
 												}
 												visible = "[CollapsibleCultureListGroup.AreChildrenVisible]"
@@ -306,7 +306,7 @@
 														visible = "[EqualTo_int32(GetDataModelSize(CulturePillar.GetCulturesWithPillar), '(int32)1')]"
 														layoutpolicy_horizontal = expanding
 														blockoverride "text" {
-															raw_text = "[CultureTemplate.GetName], [CulturePillar.GetNameNoTooltip] Kultur."
+															raw_text = "[CultureTemplate.GetName], [CulturePillar.GetNameNoTooltip] [Localize('ocr_gui_1080')]"
 														}
 														enabled = "[Not( ObjectsEqual( CultureTemplate.Self, RulerDesignerWindow.GetCulture.GetTemplate ) )]"
 														tooltip_visible = "[GetVariableSystem.Exists('show_designer_tooltips')]"
@@ -337,7 +337,7 @@
 
 										text_multi = {
 											layoutpolicy_horizontal = expanding
-											raw_text = "Cultures haben Tooltips mit Beschreibungen. Drücke X zu anzeigen them."
+											raw_text = "[Localize('ocr_gui_1563')]"
 											visible = "[CollapsibleCultureListGroup.AreChildrenVisible]"
 										}
 									}
@@ -378,7 +378,7 @@
 									raw_text = "RULER_DESIGNER"
 								}
 								text_single = {
-									raw_text = ". Klicke any attribute zu ändern it."
+									raw_text = "[Localize('ocr_gui_1564')]"
 									layoutpolicy_horizontal = expanding
 								}
 							}
@@ -488,7 +488,7 @@
 								visible = "[Not(RulerDesignerWindow.CanChangeSexuality)]"
 
 								text_single = {
-									raw_text = "Nicht möglich wählen sexual orientation,"
+									raw_text = "[Localize('ocr_gui_1565')]"
 								}
 
 								flowcontainer = {
@@ -549,7 +549,7 @@
 								layoutpolicy_horizontal = expanding
 								datacontext = "[RulerDesignerWindow.GetFaith]"
 								blockoverride "text" {
-									raw_text = "Glaube: [Faith.GetNameNoTooltip], [Faith.GetReligion.GetNameNoTooltip]."
+									raw_text = "[Localize('ocr_gui_1566')] [Faith.GetNameNoTooltip], [Faith.GetReligion.GetNameNoTooltip]."
 									align = left
 								}
 								onclick = "[VariableSystem.Toggle( 'faith_select_window_open' )]"
@@ -561,7 +561,7 @@
 								layoutpolicy_horizontal = expanding
 								datacontext = "[RulerDesignerWindow.GetCulture]"
 								blockoverride "text" {
-									raw_text = "Kultur:"
+									raw_text = "[Localize('ocr_gui_1567')]"
 									align = left
 								}
 								blockoverride "extra" {
@@ -597,7 +597,7 @@
 
 										text_single = {
 											margin_left = 5
-											raw_text = "Namen hier eingeben. Drücke Tab zu finish."
+											raw_text = "[Localize('ocr_gui_1568')]"
 											visible = "[StringIsEmpty(RulerDesignerWindow.GetFirstName)]"
 										}
 									}
@@ -633,7 +633,7 @@
 							button_text = {
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
-									raw_text = "Ändern name und motto."
+									raw_text = "[Localize('ocr_gui_1569')]"
 								}
 								datacontext = "[RulerDesignerWindow.GetDynastyCoatOfArms]"
 								onclick = "[RulerDesignerWindow.OpenDynastyCoatOfArmsDesigner]"
@@ -678,7 +678,7 @@
 						visible = "[Not(GetVariableSystem.Exists('trait_select_window_open'))]"
 						layoutpolicy_horizontal = expanding
 						blockoverride "text" {
-							raw_text = "[Select_CString(GetVariableSystem.Exists('hidden_basic_designer'), 'Anzeigen', 'Ausblenden')] naming section, Taste 1."
+							raw_text = "[Select_CString(GetVariableSystem.Exists('hidden_basic_designer'), 'Show', 'Hide')] [Localize('ocr_gui_1570')]"
 						}
 						onclick = "[GetVariableSystem.Toggle('hidden_basic_designer')]"
 						shortcut = speed_1
@@ -688,7 +688,7 @@
 					button_text = {
 						layoutpolicy_horizontal = expanding
 						blockoverride "text" {
-							raw_text = "[Select_CString(GetVariableSystem.Exists('hidden_traits_designer'), 'Anzeigen', 'Ausblenden')] trait section, Taste 3."
+							raw_text = "[Select_CString(GetVariableSystem.Exists('hidden_traits_designer'), 'Show', 'Hide')] [Localize('ocr_gui_1571')]"
 						}
 						visible = "[GetVariableSystem.Exists('hidden_traits_designer')]"
 						onclick = "[GetVariableSystem.Toggle('hidden_traits_designer')]"
@@ -706,7 +706,7 @@
 						blockoverride "extra" {
 							comma = {}
 							text_single = {
-								raw_text = "Steuerung A."
+								raw_text = "[Localize('ocr_gui_0261')]"
 							}
 						}
 						onclick = "[VariableSystem.Set( 'appearance_customization_window_open', 'ethnicity_selection' )]"
@@ -737,7 +737,7 @@
 								layoutpolicy_horizontal = expanding
 								datacontext = "[RulerDesignerWindow.GetPointsUsedBreakdown]"
 								name = "current"
-								raw_text = "[ValueBreakdown.GetValue] [Localize('RULER_DESIGNER_POINTS_LABEL')] used. 400 ist maximum für achievements."
+								raw_text = "[ValueBreakdown.GetValue] [Localize('RULER_DESIGNER_POINTS_LABEL')] [Localize('ocr_gui_1572')]"
 
 								tooltip_visible = "[ValueBreakdown.HasTooltip]"
 								tooltipwidget = {
@@ -810,7 +810,7 @@
 									blockoverride "extra" {
 
 										text_single = {
-											raw_text = "[Add_int32(RulerDesignerWindow.GetWeight, '(int32)100')]% von the norm."
+											raw_text = "[Add_int32(RulerDesignerWindow.GetWeight, '(int32)100')][Localize('ocr_gui_1573')]"
 										}
 									}
 								}
@@ -827,7 +827,7 @@
 							button_text = {
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
-									raw_text = "[Select_CString(GetVariableSystem.Exists('hidden_age_designer'), 'Anzeigen', 'Ausblenden')] age, Taste 2."
+									raw_text = "[Select_CString(GetVariableSystem.Exists('hidden_age_designer'), 'Show', 'Hide')] [Localize('ocr_gui_1574')]"
 								}
 								onclick = "[GetVariableSystem.Toggle('hidden_age_designer')]"
 								shortcut = speed_2
@@ -836,7 +836,7 @@
 
 							text_single = {
 								layoutpolicy_horizontal = expanding
-								raw_text = "[Localize('RULER_DESIGNER_TRAITS_LABEL')]. Klicken zum replace, right-klicken zum entfernen."
+								raw_text = "[Localize('RULER_DESIGNER_TRAITS_LABEL')][Localize('ocr_gui_1575')]"
 							}
 
 							scrollbox = {
@@ -885,7 +885,7 @@
 
 													text_single = {
 														layoutpolicy_horizontal = expanding
-														raw_text = "Keine. [Localize('RULER_DESIGNER_NO_EDUCATION_TOOLTIP')]."
+														raw_text = "[Localize('ocr_gui_1576')] [Localize('RULER_DESIGNER_NO_EDUCATION_TOOLTIP')]."
 														# tooltip =
 														visible = "[Not(RulerDesignerWindow.IsAdult)]"
 													}
@@ -914,7 +914,7 @@
 													text = RULER_DESIGNER_PERSONALITY_TRAIT_LABEL
 												}
 												blockoverride "hotkey" {
-													raw_text = "Taste P."
+													raw_text = "[Localize('ocr_gui_1577')]"
 												}
 												blockoverride "plus_onclick"
 												{
@@ -933,7 +933,7 @@
 													text = RULER_DESIGNER_OTHER_TRAIT_LABEL
 												}
 												blockoverride "hotkey" {
-													raw_text = "Taste O."
+													raw_text = "[Localize('ocr_gui_1578')]"
 												}
 												blockoverride "plus_onclick"
 												{
@@ -950,7 +950,7 @@
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "[Select_CString(GetVariableSystem.Exists('hidden_traits_designer'), 'Anzeigen', 'Ausblenden')] trait section, Taste 3."
+								raw_text = "[Select_CString(GetVariableSystem.Exists('hidden_traits_designer'), 'Show', 'Hide')] [Localize('ocr_gui_1571')]"
 							}
 							onclick = "[GetVariableSystem.Toggle('hidden_traits_designer')]"
 							shortcut = speed_3
@@ -1027,13 +1027,13 @@
 
 								text_single = {
 									layoutpolicy_horizontal = expanding
-									raw_text = "[GetDataModelSize(GetEducationTraits)] education Eigenschaften. Drücke X zu [Select_CString(GetVariableSystem.Exists('show_designer_tooltips'), 'deaktivieren', 'aktivieren')] Tooltips."
+									raw_text = "[GetDataModelSize(GetEducationTraits)] [Localize('ocr_gui_1579')] [Select_CString(GetVariableSystem.Exists('show_designer_tooltips'), 'disable', 'enable')] [Localize('ocr_gui_1580')]"
 								}
 
 								button_text = {
 									layoutpolicy_horizontal = expanding
 								    blockoverride "text" {
-							        raw_text = "[Select_CString(GetVariableSystem.Exists('hide_trait_cost'), 'Anzeigen', 'Ausblenden')] Kosten."
+							        raw_text = "[Select_CString(GetVariableSystem.Exists('hide_trait_cost'), 'Show', 'Hide')] [Localize('ocr_gui_1581')]"
 								    }
 									onclick = "[GetVariableSystem.Toggle('hide_trait_cost')]"
 								}
@@ -1067,13 +1067,13 @@
 
 								text_single = {
 									layoutpolicy_horizontal = expanding
-									raw_text = "[GetDataModelSize(GetPersonalityTraits)] personality Eigenschaften. Drücke X zu [Select_CString(GetVariableSystem.Exists('show_designer_tooltips'), 'deaktivieren', 'aktivieren')] Tooltips."
+									raw_text = "[GetDataModelSize(GetPersonalityTraits)] [Localize('ocr_gui_1582')] [Select_CString(GetVariableSystem.Exists('show_designer_tooltips'), 'disable', 'enable')] [Localize('ocr_gui_1580')]"
 								}
 
 								button_text = {
 									layoutpolicy_horizontal = expanding
 								    blockoverride "text" {
-							        raw_text = "[Select_CString(GetVariableSystem.Exists('hide_trait_cost'), 'Anzeigen', 'Ausblenden')] Kosten."
+							        raw_text = "[Select_CString(GetVariableSystem.Exists('hide_trait_cost'), 'Show', 'Hide')] [Localize('ocr_gui_1581')]"
 								    }
 									onclick = "[GetVariableSystem.Toggle('hide_trait_cost')]"
 								}
@@ -1113,7 +1113,7 @@
 								text_single = {
 									visible = "[Not(GetVariableSystem.Exists('filter_traits'))]"
 									layoutpolicy_horizontal = expanding
-									raw_text = "[GetDataModelSize(GetOtherRulerDesignerTraits)] andere Eigenschaften. Drücke X zu [Select_CString(GetVariableSystem.Exists('show_designer_tooltips'), 'deaktivieren', 'aktivieren')] Tooltips."
+									raw_text = "[GetDataModelSize(GetOtherRulerDesignerTraits)] [Localize('ocr_gui_1583')] [Select_CString(GetVariableSystem.Exists('show_designer_tooltips'), 'disable', 'enable')] [Localize('ocr_gui_1580')]"
 								}
 
 								button_text = {
@@ -1122,7 +1122,7 @@
 									visible = "[Isnt('filter_traits')]"
 									onclick = "[Toggle('show_all_traits')]"
 									blockoverride "text" {
-										raw_text = "Anzeigen alle Eigenschaften, E."
+										raw_text = "[Localize('ocr_gui_1584')]"
 									}
 								}
 
@@ -1147,7 +1147,7 @@
 										}
 									}
 									blockoverride "text" {
-										raw_text = "[Localize(GetVariableSystem.Get('filter_traits'))]'s. Escape oder Z zu zurücksetzen."
+										raw_text = "[Localize(GetVariableSystem.Get('filter_traits'))][Localize('ocr_gui_1585')]"
 									}
 								}
 
@@ -1223,7 +1223,7 @@
 								direction = vertical
 
 						    text_single = {
-						    	raw_text = "8 Kategorien:"
+						    	raw_text = "[Localize('ocr_gui_1586')]"
 						    }
 
 								button_text = {
@@ -1258,7 +1258,7 @@
 
 								button_text = {
 									blockoverride "text" {
-										raw_text = "4, Gesundheit."
+										raw_text = "[Localize('ocr_gui_1587')]"
 									}
 									shortcut = speed_4
 									shortcut = _kp_4
@@ -1268,7 +1268,7 @@
 
 								button_text = {
 									blockoverride "text" {
-										raw_text = "5, Befehlshaber."
+										raw_text = "[Localize('ocr_gui_1588')]"
 									}
 									shortcut = speed_5
 									shortcut = _kp_5
@@ -1441,7 +1441,7 @@
 
 											button_text = {
 												blockoverride "text" {
-													raw_text = "Erhöhen."
+													raw_text = "[Localize('ocr_gui_1589')]"
 												}
 												onclick = "[RulerDesignerSkill.ChangeValue( '(int32)1' )]"
 												enabled = "[LessThan_int32( RulerDesignerSkill.GetBaseValue, '(int32)100' )]"
@@ -1449,7 +1449,7 @@
 
 											button_text = {
 												blockoverride "text" {
-													raw_text = "10-mal wiederholen."
+													raw_text = "[Localize('ocr_gui_1590')]"
 												}
 												onclick = "[RulerDesignerSkill.ChangeValue( '(int32)10' )]"
 												enabled = "[LessThan_int32( RulerDesignerSkill.GetBaseValue, RulerDesignerSkill.GetMaxValue )]"
@@ -1464,7 +1464,7 @@
 
 											button_text = {
 												blockoverride "text" {
-													raw_text = "Verringern."
+													raw_text = "[Localize('ocr_gui_1591')]"
 												}
 												onclick = "[RulerDesignerSkill.ChangeValue( '(int32)-1' )]"
 												enabled = "[GreaterThan_int32( RulerDesignerSkill.GetBaseValue, '(int32)0' )]"
@@ -1472,7 +1472,7 @@
 
 											button_text = {
 												blockoverride "text" {
-													raw_text = "10-mal wiederholen."
+													raw_text = "[Localize('ocr_gui_1590')]"
 												}
 												onclick = "[RulerDesignerSkill.ChangeValue( '(int32)-10' )]"
 												enabled = "[GreaterThan_int32( RulerDesignerSkill.GetBaseValue, '(int32)0' )]"
@@ -1492,7 +1492,7 @@
 							min_width = 520
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "[Select_CString(GetVariableSystem.Exists('hidden_sills_designer'), 'Anzeigen', 'Ausblenden')] skills, Taste 4."
+								raw_text = "[Select_CString(GetVariableSystem.Exists('hidden_sills_designer'), 'Show', 'Hide')] [Localize('ocr_gui_1592')]"
 							}
 							onclick = "[GetVariableSystem.Toggle('hidden_sills_designer')]"
 							shortcut = speed_4
@@ -1516,7 +1516,7 @@
 								button_text = {
 									layoutpolicy_horizontal = expanding
 								    blockoverride "text" {
-								        raw_text = "[AddTextIf(Not(RulerDesignerWindow.ShouldGenerateSpouse), 'Not')] Married. Klicken zum umschalten."
+								        raw_text = "[AddTextIf(Not(RulerDesignerWindow.ShouldGenerateSpouse), 'Not')] [Localize('ocr_gui_1593')]"
 								    }
 									onclick = "[RulerDesignerWindow.ToggleGenerateSpouse]"
 									visible = "[RulerDesignerWindow.IsAdult]"
@@ -1555,7 +1555,7 @@
 
 												button_text = {
 													blockoverride "text" {
-														raw_text = "Erhöhen."
+														raw_text = "[Localize('ocr_gui_1589')]"
 													}
 													onclick = "[RulerDesignerWindow.ChangeNumberOfGeneratedSons( '(int32)1' )]"
 													enabled = "[LessThan_int32( RulerDesignerWindow.GetNumberOfGeneratedChildren, RulerDesignerWindow.CalcMaxNumberOfGeneratedChildren )]"
@@ -1563,7 +1563,7 @@
 
 												button_text = {
 													blockoverride "text" {
-														raw_text = "10-mal wiederholen."
+														raw_text = "[Localize('ocr_gui_1590')]"
 													}
 													onclick = "[RulerDesignerWindow.ChangeNumberOfGeneratedSons( '(int32)10' )]"
 													enabled = "[LessThan_int32( RulerDesignerWindow.GetNumberOfGeneratedChildren, RulerDesignerWindow.CalcMaxNumberOfGeneratedChildren )]"
@@ -1579,7 +1579,7 @@
 
 												button_text = {
 													blockoverride "text" {
-														raw_text = "Verringern,"
+														raw_text = "[Localize('ocr_gui_1594')]"
 													}
 													onclick = "[RulerDesignerWindow.ChangeNumberOfGeneratedSons( '(int32)-1' )]"
 													enabled = "[GreaterThan_int32( RulerDesignerWindow.GetNumberOfGeneratedSons, '(int32)0' )]"
@@ -1587,7 +1587,7 @@
 
 												button_text = {
 													blockoverride "text" {
-														raw_text = "10-mal wiederholen,"
+														raw_text = "[Localize('ocr_gui_1595')]"
 													}
 													onclick = "[RulerDesignerWindow.ChangeNumberOfGeneratedSons( '(int32)-10' )]"
 													enabled = "[GreaterThan_int32( RulerDesignerWindow.GetNumberOfGeneratedSons, '(int32)0' )]"
@@ -1627,7 +1627,7 @@
 
 												button_text = {
 													blockoverride "text" {
-														raw_text = "Erhöhen."
+														raw_text = "[Localize('ocr_gui_1589')]"
 													}
 													onclick = "[RulerDesignerWindow.ChangeNumberOfGeneratedDaughters( '(int32)1' )]"
 													enabled = "[LessThan_int32( RulerDesignerWindow.GetNumberOfGeneratedChildren, RulerDesignerWindow.CalcMaxNumberOfGeneratedChildren )]"
@@ -1635,7 +1635,7 @@
 
 												button_text = {
 													blockoverride "text" {
-														raw_text = "10-mal wiederholen."
+														raw_text = "[Localize('ocr_gui_1590')]"
 													}
 													onclick = "[RulerDesignerWindow.ChangeNumberOfGeneratedDaughters( '(int32)10' )]"
 													enabled = "[LessThan_int32( RulerDesignerWindow.GetNumberOfGeneratedChildren, RulerDesignerWindow.CalcMaxNumberOfGeneratedChildren )]"
@@ -1651,7 +1651,7 @@
 
 												button_text = {
 													blockoverride "text" {
-														raw_text = "Verringern,"
+														raw_text = "[Localize('ocr_gui_1594')]"
 													}
 													onclick = "[RulerDesignerWindow.ChangeNumberOfGeneratedDaughters( '(int32)-1' )]"
 													enabled = "[GreaterThan_int32( RulerDesignerWindow.GetNumberOfGeneratedDaughters, '(int32)0' )]"
@@ -1659,7 +1659,7 @@
 
 												button_text = {
 													blockoverride "text" {
-														raw_text = "10-mal wiederholen,"
+														raw_text = "[Localize('ocr_gui_1595')]"
 													}
 													onclick = "[RulerDesignerWindow.ChangeNumberOfGeneratedDaughters( '(int32)-10' )]"
 													enabled = "[GreaterThan_int32( RulerDesignerWindow.GetNumberOfGeneratedDaughters, '(int32)0' )]"
@@ -1674,7 +1674,7 @@
 
 									text_single = {
 										layoutpolicy_horizontal = expanding
-										raw_text = "Du kannst haben up zu [RulerDesignerWindow.CalcMaxNumberOfGeneratedChildren] children at dein age."
+										raw_text = "[Localize('ocr_gui_1596')] [RulerDesignerWindow.CalcMaxNumberOfGeneratedChildren] [Localize('ocr_gui_1597')]"
 									}
 								}
 
@@ -1700,7 +1700,7 @@
 							button_text = {
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
-									raw_text = "[Localize('RULER_DESIGNER_SAVE_RULER')] Herrscher, Steuerung S."
+									raw_text = "[Localize('RULER_DESIGNER_SAVE_RULER')] [Localize('ocr_gui_1598')]"
 								}
 								enabled = "[RulerDesignerWindow.CanOpenSaveRulerWindow]"
 								tooltip = "[RulerDesignerWindow.CanOpenSaveRulerWindowTooltip]"
@@ -1715,7 +1715,7 @@
 							button_text = {
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
-									raw_text = "[Localize('RULER_DESIGNER_LOAD_RULER')] Herrscher, Steuerung W."
+									raw_text = "[Localize('RULER_DESIGNER_LOAD_RULER')] [Localize('ocr_gui_1599')]"
 								}
 								blockoverride "disabled" {
 									visible = "[Not(RulerDesignerWindow.CanOpenLoadRulerWindow)]"
@@ -1731,7 +1731,7 @@
 							button_text = {
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
-									raw_text = "Zurück, Escape."
+									raw_text = "[Localize('ocr_gui_1600')]"
 								}
 								onclick = "[RulerDesignerWindow.Close]"
 								using = close_window_ocr
@@ -1787,7 +1787,7 @@
 							text_single = {
 								layoutpolicy_horizontal = expanding
 								visible = "[Is('selected_ethnicity')]"
-								raw_text = "last ausgewählt: [Get('selected_ethnicity')]."
+								raw_text = "[Localize('ocr_gui_1601')] [Get('selected_ethnicity')]."
 							}
 
 							hbox = {
@@ -1851,7 +1851,7 @@
 								layoutpolicy_horizontal = expanding
 								using = close_window_ocr
 								blockoverride "text" {
-									raw_text = "Zurück, Escape."
+									raw_text = "[Localize('ocr_gui_1600')]"
 								}
 
 								onclick = "[VariableSystem.Clear( 'appearance_customization_window_open' )]"
@@ -1887,7 +1887,7 @@
 							onclick = "[Toggle('anatomy_selection')]"
 							shortcut = map_mode_realms
 							blockoverride "text" {
-								raw_text = "Kategorien"
+								raw_text = "[Localize('ocr_gui_1602')]"
 							}
 							blockoverride "extra" {
 								comma = {}
@@ -2014,12 +2014,12 @@
 
 												text_single = {
 													layoutpolicy_horizontal = expanding
-													raw_text = "Wähle a property zu focus on it."
+													raw_text = "[Localize('ocr_gui_1603')]"
 												}
 
 												text_single = {
 													layoutpolicy_horizontal = expanding
-													raw_text = "Values sind between 0 und 255."
+													raw_text = "[Localize('ocr_gui_1604')]"
 												}
 
 												vbox = {
@@ -2365,7 +2365,7 @@
 						name = "title_finish_button"
 						visible = "[VariableSystem.HasValue( 'coat_of_arms_customization_open', 'title' )]"
 						blockoverride "text" {
-							raw_text = "[Localize('FINISH')], Taste Escape."
+							raw_text = "[Localize('FINISH')][Localize('ocr_gui_0177')]"
 						}
 						using = close_window_ocr
 
@@ -2383,7 +2383,7 @@
 						using = close_window_ocr
 
 						blockoverride "text" {
-							raw_text = "[Localize('FINISH')], Taste Escape."
+							raw_text = "[Localize('FINISH')][Localize('ocr_gui_0177')]"
 						}
 
 						# tooltip = "RULER_DESIGNER_FINISH_CUSTOMIZE_DYNASTY"
@@ -2597,7 +2597,7 @@ types ruler_designer_types
 				text_single = {
 					position = { 1 1 }
 					autoresize = yes
-					raw_text = "Verringern,"
+					raw_text = "[Localize('ocr_gui_1594')]"
 				}
 			}
 		}
@@ -2608,7 +2608,7 @@ types ruler_designer_types
 				text_single = {
 					position = { 1 1 }
 					autoresize = yes
-					raw_text = "Erhöhen."
+					raw_text = "[Localize('ocr_gui_1589')]"
 				}
 			}
 		}
@@ -2633,7 +2633,7 @@ types ruler_designer_types
 				text_single = {
 					position = { 1 1 }
 					autoresize = yes
-					raw_text = "Verringern von 10,"
+					raw_text = "[Localize('ocr_gui_1605')]"
 				}
 			}
 		}
@@ -2644,7 +2644,7 @@ types ruler_designer_types
 				text_single = {
 					position = { 1 1 }
 					autoresize = yes
-					raw_text = "Erhöhen von 10."
+					raw_text = "[Localize('ocr_gui_1606')]"
 				}
 			}
 		}
@@ -2727,7 +2727,7 @@ types ruler_designer_types
 				text_single = {
 					position = { 1 1 }
 					autoresize = yes
-					raw_text = " Verringern,"
+					raw_text = " [Localize('ocr_gui_1594')]"
 				}
 			}
 		}
@@ -2738,7 +2738,7 @@ types ruler_designer_types
 				text_single = {
 					position = { 1 1 }
 					autoresize = yes
-					raw_text = " Erhöhen."
+					raw_text = " [Localize('ocr_gui_1589')]"
 				}
 			}
 		}
@@ -2835,15 +2835,15 @@ types ruler_designer_types
 		    }
 				blockoverride "extra" {
 					text_single = {
-						raw_text = "Ausgewählt,"
+						raw_text = "[Localize('ocr_gui_0038')]"
 						visible = "[RulerDesignerWindow.HasTrait( Trait.Self )]"
 					}
 					text_single = {
-						raw_text = "deaktiviert,"
+						raw_text = "[Localize('ocr_gui_1607')]"
 						visible = "[And(Not(RulerDesignerWindow.CanPickTrait( Trait.Self )), Not(RulerDesignerWindow.HasTrait( Trait.Self )))]"
 					}
 					text_single = {
-						raw_text = "[Trait.GetRulerDesignerCost|-] Kosten"
+						raw_text = "[Trait.GetRulerDesignerCost|-] [Localize('ocr_gui_0588')]"
 						visible = "[Not(GetVariableSystem.Exists('hide_trait_cost'))]"
 					}
 					text_single = {
@@ -2969,7 +2969,7 @@ types ruler_designer_types
 
 							button_text = {
 								blockoverride "text" {
-									raw_text = "[Trait.GetNameNoTooltip(GetPlayer)][AddTextIf(Faith.IsTraitVirtue( Trait.Self ), ' (Tugend)')][AddTextIf(Faith.IsTraitSin( Trait.Self ), ' (Sünde)')]."
+									raw_text = "[Trait.GetNameNoTooltip(GetPlayer)][AddTextIf(Faith.IsTraitVirtue( Trait.Self ), ' (virtue)')][AddTextIf(Faith.IsTraitSin( Trait.Self ), ' (sin)')]."
 								}
 								datacontext = "[TraitSlot.GetTrait]"
 								datacontext = "[RulerDesignerWindow.GetFaith]"
@@ -2988,7 +2988,7 @@ types ruler_designer_types
 
 							button_text = {
 						    blockoverride "text" {
-						        raw_text = "Entfernen."
+						        raw_text = "[Localize('ocr_gui_1508')]"
 						    }
 								onclick = "[TraitSlotArray.RemoveTrait( TraitSlot.Self )]"
 							}
@@ -3004,7 +3004,7 @@ types ruler_designer_types
 				button_text = {
 					layoutpolicy_horizontal = expanding
 			    blockoverride "text" {
-		        raw_text = "Hinzufügen trait,"
+		        raw_text = "[Localize('ocr_gui_1608')]"
 			    }
 					onclick = "[TraitSlotArray.StartEditing]"
 					blockoverride "extra" {
@@ -3057,7 +3057,7 @@ types ruler_designer_types
 
 					text_single = {
 						margin_left = 5
-						raw_text = "Namen hier eingeben."
+						raw_text = "[Localize('ocr_gui_0877')]"
 						visible = "[StringIsEmpty(RulerDesignerWindow.GetDynastyName)]"
 					}
 				}
@@ -3093,7 +3093,7 @@ types ruler_designer_types
 
 					text_single = {
 						margin_left = 5
-						raw_text = "Enter motto hier."
+						raw_text = "[Localize('ocr_gui_1609')]"
 						visible = "[Not( RulerDesignerWindow.HasHouseMotto )]"
 					}
 
@@ -3157,7 +3157,7 @@ types ruler_designer_types
 					margin_left = 5
 
 					text_single = {
-						raw_text = "Namen hier eingeben."
+						raw_text = "[Localize('ocr_gui_0877')]"
 						margin_left = 5
 						visible = "[StringIsEmpty(RulerDesignerWindow.GetTitleName)]"
 					}
@@ -3168,7 +3168,7 @@ types ruler_designer_types
 				onclick = "[RulerDesignerWindow.ToggleTitleUsesDefiniteForm]"
 				layoutpolicy_horizontal = expanding
 			    blockoverride "text" {
-			        raw_text = "[Select_CString(RulerDesignerWindow.TitleUsesDefiniteForm, 'Kurzstil aktiviert', 'Kurzstil deaktiviert')]. Klicken zum umschalten."
+			        raw_text = "[Select_CString(RulerDesignerWindow.TitleUsesDefiniteForm, 'Enabled short style', 'Short style disabled')][Localize('ocr_gui_1610')]"
 			    }
 			}
 
@@ -3200,7 +3200,7 @@ types ruler_designer_types
 					margin_left = 5
 
 					text_single = {
-						raw_text = "Namen hier eingeben."
+						raw_text = "[Localize('ocr_gui_0877')]"
 						margin_left = 5
 						visible = "[StringIsEmpty(RulerDesignerWindow.GetTitleAdjective)]"
 					}
@@ -3243,15 +3243,15 @@ types ruler_designer_types
 			# tooltip = "[RulerDesignerWindow.CanPickTraitDesc( Trait.Self )]"
 			blockoverride "extra" {
 				text_single = {
-					raw_text = "Ausgewählt,"
+					raw_text = "[Localize('ocr_gui_0038')]"
 					visible = "[RulerDesignerWindow.HasTrait( Trait.Self )]"
 				}
 				text_single = {
-					raw_text = "deaktiviert,"
+					raw_text = "[Localize('ocr_gui_1607')]"
 					visible = "[And(Not(RulerDesignerWindow.CanPickTrait( Trait.Self )), Not(RulerDesignerWindow.HasTrait( Trait.Self )))]"
 				}
 				text_single = {
-					raw_text = "[Trait.GetRulerDesignerCost|-] Kosten"
+					raw_text = "[Trait.GetRulerDesignerCost|-] [Localize('ocr_gui_0588')]"
 					visible = "[Not(GetVariableSystem.Exists('hide_trait_cost'))]"
 				}
 				text_single = {

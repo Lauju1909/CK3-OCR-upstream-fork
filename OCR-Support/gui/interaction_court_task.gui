@@ -28,7 +28,7 @@
 				layoutpolicy_horizontal = expanding
 				blockoverride "pre" {
 					text_single = {
-						raw_text = "Von"
+						raw_text = "[Localize('ocr_gui_0029')]"
 					}
 				}
 				datacontext = "[CharacterInteractionConfirmationWindow.GetActor]"
@@ -39,7 +39,7 @@
 				layoutpolicy_horizontal = expanding
 				blockoverride "pre" {
 					text_single = {
-						raw_text = "Zu"
+						raw_text = "[Localize('ocr_gui_0374')]"
 					}
 				}
 				datacontext = "[CharacterInteractionConfirmationWindow.GetRecipient]"

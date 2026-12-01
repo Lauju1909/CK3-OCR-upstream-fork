@@ -87,13 +87,13 @@
 						datacontext = "[Scheme.GetTargetCharacter]"
 						visible = "[And(Character.IsValid, Not(Scheme.GetSchemeType.IsHostile))]"
 
-						raw_text = "[Character.GetOpinionOf(GetPlayer)|=] Meinung,"
+						raw_text = "[Character.GetOpinionOf(GetPlayer)|=] [Localize('ocr_gui_0290')]"
 						tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 					}
 
 					####
 					text_single = {
-						raw_text = "Chance ist"
+						raw_text = "[Localize('ocr_gui_1812')]"
 						# [Scheme.GetSuccessChance]%
 					}
 					text_single = {
@@ -113,7 +113,7 @@
 						text_single = {
 							visible = "[SchemeCountermeasureType.IsValid]"
 							datacontext = "[Scheme.GetSchemeCountermeasureProtectingTarget]"
-							raw_text = "gekontert von [SchemeCountermeasureType.GetName]."
+							raw_text = "[Localize('ocr_gui_0291')] [SchemeCountermeasureType.GetName]."
 						}
 					}
 				}

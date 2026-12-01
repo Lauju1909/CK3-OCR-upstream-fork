@@ -28,7 +28,7 @@
 
 				blockoverride "header_text"
 				{
-					raw_text = "[Localize('SAVE_GAME')]. Du kannst start typing zu ändern the name."
+					raw_text = "[Localize('SAVE_GAME')][Localize('ocr_gui_1613')]"
 				}
 
 				blockoverride "button_close" {
@@ -126,7 +126,7 @@
 							spacing = 3
 							text_single = {
 								visible = "[Not(CloudSaveData.AreCloudSavesAvailable)]"
-								raw_text = "Deaktiviert,"
+								raw_text = "[Localize('ocr_gui_0461')]"
 							}
 							text_single = {
 								visible = "[CloudSaveData.ShouldSaveToCloud]"
@@ -175,7 +175,7 @@
 
 						blockoverride "text"
 						{
-							raw_text = "Anzeigen invalid saves."
+							raw_text = "[Localize('ocr_gui_1614')]"
 						}
 					}
 				}

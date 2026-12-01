@@ -8,11 +8,11 @@
 		hbox = {
 			spacing = 3
 			text_single = {
-				raw_text = "Steuern:"
+				raw_text = "[Localize('ocr_gui_0641')]"
 			}
 
 			text_single = {
-				raw_text = "Gold"
+				raw_text = "[Localize('ocr_gui_0401')]"
 			}
 
 			text_single = {
@@ -54,7 +54,7 @@
 			spacing = 3
 
 			text_single = {
-				raw_text = "Aufgebote"
+				raw_text = "[Localize('ocr_gui_1493')]"
 			}
 
 			text_single = {
@@ -236,7 +236,7 @@
 			text_single = {
 				layoutpolicy_horizontal = expanding
 				block "tiers" {
-					raw_text = "[Subtract_int32(GetDataModelSize(ComplexBar.GetItems), '(int32)1')] tiers, Ansicht Tooltip."
+					raw_text = "[Subtract_int32(GetDataModelSize(ComplexBar.GetItems), '(int32)1')] [Localize('ocr_gui_1876')]"
 				}
 
 			}
@@ -255,7 +255,7 @@
 
 						text_single = {
 							block "modifiers" {}
-							raw_text = "See Tooltips für each modifier."
+							raw_text = "[Localize('ocr_gui_1877')]"
 						}
 
 						item = {
@@ -291,7 +291,7 @@
 
 			text_single = {
 				block "modifiers" {}
-				raw_text = "See Tooltips für each modifier."
+				raw_text = "[Localize('ocr_gui_1877')]"
 			}
 
 			item = {
@@ -321,7 +321,7 @@
 				}
 
 				text_single = {
-					raw_text = "Aktiv"
+					raw_text = "[Localize('ocr_gui_1236')]"
 
 					block "visible_active" {}
 				}

@@ -22,7 +22,7 @@
 				}
 
 				text_single = {
-					raw_text = ", [GetDataModelSize(Activity.GetLogEntries)] Ereignisse."
+					raw_text = ", [GetDataModelSize(Activity.GetLogEntries)] [Localize('ocr_gui_0299')]"
 				}
 
 				button_close = {
@@ -77,7 +77,7 @@
 				layoutpolicy_horizontal = expanding
 				visible = "[Is('reverse_act_log')]"
 				blockoverride "text" {
-					raw_text = "Using reverse Reihenfolge, Bild-ab zu switch."
+					raw_text = "[Localize('ocr_gui_0565')]"
 				}
 				onclick = "[Toggle('reverse_act_log')]"
 				shortcut = zoom_in
@@ -87,7 +87,7 @@
 				layoutpolicy_horizontal = expanding
 				visible = "[Isnt('reverse_act_log')]"
 				blockoverride "text" {
-					raw_text = "Using chronological Reihenfolge, Bild-auf zu reverse."
+					raw_text = "[Localize('ocr_gui_0566')]"
 				}
 				onclick = "[Toggle('reverse_act_log')]"
 			}
@@ -99,7 +99,7 @@
 					visible = "[Isnt('hide_selection_log')]"
 				}
 				blockoverride "text" {
-					raw_text = "use a compact Ansicht, E."
+					raw_text = "[Localize('ocr_gui_0567')]"
 				}
 				onclick = "[Toggle('hide_selection_log')]"
 			}
@@ -307,7 +307,7 @@ types OCR {
 					visible = "[And(Not(Character.IsLocalPlayer), Character.IsValid)]"
 					blockoverride "pre" {
 						text_single = {
-							raw_text = "Wähle"
+							raw_text = "[Localize('ocr_gui_0006')]"
 						}
 					}
 					blockoverride "relation" {
@@ -320,7 +320,7 @@ types OCR {
 					visible = "[And(Not(Character.IsLocalPlayer), Character.IsValid)]"
 					blockoverride "pre" {
 						text_single = {
-							raw_text = "Wähle"
+							raw_text = "[Localize('ocr_gui_0006')]"
 						}
 					}
 					blockoverride "relation" {
@@ -330,7 +330,7 @@ types OCR {
 				button_text = {
 					layoutpolicy_horizontal = expanding
 					blockoverride "text" {
-						raw_text = "Wähle [Artifact.GetName]"
+						raw_text = "[Localize('ocr_gui_0006')] [Artifact.GetName]"
 					}
 					onclick = "[OpenGameViewData('artifact_details', Artifact.Self)]"
 					datacontext = "[ActivityLogEntry.GetArtifact]"

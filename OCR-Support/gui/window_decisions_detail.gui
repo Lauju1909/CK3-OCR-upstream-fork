@@ -154,7 +154,7 @@ types DecisionDetailViewTypes
 				layoutpolicy_horizontal = expanding
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "Beschreibung:"
+					raw_text = "[Localize('ocr_gui_0154')]"
 				}
 
 				text_multi_wide = {
@@ -196,7 +196,7 @@ types DecisionDetailViewTypes
     tooltip = "[DecisionDetailView.GetConfirmTooltip]"
     onclick = "[DecisionDetailView.Confirm]"
 		blockoverride "text" {
-			raw_text = "Bestätigen [DecisionDetailView.GetConfirmText]"
+			raw_text = "[Localize('ocr_gui_0365')] [DecisionDetailView.GetConfirmText]"
 		}
 		blockoverride "hotkey" {
 			visible = "[DecisionDetailView.CanConfirm]"
@@ -235,7 +235,7 @@ types DecisionDetailViewTypes
 					onclick = "[DecisionDetailView.ToggleCustomWidgetState]"
 
 					blockoverride "text" {
-						raw_text = "Nächste step: [DecisionDetailView.GetNextStepButtonLabel]"
+						raw_text = "[Localize('ocr_gui_1184')] [DecisionDetailView.GetNextStepButtonLabel]"
 					}
 
 					clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_advance"

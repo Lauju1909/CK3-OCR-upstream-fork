@@ -46,7 +46,7 @@ window= {
 				text_single = {
 					layoutpolicy_horizontal = expanding
 					visible = "[ChangeGHWTargetWindowTitleItem.IsSelected]"
-					raw_text = "Ausgewählt [ChangeGHWTargetWindowTitleItem.GetTitle.GetNameNoTooltip]."
+					raw_text = "[Localize('ocr_gui_0034')] [ChangeGHWTargetWindowTitleItem.GetTitle.GetNameNoTooltip]."
 				}
 			}
 		}
@@ -83,7 +83,7 @@ window= {
 
 		text_single = {
 			layoutpolicy_horizontal = expanding
-			raw_text = "[GetDataModelSize(ChangeGHWTargetWindow.GetTitles)] targets. Klicken zum wählen, right klicken zum Ansicht Titel."
+			raw_text = "[GetDataModelSize(ChangeGHWTargetWindow.GetTitles)] [Localize('ocr_gui_1298')]"
 		}
 
 		error_button = {
@@ -133,7 +133,7 @@ window= {
 										blockoverride "pre" {
 											spacing = 3
 											text_single = {
-												raw_text = "Ausgewählt,"
+												raw_text = "[Localize('ocr_gui_0038')]"
 												visible = "[ChangeGHWTargetWindowTitleItem.IsSelected]"
 											}
 										}
@@ -190,7 +190,7 @@ window= {
 										text_single = {
 											layoutpolicy_horizontal = expanding
 											visible = "[GreaterThan_int32(GetDataModelSize(ChangeGHWTargetWindowTitleItem.GetDefenders), '(int32)2')]"
-											raw_text = "Anzeigen alle in the Tooltip."
+											raw_text = "[Localize('ocr_gui_1299')]"
 
 										}
 
@@ -208,7 +208,7 @@ window= {
 													item = {
 														flowcontainer = {
 															text_single = {
-																raw_text = "[Character.GetMilitaryStrengthText] Soldaten,"
+																raw_text = "[Character.GetMilitaryStrengthText] [Localize('ocr_gui_0031')]"
 															}
 
 															realm_name = { }
@@ -255,7 +255,7 @@ window= {
 											    layoutpolicy_horizontal = expanding
 
 												text_single = {
-													raw_text = "[Character.GetMilitaryStrengthText] Soldaten,"
+													raw_text = "[Character.GetMilitaryStrengthText] [Localize('ocr_gui_0031')]"
 												}
 
 												realm_name = { }

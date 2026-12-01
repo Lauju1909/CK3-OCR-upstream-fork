@@ -72,7 +72,7 @@
 	          spacing = 3
 	          button_text = {
 	            blockoverride "text" {
-	              raw_text = "Wähle [PlayerMessageItem.GetLeftCharacter.GetFirstName]."
+	              raw_text = "[Localize('ocr_gui_0006')] [PlayerMessageItem.GetLeftCharacter.GetFirstName]."
 	            }
 	            using = char_click
 	            datacontext = "[PlayerMessageItem.GetLeftCharacter]"
@@ -83,7 +83,7 @@
 	          button_text = {
 	            datacontext = "[PlayerMessageItem.GetLeftTitle]"
 	            blockoverride "text" {
-	              raw_text = "Wähle [PlayerMessageItem.GetLeftTitle.GetNameNoTooltip]."
+	              raw_text = "[Localize('ocr_gui_0006')] [PlayerMessageItem.GetLeftTitle.GetNameNoTooltip]."
 	            }
 	            using = title_click
 	            visible = "[And(Title.IsValid, GreaterThanOrEqualTo_int32(Title.GetTierFrame, '(int32)3'))]"
@@ -93,7 +93,7 @@
 	          button_text = {
 	            datacontext = "[PlayerMessageItem.GetLeftTitle]"
 	            blockoverride "text" {
-	              raw_text = "Gehe zu [PlayerMessageItem.GetLeftTitle.GetNameNoTooltip]."
+	              raw_text = "[Localize('ocr_gui_0007')] [PlayerMessageItem.GetLeftTitle.GetNameNoTooltip]."
 	            }
 	            using = prov_click
 	            visible = "[And(Title.IsValid, LessThan_int32(Title.GetTierFrame, '(int32)3'))]"
@@ -118,7 +118,7 @@
 	          spacing = 3
 	          button_text = {
 	            blockoverride "text" {
-	              raw_text = "Wähle [PlayerMessageItem.GetRightCharacter.GetFirstName]."
+	              raw_text = "[Localize('ocr_gui_0006')] [PlayerMessageItem.GetRightCharacter.GetFirstName]."
 	            }
 	            using = char_click
 	            onclick = "[MessagePopup.Close]"
@@ -129,7 +129,7 @@
 	          button_text = {
 	            datacontext = "[PlayerMessageItem.GetRightTitle]"
 	            blockoverride "text" {
-	              raw_text = "Wähle [PlayerMessageItem.GetRightTitle.GetNameNoTooltip]."
+	              raw_text = "[Localize('ocr_gui_0006')] [PlayerMessageItem.GetRightTitle.GetNameNoTooltip]."
 	            }
 	            using = title_click
 	            onclick = "[MessagePopup.Close]"
@@ -139,7 +139,7 @@
 	          button_text = {
 	            datacontext = "[PlayerMessageItem.GetRightTitle]"
 	            blockoverride "text" {
-	              raw_text = "Gehe zu [PlayerMessageItem.GetRightTitle.GetNameNoTooltip]."
+	              raw_text = "[Localize('ocr_gui_0007')] [PlayerMessageItem.GetRightTitle.GetNameNoTooltip]."
 	            }
 	            using = prov_click
 	            onclick = "[MessagePopup.Close]"

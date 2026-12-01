@@ -301,7 +301,7 @@
 				    ignoreinvisible = yes
 
 						text_single = {
-							raw_text = "Start date ist "
+							raw_text = "[Localize('ocr_gui_0141')] "
 						}
 
 						flowcontainer = {
@@ -378,7 +378,7 @@
 
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "[Subtract_int32(GetDataModelSize(GameSetup.GetBookmarksInGroup(GameSetup.GetSelectedBookmarkGroup)), '(int32)1')] andere bookmarks:"
+					raw_text = "[Subtract_int32(GetDataModelSize(GameSetup.GetBookmarksInGroup(GameSetup.GetSelectedBookmarkGroup)), '(int32)1')] [Localize('ocr_gui_0142')]"
 				}
 
 				vbox = {
@@ -394,7 +394,7 @@
 
 				text_single = {
 					margin_top = 5
-					raw_text = "Wähle one von [GetDataModelSize(GameSetup.GetSelectedBookmarkCharacters)] Charaktere, du kannst use number keys von 1 zu 5."
+					raw_text = "[Localize('ocr_gui_0143')] [GetDataModelSize(GameSetup.GetSelectedBookmarkCharacters)] [Localize('ocr_gui_0144')]"
 					layoutpolicy_horizontal = expanding
 				}
 
@@ -524,11 +524,11 @@
 					layoutpolicy_horizontal = expanding
 					onclick = "[Toggle('bookmark_desc')]"
 					blockoverride "text" {
-						raw_text = "Bookmark Beschreibung:"
+						raw_text = "[Localize('ocr_gui_0145')]"
 					}
 					blockoverride "extra" {
 						text_single = {
-							raw_text = "[Collapse('bookmark_desc')] Umschalt D."
+							raw_text = "[Collapse('bookmark_desc')] [Localize('ocr_gui_0146')]"
 						}
 					}
 					shortcut = mapmode_house_secondary
@@ -585,7 +585,7 @@
 						blockoverride "extra" {
 							text_single = {
 								margin_left = -3
-								raw_text = ", Taste R."
+								raw_text = "[Localize('ocr_gui_0147')]"
 							}
 						}
 						shortcut = map_mode_religions
@@ -617,7 +617,7 @@
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = ": Aktiviert."
+									raw_text = "[Localize('ocr_gui_0148')]"
 								}
 							}
 						}
@@ -631,7 +631,7 @@
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = ": Deaktiviert."
+									raw_text = "[Localize('ocr_gui_0149')]"
 								}
 							}
 						}
@@ -639,7 +639,7 @@
 						space = { }
 
 						text_single = {
-							raw_text = "It nur allows one save file."
+							raw_text = "[Localize('ocr_gui_0150')]"
 						}
 
 						expand = { }
@@ -831,7 +831,7 @@
 													text = "BOOKMARK_CHARACTER_TITLE_TYPE_NOMAD_CHIEFTAIN_OR_KHAN"
 												}
 												text_single = {
-													raw_text = ", [BookmarkCharacter.GetAge] Jahre alt."
+													raw_text = ", [BookmarkCharacter.GetAge] [Localize('ocr_gui_0151')]"
 												}
 											}
 
@@ -840,7 +840,7 @@
 
 												text_single = {
 													layoutpolicy_horizontal = expanding
-													raw_text = "Haus [BookmarkCharacter.GetDynastyTemplate.GetName]."
+													raw_text = "[Localize('ocr_gui_0152')] [BookmarkCharacter.GetDynastyTemplate.GetName]."
 													align = left
 												}
 
@@ -885,7 +885,7 @@
 
 												text_single = {
 													layoutpolicy_horizontal = expanding
-													raw_text = "[GetDataModelSize(BookmarkCharacter.GetRelatedCharacters)] Related Charaktere:"
+													raw_text = "[GetDataModelSize(BookmarkCharacter.GetRelatedCharacters)] [Localize('ocr_gui_0153')]"
 												}
 
 												flowcontainer = {
@@ -904,7 +904,7 @@
 											spacer = { size = { 0 10 }}
 
 											text_single = {
-												raw_text = "Beschreibung:"
+												raw_text = "[Localize('ocr_gui_0154')]"
 												visible = "[GetVariableSystem.Exists( 'show_character_info' )]"
 												layoutpolicy_horizontal = expanding
 											}
@@ -927,7 +927,7 @@
 
 											text_single = {
 												layoutpolicy_horizontal = expanding
-												raw_text = "Escape zu zurück oder use numbers zu switch zu another Charakter."
+												raw_text = "[Localize('ocr_gui_0155')]"
 											}
 
 										}
@@ -957,7 +957,7 @@
 									}
 									blockoverride "extra" {
 										text_single = {
-											raw_text = ": Aktiviert."
+											raw_text = "[Localize('ocr_gui_0148')]"
 										}
 									}
 								}
@@ -971,7 +971,7 @@
 									}
 									blockoverride "extra" {
 										text_single = {
-											raw_text = ": Deaktiviert."
+											raw_text = "[Localize('ocr_gui_0149')]"
 										}
 									}
 								}
@@ -979,7 +979,7 @@
 								space = { }
 
 								text_single = {
-									raw_text = "It nur allows one save file."
+									raw_text = "[Localize('ocr_gui_0150')]"
 								}
 
 								expand = { }
@@ -3358,7 +3358,7 @@ types OCR {
 
 		blockoverride "extra" {
 			text_single = {
-				raw_text = ", Ausgewählt"
+				raw_text = "[Localize('ocr_gui_0043')]"
 				visible = "[GameSetup.IsBookmarkSelected( Bookmark.Self )]"
 				align = left
 			}
@@ -3460,7 +3460,7 @@ types OCR {
 		}
 		blockoverride "pre" {
 			text_single = {
-				raw_text = "Ändern zu"
+				raw_text = "[Localize('ocr_gui_0156')]"
 				visible = "[Not(GameSetup.IsBookmarkGroupSelected( BookmarkGroup.Self ))]"
 			}
 		}

@@ -29,7 +29,7 @@
 
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "Wähle a detour"
+					raw_text = "[Localize('ocr_gui_1742')]"
 				}
 
 				# button_text = {
@@ -186,7 +186,7 @@
 				visible = "[Not(TravelRouteEditWindow.IsSelectingProvince)]"
 				layoutpolicy_horizontal = expanding
 					blockoverride "text" {
-							raw_text = "Entfernen alle detours, X."
+							raw_text = "[Localize('ocr_gui_1743')]"
 					}
 				onclick = "[Set('remove_all_detours', 'yes')]"
 				shortcut = increase_speed_2
@@ -208,7 +208,7 @@
 
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('points_of_interest'))] Punkte von interest along dein route."
+					raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('points_of_interest'))] [Localize('ocr_gui_1744')]"
 				}
 
 				vbox = {
@@ -226,7 +226,7 @@
 							blockoverride "extra" {
 								text_single = {
 									visible = "[Not(ObjectsEqual(Province.Self, GetPlayer.GetCurrentLocation))]"
-									raw_text = "[DistanceTo(GetPlayer.GetCurrentLocation, Province)|0] [DaysTo(GetPlayer.GetCurrentLocation, Province)] [Direction(GetPlayer.GetCurrentLocation, Province)] von du,"
+									raw_text = "[DistanceTo(GetPlayer.GetCurrentLocation, Province)|0] [DaysTo(GetPlayer.GetCurrentLocation, Province)] [Direction(GetPlayer.GetCurrentLocation, Province)] [Localize('ocr_gui_1745')]"
 								}
 							}
 						}
@@ -480,7 +480,7 @@ types OCR
 				blockoverride "extra" {
 					text_single = {
 						margin_left = -3
-						raw_text = ", Bild-auf."
+						raw_text = "[Localize('ocr_gui_0275')]"
 					}
 				}
 			}
@@ -513,7 +513,7 @@ types OCR
 
 				text_single = {
 					visible = "[ObjectsEqual(TravelPlanDestination.GetProvince, MyLocation)]"
-					raw_text = "Dein location,"
+					raw_text = "[Localize('ocr_gui_1746')]"
 				}
 
 				text_single = {
@@ -541,7 +541,7 @@ types OCR
 					}
 					text_single = {
 						visible = [IsIndexFirst]
-						raw_text = "Bild-ab,"
+						raw_text = "[Localize('ocr_gui_1747')]"
 					}
 				}
 			}
@@ -581,7 +581,7 @@ types OCR
 					}
 					text_single = {
 						visible = "[TravelRouteEditWindow.CanRemoveWaypoint( TravelPlanDestination.GetIndex, TravelPlanWaypoint.GetIndex )]"
-						raw_text = "Klicken zum entfernen."
+						raw_text = "[Localize('ocr_gui_1748')]"
 					}
 				}
 			}
@@ -880,7 +880,7 @@ types TravelRouteEditTypes
 			}
 			blockoverride "sorting" {
 				text_single = {
-					raw_text = "within 4 Monate von [Province.GetNameNoTooltip]," #TODO destination
+					raw_text = "[Localize('ocr_gui_1749')] [Province.GetNameNoTooltip]," #TODO destination
 				}
 			}
 		}

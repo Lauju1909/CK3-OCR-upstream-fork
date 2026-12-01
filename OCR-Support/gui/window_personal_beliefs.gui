@@ -47,7 +47,7 @@
 				layoutpolicy_horizontal = expanding
 				onclick = "[PersonalBeliefsWindow.Close]"
 				blockoverride "text" {
-					raw_text = "[Localize('PERSONAL_BELIEFS_VIEW_TITLE')]. Tasten 1 bis 9 und 0 wählen Grundsatz. Schließen mit Escape."
+					raw_text = "[Localize('PERSONAL_BELIEFS_VIEW_TITLE')][Localize('ocr_gui_1503')]"
 				}
 			}
 
@@ -87,7 +87,7 @@
 					onclick = "[PersonalBeliefsWindow.SetActiveTab( 'tab_tenets' )]"
 					onclick = "[PersonalBeliefsWindow.StartAddPersonalTenet]"
 					blockoverride "text" {
-						raw_text = "[Localize('PERSONAL_BELIEFS_VIEW_TAB_TENETS')], Taste E."
+						raw_text = "[Localize('PERSONAL_BELIEFS_VIEW_TAB_TENETS')][Localize('ocr_gui_1492')]"
 					}
 				}
 
@@ -95,7 +95,7 @@
 					shortcut = map_mode_cultures
 					onclick = "[PersonalBeliefsWindow.SetActiveTab( 'tab_doctrines' )]"
 					blockoverride "text" {
-						raw_text = "[Localize('PERSONAL_BELIEFS_VIEW_TAB_DOCTRINES')], Taste T."
+						raw_text = "[Localize('PERSONAL_BELIEFS_VIEW_TAB_DOCTRINES')][Localize('ocr_gui_0323')]"
 					}
 				}
 
@@ -125,7 +125,7 @@
 							onclick = "[PersonalBeliefsWindow.StartAddPersonalTenet]"
 							shortcut = map_mode_dejure_counties
 							blockoverride "text" {
-								raw_text = "Freier Platz: [Localize('PERSONAL_BELIEFS_VIEW_TENETS_ADD_LABEL')] (Tasten 1 bis 9 und 0 oder anklicken)."
+								raw_text = "[Localize('ocr_gui_1504')] [Localize('PERSONAL_BELIEFS_VIEW_TENETS_ADD_LABEL')] [Localize('ocr_gui_1505')]"
 							}
 						}
 
@@ -135,7 +135,7 @@
 
 							text_single = {
 								layoutpolicy_horizontal = expanding
-								raw_text = "Aktiv: [TenetType.GetBaseNameNoTooltip]."
+								raw_text = "[Localize('ocr_gui_1506')] [TenetType.GetBaseNameNoTooltip]."
 							}
 
 							text_multi = {
@@ -153,7 +153,7 @@
 									enabled = "[Not( Character.IsPersonalTenetChangeOnCooldown )]"
 									onclick = "[PersonalBeliefsWindow.StartSwapPersonalTenet( TenetType.Self )]"
 									blockoverride "text" {
-										raw_text = "Tauschen."
+										raw_text = "[Localize('ocr_gui_1507')]"
 									}
 								}
 
@@ -162,7 +162,7 @@
 									onclick = "[PersonalBeliefsWindow.RemovePersonalTenet( TenetType.Self )]"
 									onclick = "[PersonalBeliefsWindow.StopPickingTenet]"
 									blockoverride "text" {
-										raw_text = "Entfernen."
+										raw_text = "[Localize('ocr_gui_1508')]"
 									}
 								}
 
@@ -275,7 +275,7 @@
 												enabled = "[And( Not( TenetItem.IsPersonalTenet ), Character.CanPickAsPersonalTenet( TenetType.Self ) )]"
 												onclick = "[PersonalBeliefsWindow.SelectNewPersonalTenet( TenetItem.GetTenet.Self )]"
 												blockoverride "text" {
-													raw_text = "[Add_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)1' )], Wählen: [TenetType.GetBaseNameNoTooltip]."
+													raw_text = "[Add_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)1' )][Localize('ocr_gui_1509')] [TenetType.GetBaseNameNoTooltip]."
 												}
 												blockoverride "disabled" {
 													visible = "[Not( And( Not( TenetItem.IsPersonalTenet ), Character.CanPickAsPersonalTenet( TenetType.Self ) ) )]"

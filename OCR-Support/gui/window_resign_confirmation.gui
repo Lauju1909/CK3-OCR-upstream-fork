@@ -101,7 +101,7 @@
 		    }
 				blockoverride "extra" {
 					text_single = {
-						raw_text = ", Taste Tab."
+						raw_text = "[Localize('ocr_gui_0776')]"
 					}
 				}
 				onclick = "[ResignConfirmationWindow.OnMenu]"
@@ -141,11 +141,11 @@
 			}
 			text_single = {
 				layoutpolicy_horizontal = expanding
-				raw_text = "Du'll want zu clear out these crash logs on occasion."
+				raw_text = "[Localize('ocr_gui_1529')]"
 			}
 			text_single = {
 				layoutpolicy_horizontal = expanding
-				raw_text = "Full path ist: Documents/Paradox Interactive/Cursader Kings III/crashes"
+				raw_text = "[Localize('ocr_gui_1530')]"
 			}
 		}
 	}

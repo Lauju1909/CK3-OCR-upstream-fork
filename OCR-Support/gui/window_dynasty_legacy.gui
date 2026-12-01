@@ -85,7 +85,7 @@ window = {
 				shortcut = mapmode_duchies_secondary
 				visible = "[Or(GetVariableSystem.Exists('unlock_legacy'), Dynasty.CanUnlockRelevantPerk)]"
 				blockoverride "text" {
-					raw_text = "[AddTextIf(GetVariableSystem.Exists('unlock_legacy'), 'Do not ')]Anzeigen nur unlockable Vorzüge, Taste U."
+					raw_text = "[AddTextIf(GetVariableSystem.Exists('unlock_legacy'), 'Do not ')][Localize('ocr_gui_1237')]"
 				}
 				onclick = "[GetVariableSystem.Toggle('unlock_legacy')]"
 			}
@@ -98,13 +98,13 @@ window = {
 					visible = "[Is('legacy_desc')]"
 				}
 				blockoverride "text" {
-					raw_text = "Anzeigen Effekte, E."
+					raw_text = "[Localize('ocr_gui_1234')]"
 				}
 				blockoverride "extra" {
 					text_single = {
 						margin_left = 3
 						visible = "[Is('legacy_desc')]"
-						raw_text = "See Tooltips."
+						raw_text = "[Localize('ocr_gui_1238')]"
 					}
 				}
 				onclick = "[Toggle('legacy_desc')]"
@@ -136,7 +136,7 @@ window = {
 						space = { }
 
 						text_single = {
-							raw_text = "Du hast [GetPlayer.GetDynasty.GetPrestige|0]"
+							raw_text = "[Localize('ocr_gui_0273')] [GetPlayer.GetDynasty.GetPrestige|0]"
 						}
 						dot = { }
 						expand = { }
@@ -146,7 +146,7 @@ window = {
 				text_single = {
 					visible = "[Isnt('unlock_legacy')]"
 					layoutpolicy_horizontal = expanding
-					raw_text = "Wähle a legacy zu Ansicht its Vorzüge."
+					raw_text = "[Localize('ocr_gui_1239')]"
 				}
 
 				text_single = {
@@ -231,7 +231,7 @@ window = {
 											button_text = {
 												blockoverride "pre" {
 													text_single = {
-														raw_text = "Freischalten"
+														raw_text = "[Localize('ocr_gui_0891')]"
 														visible = "[DynastyView.CanSelectPerk( DynastyPerk.Self )]"
 													}
 												}
@@ -304,7 +304,7 @@ window = {
 
 									text_single = {
 										visible = "[Isnt('unlock_legacy')]"
-										raw_text = "[GetDataModelSize(DynastyLegacy.GetPerks)] Vorzüge:"
+										raw_text = "[GetDataModelSize(DynastyLegacy.GetPerks)] [Localize('ocr_gui_1240')]"
 									}
 
 									# button_checked_text = {
@@ -347,7 +347,7 @@ window = {
 												margin_left = 3
 												margin_top = 1
 												text_single = {
-													raw_text = "[IndexNumber], [AddTextIf(DynastyView.CanSelectPerk( DynastyPerk.Self ), 'Freischalten ')][DynastyPerk.GetNameNoTooltip][AddTextIf(Dynasty.HasPerk( DynastyPerk.Self ), ', Freigeschaltet')]."
+													raw_text = "[IndexNumber], [AddTextIf(DynastyView.CanSelectPerk( DynastyPerk.Self ), 'Unlock ')][DynastyPerk.GetNameNoTooltip][AddTextIf(Dynasty.HasPerk( DynastyPerk.Self ), ', Unlocked')]."
 												}
 
 												text_multi_wide = {
@@ -374,7 +374,7 @@ window = {
 				using = close_window_ocr
 				onclick = "[GetVariableSystem.Clear('focused_legacy')]"
 			    blockoverride "text" {
-			        raw_text = "Zurücksetzen Ansicht, Escape."
+			        raw_text = "[Localize('ocr_gui_1241')]"
 			    }
 			}
 		}
@@ -400,7 +400,7 @@ confirmation_popup = {
 					}
 					blockoverride "extra" {
 						text_single = {
-							raw_text = ", Ausgewählt"
+							raw_text = "[Localize('ocr_gui_0043')]"
 							visible = "[EqualTo_string( Trait.GetKey, DynastyPerkConfirmation.GetSelectedTrait.GetKey ) ]"
 						}
 					}
@@ -667,7 +667,7 @@ types DynastyLegacies {
 					layoutpolicy_horizontal = expanding
 					blockoverride "pre" {
 						text_single = {
-							raw_text = "Freischalten "
+							raw_text = "[Localize('ocr_gui_0891')] "
 							visible = "[DynastyView.CanSelectPerk( DynastyPerk.Self )]"
 						}
 					}

@@ -130,7 +130,7 @@ types OCR
 			visible = "[Not(Entry.IsEnabled)]"
 		}
 		blockoverride "disabled text" {
-			raw_text = "Auswahl nicht möglich"
+			raw_text = "[Localize('ocr_gui_0053')]"
 		}
 
 		blockoverride "text" {

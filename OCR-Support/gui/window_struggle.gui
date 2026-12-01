@@ -206,7 +206,7 @@ window = {
 							shortcut = map_mode_realms
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "Schließen decisions."
+								raw_text = "[Localize('ocr_gui_1633')]"
 							}
 							visible = "[GetVariableSystem.Exists('showing_ending_decisions')]"
 							using = close_window_ocr
@@ -265,7 +265,7 @@ window = {
 
 												text_single = {
 													margin_left = 3
-													raw_text = "ist [StruggleWindow.GetStruggle.GetCurrentPhase.GetNameNoTooltip]. Siehe Tooltip für the Beschreibung."
+													raw_text = "[Localize('ocr_gui_0083')] [StruggleWindow.GetStruggle.GetCurrentPhase.GetNameNoTooltip][Localize('ocr_gui_1634')]"
 												}
 
 												dot = { }
@@ -284,7 +284,7 @@ window = {
 												onclick = "[GetVariableSystem.SetOrToggle('struggle_effects', 'current')]"
 												blockoverride "pre" {
 													text_single = {
-														raw_text = "Anzeigen"
+														raw_text = "[Localize('ocr_gui_0201')]"
 													}
 												}
 												blockoverride "text" {
@@ -457,7 +457,7 @@ window = {
 							}
 							comma = {}
 							text_single = {
-								raw_text = "sorted von Punkte"
+								raw_text = "[Localize('ocr_gui_1635')]"
 							}
 
 							dot_l = { }
@@ -481,7 +481,7 @@ window = {
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "anzeigen nur"
+									raw_text = "[Localize('ocr_gui_1636')]"
 								}
 								text_single = {
 									raw_text = "[CountItems]"
@@ -499,7 +499,7 @@ window = {
 									}
 								}
 								text_single = {
-									raw_text = "completed catalysts, Umschalt E."
+									raw_text = "[Localize('ocr_gui_1637')]"
 								}
 
 							}
@@ -582,7 +582,7 @@ window = {
 						layoutpolicy_horizontal = expanding
 						blockoverride "pre" {
 							text_single = {
-								raw_text = "Anzeigen"
+								raw_text = "[Localize('ocr_gui_0047')]"
 								visible = "[Not(GetVariableSystem.HasValue('struggle_effects', 'current'))]"
 							}
 						}
@@ -591,7 +591,7 @@ window = {
 						}
 						blockoverride "extra" {
 							text_single = {
-								raw_text = "Ausgewählt"
+								raw_text = "[Localize('ocr_gui_0034')]"
 								visible = "[GetVariableSystem.HasValue('struggle_effects', 'current')]"
 							}
 						}
@@ -610,7 +610,7 @@ window = {
 								layoutpolicy_horizontal = expanding
 								blockoverride "pre" {
 									text_single = {
-										raw_text = "Anzeigen"
+										raw_text = "[Localize('ocr_gui_0047')]"
 										visible = "[Or(GetVariableSystem.HasValue('struggle_effects', 'current'), Not(ObjectsEqual(StruggleWindow.GetSelectedPhase, StrugglePhase.Self)))]"
 										align = left
 									}
@@ -621,7 +621,7 @@ window = {
 								blockoverride "extra" {
 									text_single = {
 										align = left
-										raw_text = "Ausgewählt"
+										raw_text = "[Localize('ocr_gui_0034')]"
 										visible = "[And(ObjectsEqual(StruggleWindow.GetSelectedPhase, StrugglePhase.Self), Not(GetVariableSystem.HasValue('struggle_effects', 'current')))]"
 									}
 								}
@@ -679,7 +679,7 @@ window = {
 						shortcut = map_mode_realms
 						onclick = "[Toggle('decision_desc')]"
 						blockoverride "text" {
-							raw_text = "Beschreibung,"
+							raw_text = "[Localize('ocr_gui_1638')]"
 						}
 						blockoverride "extra" {
 							text_single = {
@@ -781,18 +781,18 @@ types OCR {
 					}
 
 					text_single = {
-						raw_text = "ist leading"
+						raw_text = "[Localize('ocr_gui_1639')]"
 						visible = "[ObjectsEqual(Struggle.GetCurrentLeadingPhase, StrugglePhase.Self)]"
 					}
 
 					comma = {}
 
 					text_single = {
-						raw_text = "[Struggle.GetPhaseValue(StrugglePhase.Self)] Punkte von [Struggle.GetPhaseDurationValue]."
+						raw_text = "[Struggle.GetPhaseValue(StrugglePhase.Self)] [Localize('ocr_gui_1640')] [Struggle.GetPhaseDurationValue]."
 					}
 
 					text_single = {
-						raw_text = "Klicken zum Ansicht its catalysts"
+						raw_text = "[Localize('ocr_gui_1641')]"
 						# visible = "[Not(ObjectsEqual(StruggleWindow.GetSelectedPhase, StrugglePhase.Self))]"
 					}
 
@@ -817,7 +817,7 @@ types OCR {
 				flowcontainer = {
 
 					text_single = {
-						raw_text = "See this Tooltip für the Beschreibung."
+						raw_text = "[Localize('ocr_gui_1642')]"
 					}
 					tooltipwidget = {
 						struggle_phase_tooltip = {}
@@ -851,7 +851,7 @@ types OCR {
 						onclick = "[Set('culture_effects', 'yes')]"
 						onclick = "[Set('other_effects', 'yes')]"
 						blockoverride "text" {
-							raw_text = "Collapse alle, E."
+							raw_text = "[Localize('ocr_gui_1643')]"
 						}
 					}
 
@@ -1028,7 +1028,7 @@ types OCR {
 				ignoreinvisible = yes
 
 			text_single = {
-				raw_text = "[SelectLocalization(GreaterThan_int32(GetDataModelSize(StruggleWindow.GetEndingDecisions), '(int32)1'), 'ENDING_DECISION_BUTTON_LABEL_MULTIPLE', 'ENDING_DECISION_BUTTON_LABEL_SINGLE')], Taste E."
+				raw_text = "[SelectLocalization(GreaterThan_int32(GetDataModelSize(StruggleWindow.GetEndingDecisions), '(int32)1'), 'ENDING_DECISION_BUTTON_LABEL_MULTIPLE', 'ENDING_DECISION_BUTTON_LABEL_SINGLE')][Localize('ocr_gui_1492')]"
 			}
 
 			space = { }

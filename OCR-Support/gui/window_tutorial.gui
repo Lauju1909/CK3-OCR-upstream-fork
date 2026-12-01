@@ -380,7 +380,7 @@
 							spacing = 3
 							text_single = {
 								margin_left = -3
-								raw_text = ", Deaktiviert"
+								raw_text = "[Localize('ocr_gui_1750')]"
 								visible = "[Not(Tutorial.IsTransitionEnabled('next'))]"
 							}
 						}
@@ -397,7 +397,7 @@
 						shortcut = "go_to_capital"
 						using = close_window_ocr
 					    blockoverride "text" {
-					        raw_text = "Minimize tutorial, Escape oder Home."
+					        raw_text = "[Localize('ocr_gui_1751')]"
 					    }
 					}
 				}

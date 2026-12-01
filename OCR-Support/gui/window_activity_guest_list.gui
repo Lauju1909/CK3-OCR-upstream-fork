@@ -112,7 +112,7 @@
 											}
 											text_single = {
 												visible = "[Not(ActivityGuestListWindow.IsInviteRuleActive( OrderedActivityInviteRule.Self ))]"
-												raw_text = "Nicht invited"
+												raw_text = "[Localize('ocr_gui_0534')]"
 												margin_right = 2
 											}
 										}
@@ -260,7 +260,7 @@
 								text_single = {
 									visible = "[Not(ActivityGuestListWindow.IsSelectingSpecialGuest)]"
 									margin_left = -3
-									raw_text = ", Taste C."
+									raw_text = "[Localize('ocr_gui_0535')]"
 								}
 							}
 							onclick = "[GetVariableSystem.Toggle('guest_filters')]"
@@ -330,7 +330,7 @@
 															hbox = {
 																visible = "[GreaterThan_CFixedPoint( ActivityGuestListWindow.GetJoinChance( CharacterListItem.Self ), '(CFixedPoint)0' )]"
 																text_single = {
-																	raw_text = "Warnung, might be late."
+																	raw_text = "[Localize('ocr_gui_0536')]"
 																	visible = "[ActivityGuestListWindow.MayNotArriveInTime( CharacterListItem.Self )]"
 																	tooltip = "ACTIVITY_GUEST_MAY_NOT_ARRIVE"
 																}

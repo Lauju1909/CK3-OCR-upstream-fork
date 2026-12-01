@@ -65,7 +65,7 @@
 				visible = "[And(Character.IsValid, Not(Character.IsLocalPlayer))]"
 				blockoverride "pre" {
 					text_single = {
-						raw_text = "Requested von"
+						raw_text = "[Localize('ocr_gui_0369')]"
 					}
 				}
 			}
@@ -120,7 +120,7 @@
 						spacing = 3
 
 						text_single = {
-							raw_text = "Ausgewählt:"
+							raw_text = "[Localize('ocr_gui_0041')]"
 						}
 
 						text_single = {
@@ -138,7 +138,7 @@
 					char_name = {
 						blockoverride "pre" {
 							text_single = {
-								raw_text = "Gehalten von"
+								raw_text = "[Localize('ocr_gui_0370')]"
 							}
 						}
 					}
@@ -147,7 +147,7 @@
 						shortcut = map_mode_realms
 						onclick = "[Toggle('council_position_effects')]"
 						blockoverride "text" {
-							raw_text = "Effekte, [Collapse('council_position_effects')] E."
+							raw_text = "[Localize('ocr_gui_0371')] [Collapse('council_position_effects')] E."
 						}
 					}
 
@@ -166,7 +166,7 @@
 					shortcut = mapmode_house_secondary
 					onclick = "[Toggle('council_position_effects_list')]"
 					blockoverride "text" {
-						raw_text = "[GetDataModelSize(CouncilTaskInteractionWindow.AccessPositions)] positions. Effekte [CollapseIf(Isnt('council_position_effects_list'))] Umschalt D."
+						raw_text = "[GetDataModelSize(CouncilTaskInteractionWindow.AccessPositions)] [Localize('ocr_gui_0372')] [CollapseIf(Isnt('council_position_effects_list'))] [Localize('ocr_gui_0146')]"
 					}
 				}
 
@@ -216,7 +216,7 @@
 									blockoverride "extra" {
 										text_single = {
 											visible = "[IsIndexFirst]"
-											raw_text = "du hast"
+											raw_text = "[Localize('ocr_gui_0373')]"
 										}
 										text_single = {
 											datacontext = "[CouncilTaskInteractionWindow.GetSkillItemForPosition( CouncilPositionType.Self )]"

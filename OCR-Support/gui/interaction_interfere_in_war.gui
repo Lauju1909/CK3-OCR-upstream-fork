@@ -50,7 +50,7 @@ window = {
 				margin_left = 5
 
 			    text_single = {
-			    	raw_text = "[CharacterInteractionConfirmationWindow.GetSendName] zu [CharacterInteractionConfirmationWindow.GetRecipient.GetFirstNameNoTooltip]."
+			    	raw_text = "[CharacterInteractionConfirmationWindow.GetSendName] [Localize('ocr_gui_0057')] [CharacterInteractionConfirmationWindow.GetRecipient.GetFirstNameNoTooltip]."
 			    }
 
 			    expand = { }
@@ -61,13 +61,13 @@ window = {
 		text_single = {
 			layoutpolicy_horizontal = expanding
 			datacontext = "[CharacterInteractionConfirmationWindow.GetRecipient]"
-			raw_text = "[Character.GetHerHis|U] Meinung von du, [Character.GetOpinionOf( GetPlayer )]"
+			raw_text = "[Character.GetHerHis|U] [Localize('ocr_gui_0411')] [Character.GetOpinionOf( GetPlayer )]"
 			tooltip = "[Character.GetOpinionBreakdownText( GetPlayer )]"
 		}
 
 		text_single = {
 			layoutpolicy_horizontal = expanding
-			raw_text = "[GetDataModelSize(InterfereInWarInteractionWindow.GetWarItems)] Kriege."
+			raw_text = "[GetDataModelSize(InterfereInWarInteractionWindow.GetWarItems)] [Localize('ocr_gui_0412')]"
 		}
 
 		### WAR LIST
@@ -96,7 +96,7 @@ window = {
 								spacing = 3
 								text_single = {
 									visible = "[InterfereInWarWarItem.IsSelected]"
-									raw_text = "Ausgewählt,"
+									raw_text = "[Localize('ocr_gui_0038')]"
 								}
 							}
 						    blockoverride "text" {

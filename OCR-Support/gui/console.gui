@@ -190,7 +190,7 @@ window = {
 
 						text_single = {
 							layoutpolicy_horizontal = expanding
-							raw_text = "Console ist öffnen. Du kannst start typing."
+							raw_text = "[Localize('ocr_gui_0133')]"
 						}
 
 						text_single = {
@@ -201,7 +201,7 @@ window = {
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "Hinzufügen 100 Gold, right klicken zum entfernen."
+								raw_text = "[Localize('ocr_gui_0134')]"
 							}
 							onclick = "[ExecuteConsoleCommand('gold 100')]"
 							onrightclick = "[ExecuteConsoleCommand('gold -100')]"
@@ -209,7 +209,7 @@ window = {
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "Hinzufügen 100 Frömmigkeit, right klicken zum entfernen."
+								raw_text = "[Localize('ocr_gui_0135')]"
 							}
 							onclick = "[ExecuteConsoleCommand('piety 100')]"
 							onrightclick = "[ExecuteConsoleCommand('piety -100')]"
@@ -217,7 +217,7 @@ window = {
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "Hinzufügen 100 Prestige, right klicken zum entfernen."
+								raw_text = "[Localize('ocr_gui_0136')]"
 							}
 							onclick = "[ExecuteConsoleCommand('prestige 100')]"
 							onrightclick = "[ExecuteConsoleCommand('prestige -100')]"
@@ -233,7 +233,7 @@ window = {
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "Umschalten Yesmen. ai will agree zu alle proposals."
+								raw_text = "[Localize('ocr_gui_0137')]"
 							}
 							onclick = "[ExecuteConsoleCommand('yesmen')]"
 						}
@@ -254,21 +254,21 @@ window = {
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "Umschalten instant movement."
+								raw_text = "[Localize('ocr_gui_0138')]"
 							}
 							onclick = "[ExecuteConsoleCommand('instamove')]"
 						}
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "Umschalten instant Gebäude."
+								raw_text = "[Localize('ocr_gui_0139')]"
 							}
 							onclick = "[ExecuteConsoleCommand('instabuild')]"
 						}
 						button_text = {
 							layoutpolicy_horizontal = expanding
 						    blockoverride "text" {
-						   		raw_text = "[Select_CString(InDebugMode, 'Deaktivieren', 'Aktivieren')] Debug Modus. Adds debug Charakter interactions."
+						   		raw_text = "[Select_CString(InDebugMode, 'Disable', 'Enable')] [Localize('ocr_gui_0140')]"
 						    }
 							onclick = "[ExecuteConsoleCommand('debug_mode')]"
 						}
@@ -285,7 +285,7 @@ window = {
 		button_text = {
 			layoutpolicy_horizontal = expanding
 			blockoverride "text" {
-				raw_text = "[Select_CString(GetVariableSystem.Exists('console_tools'), 'Anzeigen', 'Ausblenden')] menus"
+				raw_text = "[Select_CString(GetVariableSystem.Exists('console_tools'), 'Show', 'Hide')] menus"
 				margin_left = 5
 			}
 			onclick = "[GetVariableSystem.Toggle('console_tools')]"

@@ -65,7 +65,7 @@ window = {
 							layoutpolicy_horizontal = expanding
 
 							text_single = {
-								raw_text = "Neu Kultur:"
+								raw_text = "[Localize('ocr_gui_1194')]"
 							}
 
 							text_single = {
@@ -80,7 +80,7 @@ window = {
 						button_primary_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "Finalize Kultur."
+								raw_text = "[Localize('ocr_gui_1195')]"
 							}
 							blockoverride "disabled" {
 								visible = "[Not(DivergenceWindow.CanDiverge)]"
@@ -88,7 +88,7 @@ window = {
 							blockoverride "extra" {
 								text_single = {
 									# visible = "[Not(FaithCreationWindow.CanCreateFaith)]"
-									raw_text = "See Details"
+									raw_text = "[Localize('ocr_gui_1196')]"
 								}
 							}
 							onclick = "[GetVariableSystem.Set('culture_creation_right_view', 'overview')]"
@@ -100,7 +100,7 @@ window = {
 							onclick = "[GetVariableSystem.Set( 'culture_creation_right_view', 'name_selection' )]"
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "Ändern names."
+									raw_text = "[Localize('ocr_gui_1197')]"
 								}
 							}
 						}
@@ -123,14 +123,14 @@ window = {
 							layoutpolicy_horizontal = expanding
 
 							text_single = {
-								raw_text = "Zeige [Get('culture_creation_tab')],"
+								raw_text = "[Localize('ocr_gui_0046')] [Get('culture_creation_tab')],"
 							}
 
 							space = {}
 
 							# visible = no
 							text_single = {
-								raw_text = "andere Reiter:"
+								raw_text = "[Localize('ocr_gui_1198')]"
 							}
 
 							button_text = {
@@ -221,7 +221,7 @@ window = {
 										comma = {}
 
 										text_single = {
-											raw_text = "[GetDataModelSize(DivergenceWindow.GetPossibleEthos)] Optionen:"
+											raw_text = "[GetDataModelSize(DivergenceWindow.GetPossibleEthos)] [Localize('ocr_gui_1100')]"
 										}
 
 										expand = { }
@@ -249,11 +249,11 @@ window = {
 															visible = "[Not( DivergenceWindow.CanPickPillar( CulturePillar.Self ) )]"
 															alwaystransparent = yes
 															tooltip = "[DivergenceWindow.GetPickPillarBlockers( CulturePillar.Self )]"
-															raw_text = "Auswahl nicht möglich"
+															raw_text = "[Localize('ocr_gui_0053')]"
 														}
 														text_single = {
 															visible = "[DivergenceWindow.HasPillar( CulturePillar.Self )]"
-															raw_text = "Ausgewählt,"
+															raw_text = "[Localize('ocr_gui_0038')]"
 														}
 
 														text_single = {
@@ -277,7 +277,7 @@ window = {
 									comma = {}
 
 									text_single = {
-										raw_text = "[GetDataModelSize(DivergenceWindow.GetPossibleLanguage)] Optionen:"
+										raw_text = "[GetDataModelSize(DivergenceWindow.GetPossibleLanguage)] [Localize('ocr_gui_1100')]"
 									}
 
 									expand = { }
@@ -303,7 +303,7 @@ window = {
 									comma = {}
 
 									text_single = {
-										raw_text = "[GetDataModelSize(DivergenceWindow.GetPossibleHeritage)] Optionen:"
+										raw_text = "[GetDataModelSize(DivergenceWindow.GetPossibleHeritage)] [Localize('ocr_gui_1100')]"
 									}
 
 									expand = {}
@@ -329,7 +329,7 @@ window = {
 									comma = {}
 
 									text_single = {
-										raw_text = "[GetDataModelSize(DivergenceWindow.GetPossibleMartial)] Optionen:"
+										raw_text = "[GetDataModelSize(DivergenceWindow.GetPossibleMartial)] [Localize('ocr_gui_1100')]"
 									}
 
 									expand = { }
@@ -354,7 +354,7 @@ window = {
 									comma = {}
 
 									text_single = {
-										raw_text = "[GetDataModelSize(DivergenceWindow.GetPossibleAesthetics)] Optionen:"
+										raw_text = "[GetDataModelSize(DivergenceWindow.GetPossibleAesthetics)] [Localize('ocr_gui_1100')]"
 									}
 
 									expand = { }
@@ -371,7 +371,7 @@ window = {
 											blockoverride "pre" {
 												text_single = {
 													visible = "[DivergenceWindow.HasAesthetic( CultureAesthetics.Self )]"
-													raw_text = "Ausgewählt,"
+													raw_text = "[Localize('ocr_gui_0038')]"
 												}
 												text_single = {
 													raw_text = "CULTURE_AESTHETICS_DIVERGE_CULTURE"
@@ -419,7 +419,7 @@ window = {
 
 									text_single = {
 										layoutpolicy_horizontal = expanding
-										raw_text = "Wähle a tradition zu replace."
+										raw_text = "[Localize('ocr_gui_1199')]"
 									}
 
 									item = {
@@ -610,12 +610,12 @@ window = {
 							text_single = {
 								layoutpolicy_horizontal = expanding
 								visible = "[Isnt('renaming_culture')]"
-								raw_text = "Du kannst start typing zu ändern the name."
+								raw_text = "[Localize('ocr_gui_1200')]"
 							}
 
 							text_single = {
 								layoutpolicy_horizontal = expanding
-								raw_text = "Use Steuerung A zu wählen alle text, Tab zu switch zu the next name."
+								raw_text = "[Localize('ocr_gui_1201')]"
 							}
 
 							vbox = {
@@ -748,7 +748,7 @@ window = {
 
 								hbox = {
 									text_single = {
-										raw_text = "Acive Reiter:"
+										raw_text = "[Localize('ocr_gui_1202')]"
 									}
 
 									hbox_diverge_traditions_categories = {
@@ -757,7 +757,7 @@ window = {
 										}
 										blockoverride "extra" {
 											text_single = {
-												raw_text = "[GetDataModelSize( TraditionGrouping.GetPossibleTraditions )] Einträge."
+												raw_text = "[GetDataModelSize( TraditionGrouping.GetPossibleTraditions )] [Localize('ocr_gui_0933')]"
 											}
 										}
 									}
@@ -769,7 +769,7 @@ window = {
 								layoutpolicy_horizontal = expanding
 
 								text_single = {
-									raw_text = "Alle Reiter:"
+									raw_text = "[Localize('ocr_gui_1203')]"
 								}
 
 								hbox_diverge_traditions_categories = {}
@@ -819,13 +819,13 @@ types OCR
 
 		blockoverride "pre" {
 			text_single = {
-				raw_text = "Auswahl nicht möglich"
+				raw_text = "[Localize('ocr_gui_0053')]"
 				visible = "[Not(StringIsEmpty(DivergenceWindow.GetPickPillarBlockers( CulturePillar.Self )))]"
 			}
 
 			text_single = {
 				visible = "[DivergenceWindow.HasPillar( CulturePillar.Self )]"
-				raw_text = "Ausgewählt,"
+				raw_text = "[Localize('ocr_gui_0038')]"
 			}
 
 			text_single = {
@@ -860,12 +860,12 @@ types OCR
 		blockoverride "pre" {
 			text_single = {
 				visible = "[ObjectsEqual( CultureTradition.Self, DivergenceWindow.GetSelectedTradition )]"
-				raw_text = "Ausgewählt,"
+				raw_text = "[Localize('ocr_gui_0038')]"
 			}
 			text_single = {
 				visible = "[Not( DivergenceWindow.CanPickTradition( CultureTradition.Self ) )]"
 				tooltip = "[DivergenceWindow.GetPickTraditionBlockers( CultureTradition.Self )]"
-				raw_text = "Auswahl nicht möglich"
+				raw_text = "[Localize('ocr_gui_0053')]"
 			}
 			text_single = {
 				raw_text = "[CultureTradition.GetNameNoTooltip],"

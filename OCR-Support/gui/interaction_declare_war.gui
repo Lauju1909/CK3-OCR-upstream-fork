@@ -56,7 +56,7 @@ window = {
 				onclick = "[DeclareWarInteractionWindow.Close]"
 				datacontext = "[DeclareWarInteractionWindow.GetDefenderCharacter.GetCharacter]"
 				blockoverride "text" {
-					raw_text = "Declaring gegen [Character.GetPrimaryTitle.GetNameNoTierNoTooltip], [Character.GetTitledFirstNameNicknamedNoTooltipRegnal]."
+					raw_text = "[Localize('ocr_gui_0379')] [Character.GetPrimaryTitle.GetNameNoTierNoTooltip], [Character.GetTitledFirstNameNicknamedNoTooltipRegnal]."
 				}
 			}
 
@@ -100,7 +100,7 @@ window = {
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						raw_text = "Warnung, others might join."
+						raw_text = "[Localize('ocr_gui_0380')]"
 						datacontext = "[CharacterInteractionConfirmationWindow.GetRecipient]"
 						visible = "[DeclareWarInteractionWindow.GetCbType.GuiDefenderFaithMightJoin]"
 						tooltip = "WAR_DEFENDER_FAITH_MIGHT_JOIN"
@@ -111,7 +111,7 @@ window = {
 						layoutpolicy_horizontal = expanding
 
 						text_multi = {
-							raw_text = "Warnung, [DeclareWarInteractionWindow.WriteAdditionalWarningMessage]"
+							raw_text = "[Localize('ocr_gui_0381')] [DeclareWarInteractionWindow.WriteAdditionalWarningMessage]"
 							max_width = 400
 							autoresize = yes
 						}
@@ -135,7 +135,7 @@ window = {
 									direction = vertical
 
 									text_single = {
-										raw_text = "Joining Herrscher, see Tooltips für acceptance:"
+										raw_text = "[Localize('ocr_gui_0382')]"
 									}
 
 									datamodel = "[DeclareWarInteractionWindow.GetDefenders]"
@@ -151,7 +151,7 @@ window = {
 											}
 											blockoverride "extra" {
 												text_single = {
-													raw_text = "[Character.GetMilitaryStrengthText] Mann, [Character.GetGold|0] Gold."
+													raw_text = "[Character.GetMilitaryStrengthText] [Localize('ocr_gui_0358')] [Character.GetGold|0] [Localize('ocr_gui_0383')]"
 												}
 											}
 										}
@@ -174,7 +174,7 @@ window = {
 
 									tooltip = "WAR_DEFENDER_ALLY_TOOLTIP"
 									blockoverride "text" {
-										raw_text = "[Character.GetPrimaryTitle.GetNameNoTierNoTooltip], [Character.GetMilitaryStrengthText] Mann,"
+										raw_text = "[Character.GetPrimaryTitle.GetNameNoTierNoTooltip], [Character.GetMilitaryStrengthText] [Localize('ocr_gui_0358')]"
 									}
 								}
 							}
@@ -182,7 +182,7 @@ window = {
 
 						text_single = {
 							visible = "[GreaterThan_int32(GetDataModelSize(DeclareWarInteractionWindow.GetDefenders), '(int32)2')]"
-							raw_text = "siehe Tooltip für mehr."
+							raw_text = "[Localize('ocr_gui_0384')]"
 						}
 
 						expand = {}
@@ -191,7 +191,7 @@ window = {
 					text_single = {
 						layoutpolicy_horizontal = expanding
 						visible = "[And(DeclareWarInteractionWindow.ShouldShowAdditionalWarning, IsDataModelEmpty(DeclareWarInteractionWindow.GetDefenders))]"
-						raw_text = "Keine one joined yet."
+						raw_text = "[Localize('ocr_gui_0385')]"
 					}
 				}
 
@@ -253,13 +253,13 @@ window = {
 
 									layoutpolicy_horizontal = expanding
 									blockoverride "text" {
-										raw_text = "Wähle [CasusBelliItem.GetLabel],"
+										raw_text = "[Localize('ocr_gui_0386')] [CasusBelliItem.GetLabel],"
 										alwaystransparent = yes
 									}
 
 									blockoverride "extra" {
 										text_single = {
-											raw_text = " invalid, siehe Tooltip."
+											raw_text = " [Localize('ocr_gui_0387')]"
 											visible = "[Not( CasusBelliItem.IsValid )]"
 											tooltip = "[CasusBelliItem.GetInvalidText]"
 										}
@@ -267,7 +267,7 @@ window = {
 
 									blockoverride "pre" {
 										text_single = {
-											raw_text = "Ausgewählt "
+											raw_text = "[Localize('ocr_gui_0034')] "
 											visible = "[CasusBelliItem.IsSelected]"
 										}
 									}
@@ -304,17 +304,17 @@ window = {
 
 					blockoverride "extra" {
 						text_single = {
-							raw_text = " Warnung, siehe Tooltip."
+							raw_text = " [Localize('ocr_gui_0388')]"
 							visible = "[Not( CasusBelliItem.IsValid )]"
 						}
 						text_single = {
-							raw_text = "Ändern, G."
+							raw_text = "[Localize('ocr_gui_0389')]"
 						}
 					}
 
 					blockoverride "pre" {
 						text_single = {
-							raw_text = "Ausgewählt"
+							raw_text = "[Localize('ocr_gui_0034')]"
 							visible = "[CasusBelliItem.IsSelected]"
 						}
 					}
@@ -332,7 +332,7 @@ window = {
 					# layoutpolicy_horizontal = expanding
 				}
 				text_single = {
-					raw_text = ", right-klicken zum Ansicht the Titel."
+					raw_text = "[Localize('ocr_gui_0390')]"
 				}
 				layoutpolicy_horizontal = expanding
 			}
@@ -394,18 +394,18 @@ window = {
 										}
 										blockoverride "pre" {
 											text_single = {
-												raw_text = "Ausgewählt"
+												raw_text = "[Localize('ocr_gui_0034')]"
 												visible = "[CasusBelliTitleItem.IsSelected]"
 											}
 											text_single = {
-												raw_text = "Wähle"
+												raw_text = "[Localize('ocr_gui_0386')]"
 												visible = "[Not(CasusBelliTitleItem.IsSelected)]"
 											}
 										}
 
 										blockoverride "extra" {
 											text_single = {
-												raw_text = "[GuiScope.SetRoot(GetPlayer.GetCapitalLocation.MakeScope).AddScope('second', Title.GetPreferredCapital.GetCountyData.GetCapital.MakeScope).ScriptValue('province_distance')|0] Tage"
+												raw_text = "[GuiScope.SetRoot(GetPlayer.GetCapitalLocation.MakeScope).AddScope('second', Title.GetPreferredCapital.GetCountyData.GetCapital.MakeScope).ScriptValue('province_distance')|0] [Localize('ocr_gui_0391')]"
 											}
 
 											text_single = {
@@ -482,7 +482,7 @@ window = {
 									text_single = {
 										name = "other_end_war_effects"
 										layoutpolicy_horizontal = expanding
-										raw_text = "See this Tooltip für Details."
+										raw_text = "[Localize('ocr_gui_0392')]"
 										tooltip = "[DeclareWarInteractionWindow.GetCurrentTabEffectsDescription]"
 										#TODO should it be only in the victory tab for agot?
 									}
@@ -493,7 +493,7 @@ window = {
 										visible = "[Character.IsValid]"
 										blockoverride "pre" {
 											text_single = {
-												raw_text = "Wähle "
+												raw_text = "[Localize('ocr_gui_0006')] "
 											}
 										}
 
@@ -513,7 +513,7 @@ window = {
 
 						button_text = {
 						    blockoverride "text" {
-						        raw_text = "Anzeigen vctory Effekte."
+						        raw_text = "[Localize('ocr_gui_0393')]"
 						    }
 							visible = "[Not(DeclareWarInteractionWindow.IsEffectsTabVictory)]"
 							onclick = "[DeclareWarInteractionWindow.SetEffectsTabVictory]"
@@ -521,7 +521,7 @@ window = {
 
 						button_text = {
 						    blockoverride "text" {
-						        raw_text = "Anzeigen white peace Effekte."
+						        raw_text = "[Localize('ocr_gui_0394')]"
 						    }
 							visible = "[And(Not(DeclareWarInteractionWindow.IsEffectsTabWhitePeace), DeclareWarInteractionWindow.GetCbType.IsWhitePeacePossible)]"
 							onclick = "[DeclareWarInteractionWindow.SetEffectsTabWhitePeace]"
@@ -529,7 +529,7 @@ window = {
 
 						button_text = {
 						    blockoverride "text" {
-						        raw_text = "Anzeigen defeat Effekte."
+						        raw_text = "[Localize('ocr_gui_0395')]"
 						    }
 							visible = "[Not(DeclareWarInteractionWindow.IsEffectsTabDefeat)]"
 							onclick = "[DeclareWarInteractionWindow.SetEffectsTabDefeat]"
@@ -567,14 +567,14 @@ window = {
 					datacontext = "[DeclareWarInteractionWindow.GetAttackerCharacter]"
 					datacontext = "[CharacterItem.GetComposition]"
 					blockoverride "side" {
-						raw_text = "Dein side:"
+						raw_text = "[Localize('ocr_gui_0396')]"
 					}
 				}
 
 				button_text = {
 					datacontext = "[DeclareWarInteractionWindow.GetAttackerCharacter]"
 					blockoverride "text" {
-						raw_text = "[CharacterItem.GetAllyCount] Verbündete. Klicken zum anzeigen."
+						raw_text = "[CharacterItem.GetAllyCount] [Localize('ocr_gui_0397')]"
 					}
 					visible = "[GreaterThan_int32( CharacterItem.GetAllyCount, '(int32)0' )]"
 					onclick = "[DeclareWarInteractionWindow.ShowAlliesForCharacter( CharacterItem.Self )]"
@@ -591,7 +591,7 @@ window = {
 				button_text = {
 					datacontext = "[DeclareWarInteractionWindow.GetDefenderCharacter]"
 					blockoverride "text" {
-						raw_text = "[CharacterItem.GetAllyCount] Feinde. Klicken zum anzeigen."
+						raw_text = "[CharacterItem.GetAllyCount] [Localize('ocr_gui_0398')]"
 					}
 					visible = "[GreaterThan_int32( CharacterItem.GetAllyCount, '(int32)0' )]"
 					onclick = "[DeclareWarInteractionWindow.ShowAlliesForCharacter( CharacterItem.Self )]"
@@ -657,7 +657,7 @@ window = {
 							text_single = {
 								layoutpolicy_horizontal = expanding
 								datacontext = "[CharacterListItem.GetCharacter]"
-								raw_text = "[Character.GetMilitaryStrengthText] Mann, [Character.GetPrimaryTitle.GetNameNoTierNoTooltip], [Character.GetTitledFirstNameNicknamedNoTooltipRegnal]."
+								raw_text = "[Character.GetMilitaryStrengthText] [Localize('ocr_gui_0358')] [Character.GetPrimaryTitle.GetNameNoTierNoTooltip], [Character.GetTitledFirstNameNicknamedNoTooltipRegnal]."
 							}
 						}
 					}
@@ -795,7 +795,7 @@ types DeclareWarTypes
 					datacontext = "[DeclareWarInteractionWindow.GetCostBreakdown( 'piety' )]"
 					visible = "[NotEqualTo_CFixedPoint( DeclareWarInteractionWindow.GetSpecificCost( 'piety' ), '(CFixedPoint)0' )]"
 
-					raw_text = "[DeclareWarInteractionWindow.GetSpecificCost( 'piety' )|0] Frömmigkeit."
+					raw_text = "[DeclareWarInteractionWindow.GetSpecificCost( 'piety' )|0] [Localize('ocr_gui_0399')]"
 				}
 			}
 
@@ -804,7 +804,7 @@ types DeclareWarTypes
 				datacontext = "[DeclareWarInteractionWindow.GetCostBreakdown( 'prestige' )]"
 				visible = "[NotEqualTo_CFixedPoint( DeclareWarInteractionWindow.GetSpecificCost( 'prestige' ), '(CFixedPoint)0' )]"
 
-				raw_text = "[DeclareWarInteractionWindow.GetSpecificCost( 'prestige' )|0] Prestige."
+				raw_text = "[DeclareWarInteractionWindow.GetSpecificCost( 'prestige' )|0] [Localize('ocr_gui_0400')]"
 
 				tooltipwidget = { widget_value_breakdown_tooltip = { } }
 			}
@@ -824,7 +824,7 @@ types DeclareWarTypes
 				datacontext = "[DeclareWarInteractionWindow.GetCostBreakdown( 'gold' )]"
 				visible = "[NotEqualTo_CFixedPoint( DeclareWarInteractionWindow.GetSpecificCost( 'gold' ), '(CFixedPoint)0' )]"
 
-				raw_text = "[DeclareWarInteractionWindow.GetSpecificCost( 'gold' )|0] Gold"
+				raw_text = "[DeclareWarInteractionWindow.GetSpecificCost( 'gold' )|0] [Localize('ocr_gui_0401')]"
 
 
 				tooltipwidget = { widget_value_breakdown_tooltip = { } }
@@ -835,13 +835,13 @@ types DeclareWarTypes
 				datacontext = "[DeclareWarInteractionWindow.GetCostBreakdown( 'influence' )]"
 				visible = "[NotEqualTo_CFixedPoint( DeclareWarInteractionWindow.GetSpecificCost( 'influence' ), '(CFixedPoint)0' )]"
 
-				raw_text = "[DeclareWarInteractionWindow.GetSpecificCost( 'influence' )|0] Einfluss"
+				raw_text = "[DeclareWarInteractionWindow.GetSpecificCost( 'influence' )|0] [Localize('ocr_gui_0402')]"
 
 				tooltipwidget = { widget_value_breakdown_tooltip = {} }
 			}
 
 			text_single = {
-				raw_text = "Du do nicht haben enough."
+				raw_text = "[Localize('ocr_gui_0403')]"
 				visible = "[Not( DeclareWarInteractionWindow.CanAffordCosts )]"
 			}
 			expand = { }
@@ -1051,7 +1051,7 @@ types CharacterInteractionDeclareWar
 		}
 
 		text_single = {
-			raw_text = "Warnung, siehe Tooltip."
+			raw_text = "[Localize('ocr_gui_0388')]"
 			visible = "[Not( CasusBelliItem.IsValid )]"
 			tooltip = "[CasusBelliItem.GetInvalidText]"
 		}
@@ -1114,7 +1114,7 @@ types CharacterGold
 
 		text_single = {
 			name = "strength"
-			raw_text = "[ArmyComposition.GetSoldierCountString] Mann"
+			raw_text = "[ArmyComposition.GetSoldierCountString] [Localize('ocr_gui_0404')]"
 		}
 
 		dot_l = {
@@ -1136,12 +1136,12 @@ types CharacterGold
 		}
 
 		text_single = {
-			raw_text = "[CharacterItem.GetGold|0] Gold."
+			raw_text = "[CharacterItem.GetGold|0] [Localize('ocr_gui_0383')]"
 			block "gold" { }
 		}
 
 		text_single = {
-			raw_text = "Details in Tooltip."
+			raw_text = "[Localize('ocr_gui_0405')]"
 			block "tooltip" {
 				visible = no
 			}
@@ -1190,7 +1190,7 @@ types AGOT_OCR {
 
 		blockoverride "extra" {
 			text_single = {
-				raw_text = ", Warnung, siehe Tooltip"
+				raw_text = "[Localize('ocr_gui_0406')]"
 				visible = "[And(DeclareWarInteractionWindow.HasSelectedCasusBelli, Or( Or( Not( DeclareWarInteractionWindow.CanAffordCosts ), DeclareWarInteractionWindow.IsBreakingTruce), DeclareWarInteractionWindow.IsBreakingAlliance))]"
 			}
 		}

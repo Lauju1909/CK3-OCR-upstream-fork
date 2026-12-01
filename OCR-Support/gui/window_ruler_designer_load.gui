@@ -277,7 +277,7 @@
 							spacing = 3
 
 							text_single = {
-								raw_text = "Glaube: [Faith.GetReligion.GetNameNoTooltip],"
+								raw_text = "[Localize('ocr_gui_1566')] [Faith.GetReligion.GetNameNoTooltip],"
 							}
 							text_single = {
 								raw_text = "[Faith.GetNameNoTooltip]."
@@ -291,7 +291,7 @@
 						text_single = {
 							layoutpolicy_horizontal = expanding
 							datacontext = "[SaveRulerItem.GetCulture]"
-							raw_text = "Kultur: [Culture.GetName], [Culture.GetHeritage.GetNameNoTooltip]."
+							raw_text = "[Localize('ocr_gui_1567')] [Culture.GetName], [Culture.GetHeritage.GetNameNoTooltip]."
 						}
 
 						vbox = {
@@ -362,7 +362,7 @@
 											datacontext = "[SaveRulerTraitGui.GetTrait]"
 											datacontext = "[GetNullCharacter]"
 											datacontext = "[SaveRulerItem.GetFaith]"
-											raw_text = "[Trait.GetNameNoTooltip(Character.Self)][AddTextIf(Faith.IsTraitVirtue( Trait.Self ), ' (Tugend)')][AddTextIf(Faith.IsTraitSin( Trait.Self ), ' (Sünde)')]."
+											raw_text = "[Trait.GetNameNoTooltip(Character.Self)][AddTextIf(Faith.IsTraitVirtue( Trait.Self ), ' (virtue)')][AddTextIf(Faith.IsTraitSin( Trait.Self ), ' (sin)')]."
 										}
 									}
 								}

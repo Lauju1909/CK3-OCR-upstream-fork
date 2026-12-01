@@ -96,7 +96,7 @@ types Scrollbar
 					align = left
 					parentanchor = left
 					using = ocr
-					raw_text = "Liste can be scrolled."
+					raw_text = "[Localize('ocr_gui_1832')]"
 					layoutpolicy_horizontal = expanding
 					alwaystransparent = yes
 				}
@@ -348,7 +348,7 @@ types OcrSharedTypes {
 
 			text_single = {
 				block "disabled text" {
-					raw_text = "Nicht möglich"
+					raw_text = "[Localize('ocr_gui_0457')]"
 				}
 				# margin_right = 3
 				block "disabled" {
@@ -360,7 +360,7 @@ types OcrSharedTypes {
 				block "selected" {
 					visible = no
 				}
-				raw_text = "Ausgewählt,"
+				raw_text = "[Localize('ocr_gui_0038')]"
 			}
 
 			block "pre" { }
@@ -400,7 +400,7 @@ types OcrSharedTypes {
 			text_single = {
 				block "hotkey" { }
 				block "hotkey_text" {
-					raw_text = ", Taste Enter"
+					raw_text = "[Localize('ocr_gui_0878')]"
 				}
 				margin_left = -3
 			}
@@ -445,7 +445,7 @@ types OcrSharedTypes {
 
 				text_single = {
 					block "disabled text" {
-						raw_text = "Nicht möglich"
+						raw_text = "[Localize('ocr_gui_0457')]"
 					}
 					# margin_right = 3
 					block "disabled" {
@@ -457,7 +457,7 @@ types OcrSharedTypes {
 					block "selected" {
 						visible = no
 					}
-					raw_text = "Ausgewählt,"
+					raw_text = "[Localize('ocr_gui_0038')]"
 				}
 
 				block "pre" { }
@@ -526,14 +526,14 @@ types OcrSharedTypes {
 				block "opinion" {
 					visible = no
 				}
-				raw_text = "Meinung [Character.GetOpinionOf(GetPlayer)]."
+				raw_text = "[Localize('ocr_gui_0310')] [Character.GetOpinionOf(GetPlayer)]."
 				tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 			}
 			text_single = {
 				block "opinion_me" {
 					visible = no
 				}
-				raw_text = "Yours von [Character.GetHerHim] [GetPlayer.GetOpinionOf( Character.Self )]."
+				raw_text = "[Localize('ocr_gui_1833')] [Character.GetHerHim] [GetPlayer.GetOpinionOf( Character.Self )]."
 				tooltip = "[GetPlayer.GetOpinionBreakdownText( Character.Self )]"
 			}
 		}
@@ -561,14 +561,14 @@ types OcrSharedTypes {
 				block "opinion" {
 					visible = no
 				}
-				raw_text = "[Character.GetOpinionOf(GetPlayer)|=] Meinung."
+				raw_text = "[Character.GetOpinionOf(GetPlayer)|=] [Localize('ocr_gui_1834')]"
 				tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 			}
 			text_single = {
 				block "opinion_me" {
 					visible = no
 				}
-				raw_text = "Yours von [Character.GetHerHim] [GetPlayer.GetOpinionOf( Character.Self )]."
+				raw_text = "[Localize('ocr_gui_1833')] [Character.GetHerHim] [GetPlayer.GetOpinionOf( Character.Self )]."
 				tooltip = "[GetPlayer.GetOpinionBreakdownText( Character.Self )]"
 			}
 			block "extra4" {}
@@ -605,7 +605,7 @@ types OcrSharedTypes {
 			}
 
 			text_single = {
-				raw_text = "Deaktiviert, "
+				raw_text = "[Localize('ocr_gui_0461')] "
 				block "disabled" {
 					visible = no
 				}
@@ -669,80 +669,80 @@ types OcrSharedTypes {
 		background = { using = Background_Area_Dark }
 
 		text_single = {
-			raw_text = "Escape, schließen any Fenster."
+			raw_text = "[Localize('ocr_gui_1835')]"
 		}
 		text_single = {
-			raw_text = "Ctrl D, dismiss Tooltips, requires Autohotkey."
+			raw_text = "[Localize('ocr_gui_1836')]"
 		}
 		text_single = {
-			raw_text = "O, Übersicht. Shows dein Besitztümer und Armeen during Krieg."
+			raw_text = "[Localize('ocr_gui_1837')]"
 		}
 		text_single = {
-			raw_text = "Space, pause oder unpause."
+			raw_text = "[Localize('ocr_gui_1838')]"
 		}
 		text_single = {
-			raw_text = "Numpad minus und plus, oder Z und X, increase und decrease Geschwindigkeit."
+			raw_text = "[Localize('ocr_gui_1839')]"
 		}
 		text_single = {
-			raw_text = "one through five, set game Geschwindigkeit, also used für Reiter in many windows."
+			raw_text = "[Localize('ocr_gui_1840')]"
 		}
 		text_single = {
-			raw_text = "Rechtsklick a Charakter name, öffnen interactions. Du kannst also Linksklick it in the Charakter Fenster."
+			raw_text = "[Localize('ocr_gui_1841')]"
 		}
 		text_single = {
-			raw_text = "Umschalt S, deine Hauptstadt."
+			raw_text = "[Localize('ocr_gui_1842')]"
 		}
 
 		text_single = {
 			raw_text = "Autohotkey shortcuts:"
 		}
 		text_single = {
-			raw_text = "Umschalt one, klicke in the center von the screen. Use für council Aufgaben."
+			raw_text = "[Localize('ocr_gui_1843')]"
 		}
 		text_single = {
-			raw_text = "Steuerung 2, Rechtsklick the center. Use it für moving Armeen."
+			raw_text = "[Localize('ocr_gui_1844')]"
 		}
 		text_single = {
-			raw_text = "Umschalt 3, same, but adds the move Reihenfolge, so du kannst queue multiple."
+			raw_text = "[Localize('ocr_gui_1845')]"
 		}
 		text_single = {
-			raw_text = "Steuerung G, selects Armeen in the center von the screen. Drücke G zu merge them."
+			raw_text = "[Localize('ocr_gui_1846')]"
 		}
 		text_multi_wide = {
-			raw_text = "Slash ist a quick OCR klicke. Moves the cursor zu the object, clicks, moves away zu avoid Tooltips, scans the screen mit Insert R."
+			raw_text = "[Localize('ocr_gui_1847')]"
 		}
 		text_single = {
-			raw_text = "Steuerung slash does the same but a Kontrolle klicke. Needed sometimes, zu raise Armeen without splitting them."
+			raw_text = "[Localize('ocr_gui_1848')]"
 		}
 		text_single = {
-			raw_text = "Umschalt slash does the same without clicking, used zu öffnen a Tooltip."
+			raw_text = "[Localize('ocr_gui_1849')]"
 		}
 		text_single = {
-			raw_text = "Backslash does the same mit a Rechtsklick."
+			raw_text = "[Localize('ocr_gui_1850')]"
 		}
 		text_single = {
-			raw_text = "Grav key hits escape und rescans OCR. Grav ist unten Escape."
+			raw_text = "[Localize('ocr_gui_1851')]"
 		}
 		text_multi_wide = {
-			raw_text = "If du've deaktiviert Insert as an NVDA key, drücke Steuerung Caps oder Steuerung Numpad Insert zu set that key für OCR scanning."
+			raw_text = "[Localize('ocr_gui_1852')]"
 		}
 		text_single = {
-			raw_text = "Steuerung F, lifestyle Fenster."
+			raw_text = "[Localize('ocr_gui_1853')]"
 		}
 		text_single = {
 			raw_text = "i, Inventory."
 		}
 		text_single = {
-			raw_text = "F eleven, öffnen console."
+			raw_text = "[Localize('ocr_gui_1854')]"
 		}
 		text_single = {
-			raw_text = "Umschalt F eleven, umschalten OCR Modus. Also zooms out the camera, if du want zu anzeigen the map zu sighted friends."
+			raw_text = "[Localize('ocr_gui_1855')]"
 		}
 		text_single = {
-			raw_text = "Umschalt up und shift down: scroll up oder down. Make sure zu move the cursor zu the Liste first."
+			raw_text = "[Localize('ocr_gui_1856')]"
 		}
 		text_single = {
-			raw_text = "Umschalt F one und Umschalt F2: Bild-auf und Bild-ab."
+			raw_text = "[Localize('ocr_gui_1857')]"
 		}
 	}
 
@@ -772,7 +772,7 @@ types OcrSharedTypes {
 
 			text_single = {
 				visible = "[GreaterThan_int32(NumberOrErrors, '(int32)0')]"
-				raw_text = "Fehler: [NumberOrErrors],"
+				raw_text = "[Localize('ocr_gui_0485')] [NumberOrErrors],"
 			}
 			text_single = {
 				raw_text = "FPS: [GetCurrentFps|0]"
@@ -1102,6 +1102,6 @@ template Background_Area_Border_Solid
 
 template opinion_of_me_text {
 	visible = "[Not(Character.IsLocalPlayer)]"
-	raw_text = "[Character.GetOpinionOf(GetPlayer)] Meinung,"
+	raw_text = "[Character.GetOpinionOf(GetPlayer)] [Localize('ocr_gui_0290')]"
 	tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 }

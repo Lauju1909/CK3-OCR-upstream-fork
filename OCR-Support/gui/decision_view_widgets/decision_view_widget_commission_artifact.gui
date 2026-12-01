@@ -1,4 +1,4 @@
-﻿# Required controller: decision_option_list_controller
+# Required controller: decision_option_list_controller
 
 vbox = {
 	name = "decision_view_widget_commission_artifact"
@@ -50,7 +50,7 @@ types CommissionArtifactTypes
 		text_single = {
 			margin_left = 5
 			name = "artifact_type"
-			raw_text = "[AddTextIf(Not(Entry.IsEnabled), 'Deaktiviert, ')][AddTextIf(Entry.IsSelected, 'Ausgewählt, ')][Entry.GetName]."
+			raw_text = "[AddTextIf(Not(Entry.IsEnabled), 'Disabled, ')][AddTextIf(Entry.IsSelected, 'Selected, ')][Entry.GetName]."
 		}
 	}
 }

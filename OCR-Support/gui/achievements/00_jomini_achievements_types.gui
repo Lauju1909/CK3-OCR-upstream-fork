@@ -55,7 +55,7 @@
 
 		    text_single = {
 				visible = "[Not(GUIAchievement.IsPossible)]"
-		    	raw_text = "Nicht possible,"
+		    	raw_text = "[Localize('ocr_gui_1773')]"
 				tooltip = "ACHIEVEMENT_NOT_POSSIBLE"
 		    }
 			text_single = {

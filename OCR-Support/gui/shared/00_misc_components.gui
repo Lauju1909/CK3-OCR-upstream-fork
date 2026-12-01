@@ -70,14 +70,14 @@
 		text_single = {
 			block "StrengthBalanceTotalStrength"
 			{
-				raw_text = "[GuiMilitaryStrength.GetTargetTotal|0] Mann,"
+				raw_text = "[GuiMilitaryStrength.GetTargetTotal|0] [Localize('ocr_gui_0358')]"
 			}
 		}
 
 		text_single = {
 			block "StrengthBalanceAllies"
 			{
-				raw_text = "[GuiMilitaryStrength.GetTargetAlliesCount] Verbündete."
+				raw_text = "[GuiMilitaryStrength.GetTargetAlliesCount] [Localize('ocr_gui_1866')]"
 			}
 		}
 
@@ -106,7 +106,7 @@
 					blockoverride "pre" {
 						text_single = {
 							block "showing" {
-								raw_text = "Zeige"
+								raw_text = "[Localize('ocr_gui_0046')]"
 							}
 						}
 					}
@@ -117,7 +117,7 @@
 							raw_text = "[IndexNumber|O]"
 						}
 						text_single = {
-							raw_text = "Reiter."
+							raw_text = "[Localize('ocr_gui_1300')]"
 						}
 					}
 					blockoverride "text" {
@@ -138,7 +138,7 @@
 			layoutpolicy_horizontal = expanding
 
 			text_single = {
-				raw_text = "Andere Reiter:"
+				raw_text = "[Localize('ocr_gui_1867')]"
 			}
 
 			hbox = {

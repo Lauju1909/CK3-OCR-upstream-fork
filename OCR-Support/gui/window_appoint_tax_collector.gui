@@ -53,11 +53,11 @@
 					spacing = 3
 
 					text_single = {
-						raw_text = "Führt zu:"
+						raw_text = "[Localize('ocr_gui_0640')]"
 					}
 
 					text_single = {
-						raw_text = "Steuern:"
+						raw_text = "[Localize('ocr_gui_0641')]"
 					}
 
 					text_single = {
@@ -80,7 +80,7 @@
 					comma = {}
 
 					text_single = {
-						raw_text = "Aufgebote:"
+						raw_text = "[Localize('ocr_gui_0642')]"
 					}
 
 					text_single = {
@@ -160,7 +160,7 @@
 							onclick = "[CharacterListItem.OnClick('character')]"
 
 							blockoverride "text" {
-								raw_text = "Abbrechen, B."
+								raw_text = "[Localize('ocr_gui_0643')]"
 							}
 						}
 					}
@@ -308,11 +308,11 @@
 										blockoverride "pre_name" {
 											text_single = {
 												visible = "[Not(CharacterListItem.IsSelectable)]"
-												raw_text = "Auswahl nicht möglich,"
+												raw_text = "[Localize('ocr_gui_0055')]"
 											}
 											text_single = {
 												visible = "[AppointTaxCollectorWindow.IsCharacterSelected(CharacterListItem.Self)]"
-												raw_text = "Ausgewählt"
+												raw_text = "[Localize('ocr_gui_0034')]"
 											}
 											tax_collector_aptitude_text = {
 												alwaystransparent = yes
@@ -320,7 +320,7 @@
 											}
 											comma = {}
 											text_single = {
-												raw_text = "[Character.GetOpinionOf(GetPlayer)|=] Meinung,"
+												raw_text = "[Character.GetOpinionOf(GetPlayer)|=] [Localize('ocr_gui_0290')]"
 												tooltip =  "[Character.GetOpinionBreakdownText(GetPlayer)|=]"
 											}
 										}

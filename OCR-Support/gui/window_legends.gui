@@ -75,7 +75,7 @@
 						onclick = "[Toggle('focused_legend')]"
 					}
 					blockoverride "collapse" {
-						raw_text = "[Collapse('focused_legend')] Umschalt E."
+						raw_text = "[Collapse('focused_legend')] [Localize('ocr_gui_0454')]"
 					}
 					blockoverride "visible" {
 						visible = "[And(Isnt('focused_legend'), Legend.IsValid)]"
@@ -144,7 +144,7 @@
 							visible = "[Is('legend_seed_desc')]"
 						}
 						blockoverride "text" {
-							raw_text = "Anzeigen Beschreibungen, Umschalt D."
+							raw_text = "[Localize('ocr_gui_1394')]"
 						}
 					}
 
@@ -403,7 +403,7 @@ types OCRLegends
 
 								text_single = {
 									visible = "[ObjectsEqual( MyCapital, Province.Self)]"
-									raw_text = "deine Hauptstadt"
+									raw_text = "[Localize('ocr_gui_1246')]"
 								}
 							}
 
@@ -433,7 +433,7 @@ types OCRLegends
 
 		text_single = {
 			visible = "[IsDataModelEmpty(Legend.MakeScope.GetList('legend_baronies'))]"
-			raw_text = "Rescan the screen if there sind keine Einträge."
+			raw_text = "[Localize('ocr_gui_1395')]"
 		}
 
 		flowcontainer = {
@@ -470,7 +470,7 @@ types OCRLegends
 
 							text_single = {
 								visible = "[ObjectsEqual( MyCapital, Province.Self)]"
-								raw_text = "deine Hauptstadt"
+								raw_text = "[Localize('ocr_gui_1246')]"
 							}
 						}
 
@@ -498,7 +498,7 @@ types OCRLegends
 			}
 
 			text_single = {
-				raw_text = "[Legend.GetCurrentNumProvinces|V] baronies, siehe Tooltip. [AddLocalizationIf( Not( Legend.HasQuality( 'mythical' ) ), 'LEGEND_SPREAD_UPGRADE_' )]."
+				raw_text = "[Legend.GetCurrentNumProvinces|V] [Localize('ocr_gui_1396')] [AddLocalizationIf( Not( Legend.HasQuality( 'mythical' ) ), 'LEGEND_SPREAD_UPGRADE_' )]."
 			}
 
 			tooltipwidget = {
@@ -517,7 +517,7 @@ types OCRLegends
 
 			layoutpolicy_horizontal = expanding
 			visible = "[IsDataModelEmpty( Legend.GetPromoters )]"
-			raw_text = "Keine [legend_promoters|E]."
+			raw_text = "[Localize('ocr_gui_0979')] [legend_promoters|E]."
 			tooltip = "game_concept_legend_promoters_desc"
 		}
 
@@ -526,7 +526,7 @@ types OCRLegends
 			layoutpolicy_horizontal = expanding
 			visible = "[DataModelHasItems( Legend.GetPromoters )]"
 
-			raw_text = "[GetDataModelSize( Legend.GetPromoters )|V] [legend_promoters|E], siehe Tooltip."
+			raw_text = "[GetDataModelSize( Legend.GetPromoters )|V] [legend_promoters|E][Localize('ocr_gui_0957')]"
 
 			tooltipwidget = {
 				legend_promoters_tooltip_ocr = {}
@@ -588,7 +588,7 @@ types OCRLegends
 			}
 
 			text_single = {
-				raw_text = "von 3 Stufen"
+				raw_text = "[Localize('ocr_gui_1397')]"
 			}
 
 			dot_l = {}
@@ -731,7 +731,7 @@ types OCRLegends
 
 				text_single = {
 					datacontext = "[Legend.GetProtagonist]"
-					raw_text = "von [Character.GetNameNoTooltip],"
+					raw_text = "[Localize('ocr_gui_0199')] [Character.GetNameNoTooltip],"
 				}
 
 				text_single  = {
@@ -752,7 +752,7 @@ types OCRLegends
 				blockoverride "extra" {
 					block "date" {}
 					text_single = {
-						raw_text = "[Legend.GetCurrentNumProvinces|V] baronies, siehe Tooltip."
+						raw_text = "[Legend.GetCurrentNumProvinces|V] [Localize('ocr_gui_1396')]"
 						tooltipwidget = {
 							flow_legend_baronies_ocr = {}
 						}
@@ -763,7 +763,7 @@ types OCRLegends
 						block "promoters" {
 							visible = "[IsDataModelEmpty( Legend.GetPromoters )]"
 						}
-						raw_text = "Keine [legend_promoters|E]."
+						raw_text = "[Localize('ocr_gui_0979')] [legend_promoters|E]."
 						tooltip = "game_concept_legend_promoters_desc"
 					}
 
@@ -773,7 +773,7 @@ types OCRLegends
 						block "promoters" {
 							visible = "[DataModelHasItems( Legend.GetPromoters )]"
 						}
-						raw_text = "[GetDataModelSize( Legend.GetPromoters )|V] [legend_promoters|E], siehe Tooltip."
+						raw_text = "[GetDataModelSize( Legend.GetPromoters )|V] [legend_promoters|E][Localize('ocr_gui_0957')]"
 
 						tooltipwidget = {
 							legend_promoters_tooltip_ocr = {}
@@ -800,7 +800,7 @@ types OCRLegends
 
 						text_single = {
 							visible = "[ObjectsEqual( MyCapital, Province.Self)]"
-							raw_text = "deine Hauptstadt"
+							raw_text = "[Localize('ocr_gui_1246')]"
 						}
 					}
 				}
@@ -1050,7 +1050,7 @@ types OCRSeeds
 			}
 
 			text_single = {
-				raw_text = "von 3 Stufen"
+				raw_text = "[Localize('ocr_gui_1397')]"
 			}
 
 			dot_l = {}
@@ -1107,7 +1107,7 @@ types OCRSeeds
 		# 	visible = "[Not(Character.CanCreateLegend( LegendSeed.Self ))]"
 		# }
 		blockoverride "text" {
-			raw_text = "[Select_CString( Character.CanCreateLegend( LegendSeed.Self ), 'Erstellen', 'Vorschau')]"
+			raw_text = "[Select_CString( Character.CanCreateLegend( LegendSeed.Self ), 'Create', 'Preview')]"
 		}
 		# enabled = "[Character.CanCreateLegend( LegendSeed.Self )]"
 
@@ -1127,7 +1127,7 @@ types OCRSeeds
 		# enabled = "[Character.CanCreateTriggeredLegend( TriggeredLegendSeed.Self )]"
 
 		blockoverride "text" {
-			raw_text = "[Select_CString( Character.CanCreateTriggeredLegend( TriggeredLegendSeed.Self ), 'Erstellen', 'Vorschau')]"
+			raw_text = "[Select_CString( Character.CanCreateTriggeredLegend( TriggeredLegendSeed.Self ), 'Create', 'Preview')]"
 		}
 
 		tooltip = "CREATE_TRIGGERED_LEGEND_TOOLTIP"

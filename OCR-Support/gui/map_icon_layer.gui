@@ -550,7 +550,7 @@ container = {
 
 		text_single = {
 			layoutpolicy_horizontal = expanding
-			raw_text = "[CombatPredictionMapIcon.GetPredictionText], Siehe Tooltip."
+			raw_text = "[CombatPredictionMapIcon.GetPredictionText][Localize('ocr_gui_0467')]"
 
 		}
 	}
@@ -569,7 +569,7 @@ flowcontainer = {
 	flowcontainer = {
 		parentanchor = vcenter
 		text_single = {
-			raw_text = "Embark Kosten:"
+			raw_text = "[Localize('ocr_gui_0468')]"
 		}
 		text_single = {
 			text = "MAP_ICON_EMBARK_COST"

@@ -83,7 +83,7 @@
 			tooltip = "[CourtAmenitiesWindow.GetMonthlyCostBreakdown]"
 
 			text_single = {
-				raw_text = "Kosten:"
+				raw_text = "[Localize('ocr_gui_1103')]"
 			}
 
 			text_single = {
@@ -299,7 +299,7 @@
 	    }
 		blockoverride "extra" {
 			text_single = {
-				raw_text = "Stufe [Add_int32( CourtAmenitiesWindow.GetCurrentSettingLevel( CourtAmenitiesCategoryItem.Self ), '(int32)1' )]."
+				raw_text = "[Localize('ocr_gui_0240')] [Add_int32( CourtAmenitiesWindow.GetCurrentSettingLevel( CourtAmenitiesCategoryItem.Self ), '(int32)1' )]."
 			}
 			text_single = {
 				visible = "[CourtAmenitiesWindow.IsCategoryOnCooldown( CourtAmenitiesCategoryItem.Self )]"
@@ -333,7 +333,7 @@
 			layoutpolicy_horizontal = expanding
 			onclick = "[Toggle('amenity_desc')]"
 			blockoverride "text" {
-				raw_text = "Ausblenden Beschreibungen, Umschalt D."
+				raw_text = "[Localize('ocr_gui_1128')]"
 			}
 			blockoverride "visible" {
 				visible = "[Isnt('amenity_desc')]"
@@ -344,7 +344,7 @@
 		    layoutpolicy_horizontal = expanding
 
 			text_single = {
-				raw_text = "Ändern [CourtAmenitiesWindow.GetCurrentSettingName( CourtAmenitiesCategoryItem.Self )] zu:"
+				raw_text = "[Localize('ocr_gui_0604')] [CourtAmenitiesWindow.GetCurrentSettingName( CourtAmenitiesCategoryItem.Self )] [Localize('ocr_gui_1129')]"
 			}
 
 			# hbox = {
@@ -398,11 +398,11 @@
 							}
 							text_single = {
 								visible = "[And(Not(CourtAmenitiesWindow.CanApplyCourtAmenitySetting( CourtAmenitiesCategoryItem.Self, CourtAmenitiesSettingItem.Self )), Not(EqualTo_int32( CourtAmenitiesSettingItem.GetLevel, CourtAmenitiesWindow.GetCurrentSettingLevel( CourtAmenitiesCategoryItem.Self ) ) ))]"
-								raw_text = "Deaktiviert,"
+								raw_text = "[Localize('ocr_gui_0461')]"
 							}
 							text_single = {
 								visible = "[EqualTo_int32( CourtAmenitiesSettingItem.GetLevel, CourtAmenitiesWindow.GetCurrentSettingLevel( CourtAmenitiesCategoryItem.Self ) ) ]"
-								raw_text = "Aktuell:"
+								raw_text = "[Localize('ocr_gui_0533')]"
 							}
 						}
 					    blockoverride "text" {
@@ -692,7 +692,7 @@
 		{
 			text_single = {
 				margin = { 0 8 }
-				raw_text = "Grandeur Tooltip."
+				raw_text = "[Localize('ocr_gui_1130')]"
 				align = nobaseline
 			}
 		}
@@ -786,7 +786,7 @@
 			text_single = {
 				alwaystransparent = yes
 				block "click to change" {
-					raw_text = "Klicken zum Ändern."
+					raw_text = "[Localize('ocr_gui_1131')]"
 				}
 				visible = "[Character.IsLocalPlayer]"
 			}

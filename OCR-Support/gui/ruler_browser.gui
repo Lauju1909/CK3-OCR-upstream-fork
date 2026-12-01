@@ -25,7 +25,7 @@
     button_text = {
       layoutpolicy_horizontal = expanding
       blockoverride "text" {
-        raw_text = "Herrscher browser."
+        raw_text = "[Localize('ocr_gui_0512')]"
       }
       onclick = "[GetVariableSystem.Clear('ruler_browser')]"
       using = close_window_ocr
@@ -43,7 +43,7 @@
           blockoverride "exit" {
           }
           blockoverride "count" {
-            raw_text = "Es gibt [EmptyScope.ScriptValue('all_landed_rulers')] landed Herrscher."
+            raw_text = "[Localize('ocr_gui_0124')] [EmptyScope.ScriptValue('all_landed_rulers')] [Localize('ocr_gui_0513')]"
           }
         }
       }

@@ -68,7 +68,7 @@
 								blockoverride "extra" {
 									text_single = {
 										visible = "[ObjectsEqual(CourtTypeWindow.GetCurrentlySelectedCourtTypeItem, CourtTypeSettingItem.Self)]"
-										raw_text = "Ausgewählt."
+										raw_text = "[Localize('ocr_gui_0456')]"
 									}
 								}
 							}
@@ -121,7 +121,7 @@
 										blockoverride "pre" {
 											text_single = {
 												visible = "[ObjectsEqual(CourtTypeSettingItem.Self, CourtTypeWindow.GetActiveCourtTypeItem)]"
-												raw_text = "Aktuell:"
+												raw_text = "[Localize('ocr_gui_0533')]"
 											}
 										}
 
@@ -130,12 +130,12 @@
 									    }
 										blockoverride "extra" {
 											text_single = {
-												raw_text = "Ausgewählt."
+												raw_text = "[Localize('ocr_gui_0456')]"
 												visible = "[ObjectsEqual(CourtTypeWindow.GetCurrentlySelectedCourtTypeItem, CourtTypeSettingItem.Self)]"
 											}
 											text_single = {
 												visible = "[Not( CourtTypeSettingItem.IsValid )]"
-												raw_text = "Nicht valid."
+												raw_text = "[Localize('ocr_gui_1137')]"
 											}
 										}
 									}
@@ -180,7 +180,7 @@
 
 								text_single = {
 									visible = "[Not(CourtTypeWindow.GetCurrentlySelectedCourtTypeItem.CanAfford)]"
-									raw_text = "Du do nicht haben enough."
+									raw_text = "[Localize('ocr_gui_0403')]"
 								}
 
 								expand = { }

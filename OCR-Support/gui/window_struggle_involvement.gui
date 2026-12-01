@@ -76,7 +76,7 @@ window = {
 					button_text = {
 						layoutpolicy_horizontal = expanding
 						blockoverride "text" {
-							raw_text = "[Select_CString(GetVariableSystem.Exists('involvement_desc'), 'Anzeigen', 'Ausblenden')] dein involvement, Taste E."
+							raw_text = "[Select_CString(GetVariableSystem.Exists('involvement_desc'), 'Show', 'Hide')] [Localize('ocr_gui_1644')]"
 						}
 						onclick = "[GetVariableSystem.Toggle('involvement_desc')]"
 						shortcut = map_mode_realms
@@ -102,10 +102,10 @@ window = {
 						blockoverride "extra" {
 							comma = {}
 							text_single = {
-								raw_text = "Reiter 1"
+								raw_text = "[Localize('ocr_gui_1645')]"
 							}
 							text_single = {
-								raw_text = "Ausgewählt"
+								raw_text = "[Localize('ocr_gui_0034')]"
 								visible = "[StruggleInvolvementWindow.IsShowingParticipants]"
 							}
 						}
@@ -130,10 +130,10 @@ window = {
 						blockoverride "extra" {
 							comma = {}
 							text_single = {
-								raw_text = "Reiter 2"
+								raw_text = "[Localize('ocr_gui_1646')]"
 							}
 							text_single = {
-								raw_text = "Ausgewählt"
+								raw_text = "[Localize('ocr_gui_0034')]"
 								visible = "[StruggleInvolvementWindow.IsShowingFaiths]"
 							}
 						}
@@ -157,10 +157,10 @@ window = {
 						blockoverride "extra" {
 							comma = {}
 							text_single = {
-								raw_text = "Reiter 3"
+								raw_text = "[Localize('ocr_gui_1647')]"
 							}
 							text_single = {
-								raw_text = "Ausgewählt"
+								raw_text = "[Localize('ocr_gui_0034')]"
 								visible = "[StruggleInvolvementWindow.IsShowingCultures]"
 							}
 						}
@@ -188,7 +188,7 @@ window = {
 						direction = vertical
 						layoutpolicy_horizontal = expanding
 						text_single = {
-							raw_text = "Filter von involvement:"
+							raw_text = "[Localize('ocr_gui_1648')]"
 						}
 						button_text = {
 							onclick = "[StruggleInvolvementWindow.SetShowAllParticipants]"
@@ -199,7 +199,7 @@ window = {
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "Ausgewählt"
+									raw_text = "[Localize('ocr_gui_0034')]"
 									visible = "[StruggleInvolvementWindow.IsShowingAllParticipants]"
 								}
 							}
@@ -215,7 +215,7 @@ window = {
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "Ausgewählt"
+									raw_text = "[Localize('ocr_gui_0034')]"
 									visible = "[StruggleInvolvementWindow.IsShowingInvolvedParticipants]"
 								}
 							}
@@ -231,7 +231,7 @@ window = {
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "Ausgewählt"
+									raw_text = "[Localize('ocr_gui_0034')]"
 									visible = "[StruggleInvolvementWindow.IsShowingInterloperParticipants]"
 								}
 							}

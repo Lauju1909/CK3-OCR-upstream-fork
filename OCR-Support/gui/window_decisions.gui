@@ -48,7 +48,7 @@
 
 						text_single = {
 							visible = "[Has('decision_tab', 'decision')]"
-							raw_text = "Fenster."
+							raw_text = "[Localize('ocr_gui_0356')]"
 						}
 
 						text_single = {
@@ -78,14 +78,14 @@
 				shortcut = action_list
 				blockoverride "extra" {
 					text_single = {
-						raw_text = "Wechseln zu"
+						raw_text = "[Localize('ocr_gui_0991')]"
 					}
 					text_single = {
 						raw_text = "DECISIONS_VIEW_DECISION_TAB_TITLE"
 					}
 					, = {}
 					text_single = {
-						raw_text = "Taste Reiter."
+						raw_text = "[Localize('ocr_gui_1180')]"
 					}
 				}
 				visible = "[Has('decision_tab', 'task_contract')]"
@@ -106,7 +106,7 @@
 					}
 					, = {}
 					text_single = {
-						raw_text = "Taste Reiter."
+						raw_text = "[Localize('ocr_gui_1180')]"
 					}
 				}
 			}
@@ -127,7 +127,7 @@
 					}
 					blockoverride "extra" {
 						text_single = {
-							raw_text = "Anzeigen nur aktiviert decisions, Umschalt E."
+							raw_text = "[Localize('ocr_gui_1181')]"
 						}
 					}
 				}
@@ -135,7 +135,7 @@
 				text_single = {
 					visible = "[Isnt('enabled_decisions')]"
 					layoutpolicy_horizontal = expanding
-					raw_text = "Du kannst preview a decision even if it's deaktiviert."
+					raw_text = "[Localize('ocr_gui_1182')]"
 				}
 			}
 		}
@@ -151,7 +151,7 @@
 					layoutpolicy_horizontal = expanding
 					shortcut = map_mode_dejure_empires
 					blockoverride "text" {
-						raw_text = "[GetDataModelSize(DecisionsView.GetDecisionGroupItems)] groups, collapse alle mit Umschalt E, expand mit E, focus mit numbers."
+						raw_text = "[GetDataModelSize(DecisionsView.GetDecisionGroupItems)] [Localize('ocr_gui_0541')]"
 					}
 					onclick = "[PdxGuiTriggerAllAnimations('collapse_decisions')]"
 					visible = "[Isnt('decision_focus')]"
@@ -255,7 +255,7 @@
 				text_single = {
 					visible = "[IsDataModelEmpty(GetPlayer.GetAcceptedTaskContracts)]"
 					layoutpolicy_horizontal = expanding
-					raw_text = "Neu issues will appear in Vorschläge."
+					raw_text = "[Localize('ocr_gui_1183')]"
 				}
 
 				hbox = {

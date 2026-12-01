@@ -114,7 +114,7 @@
 
 								text_single = {
 									layoutpolicy_horizontal = expanding
-									raw_text = "[Inspiration.GetProgress] von [GetDefine( 'NInspiration', 'MAX_PROGRESS')] steps, [Inspiration.GetProgressChance]% chance zu progress every month."
+									raw_text = "[Inspiration.GetProgress] [Localize('ocr_gui_0081')] [GetDefine( 'NInspiration', 'MAX_PROGRESS')] steps, [Inspiration.GetProgressChance][Localize('ocr_gui_0082')]"
 								}
 
 						    expand = { }
@@ -136,7 +136,7 @@
 						button_recruit_character = {}
 
 						text_single = {
-							raw_text = "[Character.GetSheHe|U] ist [Character.GetRelationToString( RoyalCourtWindow.GetCharacter )]"
+							raw_text = "[Character.GetSheHe|U] [Localize('ocr_gui_0083')] [Character.GetRelationToString( RoyalCourtWindow.GetCharacter )]"
 							tooltip = "EXTENDED_RELATIONS_TOOLTIP"
 						}
 
@@ -148,7 +148,7 @@
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						raw_text = "Warnung, wants zu leave."
+						raw_text = "[Localize('ocr_gui_0084')]"
 						tooltip = "[Character.GetCourtierLeaveDescription]"
 						visible = "[And( Character.CourtierWantsToLeaveCourt, Not( Character.IsImprisoned))]"
 					}
@@ -181,7 +181,7 @@
 						}
 
 						text_single = {
-							raw_text = "[Character.GetAge], [Character.Custom('character_health')] Gesundheit."
+							raw_text = "[Character.GetAge], [Character.Custom('character_health')] [Localize('ocr_gui_0085')]"
 						}
 
 				    expand = { }
@@ -231,7 +231,7 @@
 		blockoverride "pre" {
 			text_single = {
 				visible = "[InspirationsWindow.IsNewInspiration( Inspiration.Self ) ]"
-				raw_text = "Neu"
+				raw_text = "[Localize('ocr_gui_0086')]"
 			}
 			text_single = {
 				visible = "[And( Inspiration.GetSponsor.IsValid, Not( Inspiration.IsComplete ) )]"
@@ -246,7 +246,7 @@
 			}
 			text_single = {
 				visible = "[ObjectsEqual( InspirationsWindow.GetSelectedInspiration, Inspiration.Self )]"
-				raw_text = "Ausgewählt,"
+				raw_text = "[Localize('ocr_gui_0038')]"
 			}
 		}
 		blockoverride "extra" {
@@ -262,7 +262,7 @@
 
 			text_single = {
 				visible = "[And( Not(Inspiration.GetSponsor.IsValid), Not( Inspiration.IsComplete ) )]"
-				raw_text = "[Inspiration.GetBaseGoldCost] base Kosten."
+				raw_text = "[Inspiration.GetBaseGoldCost] [Localize('ocr_gui_0087')]"
 			}
 			text_single = {
 				visible = "[And(Inspiration.GetSponsor.IsValid, Inspiration.GetSponsor.IsLocalPlayer)]"
@@ -291,7 +291,7 @@
 					shortcut = mapmode_kingdoms_secondary
 			    blockoverride "text" {
 						alwaystransparent = yes
-							raw_text = "[GetDataModelSize(InspirationsWindow.GetPotentialInspirations)] [inspirations|E] verfügbar,"
+							raw_text = "[GetDataModelSize(InspirationsWindow.GetPotentialInspirations)] [inspirations|E] [Localize('ocr_gui_0088')]"
 			    }
 					blockoverride "extra" {
 						text_single = {
@@ -320,7 +320,7 @@
 					onclick = "[SetOrToggle('royal_details', 'inspirations')]"
 					blockoverride "extra" {
 						text_single = {
-							raw_text = "+ [Subtract_int32(GetDataModelSize(InspirationsWindow.GetPotentialInspirations), '(int32)3')] mehr."
+							raw_text = "+ [Subtract_int32(GetDataModelSize(InspirationsWindow.GetPotentialInspirations), '(int32)3')] [Localize('ocr_gui_0089')]"
 						}
 					}
 				}

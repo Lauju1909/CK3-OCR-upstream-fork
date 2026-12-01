@@ -33,7 +33,7 @@
 				layoutpolicy_horizontal = expanding
 				blockoverride "pre" {
 					text_single = {
-						raw_text = "Ausgewählt,"
+						raw_text = "[Localize('ocr_gui_0038')]"
 						visible = "[EventWindowWidgetEnterTextDefaultEntry.IsSelected]"
 					}
 					text_single = {

@@ -85,7 +85,7 @@
 								margin_left = 5
 
 								text_single = {
-									raw_text = "Namen hier eingeben."
+									raw_text = "[Localize('ocr_gui_0877')]"
 									margin_left = 5
 									visible = "[StringIsEmpty(TitleCustomizationWindow.GetTitleNameText)]"
 								}
@@ -96,7 +96,7 @@
 							onclick = "[TitleCustomizationWindow.ToggleUsesDefiniteForm]"
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "[Select_CString(TitleCustomizationWindow.UsesDefiniteForm, 'Kurzstil aktiviert', 'Kurzstil deaktiviert')]. Klicken zum umschalten."
+								raw_text = "[Select_CString(TitleCustomizationWindow.UsesDefiniteForm, 'Enabled short style', 'Short style disabled')][Localize('ocr_gui_1610')]"
 							}
 						}
 
@@ -128,7 +128,7 @@
 								margin_left = 5
 
 								text_single = {
-									raw_text = "Namen hier eingeben."
+									raw_text = "[Localize('ocr_gui_0877')]"
 									margin_left = 5
 									visible = "[StringIsEmpty(TitleCustomizationWindow.GetAdjectiveText)]"
 								}
@@ -203,7 +203,7 @@
 					}
 					blockoverride "extra" {
 						text_single = {
-							raw_text = ", Taste Escape."
+							raw_text = "[Localize('ocr_gui_0177')]"
 						}
 					}
 					blockoverride "disabled" {

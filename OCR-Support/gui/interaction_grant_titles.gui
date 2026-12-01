@@ -56,11 +56,11 @@ window = {
 
 						blockoverride "extra" {
 							text_single = {
-								raw_text = "[GetDataModelSize(CharacterInteractionConfirmationWindow.GetTitles)] Titel,"
+								raw_text = "[GetDataModelSize(CharacterInteractionConfirmationWindow.GetTitles)] [Localize('ocr_gui_0407')]"
 							}
 
 							text_single = {
-								raw_text = "[CountItems] ausgewählt,"
+								raw_text = "[CountItems] [Localize('ocr_gui_0408')]"
 								hbox = {
 									datamodel = "[CharacterInteractionConfirmationWindow.GetTitles]"
 									name = "items"
@@ -73,7 +73,7 @@ window = {
 							}
 
 							text_single = {
-								raw_text = "Liste [Collapse('grant_titles_list')] E."
+								raw_text = "[Localize('ocr_gui_0409')] [Collapse('grant_titles_list')] E."
 							}
 						}
 					}
@@ -123,7 +123,7 @@ window = {
 
 						text_single = {
 							name = "domain_limit_result"
-							raw_text = "[GrantTitlesInteractionWindow.GetResultingDomainSize] von [CharacterInteractionConfirmationWindow.GetActor.GetDomainLimit]."
+							raw_text = "[GrantTitlesInteractionWindow.GetResultingDomainSize] [Localize('ocr_gui_0081')] [CharacterInteractionConfirmationWindow.GetActor.GetDomainLimit]."
 							tooltip = "[GrantTitlesInteractionWindow.GetDomainLimitTooltip]"
 						}
 					}
@@ -170,7 +170,7 @@ window = {
 					}
 
 					text_single = {
-						raw_text = "Klicke mit Kontrolle F zu also wählen alle lower Titel. Right-klicken zum öffnen Grafschaft Ansicht."
+						raw_text = "[Localize('ocr_gui_0410')]"
 						layoutpolicy_horizontal = expanding
 						margin_bottom = 5
 					}

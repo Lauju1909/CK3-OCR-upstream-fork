@@ -65,7 +65,7 @@
 			}
 			blockoverride "extra" {
 				text_single = {
-					raw_text = ". Klicken zum Ansicht Titel."
+					raw_text = "[Localize('ocr_gui_1288')]"
 				}
 			}
 		}
@@ -73,14 +73,14 @@
 		text_single = {
 			layoutpolicy_horizontal = expanding
 			visible = "[Not(Title.HasHolder)]"
-			raw_text = "Titel nicht created."
+			raw_text = "[Localize('ocr_gui_1289')]"
 		}
 
 		hbox = {
 			layoutpolicy_horizontal = expanding
 
 			text_single = {
-				raw_text = "Krieg gegen"
+				raw_text = "[Localize('ocr_gui_0286')]"
 			}
 
 			button_text = {
@@ -94,7 +94,7 @@
 						raw_text = "[Character.GetPrimaryTitle.GetNameNoTierNoTooltip],"
 					}
 					text_single = {
-						raw_text = "[Character.RealmSize] Grafschaften."
+						raw_text = "[Character.RealmSize] [Localize('ocr_gui_0486')]"
 					}
 					# text_single = {
 					# 	raw_text = "[GuiScope.SetRoot(Title.MakeScope).AddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title')] of them in [Title.GetNameNoTierNoTooltip]."
@@ -120,13 +120,13 @@
 			    blockoverride "pre" {
 					spacing = 3
 					text_single = {
-						raw_text = "Holder von [Title.GetNameNoTierNoTooltip],"
+						raw_text = "[Localize('ocr_gui_1290')] [Title.GetNameNoTierNoTooltip],"
 					}
 					text_single = {
 						raw_text = "[Character.GetNameNoTooltip]."
 					}
 					text_single = {
-						raw_text = "Hat [GuiScope.SetRoot(Title.MakeScope).AddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title')] Grafschaften in the Titel."
+						raw_text = "[Localize('ocr_gui_0809')] [GuiScope.SetRoot(Title.MakeScope).AddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title')] [Localize('ocr_gui_1291')]"
 					}
 			    }
 			}
@@ -168,7 +168,7 @@
 						}
 
 						text_single = {
-							raw_text = " gegen [GreatHolyWar.GetTargetCharacter.GetFaith.GetName]."
+							raw_text = " [Localize('ocr_gui_0329')] [GreatHolyWar.GetTargetCharacter.GetFaith.GetName]."
 						}
 
 					    expand = { }
@@ -178,7 +178,7 @@
 
 			text_single = {
 				layoutpolicy_horizontal = expanding
-				raw_text = "[GreatHolyWar.GetAttackerStrength] Mann gegen [GreatHolyWar.GetDefenderStrength]."
+				raw_text = "[GreatHolyWar.GetAttackerStrength] [Localize('ocr_gui_1292')] [GreatHolyWar.GetDefenderStrength]."
 			}
 
 			flowcontainer = {
@@ -238,7 +238,7 @@
 							visible = "[Not(ScriptedGui.IsValid( GreatHolyWarWindow.GetScope ))]"
 						}
 						blockoverride "text" {
-							raw_text = "[SelectLocalization(GreatHolyWar.IsPledgedAttacker( GetPlayer ), 'GHW_WITHDRAW', 'GHW_PLEDGE')] Unterstützung."
+							raw_text = "[SelectLocalization(GreatHolyWar.IsPledgedAttacker( GetPlayer ), 'GHW_WITHDRAW', 'GHW_PLEDGE')] [Localize('ocr_gui_1293')]"
 						}
 						enabled = "[ScriptedGui.IsValid( GreatHolyWarWindow.GetScope )]"
 						# tooltip = "[GreatHolyWarWindow.GetPledgeTooltip(ScriptedGui.Self, GreatHolyWarWindow.GetScope)]"
@@ -254,7 +254,7 @@
 							visible = "[Not(ScriptedGui.IsValid( GreatHolyWarWindow.GetScope ))]"
 						}
 						blockoverride "text" {
-							raw_text = "[SelectLocalization(GreatHolyWar.IsPledgedAttacker( GetPlayer ), 'GHW_WITHDRAW', 'GHW_PLEDGE')] Unterstützung."
+							raw_text = "[SelectLocalization(GreatHolyWar.IsPledgedAttacker( GetPlayer ), 'GHW_WITHDRAW', 'GHW_PLEDGE')] [Localize('ocr_gui_1293')]"
 						}
 						enabled = "[ScriptedGui.IsValid( GreatHolyWarWindow.GetScope )]"
 						# tooltip = "[GreatHolyWarWindow.GetPledgeTooltip(ScriptedGui.Self, GreatHolyWarWindow.GetScope)]"
@@ -289,7 +289,7 @@
 							visible = "[Not(ScriptedGui.IsValid( GreatHolyWarWindow.GetScope ))]"
 						}
 						blockoverride "text" {
-							raw_text = "[SelectLocalization(GreatHolyWar.IsPledgedDefender( GetPlayer ), 'GHW_WITHDRAW', 'GHW_PLEDGE')] Unterstützung."
+							raw_text = "[SelectLocalization(GreatHolyWar.IsPledgedDefender( GetPlayer ), 'GHW_WITHDRAW', 'GHW_PLEDGE')] [Localize('ocr_gui_1293')]"
 						}
 						enabled = "[ScriptedGui.IsValid( GreatHolyWarWindow.GetScope )]"
 						# tooltip = "[GreatHolyWarWindow.GetPledgeTooltip(ScriptedGui.Self, GreatHolyWarWindow.GetScope)]"
@@ -307,7 +307,7 @@
 							visible = "[Not(ScriptedGui.IsValid( GreatHolyWarWindow.GetScope ))]"
 						}
 						blockoverride "text" {
-							raw_text = "[SelectLocalization(GreatHolyWar.IsPledgedDefender( GetPlayer ), 'GHW_WITHDRAW', 'GHW_PLEDGE')] Unterstützung."
+							raw_text = "[SelectLocalization(GreatHolyWar.IsPledgedDefender( GetPlayer ), 'GHW_WITHDRAW', 'GHW_PLEDGE')] [Localize('ocr_gui_1293')]"
 						}
 						# tooltip = "[GreatHolyWarWindow.GetPledgeTooltip(ScriptedGui.Self, GreatHolyWarWindow.GetScope)]"
 						onclick = "[ScriptedGui.Execute( GreatHolyWarWindow.GetScope )]"
@@ -429,7 +429,7 @@
 
 							text_single = {
 								layoutpolicy_horizontal = expanding
-								raw_text = "Keine beneficiary."
+								raw_text = "[Localize('ocr_gui_1294')]"
 								visible = "[Not(GetPlayer.GetBeneficiary.IsValid)]"
 							}
 						}
@@ -757,7 +757,7 @@
 						layoutpolicy_horizontal = expanding
 						blockoverride "pre" {
 							text_single = {
-								raw_text = "Anzeigen"
+								raw_text = "[Localize('ocr_gui_0201')]"
 								visible = "[DataModelHasItems(GreatHolyWar.GetPledgedAttackers)]"
 								align = left
 							}
@@ -801,7 +801,7 @@
 						layoutpolicy_horizontal = expanding
 						blockoverride "pre" {
 							text_single = {
-								raw_text = "Anzeigen"
+								raw_text = "[Localize('ocr_gui_0201')]"
 								visible = "[DataModelHasItems(GreatHolyWar.GetPledgedDefenders)]"
 								align = left
 							}
@@ -848,11 +848,11 @@
 					}
 					blockoverride "extra" {
 						text_single = {
-							raw_text = " Reiter"
+							raw_text = " [Localize('ocr_gui_1295')]"
 							align = left
 						}
 						text_single = {
-							raw_text = ", Ausgewählt"
+							raw_text = "[Localize('ocr_gui_0043')]"
 							visible = "[GetVariableSystem.HasValue( 'ghw_tab', 'attackers' )]"
 							align = left
 						}
@@ -868,11 +868,11 @@
 					}
 					blockoverride "extra" {
 						text_single = {
-							raw_text = " Reiter"
+							raw_text = " [Localize('ocr_gui_1295')]"
 							align = left
 						}
 						text_single = {
-							raw_text = ", Ausgewählt"
+							raw_text = "[Localize('ocr_gui_0043')]"
 							visible = "[GetVariableSystem.HasValue( 'ghw_tab', 'defenders' )]"
 							align = left
 						}
@@ -971,7 +971,7 @@
 					layoutpolicy_horizontal = expanding
 					name = "back"
 					blockoverride "text" {
-						raw_text = "Back, Taste B oder Escape."
+						raw_text = "[Localize('ocr_gui_1296')]"
 					}
 					onclick = "[GetVariableSystem.Set( 'ghw_view', 'main_view' )]"
 				}
@@ -1017,7 +1017,7 @@ types GHWTypes {
 					hbox = {
 						visible = "[Not(GreatHolyWar.HasWarStarted)]"
 						text_single = {
-							raw_text = "[Character.GetMilitaryStrengthText] Soldaten."
+							raw_text = "[Character.GetMilitaryStrengthText] [Localize('ocr_gui_0629')]"
 							margin_bottom = 2
 						}
 						space = { }
@@ -1042,7 +1042,7 @@ types GHWTypes {
 
 					text_single = {
 						datacontext = "[Character]"
-						raw_text = "[GreatHolyWarWindow.GetRankForCharacter( Character.Self )] Rang."
+						raw_text = "[GreatHolyWarWindow.GetRankForCharacter( Character.Self )] [Localize('ocr_gui_1297')]"
 						tooltip = "GHW_RANK_TT"
 						visible = "[GreaterThan_int32(GreatHolyWarWindow.GetScore( Character.Self ).GetScore, '(int32)0')]"
 					}

@@ -69,7 +69,7 @@ window = {
 			error_button = {}
 
 			button_primary = {
-				raw_text = "Nächste"
+				raw_text = "[Localize('ocr_gui_0090')]"
 				onclick = "[GetScriptedGui('next_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('page', MakeScopeFlag('rules_page')).End )]"
 			}
 
@@ -79,12 +79,12 @@ window = {
 			}
 
 			button_primary = {
-				raw_text = "Zurücksetzen"
+				raw_text = "[Localize('ocr_gui_0091')]"
 				onclick = "[GetScriptedGui('reset_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('page', MakeScopeFlag('rules_page')).End )]"
 			}
 
 			text_single = {
-				raw_text = "[GetPlayer.MakeScope.Var('rules_page').GetValue|0] Einträge"
+				raw_text = "[GetPlayer.MakeScope.Var('rules_page').GetValue|0] [Localize('ocr_gui_0092')]"
 			}
 		}
 	}
@@ -261,25 +261,25 @@ window = {
 				text_single = {
 					alwaystransparent = yes
 					visible = "[Is('map_tip_ocr')]"
-					raw_text = "Klicke hier zu [Get('map_tip_ocr')] [Get('map_target_ocr')]"
+					raw_text = "[Localize('ocr_gui_0093')] [Get('map_tip_ocr')] [Get('map_target_ocr')]"
 				}
 
 				text_single = {
 					alwaystransparent = yes
 					visible = "[And(Not(GetVariableSystem.Exists('travel_type')), Is('station_regiment'))]"
-					raw_text = "Klicke hier zu station the regiment in [GetVariableSystem.Get('station_regiment')]."
+					raw_text = "[Localize('ocr_gui_0094')] [GetVariableSystem.Get('station_regiment')]."
 					autoresize = yes
 				}
 
 				text_single = {
 					alwaystransparent = yes
 					visible = "[GetVariableSystem.Exists('travel_type')]"
-					raw_text = "Klicke hier zu travel zu [GetVariableSystem.Get('station_regiment')]."
+					raw_text = "[Localize('ocr_gui_0095')] [GetVariableSystem.Get('station_regiment')]."
 					autoresize = yes
 				}
 				text_single = {
 					alwaystransparent = yes
-					raw_text = "Oder drücke Umschalt 1 zu use Autohotkey."
+					raw_text = "[Localize('ocr_gui_0096')]"
 				}
 				text_single = {
 					visible = "[Is('map_tip_extra')]"
@@ -290,7 +290,7 @@ window = {
 					raw_text = "Tooltip shows extra information."
 				}
 				text_single = {
-					raw_text = "Abbrechen mit Escape."
+					raw_text = "[Localize('ocr_gui_0097')]"
 				}
 			}
 		}
@@ -346,7 +346,7 @@ window = {
 			button_text = {
 				layoutpolicy_horizontal = expanding
 				blockoverride "text" {
-					raw_text = "Anzeigen hier"
+					raw_text = "[Localize('ocr_gui_0098')]"
 				}
 				onclick = "[GetScriptedGui('move_county_grid').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 			}
@@ -419,12 +419,12 @@ window = {
 				text_single = {
 					layoutpolicy_horizontal = expanding
 					visible = "[IsDataModelEmpty(Story.MakeScope.GetList('grid_provinces'))]"
-					raw_text = "the middle von nowhere"
+					raw_text = "[Localize('ocr_gui_0099')]"
 				}
 
 				text_single = {
 					visible = "[DataModelHasItems(Story.MakeScope.GetList('grid_provinces'))]"
-					raw_text = "[GetDataModelSize(Story.MakeScope.GetList('grid_provinces'))] Einträge:"
+					raw_text = "[GetDataModelSize(Story.MakeScope.GetList('grid_provinces'))] [Localize('ocr_gui_0100')]"
 				}
 
 				expand = {}
@@ -607,12 +607,12 @@ window = {
 
 					text_single = {
 						visible = "[DataModelHasItems(Scope.GetProvince.MakeScope.GetList('river_forks'))]"
-						raw_text = "The full river system ist"
+						raw_text = "[Localize('ocr_gui_0101')]"
 					}
 
 					text_single = {
 						visible = "[IsDataModelEmpty(Scope.GetProvince.MakeScope.GetList('river_forks'))]"
-						raw_text = "The whole river ist"
+						raw_text = "[Localize('ocr_gui_0102')]"
 					}
 
 					text_single = {
@@ -649,7 +649,7 @@ window = {
 
 						text_single = {
 							layoutpolicy_horizontal = expanding
-							raw_text = "it hat [GetDataModelSize(SEA.MakeScope.GetList('river_mouths'))] mouths, flowing in:"
+							raw_text = "[Localize('ocr_gui_0103')] [GetDataModelSize(SEA.MakeScope.GetList('river_mouths'))] [Localize('ocr_gui_0104')]"
 							visible = "[GreaterThan_int32(GetDataModelSize(SEA.MakeScope.GetList('river_mouths')), '(int32)1')]"
 						}
 
@@ -667,7 +667,7 @@ window = {
 											blockoverride "pre" {
 												text_single = {
 													visible = "[EqualTo_int32(GetDataModelSize(SEA.MakeScope.GetList('river_mouths')), '(int32)1')]"
-													raw_text = "Its flows in"
+													raw_text = "[Localize('ocr_gui_0105')]"
 												}
 											}
 										}
@@ -704,7 +704,7 @@ window = {
 
 						text_single = {
 							layoutpolicy_horizontal = expanding
-							raw_text = "it hat [GetDataModelSize(SEA.MakeScope.GetList('river_sources'))] sources,"
+							raw_text = "[Localize('ocr_gui_0103')] [GetDataModelSize(SEA.MakeScope.GetList('river_sources'))] sources,"
 							visible = "[GreaterThan_int32(GetDataModelSize(SEA.MakeScope.GetList('river_sources')), '(int32)1')]"
 						}
 
@@ -718,7 +718,7 @@ window = {
 									blockoverride "pre" {
 										text_single = {
 											visible = "[EqualTo_int32(GetDataModelSize(SEA.MakeScope.GetList('river_sources')), '(int32)1')]"
-											raw_text = "Its source ist"
+											raw_text = "[Localize('ocr_gui_0106')]"
 										}
 									}
 								}
@@ -744,7 +744,7 @@ window = {
 					button_text = {
 						layoutpolicy_horizontal = expanding
 						blockoverride "text" {
-							raw_text = "[GetDataModelSize(Province.MakeScope.GetList('adjacent_seas'))] Meere,"
+							raw_text = "[GetDataModelSize(Province.MakeScope.GetList('adjacent_seas'))] [Localize('ocr_gui_0107')]"
 						}
 					}
 
@@ -767,7 +767,7 @@ window = {
 					button_text = {
 						layoutpolicy_horizontal = expanding
 						blockoverride "text" {
-							raw_text = "[GetDataModelSize(Province.MakeScope.GetList('adjacent_rivers'))] Flüsse,"
+							raw_text = "[GetDataModelSize(Province.MakeScope.GetList('adjacent_rivers'))] [Localize('ocr_gui_0108')]"
 						}
 					}
 
@@ -801,7 +801,7 @@ window = {
 					button_text = {
 						layoutpolicy_horizontal = expanding
 						blockoverride "text" {
-							raw_text = "[GetDataModelSize(Province.MakeScope.GetList('adjacent_counties'))] Grafschaften, switch zu Besitztümer mit Bild-ab."
+							raw_text = "[GetDataModelSize(Province.MakeScope.GetList('adjacent_counties'))] [Localize('ocr_gui_0109')]"
 						}
 						shortcut = zoom_in
 						onclick = "[Toggle('sea_county_list')]"
@@ -827,7 +827,7 @@ window = {
 					button_text = {
 						layoutpolicy_horizontal = expanding
 						blockoverride "text" {
-							raw_text = "[GetDataModelSize(Province.MakeScope.GetList('adjacent_holdings'))] Besitztümer, switch zu Grafschaften mit Bild-auf."
+							raw_text = "[GetDataModelSize(Province.MakeScope.GetList('adjacent_holdings'))] [Localize('ocr_gui_0110')]"
 						}
 						shortcut = zoom_out
 						onclick = "[Toggle('sea_county_list')]"
@@ -856,7 +856,7 @@ window = {
 
 				shortcut = mapmode_empires_secondary
 				blockoverride "text" {
-					raw_text = "[Select_CString(ShowAdd('is_in_outliner', GetPlayer, Province), 'Unpin from', 'Pin to')] Übersicht, Taste O."
+					raw_text = "[Select_CString(ShowAdd('is_in_outliner', GetPlayer, Province), 'Unpin from', 'Pin to')] [Localize('ocr_gui_0111')]"
 				}
 				onclick = "[ClickAdd('add_province_to_outliner', GetPlayer, Province)]"
 			}
@@ -867,7 +867,7 @@ window = {
 				onclick = "[GetScriptedGui('province_adjacencies').Execute( GuiScope.SetRoot( Province.MakeScope ).AddScope( 'player', GetPlayer.MakeScope).End )]"
 				onclick = "[GetScriptedGui('find_closest').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('target', Province.MakeScope).End )]"
 				blockoverride "text" {
-					raw_text = "Kamera schwenken hier und aktualisieren, Umschalt Q."
+					raw_text = "[Localize('ocr_gui_0112')]"
 				}
 				shortcut = map_mode_dejure_duchies
 			}

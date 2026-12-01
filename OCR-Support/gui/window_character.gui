@@ -280,7 +280,7 @@ types CharOCRTypes {
 			}
 
 			text_single = {
-				raw_text = "von"
+				raw_text = "[Localize('ocr_gui_0199')]"
 			}
 
 			text_single = {
@@ -468,18 +468,18 @@ types CharOCRTypes {
 					}
 					text_single = {
 						visible = "[ObjectsEqual(Province.GetID, Character.GetCapitalLocation.GetID)]"
-						raw_text = "Hauptstadt,"
+						raw_text = "[Localize('ocr_gui_0844')]"
 					}
 					text_single = {
-						raw_text = "Steuer: [Province.GetHolding.GetIncome|1],"
+						raw_text = "[Localize('ocr_gui_0845')] [Province.GetHolding.GetIncome|1],"
 						visible = "[Not(EqualTo_string(Province.GetHolding.GetType.GetKey, ''))]"
 					}
 					text_single = {
-						raw_text = "Aufgebote: [Province.GetHolding.GetMaxLevySize|0]."
+						raw_text = "[Localize('ocr_gui_0642')] [Province.GetHolding.GetMaxLevySize|0]."
 						visible = "[Not(EqualTo_string(Province.GetHolding.GetType.GetKey, ''))]"
 					}
 					text_single = {
-						raw_text = "Fort Stufe: [Province.GetFortLevel]."
+						raw_text = "[Localize('ocr_gui_0846')] [Province.GetFortLevel]."
 						visible = "[Province.HasFort]"
 					}
 
@@ -489,7 +489,7 @@ types CharOCRTypes {
 					}
 
 					text_single = {
-						raw_text = "In Grafschaft von [Province.GetCounty.GetName]."
+						raw_text = "[Localize('ocr_gui_0847')] [Province.GetCounty.GetName]."
 					}
 				}
 			}
@@ -523,11 +523,11 @@ types CharOCRTypes {
 			}
 			text_single = {
 				visible = "[Character.HasSuzerain]"
-				raw_text = "tributary von [Character.GetSuzerain.GetPrimaryTitle.GetNameNoTierNoTooltip],"
+				raw_text = "[Localize('ocr_gui_0848')] [Character.GetSuzerain.GetPrimaryTitle.GetNameNoTierNoTooltip],"
 			}
 			text_single = {
 				visible = "[Character.IsAtWar]"
-				raw_text = "im Krieg,"
+				raw_text = "[Localize('ocr_gui_0849')]"
 			}
 			# text_single = {
 			# 	raw_text = "[Character.GetPrimaryTitle.GetRankConcept],"
@@ -542,7 +542,7 @@ types CharOCRTypes {
 			# 	raw_text = "[Scope.GetCharacter.GetFirstNameNicknamedOrMe],"
 			# }
 			text_single = {
-				raw_text = "[Character.GetMilitaryStrengthText|0] Mann,"
+				raw_text = "[Character.GetMilitaryStrengthText|0] [Localize('ocr_gui_0358')]"
 			}
 			# text_single = {
 			# 	raw_text = "[Character.MakeScope.ScriptValue('current_military_strength_sval')] script"
@@ -582,18 +582,18 @@ types CharOCRTypes {
 				visible = "[And(Not(Character.IsIndependentRuler), Character.HasLandedTitles)]"
 		    blockoverride "extra" {
 					text_single = {
-						raw_text = "Vasall in [Character.GetLiege.GetPrimaryTitle.GetNameNoTooltip], [Character.GetLiege.RealmSize] Grafschaften."
+						raw_text = "[Localize('ocr_gui_0850')] [Character.GetLiege.GetPrimaryTitle.GetNameNoTooltip], [Character.GetLiege.RealmSize] [Localize('ocr_gui_0486')]"
 					}
 
 					text_single = {
-						raw_text = "Lehnsherr, [Character.GetLiege.GetFirstNameOrMeNoTooltip],"
+						raw_text = "[Localize('ocr_gui_0851')] [Character.GetLiege.GetFirstNameOrMeNoTooltip],"
 					}
 					text_single = {
 						visible = "[Not(Character.GetLiege.IsLocalPlayer)]"
 						raw_text = "[Character.GetAge],"
 					}
 					text_single = {
-						raw_text = "Bild-auf."
+						raw_text = "[Localize('ocr_gui_0326')]"
 					}
 		    }
 				onclick = "[DefaultOnCharacterClick(Character.GetLiege.GetID)]"
@@ -610,7 +610,7 @@ types CharOCRTypes {
 
 				text_single = {
 					visible = "[Not(Character.IsLocalPlayer)]"
-					raw_text = "[Character.GetFirstNameNoTooltip] ist"
+					raw_text = "[Character.GetFirstNameNoTooltip] [Localize('ocr_gui_0083')]"
 				}
 
 				flowcontainer = {
@@ -625,7 +625,7 @@ types CharOCRTypes {
 
 					text_single = {
 						visible = "[And(Character.HasRelationTo( Character.GetLiege ), Character.HasLiege)]"
-						raw_text = "Du sind"
+						raw_text = "[Localize('ocr_gui_0852')]"
 					}
 				}
 
@@ -678,7 +678,7 @@ types CharOCRTypes {
 				blockoverride "extra" {
 					text_single = {
 						visible = "[Not(Character.IsPlayerInteractionValid('give_vassal_directive_interaction'))]"
-						raw_text = "Ändern nicht möglich."
+						raw_text = "[Localize('ocr_gui_0615')]"
 					}
 				}
 			}
@@ -748,18 +748,18 @@ types CharOCRTypes {
 			 ignoreinvisible = yes
 
 			 text_single = {
-				 raw_text = "Anspannung Stufe: [Character.GetStressLevel],"
+				 raw_text = "[Localize('ocr_gui_0252')] [Character.GetStressLevel],"
 				 visible = "[And(Not(Character.IsDeadAndValid), GreaterThan_int32(Character.GetStress, '(int32)0'))]"
 				 tooltip = "[Character.GetHealthInfo]"
 			 }
 
 			 text_single = {
 				 visible = "[And(Not(Character.IsDeadAndValid), GreaterThan_int32(Character.GetStress, '(int32)0'))]"
-				 raw_text = "[GetPlayer.GetStressProgress]% bis zur nächsten Stufe."
+				 raw_text = "[GetPlayer.GetStressProgress][Localize('ocr_gui_0253')]"
 			 }
 
 			 text_single = {
-				 raw_text = "Anspannung: [Character.GetStress]."
+				 raw_text = "[Localize('ocr_gui_0254')] [Character.GetStress]."
 				 visible = "[Not(Character.IsDeadAndValid)]"
 				 tooltip = "[Character.GetHealthInfo]"
 			 }
@@ -771,7 +771,7 @@ types CharOCRTypes {
 		     ignoreinvisible = yes
 
 			 text_single = {
-				 raw_text = "[Select_CString( Character.IsFemale, 'Weiblich', 'Männlich' )],"
+				 raw_text = "[Select_CString( Character.IsFemale, 'Female', 'Male' )],"
 			 }
 
 			 text_single = {
@@ -899,13 +899,13 @@ types CharOCRTypes {
 	type opinion_text = text_single {
 		visible = "[And(Not(Character.IsLocalPlayer), CharacterWindow.GetCharacter.IsLocalPlayer)]"
 		margin_left = -3
-		raw_text = ", Meinung [Character.GetOpinionOf(GetPlayer)|=]"
+		raw_text = "[Localize('ocr_gui_0853')] [Character.GetOpinionOf(GetPlayer)|=]"
 		tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 	}
 
 	type text_opinion = text_single {
 		visible = "[And(Not(Character.IsLocalPlayer), CharacterWindow.GetCharacter.IsLocalPlayer)]"
-		raw_text = "[Character.GetOpinionOf(GetPlayer)|=] Meinung,"
+		raw_text = "[Character.GetOpinionOf(GetPlayer)|=] [Localize('ocr_gui_0290')]"
 		tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 	}
 
@@ -930,7 +930,7 @@ types CharOCRTypes {
 					}
 				}
 				blockoverride "text" {
-					raw_text = "[Character.RealmSize] Grafschaften."
+					raw_text = "[Character.RealmSize] [Localize('ocr_gui_0486')]"
 				}
 				onclick = "[GetVariableSystem.Set('expand_view', 'counties')]"
 				onclick = "[GetVariableSystem.Clear('counties_tabs')]"
@@ -953,7 +953,7 @@ types CharOCRTypes {
 					}
 				}
 				blockoverride "text" {
-					raw_text = "[Character.GetDomainSize] Besitztümer."
+					raw_text = "[Character.GetDomainSize] [Localize('ocr_gui_0854')]"
 				}
 				onclick = "[GetVariableSystem.Set('expand_view', 'counties')]"
 				onclick = "[GetVariableSystem.Set('counties_tabs', 'holdings')]"
@@ -977,7 +977,7 @@ types CharOCRTypes {
 				}
 			}
 			blockoverride "text" {
-				raw_text = "[GetDataModelSize(CharacterWindow.GetTitles)] Titel."
+				raw_text = "[GetDataModelSize(CharacterWindow.GetTitles)] [Localize('ocr_gui_0855')]"
 			}
 			using = expanded_view
 			onclick = "[GetVariableSystem.Set('expand_view', 'counties')]"
@@ -1000,7 +1000,7 @@ types CharOCRTypes {
 				}
 			}
 			blockoverride "text" {
-				raw_text = "[GetDataModelSize(CharacterWindow.GetClaims)] Ansprüche."
+				raw_text = "[GetDataModelSize(CharacterWindow.GetClaims)] [Localize('ocr_gui_0856')]"
 			}
 			using = expanded_view
 			onclick = "[GetVariableSystem.Set('expand_view', 'counties')]"
@@ -1030,7 +1030,7 @@ types CharOCRTypes {
 			layoutpolicy_horizontal = expanding
 			onclick = "[GetVariableSystem.Set('expand_view', 'personality')]"
 			blockoverride "text" {
-				raw_text = "Personality und Eigenschaften, Taste 3."
+				raw_text = "[Localize('ocr_gui_0857')]"
 			}
 		}
 
@@ -1066,17 +1066,17 @@ types CharOCRTypes {
 
 							text_single = {
 								visible = "[EqualTo_CFixedPoint(Character.MakeScope.ScriptValue('counties_of_this_faith'), IntToFixedPoint(Character.RealmSize))]"
-								raw_text = "Alle"
+								raw_text = "[Localize('ocr_gui_0814')]"
 							}
 							text_single = {
-								raw_text = "[Character.MakeScope.ScriptValue('counties_of_this_faith')] von [CharYourHerHis(Character)]"
+								raw_text = "[Character.MakeScope.ScriptValue('counties_of_this_faith')] [Localize('ocr_gui_0199')] [CharYourHerHis(Character)]"
 							}
 							text_single = {
 								visible = "[Not(EqualTo_CFixedPoint(Character.MakeScope.ScriptValue('counties_of_this_faith'), IntToFixedPoint(Character.RealmSize)))]"
 								raw_text = "[Character.RealmSize]"
 							}
 							text_single = {
-								raw_text = "Grafschaften share this Glaube."
+								raw_text = "[Localize('ocr_gui_0858')]"
 							}
 						}
 					}
@@ -1102,17 +1102,17 @@ types CharOCRTypes {
 
 							text_single = {
 								visible = "[EqualTo_CFixedPoint(Character.MakeScope.ScriptValue('counties_of_this_culture'), IntToFixedPoint(Character.RealmSize))]"
-								raw_text = "Alle"
+								raw_text = "[Localize('ocr_gui_0814')]"
 							}
 							text_single = {
-								raw_text = "[Character.MakeScope.ScriptValue('counties_of_this_culture')] von [CharYourHerHis(Character)]"
+								raw_text = "[Character.MakeScope.ScriptValue('counties_of_this_culture')] [Localize('ocr_gui_0199')] [CharYourHerHis(Character)]"
 							}
 							text_single = {
 								visible = "[Not(EqualTo_CFixedPoint(Character.MakeScope.ScriptValue('counties_of_this_culture'), IntToFixedPoint(Character.RealmSize)))]"
 								raw_text = "[Character.RealmSize]"
 							}
 							text_single = {
-								raw_text = "Grafschaften share this Kultur."
+								raw_text = "[Localize('ocr_gui_0859')]"
 							}
 						}
 					}
@@ -1180,7 +1180,7 @@ types CharOCRTypes {
 					blockoverride "extra" {
 						text_single = {
 							visible = "[Not(GetVariableSystem.HasValue('personality_view', 'skills'))]"
-							raw_text = "Taste 1."
+							raw_text = "[Localize('ocr_gui_0860')]"
 						}
 					}
 					block "hotkeys" {
@@ -1221,7 +1221,7 @@ types CharOCRTypes {
 					text_single = {
 						using = tooltip_ne
 						tooltip = "[CharacterWindow.GetCharacter.GetProwessBreakdown]"
-						raw_text = "Kampfgeschick [CharacterWindow.GetCharacter.GetProwess|0]."
+						raw_text = "[Localize('ocr_gui_0861')] [CharacterWindow.GetCharacter.GetProwess|0]."
 						default_format = "#high"
 					}
 
@@ -1258,7 +1258,7 @@ types CharOCRTypes {
 					text_single = {
 						layoutpolicy_horizontal = expanding
 						tooltip = "[CharacterWindow.GetCharacter.GetProwessBreakdown]"
-						raw_text = "Kampfgeschick [CharacterWindow.GetCharacter.GetProwess|0]."
+						raw_text = "[Localize('ocr_gui_0861')] [CharacterWindow.GetCharacter.GetProwess|0]."
 					}
 
 					expand = { }
@@ -1280,7 +1280,7 @@ types CharOCRTypes {
 
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "Knows [Character.GetKnownLanguagesString] [languages|E], [Character.MakeScope.ScriptValue('current_extra_languages')|V0] von [Character.MakeScope.ScriptValue('language_soft_cap')|V0] [Concept('language_limit', 'limit')]."
+					raw_text = "Knows [Character.GetKnownLanguagesString] [languages|E], [Character.MakeScope.ScriptValue('current_extra_languages')|V0] [Localize('ocr_gui_0081')] [Character.MakeScope.ScriptValue('language_soft_cap')|V0] [Concept('language_limit', 'limit')]."
 				}
 			}
 
@@ -1296,7 +1296,7 @@ types CharOCRTypes {
 
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "Aktuell [language_limit|E]: [Character.MakeScope.ScriptValue('current_extra_languages')|V0] von [Character.MakeScope.ScriptValue('language_soft_cap')|V0]."
+					raw_text = "[Localize('ocr_gui_0862')] [language_limit|E]: [Character.MakeScope.ScriptValue('current_extra_languages')|V0] [Localize('ocr_gui_0081')] [Character.MakeScope.ScriptValue('language_soft_cap')|V0]."
 				}
 			}
 
@@ -1315,7 +1315,7 @@ types CharOCRTypes {
 					item = {
 						text_single = {
 							datacontext = "[Character.GetFaith]"
-							raw_text = "[Trait.GetName(Character.Self)][AddTextIf(Faith.IsTraitVirtue( Trait.Self ), ' (Tugend)')][AddTextIf(Faith.IsTraitSin( Trait.Self ), ' (Sünde)')],"
+							raw_text = "[Trait.GetName(Character.Self)][AddTextIf(Faith.IsTraitVirtue( Trait.Self ), ' (virtue)')][AddTextIf(Faith.IsTraitSin( Trait.Self ), ' (sin)')],"
 							# [AddTextIf(Faith.IsTraitVirtue( Trait.Self ), ' (virtue)')][AddTextIf(Faith.IsTraitSin( Trait.Self ), ' (sin)')].
 						}
 					}
@@ -1337,12 +1337,12 @@ types CharOCRTypes {
 				}
 				blockoverride "extra" {
 					text_single = {
-						raw_text = "Nicht möglich öffnen"
+						raw_text = "[Localize('ocr_gui_0863')]"
 						visible = "[Not(CharacterWindow.CanClickFocusButton)]"
 					}
 					text_single = {
 						visible = "[CharacterWindow.CanClickFocusButton]"
-						raw_text = "Steuerung F."
+						raw_text = "[Localize('ocr_gui_0864')]"
 					}
 				}
 				visible = "[Character.PlayerCanManageFocus]"
@@ -1377,7 +1377,7 @@ types CharOCRTypes {
 						text_single = {
 							layoutpolicy_horizontal = expanding
 							datacontext = "[Character.GetFaith]"
-							raw_text = "[Trait.GetName(Character.Self)][AddTextIf(Faith.IsTraitVirtue( Trait.Self ), ' (Tugend)')][AddTextIf(Faith.IsTraitSin( Trait.Self ), ' (Sünde)')],"
+							raw_text = "[Trait.GetName(Character.Self)][AddTextIf(Faith.IsTraitVirtue( Trait.Self ), ' (virtue)')][AddTextIf(Faith.IsTraitSin( Trait.Self ), ' (sin)')],"
 							# [AddTextIf(Faith.IsTraitVirtue( Trait.Self ), ' (virtue)')][AddTextIf(Faith.IsTraitSin( Trait.Self ), ' (sin)')].
 						}
 					}
@@ -1393,14 +1393,14 @@ types CharOCRTypes {
 				button_text = {
 					layoutpolicy_horizontal = expanding
 						blockoverride "text" {
-						raw_text = "[GetDataModelSize(TraitArrays.GetTraits)] Eigenschaften."
+						raw_text = "[GetDataModelSize(TraitArrays.GetTraits)] [Localize('ocr_gui_0865')]"
 						}
 					blockoverride "extra" {
 						text_single = {
 							block "hide" {
 								visible = "[Not(GetVariableSystem.HasValue('personality_view', 'traits'))]"
 							}
-							raw_text = "Taste 2."
+							raw_text = "[Localize('ocr_gui_0866')]"
 						}
 					}
 					block "hotkeys" {
@@ -1433,7 +1433,7 @@ types CharOCRTypes {
 						visible = "[GreaterThan_int32(GetDataModelSize(TraitArrays.GetTraits), '(int32)5')]"
 					}
 						blockoverride "text" {
-								raw_text = "Anzeigen [Subtract_int32(GetDataModelSize(TraitArrays.GetTraits), '(int32)5')] mehr.  Taste 3, 2."
+								raw_text = "[Localize('ocr_gui_0201')] [Subtract_int32(GetDataModelSize(TraitArrays.GetTraits), '(int32)5')] [Localize('ocr_gui_0867')]"
 						}
 					onclick = "[GetVariableSystem.Set('expand_view', 'personality')]"
 					onclick = "[GetVariableSystem.Set('personality_view', 'traits')]"
@@ -1459,7 +1459,7 @@ types CharOCRTypes {
 							block "hide" {
 								visible = "[Not(GetVariableSystem.HasValue('personality_view', 'modifiers'))]"
 							}
-							raw_text = "Taste 3."
+							raw_text = "[Localize('ocr_gui_0868')]"
 						}
 					}
 					block "hotkeys" {
@@ -1488,7 +1488,7 @@ types CharOCRTypes {
 						visible = "[GreaterThan_int32(GetDataModelSize(CharacterWindow.GetTimedModifiers), '(int32)3')]"
 					}
 						blockoverride "text" {
-								raw_text = "Anzeigen [Subtract_int32(GetDataModelSize(CharacterWindow.GetTimedModifiers), '(int32)3')] mehr. Taste 3, 3."
+								raw_text = "[Localize('ocr_gui_0201')] [Subtract_int32(GetDataModelSize(CharacterWindow.GetTimedModifiers), '(int32)3')] [Localize('ocr_gui_0869')]"
 						}
 					onclick = "[GetVariableSystem.Set('expand_view', 'personality')]"
 					onclick = "[GetVariableSystem.Set('personality_view', 'modifiers')]"
@@ -1508,16 +1508,16 @@ types CharOCRTypes {
 					spacing = 3
 					visible = "[And(Not(Character.IsDeadAndValid), GreaterThan_int32(Character.GetStress, '(int32)0'))]"
 					text_single = {
-						raw_text = "Anspannung Stufe: [Character.GetStressLevel],"
+						raw_text = "[Localize('ocr_gui_0252')] [Character.GetStressLevel],"
 						tooltip = "[Character.GetHealthInfo]"
 					}
 
 					text_single = {
-						raw_text = "[GetPlayer.GetStressProgress]% bis zur nächsten Stufe."
+						raw_text = "[GetPlayer.GetStressProgress][Localize('ocr_gui_0253')]"
 					}
 
 					text_single = {
-						raw_text = "Anspannung: [Character.GetStress]."
+						raw_text = "[Localize('ocr_gui_0254')] [Character.GetStress]."
 						tooltip = "[Character.GetHealthInfo]"
 					}
 				}
@@ -1543,7 +1543,7 @@ types CharOCRTypes {
 		# visible = "[CharacterWindow.ShouldShowSpouseButtons]"
 		text_single = {
 			layoutpolicy_horizontal = expanding
-			raw_text = "Keine spouse."
+			raw_text = "[Localize('ocr_gui_0870')]"
 			block "hide" {
 				visible = "[And(Not(Character.IsPlayerInteractionValid('marry_off_interaction')), Not(Character.GetPrimarySpouseOrBetrothed.IsValid))]"
 			}
@@ -1567,7 +1567,7 @@ types CharOCRTypes {
 						}
 
 						text_single = {
-							raw_text = "[AddTextIf(Character.IsDeadAndValid, 'Tot ')]"
+							raw_text = "[AddTextIf(Character.IsDeadAndValid, 'Dead ')]"
 						}
 
 						text_single = {
@@ -1604,7 +1604,7 @@ types CharOCRTypes {
 			button_text = {
 				layoutpolicy_horizontal = expanding
 				blockoverride "text" {
-					raw_text = "Anzeigen previous spouse oder regent."
+					raw_text = "[Localize('ocr_gui_0871')]"
 				}
 				visible = "[CharacterWindow.HasPreviousSecondary]"
 				onclick = "[CharacterWindow.PreviousSecondary]"
@@ -1613,7 +1613,7 @@ types CharOCRTypes {
 			button_text = {
 				layoutpolicy_horizontal = expanding
 				blockoverride "text" {
-					raw_text = "Anzeigen next spouse oder regent."
+					raw_text = "[Localize('ocr_gui_0872')]"
 				}
 				visible = "[CharacterWindow.HasNextSecondary]"
 				onclick = "[CharacterWindow.NextSecondary]"
@@ -1640,7 +1640,7 @@ types CharOCRTypes {
 						shortcut = "zoom_in"
 						blockoverride "pre" {
 							text_single = {
-								raw_text = "Dein heir,"
+								raw_text = "[Localize('ocr_gui_0873')]"
 							}
 						}
 						blockoverride "extra" {
@@ -1649,7 +1649,7 @@ types CharOCRTypes {
 							}
 							opinion_text = { }
 							text_single = {
-								raw_text = ", Bild-ab."
+								raw_text = "[Localize('ocr_gui_0609')]"
 							}
 						}
 					}
@@ -1680,7 +1680,7 @@ types CharOCRTypes {
 					}
 
 					text_single = {
-						raw_text = "Bild-ab."
+						raw_text = "[Localize('ocr_gui_0325')]"
 					}
 					expand = { }
 				}
@@ -1838,7 +1838,7 @@ types CharOCRTypes {
 	}
 
 	type char_text_soldiers = text_single {
-		raw_text = "Soldaten, [Character.GetMilitaryStrengthText]."
+		raw_text = "[Localize('ocr_gui_0874')] [Character.GetMilitaryStrengthText]."
 		# tooltip = "[CharacterWindow.GetMilitaryStrengthTooltip]"
 		tooltip = CHARACTER_WINDOW_MILITARY_STRENGTH_TOOLTIP
 		visible = "[Character.HasLandedTitles]"

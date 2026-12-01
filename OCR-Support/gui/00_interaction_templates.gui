@@ -17,7 +17,7 @@
 					blockoverride "pre" {
 						text_single = {
 							margin_right = 3
-							raw_text = "Von"
+							raw_text = "[Localize('ocr_gui_0029')]"
 						}
 					}
 					layoutpolicy_horizontal = expanding
@@ -237,7 +237,7 @@
 							datacontext = "[AllianceInfo.GetCharacter]"
 							blockoverride "pre" {
 								text_single = {
-									raw_text = "Alliance mit"
+									raw_text = "[Localize('ocr_gui_0030')]"
 								}
 							}
 						}
@@ -252,7 +252,7 @@
 							}
 
 							text_single = {
-								raw_text = "Soldaten,"
+								raw_text = "[Localize('ocr_gui_0031')]"
 							}
 
 							text_single = {
@@ -392,7 +392,7 @@
 
 		text_single = {
 			layoutpolicy_horizontal = expanding
-			raw_text = "[GetDataModelSize(CharacterInteractionConfirmationWindow.GetTitles)] Titel:"
+			raw_text = "[GetDataModelSize(CharacterInteractionConfirmationWindow.GetTitles)] [Localize('ocr_gui_0032')]"
 		}
 
 		item = {
@@ -432,13 +432,13 @@
 						layoutpolicy_horizontal = expanding
 
 						text_single = {
-							raw_text = "Auswahl nicht möglich"
+							raw_text = "[Localize('ocr_gui_0033')]"
 							visible = "[Not(InteractionTitleItem.IsSelectable)]"
 							tooltip = "[InteractionTitleItem.GetTooltip]"
 						}
 
 						text_single = {
-							raw_text = "Ausgewählt"
+							raw_text = "[Localize('ocr_gui_0034')]"
 							visible = "[InteractionTitleItem.IsSelected]"
 						}
 
@@ -461,13 +461,13 @@
 						}
 
 						text_single = {
-							raw_text = "Pressed Anspruch."
+							raw_text = "[Localize('ocr_gui_0035')]"
 							visible = "[GetPlayer.HasPressedClaimOnTitle( Title.Self )]"
 							tooltip = "REVOKE_TITLE_PRESSED_CLAIM"
 						}
 
 						text_single = {
-							raw_text = "Unpressed Anspruch."
+							raw_text = "[Localize('ocr_gui_0036')]"
 							visible = "[And(GetPlayer.HasClaimOnTitle( Title.Self ), Not(GetPlayer.HasPressedClaimOnTitle( Title.Self )))]"
 							tooltip = "REVOKE_TITLE_UNPRESSED_CLAIM"
 						}
@@ -495,7 +495,7 @@
 
 		text_single = {
 			layoutpolicy_horizontal = expanding
-			raw_text = "[GetDataModelSize(CharacterInteractionConfirmationWindow.GetArtifacts)] Artefakte,"
+			raw_text = "[GetDataModelSize(CharacterInteractionConfirmationWindow.GetArtifacts)] [Localize('ocr_gui_0037')]"
 		}
 
 		item = {
@@ -506,7 +506,7 @@
 				blockoverride "pre" {
 					text_single = {
 						visible = "[ObjectsEqual( CharacterInteractionConfirmationWindow.GetSelectedArtifact, Artifact.Self )]"
-						raw_text = "Ausgewählt,"
+						raw_text = "[Localize('ocr_gui_0038')]"
 					}
 				}
 		    blockoverride "text" {
@@ -554,7 +554,7 @@
 		button_text = {
 			layoutpolicy_horizontal = expanding
 	    blockoverride "text" {
-        raw_text = "Participants, klicken zum ausblenden."
+        raw_text = "[Localize('ocr_gui_0039')]"
 	    }
 			onclick = "[GetVariableSystem.Toggle('hide_x_participants')]"
 			visible = "[GetVariableSystem.Exists('hide_x_participants')]"
@@ -563,7 +563,7 @@
 		button_text = {
 			layoutpolicy_horizontal = expanding
 		    blockoverride "text" {
-		        raw_text = "Anzeigen participants."
+		        raw_text = "[Localize('ocr_gui_0040')]"
 		    }
 			visible = "[Not(GetVariableSystem.Exists('hide_x_participants'))]"
 			onclick = "[GetVariableSystem.Toggle('hide_x_participants')]"
@@ -595,7 +595,7 @@
 					blockoverride "pre" {
 						spacing = 3
 						text_single = {
-							raw_text = "Ausgewählt: "
+							raw_text = "[Localize('ocr_gui_0041')] "
 						}
 					}
 					datacontext = "[CharacterInteractionConfirmationWindow.GetSecondaryRecipient]"
@@ -670,7 +670,7 @@
 
 			button_text = {
 				blockoverride "text" {
-					raw_text = "Participants, klicken zum ausblenden."
+					raw_text = "[Localize('ocr_gui_0039')]"
 				}
 				onclick = "[GetVariableSystem.Toggle('hide_x_participants')]"
 				visible = "[GetVariableSystem.Exists('hide_x_participants')]"
@@ -678,7 +678,7 @@
 
 			button_text = {
 				blockoverride "text" {
-					raw_text = "Anzeigen participants."
+					raw_text = "[Localize('ocr_gui_0040')]"
 				}
 				onclick = "[GetVariableSystem.Toggle('hide_x_participants')]"
 				visible = "[Not(GetVariableSystem.Exists('hide_x_participants'))]"
@@ -1025,11 +1025,11 @@
 				}
 				blockoverride "extra" {
 					text_single = {
-						raw_text = ", Reiter 1"
+						raw_text = "[Localize('ocr_gui_0042')]"
 						align = left
 					}
 					text_single = {
-						raw_text = ", Ausgewählt"
+						raw_text = "[Localize('ocr_gui_0043')]"
 						align = left
 						visible = "[InteractionEffectsDescription.IsShowingOnAcceptEffects]"
 					}
@@ -1050,11 +1050,11 @@
 				}
 				blockoverride "extra" {
 					text_single = {
-						raw_text = ", Reiter 2"
+						raw_text = "[Localize('ocr_gui_0044')]"
 						align = left
 					}
 					text_single = {
-						raw_text = ", Ausgewählt"
+						raw_text = "[Localize('ocr_gui_0043')]"
 						align = left
 						visible = "[InteractionEffectsDescription.IsShowingIntermediaryDeclineEffect]"
 					}
@@ -1075,11 +1075,11 @@
 				}
 				blockoverride "extra" {
 					text_single = {
-						raw_text = ", Reiter 3"
+						raw_text = "[Localize('ocr_gui_0045')]"
 						align = left
 					}
 					text_single = {
-						raw_text = ", Ausgewählt"
+						raw_text = "[Localize('ocr_gui_0043')]"
 						align = left
 						visible = "[InteractionEffectsDescription.IsShowingRecipientDeclineEffect]"
 					}
@@ -1115,11 +1115,11 @@
 				layoutpolicy_horizontal = expanding
 				blockoverride "pre" {
 					text_single = {
-						raw_text = "Zeige"
+						raw_text = "[Localize('ocr_gui_0046')]"
 						visible = "[InteractionEffectsDescription.IsShowingOnAcceptEffects]"
 					}
 					text_single = {
-						raw_text = "Anzeigen"
+						raw_text = "[Localize('ocr_gui_0047')]"
 						visible = "[Not(InteractionEffectsDescription.IsShowingOnAcceptEffects)]"
 					}
 					space = { }
@@ -1139,11 +1139,11 @@
 				visible = "[InteractionEffectsDescription.IsIntermediaryVisible]"
 				blockoverride "pre" {
 					text_single = {
-						raw_text = "Zeige"
+						raw_text = "[Localize('ocr_gui_0046')]"
 						visible = "[InteractionEffectsDescription.IsShowingIntermediaryDeclineEffect]"
 					}
 					text_single = {
-						raw_text = "Anzeigen"
+						raw_text = "[Localize('ocr_gui_0047')]"
 						visible = "[Not(InteractionEffectsDescription.IsShowingIntermediaryDeclineEffect)]"
 					}
 					space = { }
@@ -1159,11 +1159,11 @@
 				layoutpolicy_horizontal = expanding
 				blockoverride "pre" {
 					text_single = {
-						raw_text = "Zeige"
+						raw_text = "[Localize('ocr_gui_0046')]"
 						visible = "[Not(InteractionEffectsDescription.IsShowingRecipientDeclineEffect)]"
 					}
 					text_single = {
-						raw_text = "Anzeigen"
+						raw_text = "[Localize('ocr_gui_0047')]"
 						visible = "[InteractionEffectsDescription.IsShowingRecipientDeclineEffect]"
 					}
 					space = { }
@@ -1271,7 +1271,7 @@
 					layoutpolicy_horizontal = expanding
 					visible = "[InteractionOtherEffect.IsList]"
 					tooltip = "[InteractionOtherEffect.GetListTooltip]"
-					raw_text = "Liste Tooltip."
+					raw_text = "[Localize('ocr_gui_0048')]"
 				}
 
 				text_multi_wide = {
@@ -1342,7 +1342,7 @@
 					}
 
 					text_single = {
-						raw_text = "reasons, Siehe Tooltip."
+						raw_text = "[Localize('ocr_gui_0049')]"
 					}
 				}
 
@@ -1426,7 +1426,7 @@
 				text_single = {
 					# visible = "[And(Scheme.IsUnfrozen, Not(SchemeItem.GetScheme.GetSchemeType.IsBasic))]"
 					visible = "[Scheme.IsUnfrozen]"
-					raw_text = "[Multiply_CFixedPoint(Divide_CFixedPoint(Subtract_CFixedPoint(Scheme.GetMaxSuccessChance, Scheme.GetSuccessChance), Scheme.GetSuccessChanceGrowth), IntToFixedPoint(Subtract_int32(Scheme.GetProgressGoal, Scheme.GetProgress)))|0] Tage zu reach maximum chance."
+					raw_text = "[Multiply_CFixedPoint(Divide_CFixedPoint(Subtract_CFixedPoint(Scheme.GetMaxSuccessChance, Scheme.GetSuccessChance), Scheme.GetSuccessChanceGrowth), IntToFixedPoint(Subtract_int32(Scheme.GetProgressGoal, Scheme.GetProgress)))|0] [Localize('ocr_gui_0050')]"
 				}
 
 				hbox = {
@@ -1572,7 +1572,7 @@
 		button_text = {
 			layoutpolicy_horizontal = expanding
 		    blockoverride "text" {
-		        raw_text = "Ändern Charakter."
+		        raw_text = "[Localize('ocr_gui_0051')]"
 		    }
 			block "ReplaceVisible"
 			{
@@ -1588,7 +1588,7 @@
 			layoutpolicy_horizontal = expanding
 			name = "revert"
 			blockoverride "text" {
-				raw_text = "Abbrechen."
+				raw_text = "[Localize('ocr_gui_0052')]"
 			}
 			alwaystransparent = no
 			using = tooltip_below
@@ -1752,11 +1752,11 @@
 						# visible = "[EqualTo_int32( OptionItem.GetNumLevels, '(int32)0' )]"
 						blockoverride "pre" {
 							text_single = {
-								raw_text = "Auswahl nicht möglich"
+								raw_text = "[Localize('ocr_gui_0053')]"
 								visible = "[Not(And(OptionItem.IsValid, OptionItem.CanBeChanged))]"
 							}
 							text_single = {
-								raw_text = "[Select_CString(OptionItem.HasOption, 'Aktiviert', 'Deaktiviert')],"
+								raw_text = "[Select_CString(OptionItem.HasOption, 'Checked', 'Unchecked')],"
 								visible = "[And(OptionItem.IsValid, Or(OptionItem.CanBeChanged, OptionItem.HasOption))]"
 							}
 						}
@@ -1800,7 +1800,7 @@
 
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "[CountItems] Optionen, wählen one:"
+					raw_text = "[CountItems] [Localize('ocr_gui_0054')]"
 
 					hbox = {
 						datamodel = "[CharacterInteractionConfirmationWindow.GetOptionItems]"
@@ -1825,11 +1825,11 @@
 						}
 						blockoverride "pre" {
 							text_single = {
-								raw_text = "Auswahl nicht möglich,"
+								raw_text = "[Localize('ocr_gui_0055')]"
 								visible = "[Not( And(OptionItem.IsValid, OptionItem.CanBeChanged) )]"
 							}
 							text_single = {
-								raw_text = "Ausgewählt,"
+								raw_text = "[Localize('ocr_gui_0038')]"
 								visible = "[OptionItem.HasOption]" #TODO
 							}
 
@@ -1884,7 +1884,7 @@ types InteractionCharacterList
 				  spacing = 3
 
 				  text_single = {
-				    raw_text = "Zeige von [PageStartGlobal] zu [PageEndGlobal(CharacterSelectionList.GetList)],"
+				    raw_text = "[Localize('ocr_gui_0056')] [PageStartGlobal] [Localize('ocr_gui_0057')] [PageEndGlobal(CharacterSelectionList.GetList)],"
 				  }
 
 				  button_resize_page_ocr = {
@@ -1941,7 +1941,7 @@ types InteractionCharacterList
 					# }
 
 					text_single = {
-						raw_text = "Punktestand:"
+						raw_text = "[Localize('ocr_gui_0058')]"
 					}
 
 					text_single = {
@@ -1983,7 +1983,7 @@ types InteractionCharacterList
 
 					text_single = {
 						visible = "[IsIndexFirst]"
-						raw_text = "Effizienz,"
+						raw_text = "[Localize('ocr_gui_0059')]"
 					}
 				}
 
@@ -2079,7 +2079,7 @@ types OCR {
 							}
 
 							text_single = {
-								raw_text = "Warnung, siehe Tooltip."
+								raw_text = "[Localize('ocr_gui_0060')]"
 								visible = "[InteractionItem.HasWarningIcon]"
 								tooltip = "[InteractionItem.GetWarningTooltipDesc]"
 							}
@@ -2250,7 +2250,7 @@ types OCR {
 
 		text_single = {
 			visible = "[IsIndexFirst]"
-			raw_text = "Effizienz,"
+			raw_text = "[Localize('ocr_gui_0059')]"
 		}
 	}
 }

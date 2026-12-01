@@ -95,7 +95,7 @@ window = {
 
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "[Subtract_int32(GetDataModelSize(DynastyHouseView.GetHouseUnityStages), '(int32)1')] Stufen von unity:"
+					raw_text = "[Subtract_int32(GetDataModelSize(DynastyHouseView.GetHouseUnityStages), '(int32)1')] [Localize('ocr_gui_1224')]"
 				}
 				expand = {}
 			}
@@ -131,7 +131,7 @@ window = {
 						shortcut = map_mode_realms
 						onclick = "[Toggle('house_details')]"
 						blockoverride "text" {
-							raw_text = "Haus Details, [Collapse('house_details')] E."
+							raw_text = "[Localize('ocr_gui_1225')] [Collapse('house_details')] E."
 						}
 					}
 
@@ -211,7 +211,7 @@ window = {
 								visible = "[DynastyHouse.CanPlayerCustomize]"
 								onclick = "[OpenHouseCustomizationWindow(DynastyHouse.Self)]"
 								blockoverride "text" {
-									raw_text = "Umbenennen house."
+									raw_text = "[Localize('ocr_gui_1226')]"
 								}
 							}
 
@@ -239,11 +239,11 @@ window = {
 
 								onclick = "[ToggleGameViewData( 'domicile', Domicile.Self )]"
 								blockoverride "text" {
-									raw_text = "[Character.GetFirstNamePossessiveOrMy] [Domicile.GetType.GetNameNoTooltip] ist in [Domicile.GetLocation.GetNameNoTooltip],"
+									raw_text = "[Character.GetFirstNamePossessiveOrMy] [Domicile.GetType.GetNameNoTooltip] [Localize('ocr_gui_0267')] [Domicile.GetLocation.GetNameNoTooltip],"
 								}
 								blockoverride "extra" {
 									text_single = {
-										raw_text = "Steuerung Q."
+										raw_text = "[Localize('ocr_gui_0268')]"
 									}
 								}
 							}
@@ -266,7 +266,7 @@ window = {
 									}
 									blockoverride "extra" {
 										text_single = {
-											raw_text = "[Collapse('house_modifiers')] Umschalt E."
+											raw_text = "[Collapse('house_modifiers')] [Localize('ocr_gui_0454')]"
 										}
 									}
 								}
@@ -400,7 +400,7 @@ window = {
 										datacontext = "[DynastyHouse.GetHeirOfHouse]"
 										blockoverride "pre" {
 											text_single = {
-												raw_text = "Haus head heir:"
+												raw_text = "[Localize('ocr_gui_1227')]"
 											}
 										}
 									}
@@ -416,7 +416,7 @@ window = {
 						onclick = "[Toggle('house_unity')]"
 						visible = "[DynastyHouseView.HasHouseUnity]"
 						blockoverride "text" {
-							raw_text = "Haus Unity, [Collapse('house_unity')] Y."
+							raw_text = "[Localize('ocr_gui_1228')] [Collapse('house_unity')] Y."
 						}
 					}
 
@@ -603,7 +603,7 @@ window = {
 								onclick = "[SetOrToggle('dynasty_view_expand', 'unity_levels')]"
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
-									raw_text = "Anzeigen alle Stufen von unity, F."
+									raw_text = "[Localize('ocr_gui_1229')]"
 								}
 							}
 
@@ -647,7 +647,7 @@ window = {
 								visible = "[Dynasty.CanPlayerCustomize]"
 								onclick = "[OpenDynastyCustomizationWindow(Dynasty.Self)]"
 								blockoverride "text" {
-									raw_text = "Umbenennen dynasty."
+									raw_text = "[Localize('ocr_gui_1230')]"
 								}
 							}
 
@@ -734,7 +734,7 @@ window = {
 									}
 									blockoverride "extra" {
 										text_single = {
-											raw_text = "[Collapse('dynasty_modifiers')] Umschalt E."
+											raw_text = "[Collapse('dynasty_modifiers')] [Localize('ocr_gui_0454')]"
 										}
 									}
 								}
@@ -796,7 +796,7 @@ window = {
 										}
 
 										text_single = {
-											raw_text = "[DynastyLegacyItem.GetUnlockedPerksCount] Vorzüge."
+											raw_text = "[DynastyLegacyItem.GetUnlockedPerksCount] [Localize('ocr_gui_1231')]"
 										}
 
 										expand = {}
@@ -809,7 +809,7 @@ window = {
 
 							text_single = {
 								layoutpolicy_horizontal = expanding
-								raw_text = "Stufe von splendor: [Dynasty.GetPrestigeLevelName]. Nächste Stufe: [Dynasty.GetNextPrestigeLevelName]."
+								raw_text = "[Localize('ocr_gui_1232')] [Dynasty.GetPrestigeLevelName][Localize('ocr_gui_1233')] [Dynasty.GetNextPrestigeLevelName]."
 							}
 						}
 
@@ -862,7 +862,7 @@ window = {
 						onclick = "[Clear('unity_levels_decisions')]"
 						shortcut = map_mode_realms
 						blockoverride "text" {
-							raw_text = "Anzeigen Effekte, E."
+							raw_text = "[Localize('ocr_gui_1234')]"
 						}
 						blockoverride "visible" {
 							visible = "[Is('unity_levels_desc')]"
@@ -875,7 +875,7 @@ window = {
 						onclick = "[Set('unity_levels_desc', 'yes')]"
 						shortcut = mapmode_house_secondary
 						blockoverride "text" {
-							raw_text = "Anzeigen decisions, Umschalt D."
+							raw_text = "[Localize('ocr_gui_1235')]"
 						}
 						blockoverride "visible" {
 							visible = "[Isnt('unity_levels_decisions')]"
@@ -897,11 +897,11 @@ window = {
 								spacing = 3
 								text_single = {
 									visible = "[GUIHouseUnityStage.IsActive]"
-									raw_text = "Aktiv"
+									raw_text = "[Localize('ocr_gui_1236')]"
 								}
 
 								text_single = {
-									raw_text = "Stufe [GUIHouseUnityStage.GetValue], [GUIHouseUnityStage.GetHouseUnityStage.GetName]."
+									raw_text = "[Localize('ocr_gui_0553')] [GUIHouseUnityStage.GetValue], [GUIHouseUnityStage.GetHouseUnityStage.GetName]."
 								}
 								expand = {}
 							}
@@ -995,7 +995,7 @@ window = {
 						layoutpolicy_horizontal = expanding
 
 						text_single = {
-							raw_text = "Sortieren nach:"
+							raw_text = "[Localize('ocr_gui_0477')]"
 
 						}
 
@@ -1101,7 +1101,7 @@ window = {
 														}
 
 														text_single = {
-															raw_text = " Soldaten."
+															raw_text = " [Localize('ocr_gui_0629')]"
 														}
 													}
 												}

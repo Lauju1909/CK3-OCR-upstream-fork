@@ -118,7 +118,7 @@ window = {
 										}
 
 										text_single = {
-											raw_text = "Nicht möglich drücke, siehe Tooltip."
+											raw_text = "[Localize('ocr_gui_1713')]"
 											tooltip = "CLAIMANT_NOT_A_THREAT"
 											visible = "[GuiClaimant.IsAlly]"
 										}

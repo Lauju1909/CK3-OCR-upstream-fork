@@ -71,12 +71,12 @@
 							spacing = 5
 
 							text_single = {
-								raw_text = "Insgesamt"
+								raw_text = "[Localize('ocr_gui_1398')]"
 							}
 
 							text_single = {
 								datacontext = "[ManageTaxSlotsWindow.GetTotalTaxBreakdown]"
-								raw_text = "Steuern: [ValueBreakdown.GetValue],"
+								raw_text = "[Localize('ocr_gui_0641')] [ValueBreakdown.GetValue],"
 
 								tooltipwidget = {
 									tax_contribution_tooltip = {
@@ -101,7 +101,7 @@
 
 							text_single = {
 								datacontext = "[ManageTaxSlotsWindow.GetTotalLevyBreakdown]"
-								raw_text = "Aufgebote: [ValueBreakdown.GetValue]."
+								raw_text = "[Localize('ocr_gui_0949')] [ValueBreakdown.GetValue]."
 
 								tooltipwidget = {
 									tax_contribution_tooltip = {
@@ -149,7 +149,7 @@
 				text_single = {
 					layoutpolicy_horizontal = expanding
 					visible = "[Isnt('tip_manage_slots')]"
-					raw_text = "Tip: Wähle a jurisdiction zu focus on it und use hotkeys. Numbers work hier."
+					raw_text = "[Localize('ocr_gui_1399')]"
 				}
 
 				### TAX JURISDICTION LIST
@@ -224,7 +224,7 @@ types OCR
 				layoutpolicy_horizontal = expanding
 				blockoverride "pre" {
 					text_single = {
-						raw_text = "Wähle"
+						raw_text = "[Localize('ocr_gui_0006')]"
 					}
 				}
 				blockoverride "extra" {
@@ -238,7 +238,7 @@ types OCR
 				shortcut = decrease_speed_2
 				layoutpolicy_horizontal = expanding
 				blockoverride "text" {
-					raw_text = "[Select_CString(TaxSlotItem.HasTaxCollector, 'Ändern', 'Appoint a')] Steuer collector, Z."
+					raw_text = "[Select_CString(TaxSlotItem.HasTaxCollector, 'Change', 'Appoint a')] [Localize('ocr_gui_1400')]"
 				}
 				onclick = "[ToggleGameViewData( 'tax_slot_appoint_tax_collector', TaxSlotItem.GetTaxSlot.GetID )]"
 				onclick = "[Clear('focused_taxslot')]"
@@ -359,7 +359,7 @@ types OCR
 
 				text_single = {
 					datacontext = "[TaxSlotItem.GetTaxBreakdown]"
-					raw_text = "Steuern: [ValueBreakdown.GetValue],"
+					raw_text = "[Localize('ocr_gui_0641')] [ValueBreakdown.GetValue],"
 
 					tooltipwidget = {
 						tax_contribution_tooltip = {}
@@ -369,7 +369,7 @@ types OCR
 
 				text_single = {
 					datacontext = "[TaxSlotItem.GetLevyBreakdown]"
-					raw_text = "Aufgebote: [ValueBreakdown.GetValue]."
+					raw_text = "[Localize('ocr_gui_0949')] [ValueBreakdown.GetValue]."
 
 					tooltipwidget = {
 						tax_contribution_tooltip = {
@@ -398,7 +398,7 @@ types OCR
 
 				text_single = {
 					tooltip = "[Character.GetOpinionBreakdownText( GetPlayer )]"
-					raw_text = "[Character.GetOpinionOf( GetPlayer )|=] Meinung."
+					raw_text = "[Character.GetOpinionOf( GetPlayer )|=] [Localize('ocr_gui_0425')]"
 				}
 			}
 
@@ -481,7 +481,7 @@ types OCR
 						blockoverride "extra" {
 							comma = {}
 							text_single = {
-								raw_text = "Umschalt D"
+								raw_text = "[Localize('ocr_gui_0188')]"
 							}
 						}
 					}
@@ -489,7 +489,7 @@ types OCR
 					dot_l = { }
 
 					text_single = {
-						raw_text = "Ändern nicht möglich yet."
+						raw_text = "[Localize('ocr_gui_1401')]"
 						visible = "[Not(TaxSlotItem.GetTaxSlot.CheckObligationCooldown)]"
 						tooltip = "[TaxSlotItem.GetTaxSlot.GetObligationCooldownDesc]"
 					}

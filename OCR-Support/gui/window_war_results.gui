@@ -67,7 +67,7 @@ window = {
 			layoutpolicy_horizontal = expanding
 			onclick = "[WarResultsWindow.Close]"
 			blockoverride "text" {
-					raw_text = "Minimize zu Warnungen, escape."
+					raw_text = "[Localize('ocr_gui_1772')]"
 			}
 		}
 

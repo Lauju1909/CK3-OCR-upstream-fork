@@ -62,7 +62,7 @@ window = {
 			      layoutpolicy_horizontal = expanding
 
 			      text_single = {
-			        raw_text = "Neu Kultur:"
+			        raw_text = "[Localize('ocr_gui_1194')]"
 			      }
 
 			      text_single = {
@@ -77,7 +77,7 @@ window = {
 			    button_primary_text = {
 			      layoutpolicy_horizontal = expanding
 			      blockoverride "text" {
-			        raw_text = "Finalize Kultur."
+			        raw_text = "[Localize('ocr_gui_1195')]"
 			      }
 			      blockoverride "disabled" {
 			        visible = "[Not(HybridizationWindow.CanHybridize)]"
@@ -85,7 +85,7 @@ window = {
 			      blockoverride "extra" {
 			        text_single = {
 			          # visible = "[Not(FaithCreationWindow.CanCreateFaith)]"
-			          raw_text = "See Details"
+			          raw_text = "[Localize('ocr_gui_1196')]"
 			        }
 			      }
 			      onclick = "[GetVariableSystem.Set('culture_creation_right_view', 'overview')]"
@@ -97,7 +97,7 @@ window = {
 			      onclick = "[GetVariableSystem.Set( 'culture_creation_right_view', 'name_selection' )]"
 			      blockoverride "extra" {
 			        text_single = {
-			          raw_text = "Ändern names."
+			          raw_text = "[Localize('ocr_gui_1197')]"
 			        }
 			      }
 			    }
@@ -106,13 +106,13 @@ window = {
 			      layoutpolicy_horizontal = expanding
 
 			      text_single = {
-			        raw_text = "Zeige [Get('culture_creation_tab')],"
+			        raw_text = "[Localize('ocr_gui_0046')] [Get('culture_creation_tab')],"
 			      }
 
 			      space = {}
 
 			      text_single = {
-			        raw_text = "andere Reiter:"
+			        raw_text = "[Localize('ocr_gui_1198')]"
 			      }
 
 			      button_text = {
@@ -380,7 +380,7 @@ window = {
 
 								text_single = {
 									layoutpolicy_horizontal = expanding
-									raw_text = "The following Optionen sind purely visual:"
+									raw_text = "[Localize('ocr_gui_1341')]"
 								}
 
 								text_single = {
@@ -505,7 +505,7 @@ window = {
 									onclick = "[HybridizationWindow.SetLeftCoAs]"
 
 									blockoverride "text" {
-										raw_text = "[GetPlayer.GetCulture.GetCoAGfxName] coats von armes."
+										raw_text = "[GetPlayer.GetCulture.GetCoAGfxName] [Localize('ocr_gui_1342')]"
 									}
 								}
 
@@ -539,7 +539,7 @@ window = {
 									}
 
 									blockoverride "text" {
-										raw_text = "[Culture.GetCoAGfxName] coats von armes."
+										raw_text = "[Culture.GetCoAGfxName] [Localize('ocr_gui_1342')]"
 									}
 								}
 
@@ -744,12 +744,12 @@ window = {
 			      text_single = {
 			        layoutpolicy_horizontal = expanding
 			        visible = "[Isnt('renaming_culture')]"
-			        raw_text = "Du kannst start typing zu ändern the name."
+			        raw_text = "[Localize('ocr_gui_1200')]"
 			      }
 
 			      text_single = {
 			        layoutpolicy_horizontal = expanding
-			        raw_text = "Use Steuerung A zu wählen alle text, Tab zu switch zu the next name."
+			        raw_text = "[Localize('ocr_gui_1201')]"
 			      }
 
 			      vbox = {

@@ -76,7 +76,7 @@ window = {
 						visible = "[Not(GetVariableSystem.Exists('council_focus'))]"
 
 						text_single = {
-							raw_text = "Dein council"
+							raw_text = "[Localize('ocr_gui_0988')]"
 							visible = "[CouncilWindow.IsPlayerCouncilShown]"
 						}
 
@@ -86,7 +86,7 @@ window = {
 						}
 
 						text_single = {
-							raw_text = ". Number keys wählen positions."
+							raw_text = "[Localize('ocr_gui_0989')]"
 						}
 
 						expand = { }
@@ -98,7 +98,7 @@ window = {
 
 						spacing = 3
 					    text_single = {
-					    	raw_text = "Aktuell skills:"
+					    	raw_text = "[Localize('ocr_gui_0990')]"
 					    }
 
 						text_single = {
@@ -148,11 +148,11 @@ window = {
 						blockoverride "pre" {
 							spacing = 5
 							text_single = {
-								raw_text = "Wechseln zu"
+								raw_text = "[Localize('ocr_gui_0991')]"
 							}
 						}
 						blockoverride "text" {
-							raw_text = "Dein council, Enter."
+							raw_text = "[Localize('ocr_gui_0992')]"
 							align = left
 						}
 						onclick = "[CouncilWindow.SetPlayerCouncil]"
@@ -166,17 +166,17 @@ window = {
 							spacing = 5
 
 							text_single = {
-								raw_text = "Wechseln zu"
+								raw_text = "[Localize('ocr_gui_0991')]"
 							}
 						}
 						blockoverride "text" {
-							raw_text = "Lehnsherr's Council, Enter."
+							raw_text = "[Localize('ocr_gui_0993')]"
 						}
 
 						blockoverride "extra" {
 							text_single = {
 								visible = "[Not(StringIsEmpty(CouncilWindow.GetPositionAtLiege))]"
-								raw_text = "Du sind [GetPlayer.GetLiege.GetHerHis] [CouncilWindow.GetPositionAtLiege]."
+								raw_text = "[Localize('ocr_gui_0852')] [GetPlayer.GetLiege.GetHerHis] [CouncilWindow.GetPositionAtLiege]."
 							}
 						}
 						onclick = "[CouncilWindow.SetLiegeCouncil]"
@@ -421,7 +421,7 @@ window = {
 				button_text = {
 					layoutpolicy_horizontal = expanding
 					blockoverride "text" {
-						raw_text = "Zurücksetzen Ansicht mit Escape."
+						raw_text = "[Localize('ocr_gui_0994')]"
 					}
 					visible = "[GetVariableSystem.Exists('council_focus')]"
 					onclick = "[GetVariableSystem.Clear('council_focus')]"
@@ -437,7 +437,7 @@ window = {
 				onclick = "[GetVariableSystem.Clear('council_tabs')]"
 				shortcut = army_merge
 			    blockoverride "text" {
-			        raw_text = "Schließen Kingsguard, G."
+			        raw_text = "[Localize('ocr_gui_0995')]"
 			    }
 			}
 
@@ -475,20 +475,20 @@ widget = {
 
 			text_single = {
 				background = { using = Background_Area_Border_Solid }
-				raw_text = "Klicke hier zu wählen the last viewed Grafschaft."
+				raw_text = "[Localize('ocr_gui_0996')]"
 				autoresize = yes
 			}
 
 			text_single = {
-				raw_text = "Oder drücke Umschalt 1 if du use Autohotkey."
+				raw_text = "[Localize('ocr_gui_0997')]"
 			}
 
 			text_single = {
-				raw_text = "Aufgabe: [PotentialTaskLocationWindow.GetTaskType.GetName]."
+				raw_text = "[Localize('ocr_gui_0998')] [PotentialTaskLocationWindow.GetTaskType.GetName]."
 			}
 
 			text_single = {
-				raw_text = "Abbrechen mit Escape."
+				raw_text = "[Localize('ocr_gui_0097')]"
 			}
 		}
 	}
@@ -523,7 +523,7 @@ types CouncilWindow
 
 			text_single = {
 				using = ocr
-				raw_text = "Aktiv Aufgabe,"
+				raw_text = "[Localize('ocr_gui_0999')]"
 			}
 
 			text_single = {
@@ -2346,7 +2346,7 @@ types OCR {
 												}
 
 												text_single = {
-													raw_text = "siehe Tooltip."
+													raw_text = "[Localize('ocr_gui_1000')]"
 													visible = "[Not(CouncilTaskType.HasMainSkill)]"
 												}
 
@@ -2401,7 +2401,7 @@ types OCR {
 
 							text_single = {
 								visible = "[Not(Character.IsLocalPlayer)]"
-								raw_text = "[Character.GetOpinionOf(GetPlayer)|=] Meinung."
+								raw_text = "[Character.GetOpinionOf(GetPlayer)|=] [Localize('ocr_gui_0425')]"
 								tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 							}
 							text_single = {
@@ -2412,7 +2412,7 @@ types OCR {
 							}
 							text_single = {
 								visible = "[And(Character.HasLandedTitles, Not(Character.IsPowerfulVassal))]"
-								raw_text = "Vasall,"
+								raw_text = "[Localize('ocr_gui_1001')]"
 								align = left
 								# layoutpolicy_horizontal = expanding
 							}
@@ -2447,7 +2447,7 @@ types OCR {
 								# layoutpolicy_horizontal = expanding
 							}
 							text_single = {
-								raw_text = "Andere "
+								raw_text = "[Localize('ocr_gui_1002')] "
 								align = left
 							}
 							hbox_skills_grid = {
@@ -2489,7 +2489,7 @@ types OCR {
 							# position = { 10 0 }
 
 							text_single = {
-								raw_text = "Aufgaben:"
+								raw_text = "[Localize('ocr_gui_1003')]"
 								background = { using = Background_Area_Dark }
 								visible = "[Character.IsValid]"
 
@@ -2505,7 +2505,7 @@ types OCR {
 										block "kingsguard" { }
 										blockoverride "pre" {
 											text_single = {
-												raw_text = "Aktiv,"
+												raw_text = "[Localize('ocr_gui_0061')]"
 												margin_right = 3
 												visible = "[GuiPotentialCouncilTask.IsActive]"
 											}
@@ -2537,7 +2537,7 @@ types OCR {
 										visible = "[And(Not(GuiPotentialCouncilTask.CanSelect), Not(CouncilWindow.IsLiegeCouncilShown))]"
 										datacontext = "[GuiPotentialCouncilTask.GetCouncilTaskType]"
 
-										raw_text = "Nicht möglich [CouncilTaskType.GetName]."
+										raw_text = "[Localize('ocr_gui_0457')] [CouncilTaskType.GetName]."
 
 										tooltipwidget = {
 											invalid_potential_council_task_icon_tooltip_widget = {
@@ -2598,7 +2598,7 @@ types OCR {
 							visible = "[GuiCouncilPosition.ArePotentialTasksVisible]"
 
 							blockoverride "text" {
-								raw_text = "Wähle neu Aufgabe. Schließen mit T."
+								raw_text = "[Localize('ocr_gui_1004')]"
 							}
 						}
 
@@ -2610,7 +2610,7 @@ types OCR {
 							visible = "[Not(GuiCouncilPosition.ArePotentialTasksVisible)]"
 
 							blockoverride "text" {
-								raw_text = "Aufgabe, [CouncilTaskType.GetName], Taste T."
+								raw_text = "[Localize('ocr_gui_1005')] [CouncilTaskType.GetName][Localize('ocr_gui_0323')]"
 							}
 						}
 					}
@@ -2682,7 +2682,7 @@ types OCR {
 							visible = "[GuiCouncilPosition.ArePotentialTasksVisible]"
 
 							blockoverride "text" {
-								raw_text = "Wähle neu Aufgabe. Schließen mit T."
+								raw_text = "[Localize('ocr_gui_1004')]"
 							}
 						}
 
@@ -2694,7 +2694,7 @@ types OCR {
 							visible = "[Not(GuiCouncilPosition.ArePotentialTasksVisible)]"
 
 							blockoverride "text" {
-								raw_text = "Aufgabe, [CouncilTaskType.GetName], Taste T."
+								raw_text = "[Localize('ocr_gui_1005')] [CouncilTaskType.GetName][Localize('ocr_gui_0323')]"
 							}
 						}
 					}
@@ -2831,7 +2831,7 @@ types OCR {
 						raw_text = "[GuiCouncilPosition.GetMainSkillItem.GetValue] skill."
 					}
 					text_single = {
-						raw_text = "Aufgabe,"
+						raw_text = "[Localize('ocr_gui_1005')]"
 					}
 					text_single = {
 						visible = "[CouncilTaskType.IsProgressDefined]"
@@ -2863,17 +2863,17 @@ types OCR {
 				spacing = 3
 				text_single = {
 					visible = "[Character.IsMyPowerfulVassal]"
-					raw_text = "Powerful Vasall,"
+					raw_text = "[Localize('ocr_gui_1006')]"
 				}
 				text_single = {
 					raw_text = "[Character.GetTitledFirstNameOrMeNoTooltip]."
 				}
 				text_single = {
-					raw_text = "[Character.GetOpinionOf(GetPlayer)|=] Meinung."
+					raw_text = "[Character.GetOpinionOf(GetPlayer)|=] [Localize('ocr_gui_0425')]"
 				}
 				text_single = {
 					visible = "[Character.IsMyPowerfulVassal]"
-					raw_text = "[Character.GetMilitaryStrengthText] Soldaten."
+					raw_text = "[Character.GetMilitaryStrengthText] [Localize('ocr_gui_0629')]"
 				}
 				text_single = {
 					visible = "[Character.IsTheocraticLesseeOf( GetPlayer )]"

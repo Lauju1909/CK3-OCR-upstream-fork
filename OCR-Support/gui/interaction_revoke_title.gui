@@ -38,7 +38,7 @@ window = {
 			datacontext = "[CharacterInteractionConfirmationWindow.GetRecipient]"
 			blockoverride "pre" {
 				text_single = {
-					raw_text = "[Localize('revoke_title')] von"
+					raw_text = "[Localize('revoke_title')] [Localize('ocr_gui_0131')]"
 				}
 			}
 		}
@@ -47,14 +47,14 @@ window = {
 			margin_left = 3
 			layoutpolicy_horizontal = expanding
 			datacontext = "[CharacterInteractionConfirmationWindow.GetRecipient]"
-			raw_text = "[Character.GetHerHis|U] Meinung von du ist [Character.GetOpinionOf( GetPlayer )]."
+			raw_text = "[Character.GetHerHis|U] [Localize('ocr_gui_0463')] [Character.GetOpinionOf( GetPlayer )]."
 			tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 		}
 
 		button_text = {
 			layoutpolicy_horizontal = expanding
 		    blockoverride "text" {
-		        raw_text = "Anzeigen selection und ausblenden andere Effekte, Taste Tab."
+		        raw_text = "[Localize('ocr_gui_0464')]"
 		    }
 			onclick = "[GetVariableSystem.Toggle('other_effects')]"
 			visible = "[GetVariableSystem.Exists('other_effects')]"
@@ -78,7 +78,7 @@ window = {
 
 				blockoverride "extra_title_items" {
 					text_single = {
-						raw_text = "Wrong type für du!"
+						raw_text = "[Localize('ocr_gui_0465')]"
 						tooltip = "GRANT_REVOKE_VIEW_WRONG_HOLDING_TYPE"
 						visible = "[Not( Title.HoldingCanBeHeldBy( GetPlayer ) )]"
 					}
@@ -99,7 +99,7 @@ window = {
 				spacing = 3
 
 				text_single = {
-					raw_text = "Warnung,"
+					raw_text = "[Localize('ocr_gui_0381')]"
 					visible = "[GreaterThan_int32(RevokeTitlesInteractionWindow.GetResultingDomainSize,CharacterInteractionConfirmationWindow.GetActor.GetDomainLimit)]"
 				}
 
@@ -111,7 +111,7 @@ window = {
 
 				text_single = {
 					name = "domain_limit_result"
-					raw_text = "[RevokeTitlesInteractionWindow.GetResultingDomainSize] von [CharacterInteractionConfirmationWindow.GetActor.GetDomainLimit]."
+					raw_text = "[RevokeTitlesInteractionWindow.GetResultingDomainSize] [Localize('ocr_gui_0081')] [CharacterInteractionConfirmationWindow.GetActor.GetDomainLimit]."
 
 				}
 
@@ -162,7 +162,7 @@ window = {
 			button_text = {
 				layoutpolicy_horizontal = expanding
 			    blockoverride "text" {
-			        raw_text = "Anzeigen andere Effekte und ausblenden selection, Taste Tab."
+			        raw_text = "[Localize('ocr_gui_0466')]"
 			    }
 				onclick = "[GetVariableSystem.Toggle('other_effects')]"
 				visible = "[Not(GetVariableSystem.Exists('other_effects'))]"

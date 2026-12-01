@@ -43,7 +43,7 @@
 					using = close_window_ocr
 
 					blockoverride "text" {
-						raw_text = "[GetDataModelSize(Encyclopedia.AccessPages)] Kategorien. Schließen, Escape."
+						raw_text = "[GetDataModelSize(Encyclopedia.AccessPages)] [Localize('ocr_gui_1814')]"
 					}
 					onclick = "[GetVariableSystem.Clear('select_page')]"
 				}
@@ -165,7 +165,7 @@
 								}
 								name = "text"
 								margin_left = 5
-								raw_text = "Du kannst start typing. Drücke Enter zu search."
+								raw_text = "[Localize('ocr_gui_1815')]"
 							}
 						}
 					}
@@ -199,7 +199,7 @@
 						blockoverride "extra" {
 							text_single = {
 								margin_left = -3
-								raw_text = ", oder Rücktaste"
+								raw_text = "[Localize('ocr_gui_1816')]"
 							}
 						}
 						blockoverride "dot" { margin_top = 1 }
@@ -220,7 +220,7 @@
 					button_text = {
 						layoutpolicy_horizontal = expanding
 						blockoverride "text" {
-							raw_text = "Vorherige result."
+							raw_text = "[Localize('ocr_gui_1817')]"
 						}
 						blockoverride "extra" {
 							text_single = {
@@ -247,7 +247,7 @@
 					button_text = {
 						layoutpolicy_horizontal = expanding
 						blockoverride "text" {
-							raw_text = "Nächste result."
+							raw_text = "[Localize('ocr_gui_1818')]"
 						}
 						blockoverride "extra" {
 							text_single = {
@@ -284,13 +284,13 @@
 					margin_top = 10
 
 					text_single = {
-						raw_text = "Ausgewählt Kategorie:"
+						raw_text = "[Localize('ocr_gui_1819')]"
 						visible = "[Not(ObjectsEqual( Encyclopedia.GetCurrentPage, Encyclopedia.GetAllPage ))]"
 					}
 
 					text_single = {
 						visible = "[ObjectsEqual( Encyclopedia.GetCurrentPage, Encyclopedia.GetAllPage )]"
-						raw_text = "Searching in alle entries."
+						raw_text = "[Localize('ocr_gui_1820')]"
 					}
 
 					vbox = {
@@ -316,7 +316,7 @@
 
 					button_text = {
 						blockoverride "text" {
-							raw_text = "Wähle a Kategorie."
+							raw_text = "[Localize('ocr_gui_1821')]"
 						}
 						onclick = "[GetVariableSystem.Toggle('select_page')]"
 					}
@@ -325,7 +325,7 @@
 						name = "select_page"
 						layoutpolicy_horizontal = expanding
 						size = { 175 35 }
-						raw_text = "Search in alle entries."
+						raw_text = "[Localize('ocr_gui_1822')]"
 						onclick = "[PdxGuiTriggerAllAnimations('hide_wiki')]"
 						onclick = "[PdxGuiTriggerAllAnimations('hide_wiki_entries')]"
 						onclick = "[PdxGuiTriggerAllAnimations('search_all')]"

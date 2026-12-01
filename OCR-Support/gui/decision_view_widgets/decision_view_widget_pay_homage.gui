@@ -49,7 +49,7 @@ vbox = {
 
 		text_single = {
 			layoutpolicy_horizontal = expanding
-			raw_text = "[GetDataModelSize(DecisionViewWidgetOptionList.GetEntries)] gift Optionen:"
+			raw_text = "[GetDataModelSize(DecisionViewWidgetOptionList.GetEntries)] [Localize('ocr_gui_1793')]"
 		}
 
 		scrollbox = {

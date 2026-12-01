@@ -17,7 +17,7 @@
 			}
 
 			blockoverride "text_button_drop" {
-				raw_text = "[AddTextIf(EqualTo_string(CharacterListFilterOption.GetName, 'Alle'), 'Show ')][CharacterListFilterOption.GetName][AddTextIf(Not(EqualTo_string(CharacterListFilterOption.GetName, 'Alle')), ' option')]."
+				raw_text = "[AddTextIf(EqualTo_string(CharacterListFilterOption.GetName, 'All'), 'Show ')][CharacterListFilterOption.GetName][AddTextIf(Not(EqualTo_string(CharacterListFilterOption.GetName, 'All')), ' option')]."
 				margin_left = 2
 				# tooltip = "[CharacterListFilterOption.GetDescription]"
 			}
@@ -86,7 +86,7 @@
 					layoutpolicy_horizontal = expanding
 
 					text_single = {
-						raw_text = "Filters[AddTextIf(Not(CharacterSelectionList.IsAllDefault), ', angewendet')]"
+						raw_text = "Filters[AddTextIf(Not(CharacterSelectionList.IsAllDefault), ', applied')]"
 						margin_left = 10
 					}
 
@@ -116,7 +116,7 @@
 					layoutpolicy_horizontal = expanding
 					shortcut = increase_speed_2
 					blockoverride "text" {
-						raw_text = "Zurücksetzen zu Defaults, X" #CHARACTER_RESET_FILTERS
+						raw_text = "[Localize('ocr_gui_0875')]" #CHARACTER_RESET_FILTERS
 					}
 					name = "drop_filters"
 					focuspolicy = click
@@ -159,7 +159,7 @@
 
 					blockoverride "dropdown_active_item_properties"
 					{
-						raw_text = "[AddTextIf(CharacterSelectionList.HasSelectedPreset, 'Voreinstellung: ')][SelectLocalization(CharacterSelectionList.HasSelectedPreset, CharacterSelectionList.GetSelectedPreset.GetName, 'CHARACTER_LIST_OPEN_FILTER_PRESET_BUTTON_SELECT')]."
+						raw_text = "[AddTextIf(CharacterSelectionList.HasSelectedPreset, 'Preset: ')][SelectLocalization(CharacterSelectionList.HasSelectedPreset, CharacterSelectionList.GetSelectedPreset.GetName, 'CHARACTER_LIST_OPEN_FILTER_PRESET_BUTTON_SELECT')]."
 					}
 
 					blockoverride "dropdown_item_properties"
@@ -231,7 +231,7 @@
 										background = { using = Background_Area_Border_Solid }
 										visible = "[Not(CharacterSelectionList.HasTextInEdit)]"
 										name = "text"
-										raw_text = " Enter text hier zu search."
+										raw_text = " [Localize('ocr_gui_0876')]"
 										align = left
 
 									}
@@ -586,7 +586,7 @@
 						ontextedited = "[CharacterSelectionList.OnFilterPresetNameEdit]"
 
 						text_single = {
-							raw_text = "Namen hier eingeben."
+							raw_text = "[Localize('ocr_gui_0877')]"
 							margin_left = 5
 							visible = "[StringIsEmpty(CharacterSelectionList.GetFilterPresetName)]"
 						}

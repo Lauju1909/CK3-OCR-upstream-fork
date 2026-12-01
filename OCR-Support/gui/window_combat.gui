@@ -134,7 +134,7 @@
 				button_text = {
 					onclick = "[CombatWindow.IncrementBattleEvent]"
 					blockoverride "text" {
-						raw_text = "Schließen this Ereignis, Umschalt D."
+						raw_text = "[Localize('ocr_gui_0975')]"
 					}
 					shortcut = mapmode_house_secondary
 				}
@@ -157,7 +157,7 @@
 						}
 
 						text_single = {
-							raw_text = "[CombatWindow.GetAdvantage|0] Vorteil,"
+							raw_text = "[CombatWindow.GetAdvantage|0] [Localize('ocr_gui_0335')]"
 							tooltip = "[CombatWindow.GetAdvantageDescription]"
 							visible = "[Not(CombatWindow.IsCombatInPursuitPhase)]"
 						}
@@ -193,7 +193,7 @@
 
 						text_single = {
 							margin_top = 1
-							raw_text = "gegen"
+							raw_text = "[Localize('ocr_gui_0329')]"
 						}
 
 						button_text = {
@@ -223,7 +223,7 @@
 
 							text_single = {
 								visible = "[CombatWindow.IsCombatInPursuitPhase]"
-								raw_text = "[CombatWindow.GetLeftCombatSide.GetPursuingRetreatingLabel] mit [ArmyComposition.GetSoldierCountString] Mann."
+								raw_text = "[CombatWindow.GetLeftCombatSide.GetPursuingRetreatingLabel] [Localize('ocr_gui_0440')] [ArmyComposition.GetSoldierCountString] [Localize('ocr_gui_0361')]"
 							}
 
 							flowcontainer = {
@@ -234,7 +234,7 @@
 								flowcontainer = {
 
 									text_single = {
-										raw_text = "[CombatSide.GetCurrentFightingMen|0] gegen"
+										raw_text = "[CombatSide.GetCurrentFightingMen|0] [Localize('ocr_gui_0329')]"
 									}
 
 									text_single = {
@@ -246,13 +246,13 @@
 
 								text_single = {
 									datacontext = "[CombatWindow.GetCombat.GetProvince]"
-									raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope( 'province', Province.MakeScope ).ScriptValue('enemies_total_nearby_combat')] Feinde in der Nähe."
+									raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope( 'province', Province.MakeScope ).ScriptValue('enemies_total_nearby_combat')] [Localize('ocr_gui_0666')]"
 									visible = "[GreaterThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope( 'province', Province.MakeScope ).ScriptValue('enemies_total_nearby_combat'), '(CFixedPoint)0')]"
 								}
 
 								text_single = {
 									datacontext = "[CombatWindow.GetCombat.GetProvince]"
-									raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope( 'province', Province.MakeScope ).ScriptValue('allies_total_nearby_combat')] Verbündete in der Nähe."
+									raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope( 'province', Province.MakeScope ).ScriptValue('allies_total_nearby_combat')] [Localize('ocr_gui_0669')]"
 									visible = "[GreaterThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope( 'province', Province.MakeScope ).ScriptValue('allies_total_nearby_combat'), '(CFixedPoint)0')]"
 								}
 
@@ -261,7 +261,7 @@
 									visible = "[CombatSide.IsStillFighting]"
 
 									text_single = {
-										raw_text = "Du lost [CombatWindow.GetLeftCombatSide.GetSoftCasualties|0]"
+										raw_text = "[Localize('ocr_gui_0823')] [CombatWindow.GetLeftCombatSide.GetSoftCasualties|0]"
 										tooltip = "COW_TT_SOFT_CASUALTIES_LEFT"
 									}
 									text_single = {
@@ -277,7 +277,7 @@
 								datacontext = "[CombatWindow.GetRightCombatSide]"
 								datacontext = "[CombatSide.GetComposition]"
 								visible = "[CombatWindow.IsCombatInPursuitPhase]"
-								raw_text = " [CombatSide.GetPursuingRetreatingLabel] mit [ArmyComposition.GetSoldierCountString] Mann."
+								raw_text = " [CombatSide.GetPursuingRetreatingLabel] [Localize('ocr_gui_0440')] [ArmyComposition.GetSoldierCountString] [Localize('ocr_gui_0361')]"
 							}
 						}
 					}
@@ -294,7 +294,7 @@
 						layoutpolicy_horizontal = expanding
 					    blockoverride "text" {
 							margin = { 0 5 }
-					        raw_text = "Can retreat, klicke hier zu wählen where."
+					        raw_text = "[Localize('ocr_gui_0976')]"
 					    }
 						onclick = "[GetVariableSystem.Toggle('retreat_window')]"
 						onclick = "[GetScriptedGui('sort_armies').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'location', Province.MakeScope ).End )]"
@@ -318,7 +318,7 @@
 							}
 
 							text_single = {
-								raw_text = "gegen"
+								raw_text = "[Localize('ocr_gui_0329')]"
 							}
 
 							text_single = {
@@ -397,20 +397,20 @@
 						}
 
 						text_single = {
-							raw_text = "gegen"
+							raw_text = "[Localize('ocr_gui_0329')]"
 						}
 
 						text_single = {
 							visible = "[Character.IsValid]"
 							datacontext = "[CombatWindow.GetRightSideCommander]"
-							raw_text = "[Character.GetCommanderAdvantage] Vorteil."
+							raw_text = "[Character.GetCommanderAdvantage] [Localize('ocr_gui_0654')]"
 							tooltip = "[Character.GetCommanderAdvantageDesc]"
 						}
 
 						text_single = {
 							visible = "[Not(Character.IsValid)]"
 							datacontext = "[CombatWindow.GetRightSideCommander]"
-							raw_text = "[Character.GetCommanderAdvantage] Vorteil."
+							raw_text = "[Character.GetCommanderAdvantage] [Localize('ocr_gui_0654')]"
 						}
 
 						expand = { }
@@ -431,7 +431,7 @@
 							}
 
 							text_single = {
-								raw_text = "gegen"
+								raw_text = "[Localize('ocr_gui_0329')]"
 							}
 
 							text_single = {
@@ -463,7 +463,7 @@
 
 									text_single = {
 										layoutpolicy_horizontal = expanding
-										raw_text = "[GetDataModelSize(CombatWindow.GetLeftSideMaaTypes)] Mann at arms on dein side."
+										raw_text = "[GetDataModelSize(CombatWindow.GetLeftSideMaaTypes)] [Localize('ocr_gui_0977')]"
 									}
 
 									item = {
@@ -485,7 +485,7 @@
 
 									text_single = {
 										layoutpolicy_horizontal = expanding
-										raw_text = "[GetDataModelSize(CombatWindow.GetRightSideMaaTypes)] enemy Mann at arms."
+										raw_text = "[GetDataModelSize(CombatWindow.GetRightSideMaaTypes)] [Localize('ocr_gui_0978')]"
 									}
 
 									item = {
@@ -510,14 +510,14 @@
 
 							text_single = {
 								visible = "[Not(Character.IsValid)]"
-								raw_text = "Keine [Select_CString(CombatWindow.IsAttackerOnLeftSide, 'greift an', 'verteidigt')] Befehlshaber"
+								raw_text = "[Localize('ocr_gui_0979')] [Select_CString(CombatWindow.IsAttackerOnLeftSide, 'attacking', 'defending')] [Localize('ocr_gui_0980')]"
 							}
 
 							button_text = {
 								visible = "[Character.IsValid]"
 								using = char_click
 								blockoverride "text" {
-									raw_text = "[Select_CString(CombatWindow.IsAttackerOnLeftSide, 'Angreifer', 'Verteidiger')]:"
+									raw_text = "[Select_CString(CombatWindow.IsAttackerOnLeftSide, 'Attacker', 'Defender')]:"
 								}
 								blockoverride "extra" {
 									text_single = {
@@ -551,14 +551,14 @@
 
 							text_single = {
 								visible = "[Not(Character.IsValid)]"
-								raw_text = "Keine [Select_CString(CombatWindow.IsAttackerOnLeftSide, 'verteidigt', 'greift an')] Befehlshaber"
+								raw_text = "[Localize('ocr_gui_0979')] [Select_CString(CombatWindow.IsAttackerOnLeftSide, 'defending', 'attacking')] [Localize('ocr_gui_0980')]"
 							}
 
 							button_text = {
 								visible = "[Character.IsValid]"
 								using = char_click
 								blockoverride "text" {
-									raw_text = "[Select_CString(CombatWindow.IsAttackerOnLeftSide, 'Verteidiger', 'Angreifer')]:"
+									raw_text = "[Select_CString(CombatWindow.IsAttackerOnLeftSide, 'Defender', 'Attacker')]:"
 								}
 								blockoverride "extra" {
 									text_single = {
@@ -589,7 +589,7 @@
 					button_text = {
 						layoutpolicy_horizontal = expanding
 						blockoverride "text" {
-							raw_text = "Kamera schwenken, Umschalt Q."
+							raw_text = "[Localize('ocr_gui_0661')]"
 							align = left
 						}
 						onclick = "[CombatWindow.GoToProvince]"
@@ -620,7 +620,7 @@
 				using = close_window_ocr
 				onclick = "[GetVariableSystem.Clear('retreat_window')]"
 			    blockoverride "text" {
-			        raw_text = "Retreat Optionen. Schließen mit Escape"
+			        raw_text = "[Localize('ocr_gui_0981')]"
 			    }
 			}
 
@@ -633,7 +633,7 @@
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						raw_text = "Nächstgelegene friendly place,"
+						raw_text = "[Localize('ocr_gui_0982')]"
 					}
 
 					button_text = {
@@ -658,12 +658,12 @@
 				text_single = {
 					layoutpolicy_horizontal = expanding
 					visible = "[Not(GetPlayer.MakeScope.Var('closest_friendly_place').IsSet)]"
-					raw_text = "Couldn't find a friendly place zu retreat zu."
+					raw_text = "[Localize('ocr_gui_0983')]"
 				}
 
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "Deine Hauptstadt,"
+					raw_text = "[Localize('ocr_gui_0984')]"
 				}
 
 				button_text = {
@@ -691,7 +691,7 @@
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						raw_text = "Nächstgelegene ally nicht in battle,"
+						raw_text = "[Localize('ocr_gui_0985')]"
 					}
 
 					button_text = {
@@ -705,7 +705,7 @@
 						blockoverride "pre" {
 							spacing = 3
 							text_single = {
-								raw_text = "[GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('province', Province.MakeScope).ScriptValue('allies_in_the_province')] Mann,"
+								raw_text = "[GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('province', Province.MakeScope).ScriptValue('allies_in_the_province')] [Localize('ocr_gui_0358')]"
 							}
 							text_single = {
 								raw_text = "[Province.GetNameNoTooltip],"
@@ -720,7 +720,7 @@
 				text_single = {
 					layoutpolicy_horizontal = expanding
 					visible = "[Not(GetPlayer.MakeScope.Var('closest_ally').IsSet)]"
-					raw_text = "Couldn't fight an ally zu retreat zu."
+					raw_text = "[Localize('ocr_gui_0986')]"
 				}
 
 				button_text = {
@@ -728,7 +728,7 @@
 					layoutpolicy_horizontal = expanding
 					shortcut = map_mode_dejure_empires
 				    blockoverride "text" {
-				        raw_text = "Neu laden, Umschalt E."
+				        raw_text = "[Localize('ocr_gui_0319')]"
 				    }
 					onclick = "[GetScriptedGui('sort_armies').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'location', Province.MakeScope ).End )]"
 					onclick = "[GetScriptedGui('retreat_options').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'location', Province.MakeScope ).End )]"
@@ -1140,7 +1140,7 @@ types CombatWindow
 
 		 text_single = {
 			 visible = "[And(CombatWindow.IsCombatInPursuitPhase, CombatMaaItem.IsGoodAftermath(CombatSide.IsStillFighting))]"
-			raw_text = "at Vorteil."
+			raw_text = "[Localize('ocr_gui_0987')]"
 		 }
 
 		 text_single = {
@@ -1155,7 +1155,7 @@ types CombatWindow
 
 		 text_single = {
 			 visible = "[And(EqualTo_int32(CombatMaaItem.GetPerformance, '(int32)1'), Not(CombatWindow.IsCombatInPursuitPhase))]"
-			raw_text = "at Vorteil."
+			raw_text = "[Localize('ocr_gui_0987')]"
 		 }
 	}
 }

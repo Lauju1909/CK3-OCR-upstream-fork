@@ -62,7 +62,7 @@ window = {
 			blockoverride "pre_name" {
 				text_single = {
 					visible = "[CharacterListItem.GetBool( 'is_selected' )]"
-					raw_text = "Ausgewählt,"
+					raw_text = "[Localize('ocr_gui_0038')]"
 				}
 			}
 

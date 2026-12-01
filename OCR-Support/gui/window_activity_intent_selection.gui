@@ -66,7 +66,7 @@
 								visible = "[And(ActivityIntent.HasTarget, Character.IsValid)]"
 								blockoverride "pre" {
 									text_single = {
-										raw_text = "Ziel:"
+										raw_text = "[Localize('ocr_gui_0537')]"
 									}
 								}
 								blockoverride "relation" {
@@ -80,7 +80,7 @@
 									name = "intent_effects"
 									# visible = "[Or( Not( ActivityIntent.HasTarget ), ActivityIntentData.GetTarget.IsValid )]"
 
-									raw_text = "Dein intent: [ActivityIntent.GetDescription]"
+									raw_text = "[Localize('ocr_gui_0538')] [ActivityIntent.GetDescription]"
 									autoresize = yes
 									using = wide
 								}
@@ -96,7 +96,7 @@
 							button_text = {
 								blockoverride "pre" {
 									text_single = {
-										raw_text = "[Select_CString(ActivityIntentData.GetTarget.IsValid, 'Ändern', 'Auswählen')]"
+										raw_text = "[Select_CString(ActivityIntentData.GetTarget.IsValid, 'Change', 'Select')]"
 									}
 								}
 								blockoverride "text" {
@@ -105,7 +105,7 @@
 								blockoverride "extra" {
 									text_single = {
 										margin_left = -3
-										raw_text = ", Taste T"
+										raw_text = "[Localize('ocr_gui_0539')]"
 									}
 								}
 								shortcut = map_mode_cultures
@@ -171,7 +171,7 @@
 											}
 											text_single = {
 												visible = "[ObjectsEqual( ActivityIntentData.GetType, ActivityIntent.Self )]"
-												raw_text = "Ausgewählt,"
+												raw_text = "[Localize('ocr_gui_0038')]"
 											}
 										}
 									}

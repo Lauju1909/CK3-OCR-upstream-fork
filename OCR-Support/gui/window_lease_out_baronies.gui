@@ -70,7 +70,7 @@ window = {
 								datacontext = "[LeaseOutBaroniesWindowTitleItem.GetTitle]"
 								blockoverride "pre" {
 									text_single = {
-										raw_text = "Ausgewählt"
+										raw_text = "[Localize('ocr_gui_0034')]"
 										margin_right = 3
 										visible = "[LeaseOutBaroniesWindowTitleItem.IsSelected]"
 									}
@@ -81,10 +81,10 @@ window = {
 							    }
 								blockoverride "extra" {
 									text_single = {
-										raw_text = " Steuer [Title.GetProvince.GetHolding.GetIncome|1],"
+										raw_text = " [Localize('ocr_gui_1390')] [Title.GetProvince.GetHolding.GetIncome|1],"
 									}
 									text_single = {
-										raw_text = " Aufgebote [Title.GetProvince.GetHolding.GetMaxLevySize]."
+										raw_text = " [Localize('ocr_gui_0340')] [Title.GetProvince.GetHolding.GetMaxLevySize]."
 									}
 								}
 							}
@@ -93,7 +93,7 @@ window = {
 								datacontext = "[LeaseOutBaroniesWindowTitleItem.GetTitle]"
 								using = prov_click
 								blockoverride "text" {
-									raw_text = "Anzeigen Besitztum."
+									raw_text = "[Localize('ocr_gui_1391')]"
 									align = left
 								}
 							}

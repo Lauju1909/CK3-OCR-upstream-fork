@@ -118,7 +118,7 @@
 						blockoverride "pre" {
 							text_single = {
 								visible = "[Not(RaidIntentSelectionWindow.CanPickIntent( RaidIntent.Self ))]"
-								raw_text = "Deaktiviert"
+								raw_text = "[Localize('ocr_gui_0222')]"
 							}
 							text_single = {
 								raw_text = "[RaidIntent.GetName]."
@@ -133,7 +133,7 @@
 
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "Ausgewählt intent: [RaidIntent.GetName]"
+					raw_text = "[Localize('ocr_gui_1514')] [RaidIntent.GetName]"
 				}
 
 				hbox = {

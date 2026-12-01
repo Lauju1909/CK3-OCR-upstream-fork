@@ -132,7 +132,7 @@ window = {
 			layoutpolicy_horizontal = expanding
 			onclick = "[Set('clear_achievements', 'yes')]"
 			blockoverride "text" {
-				raw_text = "Schließen"
+				raw_text = "[Localize('ocr_gui_0260')]"
 			}
 		}
 		expand = {}

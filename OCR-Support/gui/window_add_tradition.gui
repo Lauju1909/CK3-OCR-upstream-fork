@@ -36,7 +36,7 @@ window = {
 
 				blockoverride "header_text"
 				{
-					raw_text = "[SelectLocalization(AddTraditionWindow.IsReplacing, 'REPLACE_TRADITION_WINDOW_TITLE', 'ADD_TRADITION_WINDOW_TITLE')] Fenster."
+					raw_text = "[SelectLocalization(AddTraditionWindow.IsReplacing, 'REPLACE_TRADITION_WINDOW_TITLE', 'ADD_TRADITION_WINDOW_TITLE')] [Localize('ocr_gui_0356')]"
 				}
 
 				blockoverride "button_close"
@@ -47,7 +47,7 @@ window = {
 
 			text_single = {
 				layoutpolicy_horizontal = expanding
-				raw_text = "Ausgewählt [AddTraditionWindow.GetSelectedTradition.GetNameNoTooltip] tradition."
+				raw_text = "[Localize('ocr_gui_0034')] [AddTraditionWindow.GetSelectedTradition.GetNameNoTooltip] tradition."
 				visible = "[AddTraditionWindow.GetSelectedTradition.IsValid]"
 			}
 
@@ -182,12 +182,12 @@ types OCR
 
 		blockoverride "pre" {
 			text_single = {
-				raw_text = "Ausgewählt"
+				raw_text = "[Localize('ocr_gui_0034')]"
 				visible = "[ObjectsEqual( AddTraditionWindow.GetSelectedTradition, CultureTradition.Self )]"
 			}
 
 			text_single = {
-				raw_text = "Auswahl nicht möglich"
+				raw_text = "[Localize('ocr_gui_0033')]"
 				visible = "[Not(AddTraditionWindow.CanPickTradition( CultureTradition.Self ))]"
 			}
 		}
@@ -206,7 +206,7 @@ types OCR
 			}
 
 			text_single = {
-				raw_text = "nicht enough,"
+				raw_text = "[Localize('ocr_gui_0612')]"
 				visible = "[Not( AddTraditionWindow.CanBuyTradition( CultureTradition.Self ) )]"
 				tooltip = "[AddTraditionWindow.GetPickTraditionBlockers( CultureTradition.Self )]"
 			}
@@ -238,7 +238,7 @@ types OCR
 
 		blockoverride "extra" {
 			text_single = {
-				raw_text = "Ausgewählt"
+				raw_text = "[Localize('ocr_gui_0034')]"
 				visible = "[AddTraditionWindow.HasTraditionCategory( TraditionGrouping.GetCategory )]"
 			}
 

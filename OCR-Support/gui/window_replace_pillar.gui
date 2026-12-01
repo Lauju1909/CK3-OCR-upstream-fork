@@ -39,11 +39,11 @@ window = {
 					}
 					text_single = {
 						visible = "[Not(CulturePillar.IsValid)]"
-						raw_text = "[GetDataModelSize(ReplacePillarWindow.GetPossiblePillars)] Optionen"
+						raw_text = "[GetDataModelSize(ReplacePillarWindow.GetPossiblePillars)] [Localize('ocr_gui_1528')]"
 					}
 					text_single = {
 						visible = "[CulturePillar.IsValid]"
-						raw_text = "Replacing [ReplacePillarWindow.GetReplacedPillar.GetName] mit [ReplacePillarWindow.GetSelectedPillar.GetName]"
+						raw_text = "Replacing [ReplacePillarWindow.GetReplacedPillar.GetName] [Localize('ocr_gui_0440')] [ReplacePillarWindow.GetSelectedPillar.GetName]"
 					}
 				}
 
@@ -166,11 +166,11 @@ types OCR
 					}
 					text_single = {
 						visible = "[ObjectsEqual( ReplacePillarWindow.GetSelectedPillar, CulturePillar.Self )]"
-						raw_text = "Ausgewählt,"
+						raw_text = "[Localize('ocr_gui_0038')]"
 					}
 					text_single = {
 						visible = "[Not(ReplacePillarWindow.CanPickPillar( CulturePillar.Self ))]"
-						raw_text = "Auswahl nicht möglich"
+						raw_text = "[Localize('ocr_gui_0053')]"
 					}
 				}
 				blockoverride "text" {
@@ -182,7 +182,7 @@ types OCR
 					}
 					text_single = {
 						visible = "[Not( ReplacePillarWindow.CanAffordPillar( CulturePillar.Self ) )]"
-						raw_text = "nicht enough,"
+						raw_text = "[Localize('ocr_gui_0612')]"
 					}
 					text_single = {
 						margin_left = -3

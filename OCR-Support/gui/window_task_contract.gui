@@ -62,12 +62,12 @@
 				}
 
 				text_single = {
-					raw_text = "Vertrag,"
+					raw_text = "[Localize('ocr_gui_1663')]"
 				}
 
 				text_single = {
 					visible = "[ObjectsEqual(MyCapital, TaskContract.GetLocation)]"
-					raw_text = "at dein [GetPlayer.GetDomicile.GetType.GetName]"
+					raw_text = "[Localize('ocr_gui_1664')] [GetPlayer.GetDomicile.GetType.GetName]"
 				}
 
 				text_single = {
@@ -89,13 +89,13 @@
 				}
 				blockoverride "extra" {
 					text_single = {
-						raw_text = "[Character.GetFirstNameNoTooltip] von"
+						raw_text = "[Character.GetFirstNameNoTooltip] [Localize('ocr_gui_0199')]"
 					}
 					text_single = {
 						raw_text = "[Character.GetPrimaryTitle.GetNameNoTierNoTooltip],"
 					}
 					text_single = {
-						raw_text = "Meinung [Character.GetOpinionOf( GetPlayer )|=],"
+						raw_text = "[Localize('ocr_gui_0357')] [Character.GetOpinionOf( GetPlayer )|=],"
 						tooltip = "[Character.GetOpinionBreakdownText( GetPlayer )]"
 					}
 					text_single = {
@@ -126,7 +126,7 @@
 				blockoverride "extra" {
 					text_single = {
 						visible = "[Not(Province.GetHolding.IsEmpty)]"
-						raw_text = "[Province.GetHolding.GetType.GetName] von"
+						raw_text = "[Province.GetHolding.GetType.GetName] [Localize('ocr_gui_0199')]"
 					}
 					text_single = {
 						raw_text = "[Province.GetNameNoTooltip],"
@@ -203,7 +203,7 @@
 						raw_text = "[Collapse('contract_request')]"
 					}
 					text_single = {
-						raw_text = "Umschalt D."
+						raw_text = "[Localize('ocr_gui_0146')]"
 					}
 				}
 			}
@@ -261,7 +261,7 @@
 					onclick = "[Set('contract_request', 'yes')]"
 
 					blockoverride "text" {
-						raw_text = "Zeige"
+						raw_text = "[Localize('ocr_gui_0046')]"
 					}
 					blockoverride "extra" {
 
@@ -280,7 +280,7 @@
 					blockoverride "extra" {
 
 						text_single = {
-							raw_text = "Wechseln zu"
+							raw_text = "[Localize('ocr_gui_0991')]"
 						}
 
 						text_single = {

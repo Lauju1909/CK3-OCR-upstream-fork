@@ -355,7 +355,7 @@
 							name = "progress_label"
 							layoutpolicy_horizontal = expanding
 
-							raw_text = "Nächste Stufe: [PlayerValueItem.GetNextLevelName]."
+							raw_text = "[Localize('ocr_gui_1880')] [PlayerValueItem.GetNextLevelName]."
 							fonttintcolor = "[TooltipInfo.GetTintColor]"
 						}
 
@@ -780,7 +780,7 @@
 
 					text_single = {
 						name = "piety"
-						raw_text = "Frömmigkeit [CostBreakdown.GetCost( 'piety' )|0]."
+						raw_text = "[Localize('ocr_gui_1881')] [CostBreakdown.GetCost( 'piety' )|0]."
 					}
 				}
 
@@ -790,7 +790,7 @@
 					datacontext = "[CostBreakdown.AccessBreakdownTooltip( 'prestige' )]"
 					visible = "[CostBreakdown.HasCost( 'prestige' )]"
 
-					raw_text = "Prestige [CostBreakdown.GetCost( 'prestige' )|0]."
+					raw_text = "[Localize('ocr_gui_1882')] [CostBreakdown.GetCost( 'prestige' )|0]."
 
 
 					tooltipwidget = { widget_value_breakdown_tooltip = { } }
@@ -814,7 +814,7 @@
 					datacontext = "[CostBreakdown.AccessBreakdownTooltip( 'gold' )]"
 					visible = "[CostBreakdown.HasCost( 'gold' )]"
 
-					raw_text = "Gold [CostBreakdown.GetCost( 'gold' )|0]."
+					raw_text = "[Localize('ocr_gui_0401')] [CostBreakdown.GetCost( 'gold' )|0]."
 
 					tooltipwidget = { widget_value_breakdown_tooltip = { } }
 				}

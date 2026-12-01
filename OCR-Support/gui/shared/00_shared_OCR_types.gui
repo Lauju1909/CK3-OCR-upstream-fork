@@ -16,7 +16,7 @@
   type hbox_other_traits = hbox {
 
     text_single = {
-      raw_text = "[CountItems] Eigenschaften"
+      raw_text = "[CountItems] [Localize('ocr_gui_1878')]"
 
       hbox = {
         name = "items"
@@ -52,7 +52,7 @@
   }
 
   type text_health = text_single {
-    raw_text = "[Character.Custom('character_health')] Gesundheit."
+    raw_text = "[Character.Custom('character_health')] [Localize('ocr_gui_0085')]"
   	tooltip = "[Character.GetHealthInfo]"
   }
 
@@ -147,12 +147,12 @@
 				}
 
 				text_single = {
-					raw_text = "Vertrag,"
+					raw_text = "[Localize('ocr_gui_1663')]"
 				}
 
 				text_single = {
 					visible = "[ObjectsEqual(MyCapital, TaskContract.GetLocation)]"
-					raw_text = "at dein [GetPlayer.GetDomicile.GetType.GetName]"
+					raw_text = "[Localize('ocr_gui_1664')] [GetPlayer.GetDomicile.GetType.GetName]"
 				}
 
 				text_single = {
@@ -173,13 +173,13 @@
 			}
 			blockoverride "extra" {
 				text_single = {
-					raw_text = "[Character.GetFirstNameNoTooltip] von"
+					raw_text = "[Character.GetFirstNameNoTooltip] [Localize('ocr_gui_0199')]"
 				}
 				text_single = {
 					raw_text = "[Character.GetPrimaryTitle.GetNameNoTierNoTooltip],"
 				}
 				text_single = {
-					raw_text = "Meinung [Character.GetOpinionOf( GetPlayer )|=],"
+					raw_text = "[Localize('ocr_gui_0357')] [Character.GetOpinionOf( GetPlayer )|=],"
 					tooltip = "[Character.GetOpinionBreakdownText( GetPlayer )]"
 				}
 				text_single = {
@@ -196,7 +196,7 @@
 			layoutpolicy_horizontal = expanding
 			datacontext = "[TaskContract.GetEmployer]"
 			visible = "[Not(Character.IsValid)]"
-			raw_text = "Keine contractor."
+			raw_text = "[Localize('ocr_gui_1879')]"
 		}
 
 		hbox = {
@@ -263,7 +263,7 @@
       }
       text_single = {
         visible = "[Scope.Title.GetHolder.GetTopLiege.IsLocalPlayer]"
-        raw_text = "dein Reich."
+        raw_text = "[Localize('ocr_gui_1018')]"
       }
     }
   }

@@ -81,7 +81,7 @@ window = {
 				layoutpolicy_horizontal = expanding
 				shortcut = confirm
 			    blockoverride "text" {
-			        raw_text = "Finalize Glaube"
+			        raw_text = "[Localize('ocr_gui_1273')]"
 			    }
 			    blockoverride "disabled" {
 					visible = "[Not(FaithCreationWindow.CanCreateFaith)]"
@@ -89,11 +89,11 @@ window = {
 				blockoverride "extra" {
 					text_single = {
 						visible = "[Not(FaithCreationWindow.CanCreateFaith)]"
-						raw_text = ". Klicken zum see Details"
+						raw_text = "[Localize('ocr_gui_1274')]"
 						align = left
 					}
 					text_single = {
-						raw_text = ". Taste Enter"
+						raw_text = "[Localize('ocr_gui_1275')]"
 						align = left
 					}
 				}
@@ -123,7 +123,7 @@ window = {
 						dot = { }
 
 						text_single = {
-							raw_text = " Du hast [GetPlayer.GetPiety]."
+							raw_text = " [Localize('ocr_gui_0273')] [GetPlayer.GetPiety]."
 							visible = "[GreaterThan_int32( FaithCreationWindow.CalcPietyMissing, '(int32)0' )]"
 						}
 					}
@@ -145,7 +145,7 @@ window = {
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						raw_text = "Klicke any tenet oder doctrine zu replace it."
+						raw_text = "[Localize('ocr_gui_1276')]"
 					}
 
 					vbox = {
@@ -398,7 +398,7 @@ window = {
 					margin = { 10 0 }
 
 					text_single = {
-						raw_text = "Effekte:"
+						raw_text = "[Localize('ocr_gui_1136')]"
 						layoutpolicy_horizontal = expanding
 						visible = "[FaithCreationWindow.CanCreateFaith]"
 					}
@@ -438,7 +438,7 @@ window = {
 							dot = { }
 
 							text_single = {
-								raw_text = " Du hast [GetPlayer.GetPiety]."
+								raw_text = " [Localize('ocr_gui_0273')] [GetPlayer.GetPiety]."
 								visible = "[GreaterThan_int32( FaithCreationWindow.CalcPietyMissing, '(int32)0' )]"
 							}
 							expand = { }
@@ -694,13 +694,13 @@ window = {
 
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "After clicking on a text field, du kannst use Tab zu switch zu the next one."
+					raw_text = "[Localize('ocr_gui_1277')]"
 					visible = "[StringIsEmpty( FaithCreationWindow.GetNewFaithName )]"
 				}
 
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "Remember zu exit OCR results before using space, so du don't misclick."
+					raw_text = "[Localize('ocr_gui_1278')]"
 					visible = "[StringIsEmpty( FaithCreationWindow.GetNewFaithName )]"
 				}
 
@@ -826,7 +826,7 @@ window = {
 							text_single = {
 								name = "text"
 								margin_left = 10
-								raw_text = "Enter Beschreibung."
+								raw_text = "[Localize('ocr_gui_1279')]"
 								align = left
 							}
 						}
@@ -921,14 +921,14 @@ window = {
 									    }
 										blockoverride "extra" {
 											text_single = {
-												raw_text = ", deaktiviert"
+												raw_text = "[Localize('ocr_gui_0657')]"
 												visible = "[Not(GuiFaithCreationDoctrineItem.CanPick)]"
 											}
 											text_single = {
 												raw_text = ", [piety_i][FaithDoctrine.CalcPietyCostWithFervorDiscount( GuiFaithDoctrineItem.GetFaith )]."
 											}
 											text_single = {
-												raw_text = " Ausgewählt."
+												raw_text = " [Localize('ocr_gui_0456')]"
 												visible = "[GuiFaithCreationDoctrineItem.IsSelected]"
 											}
 										}
@@ -1243,7 +1243,7 @@ types "FaithCreation"
 
 						button_text = {
 						    blockoverride "text" {
-						        raw_text = "[Select_CString(CharacterSelectionList.GetSortOrder, 'In aufsteigender', 'In absteigender')] Reihenfolge."
+						        raw_text = "[Select_CString(CharacterSelectionList.GetSortOrder, 'In ascending', 'In descending')] [Localize('ocr_gui_0835')]"
 						    }
 							onclick = "[CharacterSelectionList.RevertSortOrder]"
 						}

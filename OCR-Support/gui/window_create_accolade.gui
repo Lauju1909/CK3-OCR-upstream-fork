@@ -32,7 +32,7 @@ window = {
 				text_single = {
 					visible = "[Not(CreateAccoladeView.GetSelectedKnight.IsValid)]"
 					layoutpolicy_horizontal = expanding
-					raw_text = "[PdxGuiWidget.AccessParent.AccessParent.FindChild('acclaimed_knights').CountVisibleChildren] verfügbar."
+					raw_text = "[PdxGuiWidget.AccessParent.AccessParent.FindChild('acclaimed_knights').CountVisibleChildren] [Localize('ocr_gui_1138')]"
 				}
 
 			    expand = { }
@@ -90,11 +90,11 @@ window = {
 								}
 
 								text_single = {
-									raw_text = "[Character.GetSkill( 'prowess' )] Kampfgeschick,"
+									raw_text = "[Character.GetSkill( 'prowess' )] [Localize('ocr_gui_0422')]"
 								}
 
 								text_single = {
-									raw_text = "[Character.GetOpinionOf( GetPlayer.Self )|0] Meinung."
+									raw_text = "[Character.GetOpinionOf( GetPlayer.Self )|0] [Localize('ocr_gui_0425')]"
 								}
 
 								expand = { }
@@ -104,7 +104,7 @@ window = {
 								layoutpolicy_horizontal = expanding
 								shortcut = map_mode_realms
 								blockoverride "text" {
-									raw_text = "Umbenennen accolade, E."
+									raw_text = "[Localize('ocr_gui_0515')]"
 								}
 								visible = "[Not( CreateAccoladeView.IsRenaming )]"
 								onclick = "[CreateAccoladeView.ToggleRenaming]"
@@ -132,7 +132,7 @@ window = {
 								visible = "[And(Not(Character.IsKnightForced), Not(Character.IsKnight))]"
 								onclick = "[MilitaryView.SetKnightForced( Character.Self )]"
 								blockoverride "text" {
-									raw_text = "[Select_CString(Character.IsKnightForced, 'Ist erzwungen', 'Als Ritter erzwingen')], F."
+									raw_text = "[Select_CString(Character.IsKnightForced, 'Is forced', 'Force to be a knight')], F."
 								}
 								shortcut = army_split_half
 								# tooltip = "KNIGHTS_VIEW_TITLE_FORCE_TT"
@@ -140,7 +140,7 @@ window = {
 
 							text_single = {
 								layoutpolicy_horizontal = expanding
-								raw_text = "Du kannst start typing."
+								raw_text = "[Localize('ocr_gui_0514')]"
 								visible = "[CreateAccoladeView.IsRenaming]"
 							}
 
@@ -173,7 +173,7 @@ window = {
 
 								tooltip = "[CreateAccoladeView.GetCreateAccoladeTooltip]"
 								blockoverride "text" {
-									raw_text = "Bestätigen"
+									raw_text = "[Localize('ocr_gui_0365')]"
 								}
 							}
 
@@ -196,7 +196,7 @@ window = {
 										shortcut = map_mode_dejure_empires
 										onclick = "[Toggle('accolade_rank_text')]"
 										blockoverride "text" {
-											raw_text = "Attributes, see Tooltips."
+											raw_text = "[Localize('ocr_gui_1139')]"
 										}
 									}
 
@@ -224,11 +224,11 @@ window = {
 											blockoverride "extra" {
 												text_single = {
 													visible = "[Not(GreaterThan_int32( GetDataModelSize( CreateAccoladeView.GetPotentialTypes ), '(int32)2'))]"
-													raw_text = "can't ändern."
+													raw_text = "[Localize('ocr_gui_1140')]"
 												}
 												text_single = {
 													visible = "[GreaterThan_int32( GetDataModelSize( CreateAccoladeView.GetPotentialTypes ), '(int32)2')]"
-													raw_text = "klicken zum Ändern"
+													raw_text = "[Localize('ocr_gui_1141')]"
 												}
 											}
 										}
@@ -269,18 +269,18 @@ window = {
 											blockoverride "extra" {
 												text_single = {
 													visible = "[Not(GreaterThan_int32( GetDataModelSize( CreateAccoladeView.GetPotentialTypes ), '(int32)2'))]"
-													raw_text = "can't ändern."
+													raw_text = "[Localize('ocr_gui_1140')]"
 												}
 												text_single = {
 													visible = "[GreaterThan_int32( GetDataModelSize( CreateAccoladeView.GetPotentialTypes ), '(int32)2')]"
-													raw_text = "klicken zum Ändern"
+													raw_text = "[Localize('ocr_gui_1141')]"
 												}
 											}
 										}
 
 										text_single = {
 											layoutpolicy_horizontal = expanding
-											raw_text = "Would freischalten [MenAtArmsType.GetNameNoTooltip] if primary."
+											raw_text = "[Localize('ocr_gui_1142')] [MenAtArmsType.GetNameNoTooltip] if primary."
 											visible = "[AccoladeType.GetPrimaryMaaUnlock.IsValid]"
 											datacontext = "[AccoladeType.GetPrimaryMaaUnlock]"
 
@@ -294,7 +294,7 @@ window = {
 										layoutpolicy_horizontal = expanding
 										shortcut = action_list
 										blockoverride "text" {
-											raw_text = "Swap primary und secondary attributes, Tab."
+											raw_text = "[Localize('ocr_gui_1143')]"
 										}
 										visible = "[GreaterThan_int32( GetDataModelSize( CreateAccoladeView.GetPotentialTypes ), '(int32)1')]"
 										onclick = "[CreateAccoladeView.SwapSelectedAttributeTypes]"
@@ -302,7 +302,7 @@ window = {
 
 									text_single = {
 										layoutpolicy_horizontal = expanding
-										raw_text = "First two ranks freischalten:"
+										raw_text = "[Localize('ocr_gui_1144')]"
 									}
 
 									vbox_accolade_rank = {
@@ -330,7 +330,7 @@ window = {
 								shortcut = map_mode_dejure_empires
 								onclick = "[Toggle('accolade_rank_text')]"
 								blockoverride "text" {
-									raw_text = "Anzeigen alle ranks, Umschalt E."
+									raw_text = "[Localize('ocr_gui_0518')]"
 								}
 							}
 						}
@@ -357,7 +357,7 @@ window = {
 									blockoverride "progress" {
 									}
 									blockoverride "marker_text" {
-										raw_text = "Rang [IndexNumber], at [ComplexBarItem.GetValue] glory."
+										raw_text = "[Localize('ocr_gui_1145')] [IndexNumber], at [ComplexBarItem.GetValue] glory."
 									}
 									blockoverride "visible_active" {
 										visible = no
@@ -379,7 +379,7 @@ window = {
 								visible = "[Isnt('accolade_last_ranks')]"
 								layoutpolicy_horizontal = expanding
 							    blockoverride "text" {
-							        raw_text = "Jump zu last two ranks, E."
+							        raw_text = "[Localize('ocr_gui_0525')]"
 							    }
 							}
 
@@ -468,7 +468,7 @@ window = {
 						visible = "[And(Not( CreateAccoladeView.IsChangingType ), Not(CreateAccoladeView.GetSelectedKnight.IsValid))]"
 						text_single = {
 							layoutpolicy_horizontal = expanding
-							raw_text = "Klicken zum wählen, right-klicken zum Ansicht Charakter."
+							raw_text = "[Localize('ocr_gui_1146')]"
 						}
 
 						scrollbox = {
@@ -525,16 +525,16 @@ window = {
 																visible = "[Not(Character.IsGuest)]"
 
 																text_single = {
-																	raw_text = "[Select_CString(Character.IsKnightForced, 'Erzwungen', '')]"
+																	raw_text = "[Select_CString(Character.IsKnightForced, 'Forced', '')]"
 																}
 
 																text_single = {
-																	raw_text = "[Select_CString(Character.IsKnightDisallowed, 'Verboten,', '')]"
+																	raw_text = "[Select_CString(Character.IsKnightDisallowed, 'Forbidden,', '')]"
 																}
 															}
 
 															text_single = {
-																raw_text = "Ritter"
+																raw_text = "[Localize('ocr_gui_0520')]"
 																visible = "[Character.IsKnight]"
 															}
 
@@ -543,10 +543,10 @@ window = {
 															}
 
 															text_single = {
-																raw_text = "[Character.GetSkill( 'prowess' )] Kampfgeschick,"
+																raw_text = "[Character.GetSkill( 'prowess' )] [Localize('ocr_gui_0422')]"
 															}
 															text_single = {
-																raw_text = "[Character.GetOpinionOf( GetPlayer )|=] Meinung."
+																raw_text = "[Character.GetOpinionOf( GetPlayer )|=] [Localize('ocr_gui_0425')]"
 															}
 															text_single = {
 																raw_text = "[Character.GetRelationToString( GetPlayer )]."
@@ -596,7 +596,7 @@ window = {
 
 													text_single = {
 														visible = "[GreaterThan_int32(GetDataModelSize(KnightsView.GetPotentialAccoladeTypes( Character.Self )), '(int32)4')]"
-														raw_text = "+ [Subtract_int32(GetDataModelSize(KnightsView.GetPotentialAccoladeTypes( Character.Self )), '(int32)4')] mehr."
+														raw_text = "+ [Subtract_int32(GetDataModelSize(KnightsView.GetPotentialAccoladeTypes( Character.Self )), '(int32)4')] [Localize('ocr_gui_0089')]"
 													}
 
 													expand = { }
@@ -612,7 +612,7 @@ window = {
 														visible = "[Not(Character.IsKnightForced)]"
 														onclick = "[MilitaryView.SetKnightForced( Character.Self )]"
 														blockoverride "text" {
-															raw_text = "[Select_CString(Character.IsKnightForced, 'Ist erzwungen', 'Als Ritter erzwingen')],"
+															raw_text = "[Select_CString(Character.IsKnightForced, 'Is forced', 'Force to be a knight')],"
 														}
 														# tooltip = "KNIGHTS_VIEW_TITLE_FORCE_TT"
 													}
@@ -621,7 +621,7 @@ window = {
 														visible = "[Not(Character.IsKnightDefault)]"
 														onclick = "[MilitaryView.SetKnightDefault( Character.Self )]"
 														blockoverride "text" {
-															raw_text = "[Select_CString(Character.IsKnightForced, 'Zwang aufheben', 'Erlauben')],"
+															raw_text = "[Select_CString(Character.IsKnightForced, 'Unforce', 'Allow')],"
 														}
 														# tooltip = "KNIGHTS_VIEW_TITLE_BY_PROWESS_TT"
 													}
@@ -630,7 +630,7 @@ window = {
 														onclick = "[MilitaryView.SetKnightDisallowed( Character.Self )]"
 														visible = "[Not(Character.IsKnightDisallowed)]"
 														blockoverride "text" {
-															raw_text = "[Select_CString(Character.IsKnightDisallowed, '', 'Verbieten')]."
+															raw_text = "[Select_CString(Character.IsKnightDisallowed, '', 'Forbid')]."
 														}
 														# tooltip = "KNIGHTS_VIEW_TITLE_FORBID_TT"
 													}
@@ -672,11 +672,11 @@ window = {
 															}
 															text_single = {
 																visible = "[GreaterThan_int32(GetDataModelSize(KnightsView.GetPotentialAccoladeTypes( Character.Self )), '(int32)5')]"
-																raw_text = "+ [Subtract_int32(GetDataModelSize(KnightsView.GetPotentialAccoladeTypes( Character.Self )), '(int32)5')] mehr."
+																raw_text = "+ [Subtract_int32(GetDataModelSize(KnightsView.GetPotentialAccoladeTypes( Character.Self )), '(int32)5')] [Localize('ocr_gui_0089')]"
 															}
 
 															text_single = {
-																raw_text = "[Character.GetSkill( 'prowess' )] Kampfgeschick."
+																raw_text = "[Character.GetSkill( 'prowess' )] [Localize('ocr_gui_1147')]"
 															}
 														}
 													}
@@ -697,7 +697,7 @@ window = {
 							onclick = "[Toggle('accolade_filter')]"
 							onclick = "[Set('accolade_helper', 'yes')]"
 							blockoverride "text" {
-								raw_text = "compact Ansicht, shift W."
+								raw_text = "[Localize('ocr_gui_1148')]"
 							}
 							blockoverride "visible" {
 								visible = "[Isnt('accolade_filter')]"
@@ -744,7 +744,7 @@ window = {
 
 
 							text_single = {
-								raw_text = "[PdxGuiWidget.AccessParent.AccessParent.FindChild('accolade_types').CountVisibleChildren] Optionen:"
+								raw_text = "[PdxGuiWidget.AccessParent.AccessParent.FindChild('accolade_types').CountVisibleChildren] [Localize('ocr_gui_1100')]"
 							}
 
 						    expand = { }
@@ -800,7 +800,7 @@ window = {
 									text_single = {
 										datacontext = "[AccoladeType.GetPrimaryMaaUnlock]"
 										visible = "[And(CreateAccoladeView.IsChangingPrimaryType, MenAtArmsType.IsValid)]"
-										raw_text = "schaltet frei [MenAtArmsType.GetNameNoTooltip],"
+										raw_text = "[Localize('ocr_gui_0517')] [MenAtArmsType.GetNameNoTooltip],"
 
 										tooltipwidget = {
 											using = maa_type_container_tooltip
@@ -810,7 +810,7 @@ window = {
 									text_single = {
 										datacontext = "[AccoladeType.GetPrimaryMaaUnlock]"
 										visible = "[And(CreateAccoladeView.IsChangingSecondaryType, MenAtArmsType.IsValid)]"
-										raw_text = "could freischalten [MenAtArmsType.GetNameNoTooltip]."
+										raw_text = "[Localize('ocr_gui_1149')] [MenAtArmsType.GetNameNoTooltip]."
 
 										tooltipwidget = {
 											using = maa_type_container_tooltip
@@ -820,7 +820,7 @@ window = {
 									}
 
 									text_single = {
-										raw_text = "wählen."
+										raw_text = "[Localize('ocr_gui_1150')]"
 									}
 
 								    expand = { }
@@ -1515,7 +1515,7 @@ types OCR {
 		block "prev" {
 			text_single = {
 				layoutpolicy_horizontal = expanding
-				raw_text = "Plus previous Rang."
+				raw_text = "[Localize('ocr_gui_1151')]"
 			}
 		}
 	}

@@ -53,7 +53,7 @@
 						layoutpolicy_horizontal = expanding
 						onclick = "[PdxGuiTriggerAllAnimations('activity_hide_activity_pulse_popup')]"
 					    blockoverride "text" {
-					        raw_text = "Meldung, dismiss mit T."
+					        raw_text = "[Localize('ocr_gui_1868')]"
 					    }
 					}
 

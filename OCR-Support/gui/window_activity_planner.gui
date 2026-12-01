@@ -298,7 +298,7 @@
 							button_primary_text = {
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
-									raw_text = "Bestätigen plan"
+									raw_text = "[Localize('ocr_gui_0568')]"
 								}
 								blockoverride "disabled" {
 									visible = "[Not(TravelPlanData.HasNextDestination)]"
@@ -388,12 +388,12 @@
 								text_single = {
 									visible = "[Not(EqualTo_string(ActivityPlanner.GetActivityType.GetKey, 'activity_tour'))]"
 									layoutpolicy_horizontal = expanding
-									raw_text = "Wähle location:"
+									raw_text = "[Localize('ocr_gui_0569')]"
 								}
 
 								text_single = {
 									layoutpolicy_horizontal = expanding
-									raw_text = "Wähle Vasallen zu visit on tour:"
+									raw_text = "[Localize('ocr_gui_0570')]"
 									visible = "[EqualTo_string(ActivityPlanner.GetActivityType.GetKey, 'activity_tour')]"
 								}
 
@@ -425,7 +425,7 @@
 											visible = "[Show('filter_tour_all_filters')]"
 											layoutpolicy_horizontal = expanding
 										    blockoverride "text" {
-										        raw_text = "Zurücksetzen filters, Ctrl F."
+										        raw_text = "[Localize('ocr_gui_0571')]"
 										    }
 										}
 									}
@@ -449,7 +449,7 @@
 									blockoverride "sorting" {
 										text_single = {
 											visible = "[EqualTo_string(ActivityPlanner.GetActivityType.GetKey, 'activity_tour')]"
-											raw_text = "[Val('num_invlid_for_tour')] invalid, siehe Tooltip."
+											raw_text = "[Val('num_invlid_for_tour')] [Localize('ocr_gui_0387')]"
 
 										}
 										tooltip_visible = "[And(EqualTo_string(ActivityPlanner.GetActivityType.GetKey, 'activity_tour'), HasVal('num_invlid_for_tour'))]"
@@ -461,7 +461,7 @@
 												direction = vertical
 
 												text_single = {
-												    raw_text = "Out von these [Val('num_invlid_for_tour')], there sind:"
+												    raw_text = "[Localize('ocr_gui_0572')] [Val('num_invlid_for_tour')][Localize('ocr_gui_0573')]"
 												}
 												text_single = {
 												    visible = "[HasVal('num_vassals_kids_for_tour')]"
@@ -481,7 +481,7 @@
 												}
 												text_single = {
 												    visible = "[HasVal('num_vassals_is_in_army')]"
-													raw_text = "[Val('num_vassals_is_in_army')] in an Armee,"
+													raw_text = "[Val('num_vassals_is_in_army')] [Localize('ocr_gui_0574')]"
 												}
 												text_single = {
 												    visible = "[HasVal('num_vassals_is_imprisoned')]"
@@ -511,7 +511,7 @@
 										}
 										text_single = {
 											visible = "[Or(Or(EqualTo_string(ActivityPlanner.GetActivityType.GetKey, 'activity_hunt'), EqualTo_string(ActivityPlanner.GetActivityType.GetKey, 'activity_feast')), EqualTo_string(ActivityPlanner.GetActivityType.GetKey, 'activity_tournament'))]"
-											raw_text = "sorted von Punktestand,"
+											raw_text = "[Localize('ocr_gui_0575')]"
 										}
 									}
 									blockoverride "province" {
@@ -582,7 +582,7 @@
 									blockoverride "extra_extra" {
 										text_single = {
 											visible = "[EqualTo_string(ActivityPlanner.GetActivityType.GetKey, 'activity_feast')]"
-											raw_text = "[GuiScope.SetRoot(Province.GetCounty.GetTitle.MakeScope).ScriptValue('county_opinion_val')|0] Meinung,"
+											raw_text = "[GuiScope.SetRoot(Province.GetCounty.GetTitle.MakeScope).ScriptValue('county_opinion_val')|0] [Localize('ocr_gui_0290')]"
 											raw_tooltip = "Popular opinion of you in [Province.GetCounty.GetTitle.GetNameNoTooltip]. [AddLine('The feast would add a modifier increasing it.')]"
 										}
 									}
@@ -597,7 +597,7 @@
 										text_single = {
 											visible = "[EqualTo_string(ActivityPlanner.GetActivityType.GetKey, 'activity_tour')]"
 											layoutpolicy_horizontal = expanding
-											raw_text = "Tip: wählen Vasallen mit hotkeys von 1 zu 5, then aktualisieren zu entfernen them von the Liste."
+											raw_text = "[Localize('ocr_gui_0576')]"
 										}
 									}
 								}
@@ -644,7 +644,7 @@
 			blockoverride "ocr_header" {
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "Filter[AddTextIf(Show('filter_tour_all_filters'), 'ed')] [GetDataModelSize( GetPlayer.MakeScope.GetList('maa_origins'))] Vasallen für the tour."
+					raw_text = "Filter[AddTextIf(Show('filter_tour_all_filters'), 'ed')] [GetDataModelSize( GetPlayer.MakeScope.GetList('maa_origins'))] [Localize('ocr_gui_0577')]"
 				}
 			}
 			blockoverride "ocr_content" {
@@ -794,7 +794,7 @@
 							visible = "[Not(ShowAddFlag('filter_tour_any', 'hate_you'))]"
 						}
 					    blockoverride "text" {
-					        raw_text = "hate du,"
+					        raw_text = "[Localize('ocr_gui_0578')]"
 					    }
 						blockoverride "extra" {
 							text_single = {
@@ -812,7 +812,7 @@
 							visible = "[Not(ShowAddFlag('filter_tour_any', 'dislike_you'))]"
 						}
 					    blockoverride "text" {
-					        raw_text = "dislike du,"
+					        raw_text = "[Localize('ocr_gui_0579')]"
 					    }
 						blockoverride "extra" {
 							text_single = {
@@ -830,7 +830,7 @@
 							visible = "[Not(ShowAddFlag('filter_tour_any', 'like_you'))]"
 						}
 					    blockoverride "text" {
-					        raw_text = "like du,"
+					        raw_text = "[Localize('ocr_gui_0580')]"
 					    }
 						blockoverride "extra" {
 							text_single = {
@@ -848,7 +848,7 @@
 							visible = "[Not(ShowAddFlag('filter_tour_any', 'not_intimidated'))]"
 						}
 					    blockoverride "text" {
-					        raw_text = "nicht intimidated,"
+					        raw_text = "[Localize('ocr_gui_0581')]"
 					    }
 						blockoverride "extra" {
 							text_single = {
@@ -884,7 +884,7 @@
 							visible = "[Not(ShowAddFlag('filter_tour_any', 'richest'))]"
 						}
 					    blockoverride "text" {
-					        raw_text = "10 richest, they'll pay mehr."
+					        raw_text = "[Localize('ocr_gui_0582')]"
 					    }
 						blockoverride "extra" {
 						}
@@ -906,7 +906,7 @@
 								raw_text = "[Val('num_generous_vassals')]."
 							}
 							text_single = {
-								raw_text = "They won't dislike paying du."
+								raw_text = "[Localize('ocr_gui_0583')]"
 							}
 						}
 						visible = "[Or(ShowAddFlag('filter_tour_any', 'generous'), HasVal('num_generous_vassals'))]"
@@ -921,14 +921,14 @@
 					# visible = "[Show('filter_tour_all_filters')]"
 					layoutpolicy_horizontal = expanding
 				    blockoverride "text" {
-				        raw_text = "Zurücksetzen alle filters, Ctrl F."
+				        raw_text = "[Localize('ocr_gui_0584')]"
 				    }
 				}
 				button_text = {
 					onclick = "[Click('save_filters_tour')]"
 					layoutpolicy_horizontal = expanding
 				    blockoverride "text" {
-				        raw_text = "Save current filters, Steuerung S."
+				        raw_text = "[Localize('ocr_gui_0585')]"
 				    }
 				}
 				button_text = {
@@ -936,7 +936,7 @@
 					visible = "[Show('load_filters_tour')]"
 					layoutpolicy_horizontal = expanding
 				    blockoverride "text" {
-				        raw_text = "Load saved filters, Umschalt S."
+				        raw_text = "[Localize('ocr_gui_0586')]"
 				    }
 				}
 			}
@@ -1006,7 +1006,7 @@ types OCR {
 					visible = "[Not(EqualTo_int32(ActivityPlanner.GetSelectedSpecialOption.GetIndexInCategory, '(int32)2'))]"
 
 					text_single = {
-						raw_text = "[Character.GetMilitaryStrengthText] Soldaten,"
+						raw_text = "[Character.GetMilitaryStrengthText] [Localize('ocr_gui_0031')]"
 					}
 					text_single = {
 						visible = "[Character.ShouldShowDreadEffectIconFor( GetPlayer )]"
@@ -1026,12 +1026,12 @@ types OCR {
 			spacing = 3
 
 			text_single = {
-				raw_text = "[ActivityPlanner.GetTravelDaysForPhase(PlannedActivityPhase.Self)] Tage von travel,"
+				raw_text = "[ActivityPlanner.GetTravelDaysForPhase(PlannedActivityPhase.Self)] [Localize('ocr_gui_0587')]"
 				datacontext = "[ActivityPlanner]"
 			}
 
 			text_single = {
-				raw_text = "Kosten [ActivityPlanner.GetCostForPhase(PlannedActivityPhase.Self)]."
+				raw_text = "[Localize('ocr_gui_0588')] [ActivityPlanner.GetCostForPhase(PlannedActivityPhase.Self)]."
 			}
 
 			expand = { }
@@ -1046,11 +1046,11 @@ types OCR {
 				spacing = 3
 
 				text_single = {
-					raw_text = "Steuerung in Hauptstadt, [Character.GetCapitalLocation.GetCounty.GetControl|0]."
+					raw_text = "[Localize('ocr_gui_0589')] [Character.GetCapitalLocation.GetCounty.GetControl|0]."
 				}
 
 				text_single = {
-					raw_text = "Popular Meinung, [Character.GetCapitalLocation.GetCounty.GetTitle.MakeScope.ScriptValue('county_opinion_val')]."
+					raw_text = "[Localize('ocr_gui_0590')] [Character.GetCapitalLocation.GetCounty.GetTitle.MakeScope.ScriptValue('county_opinion_val')]."
 				}
 
 			    expand = { }
@@ -1061,12 +1061,12 @@ types OCR {
 				layoutpolicy_horizontal = expanding
 
 				text_single = {
-					raw_text = "[Character.GetSheHe|U] ist [Character.GetCulture.GetName],"
+					raw_text = "[Character.GetSheHe|U] [Localize('ocr_gui_0083')] [Character.GetCulture.GetName],"
 				}
 
 				text_single = {
 					visible = "[ObjectsEqual( GetPlayer.GetCulture, Character.GetCulture)]"
-					raw_text = "like du."
+					raw_text = "[Localize('ocr_gui_0591')]"
 				}
 
 				text_single = {
@@ -1081,7 +1081,7 @@ types OCR {
 				layoutpolicy_horizontal = expanding
 				shortcut = character_finder
 				blockoverride "text" {
-					raw_text = "Anzeigen Charakter, C."
+					raw_text = "[Localize('ocr_gui_0592')]"
 				}
 				onclick = "[DefaultOnCharacterClick( Character.GetID )]"
 			}
@@ -1115,7 +1115,7 @@ types OCR {
 								visible = "[Not(PlannerCanPickActivityPhase( ActivityPhase, PlannedActivityPhase.GetLocation ))]"
 							}
 							blockoverride "disabled text" {
-								raw_text = "Auswahl nicht möglich"
+								raw_text = "[Localize('ocr_gui_0053')]"
 							}
 							onclick = "[ActivityPlanner.SelectPhaseTypeFor(PlannedActivityPhase.AccessSelf, ActivityPhase.Self)]"
 							enabled = "[PlannerCanPickActivityPhase( ActivityPhase, PlannedActivityPhase.GetLocation )]"
@@ -1158,7 +1158,7 @@ types OCR {
 								raw_text = "[IndexNumber],"
 							}
 							text_single = {
-								raw_text = "Ausgewählt,"
+								raw_text = "[Localize('ocr_gui_0038')]"
 								visible = "[ObjectsEqual(PlannedActivityPhase.GetPhase, ActivityPhase.Self)]"
 							}
 						}
@@ -1169,7 +1169,7 @@ types OCR {
 							visible = "[Not(PlannerCanPickActivityPhase( ActivityPhase, PlannedActivityPhase.GetLocation ))]"
 						}
 						blockoverride "disabled text" {
-							raw_text = "Auswahl nicht möglich"
+							raw_text = "[Localize('ocr_gui_0053')]"
 						}
 						onclick = "[ActivityPlanner.SelectPhaseTypeFor(PlannedActivityPhase.AccessSelf, ActivityPhase.Self)]"
 						enabled = "[PlannerCanPickActivityPhase( ActivityPhase, PlannedActivityPhase.GetLocation )]"
@@ -1188,7 +1188,7 @@ types OCR {
 				layoutpolicy_horizontal = expanding
 				shortcut = zoom_out
 				blockoverride "text" {
-					raw_text = "Move up in the Liste, Page up."
+					raw_text = "[Localize('ocr_gui_0593')]"
 				}
 				visible = "[Not(ActivityPlanner.IsFirstPickedPhase(PlannedActivityPhase.Self))]"
 				onclick = "[ActivityPlanner.MovePhaseEarlier(PlannedActivityPhase.AccessSelf)]"
@@ -1198,7 +1198,7 @@ types OCR {
 				layoutpolicy_horizontal = expanding
 				shortcut = zoom_in
 				blockoverride "text" {
-					raw_text = "Move down in the Liste, Page down."
+					raw_text = "[Localize('ocr_gui_0594')]"
 				}
 				visible = "[Not(ActivityPlanner.IsLastPickedPhase(PlannedActivityPhase.Self))]"
 				onclick = "[ActivityPlanner.MovePhaseLater(PlannedActivityPhase.AccessSelf)]"
@@ -1209,7 +1209,7 @@ types OCR {
 				onclick = "[Clear('selected_stop')]"
 				onclick = "[ActivityPlanner.RemovePhase( PlannedActivityPhase.AccessSelf )]"
 			    blockoverride "text" {
-			        raw_text = "Entfernen, X."
+			        raw_text = "[Localize('ocr_gui_0595')]"
 			    }
 			}
 		}
@@ -1239,13 +1239,13 @@ types OCR {
 
 			blockoverride "text" {
 				block "button_add_visible" { }
-				raw_text = "Hinzufügen Charakter,"
+				raw_text = "[Localize('ocr_gui_0596')]"
 			}
 			blockoverride "extra" {
 				text_single = {
 					block "button_add_visible" { }
 					block "hotkey_text" {
-						raw_text = "Taste H."
+						raw_text = "[Localize('ocr_gui_0597')]"
 					}
 				}
 			}
@@ -1275,7 +1275,7 @@ types OCR {
 					block "time" {
 						visible = "[ActivityIntentSelectionWindow.MayNotArriveInTime( CharacterListItem.Self )]"
 					}
-					raw_text = "Warnung, may be late."
+					raw_text = "[Localize('ocr_gui_0598')]"
 
 					tooltip = "ACTIVITY_GUEST_MAY_NOT_ARRIVE"
 				}
@@ -1415,7 +1415,7 @@ types OCR {
 
 			text_single = {
 				layoutpolicy_horizontal = expanding
-				raw_text = "Optionen:"
+				raw_text = "[Localize('ocr_gui_0599')]"
 			}
 
 			vbox = {
@@ -1442,7 +1442,7 @@ types OCR {
 								visible = "[Not(ActivityOption.IsValid( GetPlayer, ActivityPlanner.GetSelectedSpecialOption ))]"
 							}
 							blockoverride "disabled text" {
-								raw_text = "Auswahl nicht möglich"
+								raw_text = "[Localize('ocr_gui_0033')]"
 							}
 							shortcuts_list = {
 								blockoverride "click" {
@@ -1460,7 +1460,7 @@ types OCR {
 							blockoverride "extra" {
 								text_single = {
 									visible = "[ObjectsEqual(ActivityPlanner.GetSelectedSpecialOption, ActivityOption.Self)]"
-									raw_text = "Ausgewählt"
+									raw_text = "[Localize('ocr_gui_0034')]"
 								}
 							}
 						}
@@ -1480,7 +1480,7 @@ types OCR {
 
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "Beschreibung von [ActivityOption.GetName]:"
+					raw_text = "[Localize('ocr_gui_0600')] [ActivityOption.GetName]:"
 				}
 
 				text_multi = {
@@ -1526,7 +1526,7 @@ types OCR {
 				text_single = {
 					margin_left = -3
 					visible = "[Not( TravelPlanner.GetTravelPlan.IsValid )]"
-					raw_text = ", Taste C"
+					raw_text = "[Localize('ocr_gui_0601')]"
 				}
 			}
 		    blockoverride "text" {
@@ -1595,7 +1595,7 @@ types OCR {
 						tooltip = "ACTIVITY_OPTION_TOOLTIP"
 
 					    blockoverride "text" {
-					        raw_text = "[ActivityOption.GetName], Stufe [Add_int32(ActivityOption.GetIndexInCategory, '(int32)1')]"
+					        raw_text = "[ActivityOption.GetName][Localize('ocr_gui_0367')] [Add_int32(ActivityOption.GetIndexInCategory, '(int32)1')]"
 					    }
 						shortcuts_list = {
 							blockoverride "click" {
@@ -1609,7 +1609,7 @@ types OCR {
 							}
 							text_single = {
 								visible = "[ObjectsEqual( ActiveActivityOption.GetOption, ActivityOption.Self )]"
-								raw_text = "Ausgewählt,"
+								raw_text = "[Localize('ocr_gui_0038')]"
 							}
 						}
 
@@ -1651,7 +1651,7 @@ types OCR {
 				layoutpolicy_horizontal = expanding
 				onclick = "[ActivityPlanner.StopEditingOption]"
 			    blockoverride "text" {
-			        raw_text = "Schließen Option Details, Escape."
+			        raw_text = "[Localize('ocr_gui_0602')]"
 			    }
 			}
 		}
@@ -1726,7 +1726,7 @@ types OCR {
 
 		text_single = {
 			layoutpolicy_horizontal = expanding
-			raw_text = "Warnung, wrong [ActivitySpecialGuest.GetType.GetNameForHost]."
+			raw_text = "[Localize('ocr_gui_0603')] [ActivitySpecialGuest.GetType.GetNameForHost]."
 			visible = "[And( Not( Character.IsValid ), ActivitySpecialGuest.GetType.IsRequired)]"
 			tooltip = "ACTIVITY_PLANNER_CHANGE_REQUIRED_SPECIAL_GUEST_TT"
 		}
@@ -1734,7 +1734,7 @@ types OCR {
 		button_text = {
 			layoutpolicy_horizontal = expanding
 			blockoverride "text" {
-				raw_text = "Ändern [ActivitySpecialGuest.GetType.GetNameForHost], H."
+				raw_text = "[Localize('ocr_gui_0604')] [ActivitySpecialGuest.GetType.GetNameForHost], H."
 			}
 			block "button_change_visible"
 			{
@@ -1750,7 +1750,7 @@ types OCR {
 		button_text = {
 			layoutpolicy_horizontal = expanding
 			blockoverride "text" {
-				raw_text = "Entfernen [ActivitySpecialGuest.GetType.GetNameForHost], X."
+				raw_text = "[Localize('ocr_gui_0605')] [ActivitySpecialGuest.GetType.GetNameForHost], X."
 			}
 			block "button_change_visible"
 			{
@@ -1793,13 +1793,13 @@ types OCR {
 					text_single = {
 						visible = "[Isnt('selected_stop')]"
 						layoutpolicy_horizontal = expanding
-						raw_text = "[Subtract_int32(GetDataModelSize(ActivityPlanner.AccessPlayerPickedPhases), '(int32)1')] stops. Wähle one zu customize, right-klicken zum entfernen."
+						raw_text = "[Subtract_int32(GetDataModelSize(ActivityPlanner.AccessPlayerPickedPhases), '(int32)1')] [Localize('ocr_gui_0606')]"
 					}
 
 					button_text = {
 						layoutpolicy_horizontal = expanding
 						blockoverride "text" {
-							raw_text = "Focused, schließen mit escape."
+							raw_text = "[Localize('ocr_gui_0607')]"
 						}
 						using = close_window_ocr
 						visible = "[Is('selected_stop')]"
@@ -2607,11 +2607,11 @@ types ActivityPlannerTypes
 			button_text = {
 				layoutpolicy_horizontal = expanding
 			    blockoverride "text" {
-			        raw_text = "[ActivityType.GetName] Details,"
+			        raw_text = "[ActivityType.GetName] [Localize('ocr_gui_0608')]"
 			    }
 				blockoverride "extra" {
 					text_single = {
-						raw_text = "[Select_CString(GetVariableSystem.Exists('activity_details'), 'Eingeklappt', 'Ausgeklappt')], Bild-ab."
+						raw_text = "[Select_CString(GetVariableSystem.Exists('activity_details'), 'Collapsed', 'Expanded')][Localize('ocr_gui_0609')]"
 					}
 				}
 				shortcut = zoom_in
@@ -2645,7 +2645,7 @@ types ActivityPlannerTypes
 
 						blockoverride "extra" {
 							text_single = {
-								raw_text = "Taste i."
+								raw_text = "[Localize('ocr_gui_0531')]"
 							}
 						}
 					}
@@ -2704,7 +2704,7 @@ types ActivityPlannerTypes
 								datacontext = "[ActivityPlanner.AccessTotalActivityOptionCostBreakdown]"
 
 								blockoverride "heading_text" {
-									raw_text = "Insgesamt Kosten:"
+									raw_text = "[Localize('ocr_gui_0610')]"
 								}
 							}
 
@@ -2770,7 +2770,7 @@ types ActivityPlannerTypes
 						onclick = "[OpenGameViewData( 'activity_guest_list', ActivityPlanner.AccessSelf )]"
 						blockoverride "pre" {
 							text_single = {
-								raw_text = "Anzeigen"
+								raw_text = "[Localize('ocr_gui_0201')]"
 							}
 						}
 						blockoverride "text" {
@@ -2778,7 +2778,7 @@ types ActivityPlannerTypes
 						}
 						blockoverride "extra" {
 							text_single = {
-								raw_text = "Taste G"
+								raw_text = "[Localize('ocr_gui_0611')]"
 							}
 						}
 						shortcut = army_merge

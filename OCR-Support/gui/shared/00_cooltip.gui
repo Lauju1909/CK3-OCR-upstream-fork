@@ -7,7 +7,7 @@ types Cooltips
 
 			button_text = {
 			    blockoverride "text" {
-			        raw_text = "Kamera schwenken, shift Q"
+			        raw_text = "[Localize('ocr_gui_1861')]"
 			    }
 				onclick = "[DefaultOnCoatOfArmsRightClick(Title.GetID)]"
 				shortcut = map_mode_dejure_duchies
@@ -509,7 +509,7 @@ container = {
 
 		blockoverride "title_text" {
 			margin = { 0 8 }
-			raw_text = "Tooltip für [GameConceptTooltip.GetOriginalAliasName]." # modded
+			raw_text = "[Localize('ocr_gui_1862')] [GameConceptTooltip.GetOriginalAliasName]." # modded
 		}
 
 		blockoverride "concept_link" {
@@ -624,7 +624,7 @@ types OCR {
 
 							text_single = {
 								visible = "[Not(Character.IsDeadAndValid)]"
-								raw_text = "[Character.Custom('character_health')] Gesundheit."
+								raw_text = "[Character.Custom('character_health')] [Localize('ocr_gui_0085')]"
 								tooltip = "[Character.GetHealthInfo]"
 							}
 
@@ -641,12 +641,12 @@ types OCR {
 							visible = "[And(Character.IsAlive, Not(Character.IsLocalPlayer))]"
 
 					    text_single = {
-					    	raw_text = "[Character.GetOpinionOf( GetPlayer )|=0] Meinung."
+					    	raw_text = "[Character.GetOpinionOf( GetPlayer )|=0] [Localize('ocr_gui_0425')]"
 					    }
 
 							text_single = {
 								visible = "[Character.HasLandedTitles]"
-								raw_text = "[Character.GetMilitaryStrengthText] Mann."
+								raw_text = "[Character.GetMilitaryStrengthText] [Localize('ocr_gui_0361')]"
 							}
 
 					    expand = { }
@@ -1088,12 +1088,12 @@ template unit_icon_item_tooltip_ocr {
 
 						text_single = {
 							visible = "[Army.IsRetreating]"
-							raw_text = "Rückzug nach"
+							raw_text = "[Localize('ocr_gui_0342')]"
 						}
 
 						text_single = {
 							visible = "[Not(Army.IsRetreating)]"
-							raw_text = "Marschiert nach"
+							raw_text = "[Localize('ocr_gui_0293')]"
 						}
 						text_single = {
 							layoutpolicy_horizontal = expanding
@@ -1175,12 +1175,12 @@ template unit_icon_item_tooltip_ocr {
 									}
 
 									text_single = {
-										raw_text = "Aufgebote:"
+										raw_text = "[Localize('ocr_gui_0642')]"
 										visible = "[TroopItem.IsLevies]"
 									}
 
 									text_single = {
-										raw_text = "Ritter:"
+										raw_text = "[Localize('ocr_gui_0711')]"
 										visible = "[TroopItem.IsKnight]"
 									}
 
@@ -1226,7 +1226,7 @@ template unit_icon_item_tooltip_ocr {
 						tooltip = "[Character.GetCommanderAdvantageDesc]"
 						spacing = 3
 						text_single = {
-							raw_text = "Vorteil:"
+							raw_text = "[Localize('ocr_gui_0796')]"
 						}
 						text_single = {
 							text = "ARMY_TOOLTIP_COMMANDER_ADVANTAGE"
@@ -1542,21 +1542,21 @@ template character_trait_tooltip {
 
 											text_single = {
 												visible = "[LessThan_int32(GetDataModelSize(Trait.GetLevelTracks), '(int32)2')]"
-												raw_text = "Es gibt"
+												raw_text = "[Localize('ocr_gui_0124')]"
 											}
 
 											text_single = {
 												visible = "[GreaterThan_int32(GetDataModelSize(Trait.GetLevelTracks), '(int32)1')]"
-												raw_text = "hat"
+												raw_text = "[Localize('ocr_gui_0627')]"
 											}
 										}
 										blockoverride "tiers" {
-											raw_text = "[Subtract_int32(GetDataModelSize(ComplexBar.GetItems), '(int32)1')] Stufen, Ansicht Tooltip."
+											raw_text = "[Subtract_int32(GetDataModelSize(ComplexBar.GetItems), '(int32)1')] [Localize('ocr_gui_1190')]"
 										}
 										blockoverride "xp" {
 											text_single = {
 												layoutpolicy_horizontal = expanding
-												raw_text = "[Character.GetTraitTrackXp( Trait.Self, TraitLevelTrack.Self )|0] Erfahrung."
+												raw_text = "[Character.GetTraitTrackXp( Trait.Self, TraitLevelTrack.Self )|0] [Localize('ocr_gui_0620')]"
 											}
 										}
 										blockoverride "active_only" {
@@ -1577,12 +1577,12 @@ template character_trait_tooltip {
 												blockoverride "visible_active"
 												{
 													visible = "[EqualTo_int32( Character.GetTraitTrackLevel( Trait.Self, TraitLevelTrack.Self ), TraitLevelTrackEntry.GetLevel )]"
-													raw_text = "Aktiv Stufe"
+													raw_text = "[Localize('ocr_gui_1863')]"
 												}
 
 												blockoverride "visible_inactive"
 												{
-													raw_text = "Inactive Stufe"
+													raw_text = "[Localize('ocr_gui_1864')]"
 													visible = "[Not( EqualTo_int32( Character.GetTraitTrackLevel( Trait.Self, TraitLevelTrack.Self ), TraitLevelTrackEntry.GetLevel ) )]"
 												}
 
@@ -1711,7 +1711,7 @@ template accolade_type_tooltip {
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						raw_text = "If secondary, Effekte will be obtained a Rang later und will nicht freischalten MAA."
+						raw_text = "[Localize('ocr_gui_1865')]"
 					}
 
 					button_text = {
@@ -1719,7 +1719,7 @@ template accolade_type_tooltip {
 						shortcut = map_mode_realms
 						onclick = "[Toggle('accolade_rank')]"
 					    blockoverride "text" {
-					        raw_text = "[Select_CString(Is('accolade_rank'), 'Show other ranks', 'Skip to fifth rank')], Taste E."
+					        raw_text = "[Select_CString(Is('accolade_rank'), 'Show other ranks', 'Skip to fifth rank')][Localize('ocr_gui_1492')]"
 					    }
 					}
 				}

@@ -127,7 +127,7 @@ types LoadGameTypes
 						shortcut = map_mode_dejure_kingdoms
 						blockoverride "text" {
 							margin_left = 5
-							raw_text = "[Select_CString( GetVariableSystem.Exists('save_names'), 'Aktiviert', 'Deaktiviert' )], compact Ansicht, Umschalt W."
+							raw_text = "[Select_CString( GetVariableSystem.Exists('save_names'), 'Checked', 'Unchecked' )][Localize('ocr_gui_0185')]"
 						}
 					}
 
@@ -288,7 +288,7 @@ types LoadGameTypes
 					# }
 
 					text_single = {
-						raw_text = "Keine achievements."
+						raw_text = "[Localize('ocr_gui_0186')]"
 						visible = "[SaveGameItem.HasAchievementBlockingGameRules]"
 						tooltip = "[SaveGameItem.GetAchievementBlockingGameRulesInfo]"
 					}
@@ -355,7 +355,7 @@ types LoadGameTypes
 					name = "load_button"
 					shortcut = confirm
 					blockoverride "text" {
-						raw_text = "Spiel laden"
+						raw_text = "[Localize('ocr_gui_0187')]"
 					}
 					blockoverride "disabled" {
 						visible = "[SaveGameItem.HasMissingDLCs]"
@@ -380,7 +380,7 @@ types LoadGameTypes
 					}
 					blockoverride "extra" {
 						text_single = {
-							raw_text = "Umschalt D"
+							raw_text = "[Localize('ocr_gui_0188')]"
 						}
 					}
 					blockoverride "dot" { }

@@ -36,7 +36,7 @@ vbox = {
 		}
 		blockoverride "editbox_label"
 		{
-			raw_text = "text field unten."
+			raw_text = "[Localize('ocr_gui_1811')]"
 			layoutpolicy_horizontal = expanding
 		}
 	}

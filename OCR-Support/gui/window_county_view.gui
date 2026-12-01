@@ -184,7 +184,7 @@ window = {
 										raw_text = "[HoldingView.GetCountyTitle.GetNameNoTier],"
 									}
 									text_single = {
-										raw_text = "gehalten von [HoldingView.GetTopLiege.GetPrimaryTitle.GetNameNoTierNoTooltip]."
+										raw_text = "[Localize('ocr_gui_0114')] [HoldingView.GetTopLiege.GetPrimaryTitle.GetNameNoTierNoTooltip]."
 									}
 									text_single = {
 										margin_left = 3
@@ -226,11 +226,11 @@ window = {
 
 											text_single = {
 												visible = "[Not( GetPlayer.IsLandlessRuler )]"
-												raw_text = "Dein Hauptstadt,"
+												raw_text = "[Localize('ocr_gui_1009')]"
 											}
 										}
 										text_single = {
-											raw_text = "Dein"
+											raw_text = "[Localize('ocr_gui_0266')]"
 											visible = "[And(And(HoldingView.GetTitle.GetLesseeOrHolder.IsLocalPlayer, Not( ObjectsEqual( HoldingView.GetProvince, GetPlayer.GetCapitalLocation ) ) ), Not(GetPlayer.IsLandlessRuler))]"
 										}
 										text_single = {
@@ -243,11 +243,11 @@ window = {
 										}
 										text_single = {
 											visible = "[HoldingView.GetHolding.IsEmpty]"
-											raw_text = "[HoldingView.GetProvince.GetTerrain.GetNameNoTooltip] von"
+											raw_text = "[HoldingView.GetProvince.GetTerrain.GetNameNoTooltip] [Localize('ocr_gui_0199')]"
 										}
 										text_single = {
 											visible = "[Not(HoldingView.GetHolding.IsEmpty)]"
-											raw_text = "[HoldingView.GetHolding.GetType.GetName] von"
+											raw_text = "[HoldingView.GetHolding.GetType.GetName] [Localize('ocr_gui_0199')]"
 										}
 										text_single = {
 											visible = "[Not(HoldingView.GetProvince.GetTitle.IsValid)]"
@@ -384,11 +384,11 @@ window = {
 
 									visible = "[ObjectsEqual(HoldingView.GetProvince, Domicile.GetLocation)]"
 									blockoverride "text" {
-										raw_text = "[GetPlayer.GetFirstNamePossessiveOrMy] [Domicile.GetType.GetNameNoTooltip] ist hier,"
+										raw_text = "[GetPlayer.GetFirstNamePossessiveOrMy] [Domicile.GetType.GetNameNoTooltip] [Localize('ocr_gui_1010')]"
 									}
 									blockoverride "extra" {
 										text_single = {
-											raw_text = "Steuerung Q."
+											raw_text = "[Localize('ocr_gui_0268')]"
 										}
 									}
 								}
@@ -461,7 +461,7 @@ window = {
 									using = tooltip_ne
 									blockoverride "text" {
 										alwaystransparent = yes
-										raw_text = "Move [Domicile.GetType.GetName] hier."
+										raw_text = "Move [Domicile.GetType.GetName] [Localize('ocr_gui_1011')]"
 									}
 									blockoverride "disabled" {
 										visible = "[Not(Domicile.CanMoveTo( Province.Self ))]"
@@ -487,7 +487,7 @@ window = {
 								using = tooltip_ne
 								blockoverride "text" {
 									alwaystransparent = yes
-									raw_text = "Move [Domicile.GetType.GetName] hier."
+									raw_text = "Move [Domicile.GetType.GetName] [Localize('ocr_gui_1011')]"
 								}
 								blockoverride "disabled" {
 									visible = "[Not(Domicile.CanMoveTo( Province.Self ))]"
@@ -507,7 +507,7 @@ window = {
 											raw_text = "In"
 										}
 										text_single = {
-											raw_text = "Dein"
+											raw_text = "[Localize('ocr_gui_0266')]"
 											visible = "[And(Title.GetHolder.IsLocalPlayer, Not(HoldingView.GetTitle.GetLesseeOrHolder.IsLocalPlayer) )]"
 										}
 										text_single = {
@@ -519,12 +519,12 @@ window = {
 											raw_text = "[AddTextIf(Not(And(Title.GetHolder.IsLocalPlayer, Not(HoldingView.GetTitle.GetLesseeOrHolder.IsLocalPlayer) )), 'a ')]border"
 										}
 										text_single = {
-											raw_text = "Hauptstadt"
+											raw_text = "[Localize('ocr_gui_1012')]"
 											visible = "[And(And(ObjectsEqual(HoldingView.GetCountyTitle, GetPlayer.GetCapitalLocation.GetCoATitle), Not( ObjectsEqual( HoldingView.GetProvince, GetPlayer.GetCapitalLocation ) ) ), Not(GetPlayer.IsLandlessRuler))]"
 										}
 									}
 									blockoverride "text" {
-										raw_text = "Grafschaft von [Title.GetNameNoTierNoTooltip],"
+										raw_text = "[Localize('ocr_gui_1013')] [Title.GetNameNoTierNoTooltip],"
 									}
 								}
 
@@ -546,7 +546,7 @@ window = {
 											}
 										}
 										blockoverride "text" {
-											raw_text = "gehalten von [Character.GetFirstNameNoTooltip], i:"
+											raw_text = "[Localize('ocr_gui_0114')] [Character.GetFirstNameNoTooltip], i:"
 										}
 									}
 								}
@@ -555,7 +555,7 @@ window = {
 									onclick = "[GetVariableSystem.Set('county_tabs', 'holdings')]"
 									shortcut = army_create_new
 									blockoverride "text" {
-										raw_text = "[GetDataModelSize(HoldingView.GetCountyTitle.MakeScope.GetList('county_holdings'))] Besitztümer, H."
+										raw_text = "[GetDataModelSize(HoldingView.GetCountyTitle.MakeScope.GetList('county_holdings'))] [Localize('ocr_gui_1014')]"
 									}
 								}
 
@@ -573,11 +573,11 @@ window = {
 									spacing = 3
 
 									text_single = {
-										raw_text = "[GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('target_character', Character.MakeScope).AddScope('county', Title.MakeScope).AddScope('councillor_liege', GetPlayer.MakeScope).ScriptValue('active_tasks')] aktiv"
+										raw_text = "[GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('target_character', Character.MakeScope).AddScope('county', Title.MakeScope).AddScope('councillor_liege', GetPlayer.MakeScope).ScriptValue('active_tasks')] [Localize('ocr_gui_1015')]"
 									}
 								}
 								blockoverride "text" {
-									raw_text = "Aufgaben, Taste T."
+									raw_text = "[Localize('ocr_gui_1016')]"
 								}
 							}
 						}
@@ -602,7 +602,7 @@ window = {
 							datacontext = [County.GetCountyOccupant]
 							visible = [County.IsFullyOccupied]
 							blockoverride "text" {
-								raw_text = "Grafschaft occupied von [Character.GetPrimaryTitle.GetNameNoTierNoTooltip]."
+								raw_text = "[Localize('ocr_gui_1017')] [Character.GetPrimaryTitle.GetNameNoTierNoTooltip]."
 							}
 							tooltip = "COUNTY_OCCUPIER_TOOLTIP"
 							using = char_click
@@ -653,7 +653,7 @@ window = {
 								blockoverride "extra" {
 									spacing = 3
 									text_single = {
-										raw_text = "Taste V."
+										raw_text = "[Localize('ocr_gui_0556')]"
 									}
 									text_single = {
 										raw_text = "[Siege.GetSiegingRealmCharacter.GetNameNoTooltip]."
@@ -677,7 +677,7 @@ window = {
 								}
 								blockoverride "extra" {
 									text_single = {
-										raw_text = " Taste V."
+										raw_text = " [Localize('ocr_gui_0556')]"
 									}
 								}
 							}
@@ -692,7 +692,7 @@ window = {
 								datacontext = "[Province.GetController]"
 								blockoverride "text" {
 									align = left
-									raw_text = "Occupied von [Character.GetPrimaryTitle.GetNameNoTierNoTooltip]."
+									raw_text = "[Localize('ocr_gui_0766')] [Character.GetPrimaryTitle.GetNameNoTierNoTooltip]."
 								}
 								using = char_click
 							}
@@ -727,10 +727,10 @@ window = {
 												raw_text = "[Character.GetPrimaryTitle.GetNameNoTooltip],"
 											}
 											text_single = {
-												raw_text = "[Character.RealmSize] Grafschaften,"
+												raw_text = "[Character.RealmSize] [Localize('ocr_gui_0116')]"
 											}
 											text_single = {
-												raw_text = "[Character.GetMilitaryStrengthText] Soldaten."
+												raw_text = "[Character.GetMilitaryStrengthText] [Localize('ocr_gui_0629')]"
 											}
 										}
 										flowcontainer = {
@@ -738,7 +738,7 @@ window = {
 											visible = "[Character.IsLocalPlayer]"
 
 											text_single = {
-												raw_text = "dein Reich."
+												raw_text = "[Localize('ocr_gui_1018')]"
 											}
 
 										}
@@ -801,11 +801,11 @@ window = {
 
 								text_single = {
 									visible = "[GreaterThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('province', Province.MakeScope).ScriptValue('enemies_in_the_province'), '(CFixedPoint)0' )]"
-									raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('province', Province.MakeScope).ScriptValue('enemies_in_the_province')] Feinde hier."
+									raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('province', Province.MakeScope).ScriptValue('enemies_in_the_province')] [Localize('ocr_gui_1019')]"
 								}
 
 								text_single = {
-									raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('province', Province.MakeScope).ScriptValue('enemies_in_the_county')] Feinde in the Grafschaft."
+									raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('province', Province.MakeScope).ScriptValue('enemies_in_the_county')] [Localize('ocr_gui_1020')]"
 									visible = "[GreaterThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('province', Province.MakeScope).ScriptValue('enemies_in_the_county'), GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('province', Province.MakeScope).ScriptValue('enemies_in_the_province'))]"
 								}
 
@@ -823,13 +823,13 @@ window = {
 
 							text_single = {
 								visible = "[GreaterThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('province', Province.MakeScope).ScriptValue('allies_in_the_province'), '(CFixedPoint)0' )]"
-								raw_text = "[GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('province', Province.MakeScope).ScriptValue('allies_in_the_province')] Verbündete hier."
+								raw_text = "[GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('province', Province.MakeScope).ScriptValue('allies_in_the_province')] [Localize('ocr_gui_1021')]"
 							}
 
 							text_single = {
 								visible = "[GreaterThan_CFixedPoint( GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('province', Province.MakeScope).ScriptValue('allies_in_the_county'), GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('province', Province.MakeScope).ScriptValue('allies_in_the_province'))]"
 
-								raw_text = "[GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('province', Province.MakeScope).ScriptValue('allies_in_the_county')] Verbündete in the Grafschaft."
+								raw_text = "[GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('province', Province.MakeScope).ScriptValue('allies_in_the_county')] [Localize('ocr_gui_1022')]"
 							}
 
 							expand = { }
@@ -843,7 +843,7 @@ window = {
 								using = title_click
 								datacontext = "[HoldingView.GetCountyTitle.GetDeJureLiege]"
 								blockoverride "text" {
-									raw_text = "De jure in [Title.GetNameNoTierNoTooltip], [Title.GetDeJureLiege.GetNameNoTierNoTooltip], [Title.GetDeJureLiege.GetDeJureLiege.GetNameNoTierNoTooltip], Bild-auf."
+									raw_text = "De jure in [Title.GetNameNoTierNoTooltip], [Title.GetDeJureLiege.GetNameNoTierNoTooltip], [Title.GetDeJureLiege.GetDeJureLiege.GetNameNoTierNoTooltip][Localize('ocr_gui_0275')]"
 								}
 								shortcut = "zoom_out"
 							}
@@ -854,7 +854,7 @@ window = {
 								button_text = {
 									shortcut = map_mode_landless_rulers
 									blockoverride "text" {
-										raw_text = "Belongs zu [Province.MakeScope.Var('is_in_regions').GetValue] regions, Steuerung R."
+										raw_text = "[Localize('ocr_gui_1023')] [Province.MakeScope.Var('is_in_regions').GetValue] [Localize('ocr_gui_1024')]"
 									}
 									# onclick = "[GetScriptedGui('save_region_province').Execute( GuiScope.SetRoot( HoldingView.GetCountyTitle.MakeScope ).AddScope( 'player', GetPlayer.MakeScope).AddScope('target', HoldingView.GetProvince.MakeScope).End )]"
 									onclick = "[Set('extra_window', 'window_province_regions')]"
@@ -878,7 +878,7 @@ window = {
 								onclick = "[GetScriptedGui('adjacent_counties').Execute( GuiScope.SetRoot( HoldingView.GetCountyTitle.MakeScope ).AddScope( 'player', GetPlayer.MakeScope).AddScope('target', HoldingView.GetProvince.MakeScope).End )]"
 								# visible = "[Or(Or(DataModelHasItems( HoldingView.GetCountyTitle.MakeScope.GetList('adjacent_seas') ), DataModelHasItems( HoldingView.GetCountyTitle.MakeScope.GetList('adjacent_rivers') )), DataModelHasItems( HoldingView.GetCountyTitle.MakeScope.GetList('adjacent_counties') ))]"
 								blockoverride "text" {
-									raw_text = "Grafschaft ist adjacent zu"
+									raw_text = "[Localize('ocr_gui_1025')]"
 								}
 								blockoverride "extra" {
 									flowcontainer = {
@@ -902,12 +902,12 @@ window = {
 
 										text_single = {
 											visible = "[GreaterThan_int32(GetDataModelSize(HoldingView.GetCountyTitle.MakeScope.GetList('adjacent_seas')), '(int32)1')]"
-											raw_text = "[GetDataModelSize(HoldingView.GetCountyTitle.MakeScope.GetList('adjacent_seas'))] Meere"
+											raw_text = "[GetDataModelSize(HoldingView.GetCountyTitle.MakeScope.GetList('adjacent_seas'))] [Localize('ocr_gui_0691')]"
 										}
 
 										text_single = {
 											visible = "[Or(DataModelHasItems(HoldingView.GetCountyTitle.MakeScope.GetList('adjacent_counties')), DataModelHasItems(HoldingView.GetCountyTitle.MakeScope.GetList('adjacent_rivers')))]"
-											raw_text = "und"
+											raw_text = "[Localize('ocr_gui_0241')]"
 										}
 									}
 
@@ -932,18 +932,18 @@ window = {
 
 										text_single = {
 											visible = "[GreaterThan_int32(GetDataModelSize(HoldingView.GetCountyTitle.MakeScope.GetList('adjacent_rivers')), '(int32)1')]"
-											raw_text = "[GetDataModelSize(HoldingView.GetCountyTitle.MakeScope.GetList('adjacent_rivers'))] Flüsse"
+											raw_text = "[GetDataModelSize(HoldingView.GetCountyTitle.MakeScope.GetList('adjacent_rivers'))] [Localize('ocr_gui_0690')]"
 										}
 
 										text_single = {
 											visible = "[Or(DataModelHasItems(HoldingView.GetCountyTitle.MakeScope.GetList('adjacent_rivers')), DataModelHasItems(HoldingView.GetCountyTitle.MakeScope.GetList('adjacent_rivers')))]"
-											raw_text = "und"
+											raw_text = "[Localize('ocr_gui_0241')]"
 										}
 									}
 
 									text_single = {
 										visible = "[DataModelHasItems(HoldingView.GetCountyTitle.MakeScope.GetList('adjacent_counties'))]"
-										raw_text = "[GetDataModelSize(HoldingView.GetCountyTitle.MakeScope.GetList('adjacent_counties'))] Grafschaften"
+										raw_text = "[GetDataModelSize(HoldingView.GetCountyTitle.MakeScope.GetList('adjacent_counties'))] [Localize('ocr_gui_0693')]"
 									}
 
 									text_single = {
@@ -980,7 +980,7 @@ window = {
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
 									margin_left = -5
-									raw_text = "Dein nächstgelegene Grafschaft,"
+									raw_text = "[Localize('ocr_gui_1026')]"
 								}
 								datacontext = "[HoldingView.GetProvince.MakeScope.Var('closest_county').Title]"
 								datacontext = "[HoldingView.GetProvince.MakeScope.Var('closest_county').Title.GetProvince]"
@@ -1005,7 +1005,7 @@ window = {
 								datacontext = "[HoldingView.GetCountyTitle.GetHolder]"
 								datacontext = "[HoldingView.GetCountyTitle]"
 								blockoverride "text" {
-									raw_text = "[Character.GetFirstNameOrMeNoTooltip] hold[AddTextIf(Not(Character.IsLocalPlayer), 's')] [Title.GetHolder.MakeScope.ScriptValue('personal_counties')] personal Grafschaften."
+									raw_text = "[Character.GetFirstNameOrMeNoTooltip] hold[AddTextIf(Not(Character.IsLocalPlayer), 's')] [Title.GetHolder.MakeScope.ScriptValue('personal_counties')] [Localize('ocr_gui_1027')]"
 								}
 							}
 
@@ -1067,10 +1067,10 @@ window = {
 								blockoverride "pre" {
 									spacing = 3
 									text_single = {
-										raw_text = "Besitztum und Gebäude,"
+										raw_text = "[Localize('ocr_gui_1028')]"
 									}
 									text_single = {
-										raw_text = "Taste E."
+										raw_text = "[Localize('ocr_gui_1029')]"
 									}
 								}
 								onclick = "[GetVariableSystem.Set('county_tabs', 'holding')]"
@@ -1100,7 +1100,7 @@ window = {
 									}
 
 									text_single = {
-										raw_text = "Steuer, [Holding.GetIncome|1]."
+										raw_text = "[Localize('ocr_gui_0354')] [Holding.GetIncome|1]."
 									}
 								}
 
@@ -1111,7 +1111,7 @@ window = {
 
 									text_single = {
 										tooltip = "[Holding.GetTaxTooltip]"
-										raw_text = "Aufgebote, [Holding.GetMaxLevySize|0]."
+										raw_text = "[Localize('ocr_gui_0355')] [Holding.GetMaxLevySize|0]."
 									}
 								}
 
@@ -1179,12 +1179,12 @@ window = {
 								blockoverride "pre" {
 									spacing = 3
 									text_single = {
-										raw_text = "[Province.MakeScope.ScriptValue('free_building_slots_sval')] empty Plätze,"
+										raw_text = "[Province.MakeScope.ScriptValue('free_building_slots_sval')] [Localize('ocr_gui_0631')]"
 									}
 
 									text_single = {
 										visible = "[HoldingView.HasHolding]"
-										raw_text = "[Province.MakeScope.ScriptValue('num_buildings_sval')] Gebäude,"
+										raw_text = "[Province.MakeScope.ScriptValue('num_buildings_sval')] [Localize('ocr_gui_1030')]"
 									}
 
 									text_single = {
@@ -1197,7 +1197,7 @@ window = {
 									}
 									text_single = {
 										visible = "[And(HoldingView.GetGUIDuchyCapitalBuilding.HasLevel, HoldingView.GetGUISpecialBuilding.HasLevel)]"
-										raw_text = "und"
+										raw_text = "[Localize('ocr_gui_0241')]"
 									}
 									text_single = {
 										visible = "[HoldingView.GetGUISpecialBuilding.HasLevel]"
@@ -1208,7 +1208,7 @@ window = {
 
 							text_single = {
 								layoutpolicy_horizontal = expanding
-								raw_text = "This ist a Grafschaft Hauptstadt, so its holder controls the Grafschaft."
+								raw_text = "[Localize('ocr_gui_1031')]"
 								visible = "[HoldingView.GetProvince.GetTitle.IsCountyCapital]"
 							}
 
@@ -1217,7 +1217,7 @@ window = {
 							button_text = {
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
-									raw_text = "Zur Reichshauptstadt machen."
+									raw_text = "[Localize('ocr_gui_1032')]"
 								}
 								using = agot_can_set_realm_capital
 								visible = "[HoldingView.PotentialSetRealmCapital]"
@@ -1231,7 +1231,7 @@ window = {
 								button_text = {
 									name = "toggle_find_vassal"
 									blockoverride "text" {
-										raw_text = "Gewähren [Select_CString(HoldingView.GetProvince.GetTitle.IsCountyCapital, 'Besitztum und Grafschaft', 'Besitztum')], Taste G."
+										raw_text = "[Localize('ocr_gui_1033')] [Select_CString(HoldingView.GetProvince.GetTitle.IsCountyCapital, 'holding and county', 'holding')][Localize('ocr_gui_0532')]"
 									}
 									shortcut = army_merge
 									onclick = "[HoldingView.ToggleFindVassalListWindow]"
@@ -1258,12 +1258,12 @@ window = {
 								blockoverride "pre" {
 									spacing = 3
 									text_single = {
-										raw_text = "Anzeigen"
+										raw_text = "[Localize('ocr_gui_0201')]"
 										visible = "[Not(GetScriptedGui('any_task_active').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('target_character', Character.MakeScope).AddScope('county', Title.MakeScope).AddScope('councillor_liege', GetPlayer.MakeScope).End ))]"
 									}
 								}
 								blockoverride "text" {
-									raw_text = "Aufgaben, Taste T."
+									raw_text = "[Localize('ocr_gui_1016')]"
 								}
 							}
 
@@ -1283,7 +1283,7 @@ window = {
 
 							text_single = {
 								visible = "[Character.IsLocalPlayer]"
-								raw_text = "Dein"
+								raw_text = "[Localize('ocr_gui_0266')]"
 							}
 
 							text_single = {
@@ -1296,7 +1296,7 @@ window = {
 								visible = "[HoldingView.GetTitle.HasHolder]"
 
 								text_single = {
-									raw_text = "Grafschaft Hauptstadt."
+									raw_text = "[Localize('ocr_gui_1034')]"
 									visible = "[And(HoldingView.GetProvince.GetTitle.IsCountyCapital, Not(HoldingView.GetProvince.IsRealmCapital))]"
 									tooltip = "COUNTY_CAPITAL_TOOLTIP"
 								}
@@ -1305,7 +1305,7 @@ window = {
 									using = agot_county_view_is_not_ruin
 									using = locr_county_not_wasteland
 									text_single = {
-										raw_text = "Reich Hauptstadt." #TODO what realm
+										raw_text = "[Localize('ocr_gui_1035')]" #TODO what realm
 										visible = "[HoldingView.GetProvince.IsRealmCapital]"
 										tooltip = "REALM_CAPITAL_TOOLTIP"
 									}
@@ -1338,7 +1338,7 @@ window = {
 
 										button_text = {
 											blockoverride "text" {
-												raw_text = "Zur Reichshauptstadt machen."
+												raw_text = "[Localize('ocr_gui_1032')]"
 											}
 											blockoverride "disabled" {
 												visible = "[Not(HoldingView.CanSetRealmCapital)]"
@@ -1351,7 +1351,7 @@ window = {
 
 										button_text = {
 											blockoverride "text" {
-												raw_text = "Make Grafschaft Hauptstadt."
+												raw_text = "[Localize('ocr_gui_1036')]"
 											}
 											visible = "[HoldingView.CanSetCountyCapital]"
 											onclick = "[HoldingView.SetCountyCapital]"
@@ -1366,7 +1366,7 @@ window = {
 											}
 											blockoverride "extra" {
 												text_single = {
-													raw_text = ", deaktiviert"
+													raw_text = "[Localize('ocr_gui_0657')]"
 													visible = "[Not(And(HoldingView.CanNewHoldingBeConstructed, Not(HoldingView.IsSelectingHoldingType)))]"
 												}
 											}
@@ -1395,7 +1395,7 @@ window = {
 											visible = "[HoldingView.IsBeingConstructed]"
 
 											text_single = {
-												raw_text = "Bau: [HoldingView.GetConstructionTimeLeftForSlot('(int32)0')], [HoldingView.GetConstructionProgressForSlot('(int32)0')|0]% done."
+												raw_text = "[Localize('ocr_gui_1037')] [HoldingView.GetConstructionTimeLeftForSlot('(int32)0')], [HoldingView.GetConstructionProgressForSlot('(int32)0')|0]% done."
 												tooltip = "[HoldingView.GetHoldingUnderConstructionTooltip]"
 											}
 
@@ -1406,7 +1406,7 @@ window = {
 												}
 												blockoverride "extra" {
 													text_single = {
-														raw_text = ", Kosten will be refunded."
+														raw_text = "[Localize('ocr_gui_1038')]"
 													}
 												}
 												onclick = "[HoldingView.CancelHoldingConstruction]"
@@ -1575,7 +1575,7 @@ window = {
 												button_epidemic_ocr = {
 													blockoverride "pre" {
 														text_single = {
-															raw_text = "Infected mit"
+															raw_text = "[Localize('ocr_gui_1039')]"
 														}
 													}
 													blockoverride "extra" {
@@ -1638,13 +1638,13 @@ window = {
 													enabled = "[HoldingStatus.IsMAAOriginHere]"
 													blockoverride "pre" {
 														text_single = {
-															raw_text = "[MenAtArmsType.GetNameNoTooltip] stationed hier."
+															raw_text = "[MenAtArmsType.GetNameNoTooltip] [Localize('ocr_gui_1040')]"
 															tooltip = "SHOW_MAA_ORIGIN_TT"
 														}
 														text_single = {
 															visible = "[HoldingStatus.IsMAAOriginHere]"
 
-															raw_text = "Klicken zum Ansicht."
+															raw_text = "[Localize('ocr_gui_1041')]"
 														}
 													}
 
@@ -1669,7 +1669,7 @@ window = {
 													ignoreinvisible = yes
 													visible = "[HoldingStatus.IsWinterLevel]"
 													text_single = {
-														raw_text = "Milder Winter."
+														raw_text = "[Localize('ocr_gui_0703')]"
 														visible = "[Province.HasWinterLevel( '(int32)1' )]"
 													}
 
@@ -1679,7 +1679,7 @@ window = {
 													}
 
 													text_single = {
-														raw_text = "Strenger Winter."
+														raw_text = "[Localize('ocr_gui_0704')]"
 														visible = "[Province.HasWinterLevel( '(int32)3' )]"
 													}
 													tooltip = "PROVINCE_VIEW_TOOLTIP_WINTER"
@@ -1755,7 +1755,7 @@ window = {
 
 									text_single = {
 										visible = "[GreaterThan_CFixedPoint(Province.MakeScope.ScriptValue('armies_present_here'), '(CFixedPoint)0')]"
-										raw_text = "Effective Vorrat [GuiScope.SetRoot(HoldingView.GetProvince.MakeScope).AddScope('player', GetPlayer.MakeScope ).ScriptValue('supply_limit_true')], due zu Armeen present."
+										raw_text = "[Localize('ocr_gui_1042')] [GuiScope.SetRoot(HoldingView.GetProvince.MakeScope).AddScope('player', GetPlayer.MakeScope ).ScriptValue('supply_limit_true')][Localize('ocr_gui_1043')]"
 									}
 								}
 
@@ -1768,7 +1768,7 @@ window = {
 									#grant to
 									button_text = {
 										blockoverride "text" {
-											raw_text = "Gewähren [Select_CString(HoldingView.GetProvince.GetTitle.IsCountyCapital, 'Besitztum und Grafschaft', 'Besitztum')], Taste V."
+											raw_text = "[Localize('ocr_gui_1033')] [Select_CString(HoldingView.GetProvince.GetTitle.IsCountyCapital, 'holding and county', 'holding')][Localize('ocr_gui_1044')]"
 										}
 										shortcut = "find_title_shortcut"
 										onclick = "[HoldingView.ToggleFindVassalListWindow]"
@@ -1804,7 +1804,7 @@ window = {
 												blockoverride "extra" {
 
 													text_single = {
-														raw_text = "[Character.RealmSize] Grafschaften."
+														raw_text = "[Character.RealmSize] [Localize('ocr_gui_0486')]"
 													}
 												}
 											}
@@ -1849,7 +1849,7 @@ window = {
 														}
 														blockoverride "extra" {
 															text_single = {
-																raw_text = ", deaktiviert"
+																raw_text = "[Localize('ocr_gui_0657')]"
 																visible = "[Not(Character.IsPlayerInteractionWithTargetTitleValid('revoke_leased_title_interaction', Title.Self))]"
 															}
 														}
@@ -1894,11 +1894,11 @@ window = {
 									blockoverride "pre" {
 										spacing = 3
 										text_single = {
-											raw_text = "Gebäude,"
+											raw_text = "[Localize('ocr_gui_1045')]"
 										}
 										text_single = {
 											visible = "[Not(GetVariableSystem.HasValue('holding_tabs', 'buildings'))]"
-											raw_text = "Taste E"
+											raw_text = "[Localize('ocr_gui_1046')]"
 										}
 									}
 									onclick = "[GetVariableSystem.Set('holding_tabs', 'buildings')]"
@@ -1929,7 +1929,7 @@ window = {
 
 											text_single = {
 												visible = "[GUIBuildingItem.HasLevel]"
-												raw_text = "Stufe [GUIBuildingItem.GetCurrentOrConstrucingBuilding.GetLevel]."
+												raw_text = "[Localize('ocr_gui_0240')] [GUIBuildingItem.GetCurrentOrConstrucingBuilding.GetLevel]."
 											}
 
 											text_single = {
@@ -1938,20 +1938,20 @@ window = {
 											}
 
 											text_single = {
-												raw_text = "Bau: [GUIBuildingItem.GetConstructingProgress|0]%."
+												raw_text = "[Localize('ocr_gui_1037')] [GUIBuildingItem.GetConstructingProgress|0]%."
 												tooltip = "[GUIBuildingItem.GetTooltip]"
 												visible = "[GUIBuildingItem.IsConstructing]"
 											}
 
 											text_single = {
 												datacontext = "[HoldingView.GetHolder]"
-												raw_text = "Wrong type für the holder."
+												raw_text = "[Localize('ocr_gui_1047')]"
 												visible = "[And( Not( Holding.IsEmpty ), Not( Holding.IsValidForLesseeOrHolder ) )]"
 												tooltip = HOLDING_VIEW_WRONG_HOLDING_TYPE
 											}
 
 											text_single = {
-												raw_text = "Deaktiviert."
+												raw_text = "[Localize('ocr_gui_0166')]"
 												visible = "[And( ObjectsEqual( GUIBuildingItem.Self, Holding.Self ), GUIBuildingItem.IsBuildingDisabled )]"
 											}
 											expand = { }
@@ -1967,7 +1967,7 @@ window = {
 												visible = "[HoldingView.GetProvince.HasFort]"
 												spacing = 3
 												text_single = {
-													raw_text = "Fort Stufe [HoldingView.GetProvince.GetFortLevel]."
+													raw_text = "[Localize('ocr_gui_1048')] [HoldingView.GetProvince.GetFortLevel]."
 													tooltip = "[Province.GetFortLevelTooltip]"
 												}
 
@@ -1980,7 +1980,7 @@ window = {
 												text_single = {
 													using = agot_county_view_is_not_ruin
 													using = locr_county_not_wasteland
-													raw_text = "[HoldingView.GetGarrisonRatio|0]% von insgesamt."
+													raw_text = "[HoldingView.GetGarrisonRatio|0][Localize('ocr_gui_1049')]"
 												}
 											}
 
@@ -1995,11 +1995,11 @@ window = {
 									ignoreinvisible = yes
 
 									text_single = {
-										raw_text = "[GuiScope.SetRoot(HoldingView.GetProvince.MakeScope).ScriptValue('num_buildings_sval')] Gebäude"
+										raw_text = "[GuiScope.SetRoot(HoldingView.GetProvince.MakeScope).ScriptValue('num_buildings_sval')] [Localize('ocr_gui_1050')]"
 									}
 
 									text_single = {
-										raw_text = ", [GuiScope.SetRoot(HoldingView.GetProvince.MakeScope).ScriptValue('free_building_slots_sval')] empty Plätze"
+										raw_text = ", [GuiScope.SetRoot(HoldingView.GetProvince.MakeScope).ScriptValue('free_building_slots_sval')] [Localize('ocr_gui_1051')]"
 										visible = "[GreaterThan_CFixedPoint(GuiScope.SetRoot(HoldingView.GetProvince.MakeScope).ScriptValue('free_building_slots_sval'), '(CFixedPoint)0')]"
 									}
 
@@ -2046,7 +2046,7 @@ window = {
 											visible = "[Not(HoldingView.GetHolding.GetType.HasParameter('no_buildings'))]"
 
 											text_single = {
-												raw_text = "Duchy Hauptstadt Gebäude:"
+												raw_text = "[Localize('ocr_gui_1052')]"
 												datacontext = "[HoldingView.GetGUIDuchyCapitalBuilding]"
 												visible = "[HoldingView.HasDuchyCapitalBuildingSlot]"
 											}
@@ -2061,7 +2061,7 @@ window = {
 
 
 										text_single = {
-											raw_text = "Special Gebäude:"
+											raw_text = "[Localize('ocr_gui_1053')]"
 											datacontext = "[HoldingView.GetGUISpecialBuilding]"
 											visible = "[HoldingView.HasSpecialBuildingSlot]"
 										}
@@ -2127,10 +2127,10 @@ window = {
 						onclick = "[Toggle('holding_buildings')]"
 						blockoverride "extra" {
 							text_single = {
-								raw_text = "Besitztümer von [HoldingView.GetCountyTitle.GetNameNoTierNoTooltip]."
+								raw_text = "[Localize('ocr_gui_1054')] [HoldingView.GetCountyTitle.GetNameNoTierNoTooltip]."
 							}
 							text_single = {
-								raw_text = "[Select_CString(Is('holding_buildings'), 'Anzeigen', 'Ausblenden')] Gebäude, E."
+								raw_text = "[Select_CString(Is('holding_buildings'), 'Show', 'Hide')] [Localize('ocr_gui_1055')]"
 							}
 						}
 					}
@@ -2169,7 +2169,7 @@ window = {
 
 										text_single = {
 											visible = "[Scope.GetProvince.GetHolding.GetLesseeOrHolder.IsLocalPlayer]"
-											raw_text = "Dein"
+											raw_text = "[Localize('ocr_gui_0266')]"
 										}
 									}
 									blockoverride "extra" {
@@ -2178,7 +2178,7 @@ window = {
 										}
 										text_single = {
 											visible = "[Not(Holding.IsEmpty)]"
-											raw_text = "[Scope.GetProvince.MakeScope.ScriptValue('num_buildings_sval')] Gebäude,"
+											raw_text = "[Scope.GetProvince.MakeScope.ScriptValue('num_buildings_sval')] [Localize('ocr_gui_1030')]"
 										}
 										text_single = {
 											visible = "[Not(ObjectsEqual(MyCapital.Self, Province.Self))]"
@@ -2298,7 +2298,7 @@ window = {
 							shortcut = map_mode_dejure_empires
 							onclick = "[GetVariableSystem.Set('county_tabs', 'county')]"
 							blockoverride "text" {
-								raw_text = "Grafschaft info, Umschalt E."
+								raw_text = "[Localize('ocr_gui_1056')]"
 							}
 						}
 
@@ -2425,7 +2425,7 @@ window = {
 										text_single = {
 											datacontext = "[CountyDataBreakdowns.AccessControl( County.Self )]"
 											visible = "[Or( LessThan_CFixedPoint(County.GetControl, '(CFixedPoint)100'), LessThan_CFixedPoint(ValueBreakdown.GetFixedPointValue, '(CFixedPoint)0') )]"
-											raw_text = "[ValueBreakdown.GetValue] ändern."
+											raw_text = "[ValueBreakdown.GetValue] [Localize('ocr_gui_0644')]"
 											tooltip_visible = "[ValueBreakdown.HasTooltip]"
 											tooltipwidget = {
 												widget_value_breakdown_tooltip = {}
@@ -2453,7 +2453,7 @@ window = {
 
 										text_single = {
 
-											raw_text = "[ValueBreakdown.GetValue] ändern."
+											raw_text = "[ValueBreakdown.GetValue] [Localize('ocr_gui_0644')]"
 
 											tooltip_visible = "[ValueBreakdown.HasTooltip]"
 
@@ -2464,7 +2464,7 @@ window = {
 
 										text_single = {
 											visible = "[Not(GovernmentType.IsAffectedByDevelopment)]"
-											raw_text = "nicht applied in this government."
+											raw_text = "[Localize('ocr_gui_1057')]"
 										}
 									}
 								}
@@ -2512,7 +2512,7 @@ window = {
 								layoutpolicy_horizontal = expanding
 								text_single = {
 									layoutpolicy_horizontal = expanding
-									raw_text = "[GetDataModelSize(HoldingView.GetCountyModifiers)] Grafschaft modifiers:"
+									raw_text = "[GetDataModelSize(HoldingView.GetCountyModifiers)] [Localize('ocr_gui_1058')]"
 								}
 
 								dynamicgridbox = {
@@ -2543,7 +2543,7 @@ window = {
 								blockoverride "extra" {
 
 									text_single = {
-										raw_text = "[Character.RealmSize] Grafschaften."
+										raw_text = "[Character.RealmSize] [Localize('ocr_gui_0486')]"
 									}
 								}
 							}
@@ -2581,7 +2581,7 @@ window = {
 							onclick = "[DefaultOnCoatOfArmsRightClick(HoldingView.GetProvince.GetCoATitle.GetID)]"
 							onclick = "[PdxGuiTriggerAllAnimations('adjacent_counties')]"
 							blockoverride "text" {
-								raw_text = "Kamera schwenken hier und aktualisieren, Umschalt Q."
+								raw_text = "[Localize('ocr_gui_0112')]"
 							}
 							shortcut = map_mode_dejure_duchies
 						}
@@ -2617,7 +2617,7 @@ window = {
 									}
 
 									text_single = {
-										raw_text = "Aktiv Aufgaben,"
+										raw_text = "[Localize('ocr_gui_1059')]"
 									}
 									expand = { }
 								}
@@ -2631,7 +2631,7 @@ window = {
 										datacontext = "[GetScriptedGui('is_fabricating_claim')]"
 
 										blockoverride "task" {
-											raw_text = "Fabricating a Anspruch,"
+											raw_text = "[Localize('ocr_gui_1060')]"
 										}
 									}
 
@@ -2653,17 +2653,17 @@ window = {
 											raw_text = "Integrating [Title.GetName],"
 										}
 										blockoverride "skill" {
-											raw_text = "[Character.GetSkill('diplomacy')] Diplomatie."
+											raw_text = "[Character.GetSkill('diplomacy')] [Localize('ocr_gui_1061')]"
 										}
 									}
 									active_court_task_hbox = {
 										datacontext = "[GetScriptedGui('is_bestowing_favor')]"
 
 										blockoverride "task" {
-											raw_text = "Bestowing favor on [HoldingView.GetCountyTitle.GetHolder.GetFirstNameNoTooltip], Meinung [HoldingView.GetCountyTitle.GetHolder.GetOpinionOf( GetPlayer )]."
+											raw_text = "Bestowing favor on [HoldingView.GetCountyTitle.GetHolder.GetFirstNameNoTooltip][Localize('ocr_gui_0853')] [HoldingView.GetCountyTitle.GetHolder.GetOpinionOf( GetPlayer )]."
 										}
 										blockoverride "skill" {
-											raw_text = "[Character.GetSkill('diplomacy')] Diplomatie."
+											raw_text = "[Character.GetSkill('diplomacy')] [Localize('ocr_gui_1061')]"
 										}
 									}
 								}
@@ -2677,10 +2677,10 @@ window = {
 										datacontext = "[GetScriptedGui('is_increasing_control')]"
 
 										blockoverride "task" {
-											raw_text = "Increasing Kontrolle, currently [HoldingView.GetCountyTitle.GetCountyData.GetControlLevel|0]."
+											raw_text = "[Localize('ocr_gui_1062')] [HoldingView.GetCountyTitle.GetCountyData.GetControlLevel|0]."
 										}
 										blockoverride "skill" {
-											raw_text = "[Character.GetSkill('martial')] Kriegsführung."
+											raw_text = "[Character.GetSkill('martial')] [Localize('ocr_gui_1063')]"
 										}
 									}
 
@@ -2691,7 +2691,7 @@ window = {
 										layoutpolicy_horizontal = expanding
 										onclick = "[GetScriptedGui('finish_task').Execute( GuiScope.SetRoot( Character.MakeScope ).End )]"
 										blockoverride "text" {
-											raw_text = "Finish marshal's Aufgabe"
+											raw_text = "[Localize('ocr_gui_1064')]"
 										}
 									}
 								}
@@ -2706,14 +2706,14 @@ window = {
 
 										blockoverride "task" {
 											datacontext = "[CountyDataBreakdowns.AccessDevelopmentChange( County.Self )]"
-											raw_text = "Developing, currently [County.GetDevelopmentLevel], [ValueBreakdown.GetValue] ändern."
+											raw_text = "Developing, currently [County.GetDevelopmentLevel], [ValueBreakdown.GetValue] [Localize('ocr_gui_0644')]"
 											tooltip_visible = "[ValueBreakdown.HasTooltip]"
 											tooltipwidget = {
 												widget_value_breakdown_tooltip = {}
 											}
 										}
 										blockoverride "skill" {
-											raw_text = "[Character.GetSkill('stewardship')] Verwaltung."
+											raw_text = "[Character.GetSkill('stewardship')] [Localize('ocr_gui_1065')]"
 										}
 									}
 
@@ -2721,10 +2721,10 @@ window = {
 										datacontext = "[GetScriptedGui('is_promoting')]"
 
 										blockoverride "task" {
-											raw_text = "Promoting [GetPlayer.GetCulture.GetNameNoTooltip] Kultur,"
+											raw_text = "Promoting [GetPlayer.GetCulture.GetNameNoTooltip] [Localize('ocr_gui_1066')]"
 										}
 										blockoverride "skill" {
-											raw_text = "[Character.GetSkill('stewardship')] Verwaltung."
+											raw_text = "[Character.GetSkill('stewardship')] [Localize('ocr_gui_1065')]"
 										}
 									}
 
@@ -2735,7 +2735,7 @@ window = {
 											raw_text = "Increasing [Title.GetCountyData.GetCulture.GetNameNoTooltip] acceptance, currently [Title.GetCountyData.GetCulture.GetAcceptance( GetPlayer.GetCulture )|0]%"
 										}
 										blockoverride "skill" {
-											raw_text = "[Character.GetSkill('stewardship')] Verwaltung"
+											raw_text = "[Character.GetSkill('stewardship')] [Localize('ocr_gui_1067')]"
 										}
 									}
 
@@ -2743,10 +2743,10 @@ window = {
 										datacontext = "[GetScriptedGui('is_convincing_de_jure')]"
 
 										blockoverride "task" {
-											raw_text = "Convincing zu join de jure Lehnsherr."
+											raw_text = "[Localize('ocr_gui_1068')]"
 										}
 										blockoverride "skill" {
-											raw_text = "[Character.GetSkill('stewardship')] Verwaltung"
+											raw_text = "[Character.GetSkill('stewardship')] [Localize('ocr_gui_1067')]"
 										}
 									}
 
@@ -2756,7 +2756,7 @@ window = {
 										layoutpolicy_horizontal = expanding
 										onclick = "[GetScriptedGui('finish_task').Execute( GuiScope.SetRoot( Character.MakeScope ).End )]"
 										blockoverride "text" {
-											raw_text = "Finish Aufgabe"
+											raw_text = "[Localize('ocr_gui_1069')]"
 										}
 									}
 								}
@@ -2770,7 +2770,7 @@ window = {
 										datacontext = "[GetScriptedGui('is_searching_for_secrets')]"
 
 										blockoverride "task" {
-											raw_text = "Finding secrets in [HoldingView.GetCountyTitle.GetHolder.GetFirstNamePossessiveOrMyNoTooltip] Hof."
+											raw_text = "Finding secrets in [HoldingView.GetCountyTitle.GetHolder.GetFirstNamePossessiveOrMyNoTooltip] [Localize('ocr_gui_1070')]"
 										}
 									}
 								}
@@ -2782,7 +2782,7 @@ window = {
 									layoutpolicy_horizontal = expanding
 									onclick = "[GetScriptedGui('finish_task').Execute( GuiScope.SetRoot( Character.MakeScope ).End )]"
 									blockoverride "text" {
-										raw_text = "Finish chaplain's Aufgabe"
+										raw_text = "[Localize('ocr_gui_1071')]"
 									}
 								}
 							}
@@ -2790,7 +2790,7 @@ window = {
 							button_text = {
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
-									raw_text = "Gewähren [Select_CString(HoldingView.GetProvince.GetTitle.IsCountyCapital, 'Besitztum und Grafschaft', 'Besitztum')], Taste V."
+									raw_text = "[Localize('ocr_gui_1033')] [Select_CString(HoldingView.GetProvince.GetTitle.IsCountyCapital, 'holding and county', 'holding')][Localize('ocr_gui_1044')]"
 								}
 								shortcut = "find_title_shortcut"
 								onclick = "[HoldingView.ToggleFindVassalListWindow]"
@@ -2807,7 +2807,7 @@ window = {
 
 								text_single = {
 									layoutpolicy_horizontal = expanding
-									raw_text = "Verfügbar Aufgaben,"
+									raw_text = "[Localize('ocr_gui_1072')]"
 								}
 
 								vbox = {
@@ -2820,7 +2820,7 @@ window = {
 
 										blockoverride "text" {
 											alwaystransparent = yes
-											raw_text = "Fabricate Anspruch."
+											raw_text = "[Localize('ocr_gui_1073')]"
 										}
 									}
 
@@ -2829,7 +2829,7 @@ window = {
 
 										blockoverride "text" {
 											alwaystransparent = yes
-											raw_text = "Convert [Title.GetCountyData.GetFaith.GetAdjective] Glaube."
+											raw_text = "Convert [Title.GetCountyData.GetFaith.GetAdjective] [Localize('ocr_gui_1074')]"
 										}
 									}
 								}
@@ -2844,7 +2844,7 @@ window = {
 
 										blockoverride "text" {
 											alwaystransparent = yes
-											raw_text = "Integrate [Title.GetNameNoTierNoTooltip] in [GetPlayer.GetPrimaryTitle.GetNameNoTierNoTooltip]."
+											raw_text = "Integrate [Title.GetNameNoTierNoTooltip] [Localize('ocr_gui_1075')] [GetPlayer.GetPrimaryTitle.GetNameNoTierNoTooltip]."
 										}
 									}
 
@@ -2853,7 +2853,7 @@ window = {
 
 										blockoverride "text" {
 											alwaystransparent = yes
-											raw_text = "Bestow favor on [HoldingView.GetCountyTitle.GetHolder.GetFirstNameNoTooltip], Meinung [HoldingView.GetCountyTitle.GetHolder.GetOpinionOf( GetPlayer )]."
+											raw_text = "Bestow favor on [HoldingView.GetCountyTitle.GetHolder.GetFirstNameNoTooltip][Localize('ocr_gui_0853')] [HoldingView.GetCountyTitle.GetHolder.GetOpinionOf( GetPlayer )]."
 										}
 									}
 								}
@@ -2869,14 +2869,14 @@ window = {
 
 										blockoverride "text" {
 											alwaystransparent = yes
-											raw_text = "Erhöhen Kontrolle,"
+											raw_text = "[Localize('ocr_gui_1076')]"
 										}
 										blockoverride "extra" {
 											spacing = 3
 											text_single = {
 												datacontext = "[CountyDataBreakdowns.AccessControl( County.Self )]"
 												visible = "[LessThan_CFixedPoint(Title.GetCountyData.GetControl, '(CFixedPoint)100')]"
-												raw_text = "currently at [Title.GetCountyData.GetControlLevel], [ValueBreakdown.GetValue] ändern."
+												raw_text = "currently at [Title.GetCountyData.GetControlLevel], [ValueBreakdown.GetValue] [Localize('ocr_gui_0644')]"
 												tooltip_visible = "[ValueBreakdown.HasTooltip]"
 												tooltipwidget = {
 													widget_value_breakdown_tooltip = {}
@@ -2884,7 +2884,7 @@ window = {
 											}
 											text_single = {
 												visible = "[GetScriptedGui('has_county_corruption_trigger_sgui').IsShown( GuiScope.SetRoot( HoldingView.GetCountyTitle.MakeScope ).End )]"
-												raw_text = "Grafschaft hat corruption modifiers."
+												raw_text = "[Localize('ocr_gui_1077')]"
 											}
 										}
 									}
@@ -2903,7 +2903,7 @@ window = {
 										blockoverride "text" {
 											alwaystransparent = yes
 											datacontext = "[CountyDataBreakdowns.AccessDevelopmentChange( County.Self )]"
-											raw_text = "Erhöhen development, currently [County.GetDevelopmentLevel], [ValueBreakdown.GetValue] ändern."
+											raw_text = "[Localize('ocr_gui_1078')] [County.GetDevelopmentLevel], [ValueBreakdown.GetValue] [Localize('ocr_gui_0644')]"
 											tooltip_visible = "[ValueBreakdown.HasTooltip]"
 											tooltipwidget = {
 												widget_value_breakdown_tooltip = {}
@@ -2915,7 +2915,7 @@ window = {
 
 										blockoverride "text" {
 											alwaystransparent = yes
-											raw_text = "Promote [GetPlayer.GetCulture.GetNameNoTooltip] Kultur over [Title.GetCountyData.GetCulture.GetNameNoTooltip]."
+											raw_text = "Promote [GetPlayer.GetCulture.GetNameNoTooltip] [Localize('ocr_gui_1079')] [Title.GetCountyData.GetCulture.GetNameNoTooltip]."
 										}
 									}
 									county_task_button = {
@@ -2923,7 +2923,7 @@ window = {
 
 										blockoverride "text" {
 											alwaystransparent = yes
-											raw_text = "Accept [Title.GetCountyData.GetCulture.GetNameNoTooltip] Kultur."
+											raw_text = "Accept [Title.GetCountyData.GetCulture.GetNameNoTooltip] [Localize('ocr_gui_1080')]"
 										}
 									}
 
@@ -2932,7 +2932,7 @@ window = {
 
 										blockoverride "text" {
 											alwaystransparent = yes
-											raw_text = "Convince zu join de jure Lehnsherr, [Title.GetDeJureLiege.GetHolder.GetNameNoTooltip]."
+											raw_text = "[Localize('ocr_gui_1081')] [Title.GetDeJureLiege.GetHolder.GetNameNoTooltip]."
 										}
 									}
 								}
@@ -2947,7 +2947,7 @@ window = {
 
 										blockoverride "text" {
 											alwaystransparent = yes
-											raw_text = "Find secrets in [HoldingView.GetCountyTitle.GetHolder.GetFirstNamePossessiveOrMyNoTooltip] Hof."
+											raw_text = "Find secrets in [HoldingView.GetCountyTitle.GetHolder.GetFirstNamePossessiveOrMyNoTooltip] [Localize('ocr_gui_1070')]"
 										}
 									}
 								}
@@ -2961,7 +2961,7 @@ window = {
 								button_text = {
 									layoutpolicy_horizontal = expanding
 									blockoverride "text" {
-										raw_text = "Zur Reichshauptstadt machen."
+										raw_text = "[Localize('ocr_gui_1032')]"
 									}
 									blockoverride "disabled" {
 										visible = "[Not(HoldingView.CanSetRealmCapital)]"
@@ -2977,7 +2977,7 @@ window = {
 
 									shortcut = mapmode_empires_secondary
 									blockoverride "text" {
-										raw_text = "[Select_CString(ShowAdd('is_in_outliner', GetPlayer, HoldingView.GetProvince), 'Unpin from', 'Pin to')] Übersicht, Taste O."
+										raw_text = "[Select_CString(ShowAdd('is_in_outliner', GetPlayer, HoldingView.GetProvince), 'Unpin from', 'Pin to')] [Localize('ocr_gui_0111')]"
 									}
 									onclick = "[ClickAdd('add_province_to_outliner', GetPlayer, HoldingView.GetProvince)]"
 								}
@@ -2986,7 +2986,7 @@ window = {
 								button_text = {
 									layoutpolicy_horizontal = expanding
 									blockoverride "text" {
-										raw_text = "Umbenennen Besitztum."
+										raw_text = "[Localize('ocr_gui_1082')]"
 									}
 									visible = "[HoldingView.GetProvince.GetTitle.CanPlayerCustomizeTitle]"
 									onclick = "[OpenTitleCustomizationWindow(HoldingView.GetProvince.GetTitle)]"
@@ -2997,7 +2997,7 @@ window = {
 									visible = "[HoldingView.GetCountyTitle.CanPlayerCustomizeTitle]"
 									onclick = "[OpenTitleCustomizationWindow(HoldingView.GetCountyTitle)]"
 									blockoverride "text" {
-										raw_text = "Umbenennen Grafschaft."
+										raw_text = "[Localize('ocr_gui_1083')]"
 									}
 								}
 
@@ -3018,7 +3018,7 @@ window = {
 									layoutpolicy_horizontal = expanding
 									onclick = "[GetScriptedGui('show_coordinates').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 									blockoverride "text" {
-										raw_text = "[Select_CString( GetPlayer.MakeScope.Var('show_coordinates').IsSet, 'Aktiviert', 'Deaktiviert')], Anzeigen coordinates."
+										raw_text = "[Select_CString( GetPlayer.MakeScope.Var('show_coordinates').IsSet, 'Checked', 'Unchecked')][Localize('ocr_gui_1084')]"
 									}
 								}
 							}
@@ -3053,7 +3053,7 @@ window = {
 							}
 
 							text_single = {
-								raw_text = "gehalten von [HoldingView.GetCountyTitle.GetHolder.GetFirstNameOrMeNoTooltip],"
+								raw_text = "[Localize('ocr_gui_0114')] [HoldingView.GetCountyTitle.GetHolder.GetFirstNameOrMeNoTooltip],"
 							}
 
 							hbox = {
@@ -3063,7 +3063,7 @@ window = {
 
 								text_single = {
 									visible = "[ObjectsEqual(Character.Self, Character.GetTopLiege)]"
-									raw_text = "von"
+									raw_text = "[Localize('ocr_gui_0199')]"
 								}
 
 								text_single = {
@@ -3096,11 +3096,11 @@ window = {
 									blockoverride "pre" {
 										text_single = {
 											visible = "[Isnt('culture_counties')]"
-											raw_text = "Nicht"
+											raw_text = "[Localize('ocr_gui_1085')]"
 										}
 									}
 									blockoverride "text" {
-										raw_text = "zeige Kultur und Glaube, C."
+										raw_text = "[Localize('ocr_gui_1086')]"
 									}
 								}
 
@@ -3113,11 +3113,11 @@ window = {
 										}
 										text_single = {
 											visible = "[ShowAddFlag('sgui_flag', 'close_adjacencies')]"
-											raw_text = "nicht"
+											raw_text = "[Localize('ocr_gui_0931')]"
 										}
 									}
 									blockoverride "text" {
-										raw_text = "schließen on selection, X."
+										raw_text = "[Localize('ocr_gui_1087')]"
 									}
 								}
 
@@ -3134,7 +3134,7 @@ window = {
 									onclick = "[Toggle('county_seas')]"
 									shortcut = map_mode_realms
 									blockoverride "text" {
-										raw_text = "Anzeigen Meere und Flüsse, E."
+										raw_text = "[Localize('ocr_gui_1088')]"
 									}
 								}
 								button_text = {
@@ -3143,7 +3143,7 @@ window = {
 									onclick = "[Toggle('county_seas')]"
 									shortcut = map_mode_realms
 									blockoverride "text" {
-										raw_text = "Ausblenden Meere und Flüsse, Taste E."
+										raw_text = "[Localize('ocr_gui_1089')]"
 									}
 								}
 							}
@@ -3157,7 +3157,7 @@ window = {
 									button_text = {
 										layoutpolicy_horizontal = expanding
 										blockoverride "text" {
-											raw_text = "[GetDataModelSize(Title.MakeScope.GetList('adjacent_seas'))] Meere,"
+											raw_text = "[GetDataModelSize(Title.MakeScope.GetList('adjacent_seas'))] [Localize('ocr_gui_0107')]"
 										}
 									}
 
@@ -3180,7 +3180,7 @@ window = {
 									button_text = {
 										layoutpolicy_horizontal = expanding
 										blockoverride "text" {
-											raw_text = "[GetDataModelSize(Title.MakeScope.GetList('adjacent_rivers'))] Flüsse,"
+											raw_text = "[GetDataModelSize(Title.MakeScope.GetList('adjacent_rivers'))] [Localize('ocr_gui_0108')]"
 										}
 									}
 
@@ -3208,12 +3208,12 @@ window = {
 								onclick = "[GetScriptedGui('adjacent_counties').Execute( GuiScope.SetRoot( HoldingView.GetCountyTitle.MakeScope ).AddScope( 'player', GetPlayer.MakeScope).AddScope('target', HoldingView.GetProvince.MakeScope).AddScope('clear_direction', MakeScopeFlag('yes')).End )]"
 								onclick = "[DefaultOnCoatOfArmsRightClick(HoldingView.GetProvince.GetCoATitle.GetID)]"
 								blockoverride "text" {
-									raw_text = "[GetPlayer.MakeScope.Var('county_direction').GetFlagName] direction, zurücksetzen mit Umschalt Q."
+									raw_text = "[GetPlayer.MakeScope.Var('county_direction').GetFlagName] [Localize('ocr_gui_1090')]"
 								}
 							}
 
 							text_single = {
-								raw_text = "Filter von direction mit Umschalt WASD."
+								raw_text = "[Localize('ocr_gui_1091')]"
 							}
 
 							expand = {}
@@ -3287,7 +3287,7 @@ window = {
 
 							button_text = {
 								blockoverride "text" {
-									raw_text = "  [GetDataModelSize(HoldingView.GetCountyTitle.MakeScope.GetList('adjacent_counties'))] Grafschaften."
+									raw_text = "  [GetDataModelSize(HoldingView.GetCountyTitle.MakeScope.GetList('adjacent_counties'))] [Localize('ocr_gui_0486')]"
 								}
 								onclick = "[GetScriptedGui('adjacent_counties').Execute( GuiScope.SetRoot( HoldingView.GetCountyTitle.MakeScope ).AddScope( 'player', GetPlayer.MakeScope).AddScope('target', HoldingView.GetProvince.MakeScope).End )]"
 							}
@@ -3320,7 +3320,7 @@ window = {
 							visible = "[Or(Isnt('adjacent_counties_ring'), Hasnt('adjacent_counties_ring', '3'))]"
 							onclick = "[Set('adjacent_counties_ring', '2')]"
 							blockoverride "text" {
-								raw_text = "[GetDataModelSize(HoldingView.GetCountyTitle.MakeScope.GetList('adjacent_counties_2'))] Grafschaften in the second ring, Taste 2."
+								raw_text = "[GetDataModelSize(HoldingView.GetCountyTitle.MakeScope.GetList('adjacent_counties_2'))] [Localize('ocr_gui_1092')]"
 							}
 						}
 
@@ -3345,7 +3345,7 @@ window = {
 							layoutpolicy_horizontal = expanding
 							onclick = "[Set('adjacent_counties_ring', '3')]"
 							blockoverride "text" {
-								raw_text = "[GetDataModelSize(HoldingView.GetCountyTitle.MakeScope.GetList('adjacent_counties_3'))] Grafschaften in the third ring, Taste 3."
+								raw_text = "[GetDataModelSize(HoldingView.GetCountyTitle.MakeScope.GetList('adjacent_counties_3'))] [Localize('ocr_gui_1093')]"
 							}
 						}
 
@@ -3393,12 +3393,12 @@ window = {
 										visible = "[GetScriptedGui('is_riverside_county').IsShown( GuiScope.SetRoot( HoldingView.GetCountyTitle.MakeScope ).End )]"
 									}
 									text_single = {
-										raw_text = "sea oder river,"
+										raw_text = "[Localize('ocr_gui_1094')]"
 										visible = "[GetScriptedGui('is_river_and_coastal').IsShown( GuiScope.SetRoot( HoldingView.GetCountyTitle.MakeScope ).End )]"
 									}
 
 									text_single = {
-										raw_text = "Umschalt E."
+										raw_text = "[Localize('ocr_gui_0454')]"
 									}
 								}
 							}
@@ -3430,7 +3430,7 @@ window = {
 							onclick = "[GetVariableSystem.Set('county_tabs', 'holdings')]"
 							shortcut = army_create_new
 							blockoverride "text" {
-								raw_text = "Anzeigen [GetDataModelSize(HoldingView.GetCountyTitle.MakeScope.GetList('county_holdings'))] Besitztümer, Taste H."
+								raw_text = "[Localize('ocr_gui_0201')] [GetDataModelSize(HoldingView.GetCountyTitle.MakeScope.GetList('county_holdings'))] [Localize('ocr_gui_1095')]"
 							}
 						}
 
@@ -3464,7 +3464,7 @@ window = {
 
 										text_single = {
 											visible = "[Scope.GetProvince.GetHolding.GetLesseeOrHolder.IsLocalPlayer]"
-											raw_text = "Dein"
+											raw_text = "[Localize('ocr_gui_0266')]"
 										}
 									}
 									blockoverride "extra" {
@@ -3562,7 +3562,7 @@ window = {
 				onclick = "[GetScriptedGui('refresh_region_province').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'player', GetPlayer.MakeScope).AddScope('target', Province.MakeScope).End )]"
 				shortcut = map_mode_dejure_empires
 				blockoverride "text" {
-					raw_text = "[Province.MakeScope.Var('is_in_regions').GetValue] regions that [Province.GetNameNoTooltip] belongs zu. Aktualisieren mit Umschalt E."
+					raw_text = "[Province.MakeScope.Var('is_in_regions').GetValue] regions that [Province.GetNameNoTooltip] [Localize('ocr_gui_1096')]"
 				}
 			}
 		}
@@ -3612,11 +3612,11 @@ window = {
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "[AddTextIf(IsIndexFirst, 'Du kontrollierst ')][GetDataModelSize(GetPlayer.MakeScope.GetList(Concatenate(Scope.GetFlagName, '_yours')))] [AddTextIf(IsIndexFirst, 'counties ')]von [Add_int32(GetDataModelSize(GetPlayer.MakeScope.GetList(Concatenate(Scope.GetFlagName, '_yours'))), GetDataModelSize(GetPlayer.MakeScope.GetList(Concatenate(Scope.GetFlagName, '_foreign'))))]."
+									raw_text = "[AddTextIf(IsIndexFirst, 'You control ')][GetDataModelSize(GetPlayer.MakeScope.GetList(Concatenate(Scope.GetFlagName, '_yours')))] [AddTextIf(IsIndexFirst, 'counties ')][Localize('ocr_gui_0081')] [Add_int32(GetDataModelSize(GetPlayer.MakeScope.GetList(Concatenate(Scope.GetFlagName, '_yours'))), GetDataModelSize(GetPlayer.MakeScope.GetList(Concatenate(Scope.GetFlagName, '_foreign'))))]."
 								}
 								text_single = {
 									visible = "[Is('province_region')]"
-									raw_text = "Zurück mit B."
+									raw_text = "[Localize('ocr_gui_1097')]"
 								}
 							}
 						}
@@ -3632,7 +3632,7 @@ window = {
 								layoutpolicy_horizontal = expanding
 								onclick = "[Toggle(Concatenate(Scope.GetFlagName, '_foreign'))]"
 								blockoverride "text" {
-									raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList(Concatenate(Scope.GetFlagName, '_foreign')))] Grafschaften du don't Kontrolle, [Collapse(Concatenate(Scope.GetFlagName, '_foreign'))]"
+									raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList(Concatenate(Scope.GetFlagName, '_foreign')))] [Localize('ocr_gui_1098')] [Collapse(Concatenate(Scope.GetFlagName, '_foreign'))]"
 								}
 							}
 
@@ -3653,7 +3653,7 @@ window = {
 
 								  text_single = {
 										datacontext = "[GetPlayer.MakeScope.Var('province_region_page')]"
-								    raw_text = "Zeige von [PageStartGlobal] zu [Min_CFixedPoint(Add_CFixedPoint(Scope.GetValue, GlobalPageSize), IntToFixedPoint(PdxGuiWidget.AccessParent.AccessParent.FindChild('items').CountVisibleChildren))],"
+								    raw_text = "[Localize('ocr_gui_0056')] [PageStartGlobal] [Localize('ocr_gui_0057')] [Min_CFixedPoint(Add_CFixedPoint(Scope.GetValue, GlobalPageSize), IntToFixedPoint(PdxGuiWidget.AccessParent.AccessParent.FindChild('items').CountVisibleChildren))],"
 								  }
 
 								  button_resize_page_ocr = {}
@@ -3709,7 +3709,7 @@ window = {
 								onclick = "[Toggle(Concatenate(Scope.GetFlagName, '_foreign'))]"
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
-									raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList(Concatenate(Scope.GetFlagName, '_yours')))] Grafschaften du Kontrolle, [CollapseIf(Isnt(Concatenate(Scope.GetFlagName, '_foreign')))]"
+									raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList(Concatenate(Scope.GetFlagName, '_yours')))] [Localize('ocr_gui_1099')] [CollapseIf(Isnt(Concatenate(Scope.GetFlagName, '_foreign')))]"
 								}
 							}
 
@@ -3826,7 +3826,7 @@ window = {
 
 						text_single = {
 							layoutpolicy_horizontal = expanding
-							raw_text = "[GetDataModelSize(HoldingView.GetPotentialBuildings)] Optionen:"
+							raw_text = "[GetDataModelSize(HoldingView.GetPotentialBuildings)] [Localize('ocr_gui_1100')]"
 						}
 
 						text_single = {
@@ -3859,7 +3859,7 @@ window = {
 								# visible = "[HoldingView.IsSelectingNewBuilding]"
 
 								text_single = {
-									raw_text = "Selecting a Gebäude will start Bau, without a preview!"
+									raw_text = "[Localize('ocr_gui_1101')]"
 									layoutpolicy_horizontal = expanding
 									visible = "[EqualTo_string(HoldingView.GetTracksViewPrompt, Localize('REPLACE_BUILDING_PROMPT'))]"
 								}
@@ -3975,11 +3975,11 @@ window = {
 										button_text = {
 											shortcut = increase_speed_2
 											blockoverride "text" {
-												raw_text = "Abort Bau, X."
+												raw_text = "[Localize('ocr_gui_1102')]"
 											}
 											blockoverride "extra" {
 												text_single = {
-													raw_text = " Deaktiviert."
+													raw_text = " [Localize('ocr_gui_0166')]"
 													visible = "[Not(GUITrackItem.CanCancel)]"
 												}
 											}
@@ -4054,7 +4054,7 @@ window = {
 											spacing = 3
 
 											text_single = {
-												raw_text = "Kosten:"
+												raw_text = "[Localize('ocr_gui_1103')]"
 											}
 
 											hbox = {
@@ -4073,7 +4073,7 @@ window = {
 													}
 													text_single = {
 														visible = "[LessThan_CFixedPoint(GetPlayer.GetGold, ValueBreakdown.GetFixedPointValue)]"
-														raw_text = "benötigt [Subtract_CFixedPoint(ValueBreakdown.GetFixedPointValue, GetPlayer.GetGold)|0] mehr."
+														raw_text = "[Localize('ocr_gui_0546')] [Subtract_CFixedPoint(ValueBreakdown.GetFixedPointValue, GetPlayer.GetGold)|0] [Localize('ocr_gui_0089')]"
 													}
 												}
 
@@ -4093,7 +4093,7 @@ window = {
 
 													text_single = {
 														visible = "[LessThan_CFixedPoint(GetPlayer.GetPrestige, ValueBreakdown.GetFixedPointValue)]"
-														raw_text = "benötigt [Subtract_CFixedPoint(ValueBreakdown.GetFixedPointValue, GetPlayer.GetPrestige)|0] mehr."
+														raw_text = "[Localize('ocr_gui_0546')] [Subtract_CFixedPoint(ValueBreakdown.GetFixedPointValue, GetPlayer.GetPrestige)|0] [Localize('ocr_gui_0089')]"
 													}
 												}
 
@@ -4115,7 +4115,7 @@ window = {
 
 													text_single = {
 														visible = "[LessThan_CFixedPoint(GetPlayer.GetPiety, ValueBreakdown.GetFixedPointValue)]"
-														raw_text = "benötigt [Subtract_CFixedPoint(ValueBreakdown.GetFixedPointValue, GetPlayer.GetPiety)|0] mehr."
+														raw_text = "[Localize('ocr_gui_0546')] [Subtract_CFixedPoint(ValueBreakdown.GetFixedPointValue, GetPlayer.GetPiety)|0] [Localize('ocr_gui_0089')]"
 													}
 
 													expand = { }
@@ -4141,7 +4141,7 @@ window = {
 											layoutpolicy_horizontal = expanding
 											name = "back_button"
 											blockoverride "text" {
-												raw_text = "Zurück, B."
+												raw_text = "[Localize('ocr_gui_1104')]"
 											}
 											visible = "[And(EqualTo_int32(GUITrackItem.GetNextBuilding.GetLevel,'(int32)1'), Not(GUITrackItem.IsConstructing))]"
 											onclick = "[GUITrackItem.GoBack]"
@@ -4155,7 +4155,7 @@ window = {
 											layoutpolicy_horizontal = expanding
 											shortcut = increase_speed_2
 											blockoverride "text" {
-												raw_text = "Replace Gebäude, X."
+												raw_text = "[Localize('ocr_gui_1105')]"
 											}
 											onclick = "[GUITrackItem.Replace]"
 											# tooltip = "[GUITrackItem.GetReplaceTooltip]"
@@ -4173,7 +4173,7 @@ window = {
 
 										text_single = {
 											layoutpolicy_horizontal = expanding
-											raw_text = "Will upgrade zu [Building.GetNameNoTooltip]."
+											raw_text = "[Localize('ocr_gui_1106')] [Building.GetNameNoTooltip]."
 										}
 
 										hbox = {
@@ -4185,7 +4185,7 @@ window = {
 												autoresize = yes
 												max_width = 700
 												min_width = 330
-												raw_text = "Effekte on [Building.GetEffectDescriptionAtProvince( Character.Self, HoldingView.GetProvince)]"
+												raw_text = "[Localize('ocr_gui_1107')] [Building.GetEffectDescriptionAtProvince( Character.Self, HoldingView.GetProvince)]"
 											}
 
 											expand = {}
@@ -4284,7 +4284,7 @@ window = {
 											}
 
 											text_single = {
-												raw_text = "Warnung, can't construct. Siehe Tooltip."
+												raw_text = "[Localize('ocr_gui_1108')]"
 												tooltip = "[GUITrackItem.GetSelectedBuildingBlockReasons]"
 												visible = "[Not(GUITrackItem.CanConstructSelectedBuilding)]"
 												align = left
@@ -4305,7 +4305,7 @@ window = {
 
 											text_single = {
 												visible = "[GUITrackItem.IsCurrentBuildingSelected]"
-												raw_text = "Aktuell Gebäude,"
+												raw_text = "[Localize('ocr_gui_1109')]"
 											}
 
 											text_single = {
@@ -4329,7 +4329,7 @@ window = {
 												autoresize = yes
 												max_width = 700
 												min_width = 330
-												raw_text = "Effekte on [Building.GetEffectDescriptionAtProvince( Character.Self, HoldingView.GetProvince)]"
+												raw_text = "[Localize('ocr_gui_1107')] [Building.GetEffectDescriptionAtProvince( Character.Self, HoldingView.GetProvince)]"
 											}
 
 											expand = {}
@@ -4423,7 +4423,7 @@ window = {
 											}
 
 											text_single = {
-												raw_text = "Warnung, can't construct. Siehe Tooltip."
+												raw_text = "[Localize('ocr_gui_1108')]"
 												tooltip = "[GUITrackItem.GetSelectedBuildingBlockReasons]"
 												visible = "[Not(GUITrackItem.CanConstructSelectedBuilding)]"
 												align = left
@@ -4437,13 +4437,13 @@ window = {
 									layoutpolicy_horizontal = expanding
 									onclick = "[GetVariableSystem.Toggle('hide_building_desc')]"
 									blockoverride "text" {
-										raw_text = "[Select_CString(GetVariableSystem.Exists('hide_building_desc'), 'Anzeigen', 'Ausblenden')] Beschreibungen, Umschalt D."
+										raw_text = "[Select_CString(GetVariableSystem.Exists('hide_building_desc'), 'Show', 'Hide')] [Localize('ocr_gui_0002')]"
 									}
 									shortcut = mapmode_house_secondary
 								}
 
 								text_single = {
-									raw_text = "Alle Gebäude Stufen:"
+									raw_text = "[Localize('ocr_gui_1110')]"
 									layoutpolicy_horizontal = expanding
 								}
 
@@ -4465,7 +4465,7 @@ window = {
 												}
 												blockoverride "extra" {
 													text_single = {
-														raw_text = ", ausgewählt"
+														raw_text = "[Localize('ocr_gui_0218')]"
 														visible = "[BuildingLevelItem.IsSelected]"
 														align = left
 													}
@@ -4485,7 +4485,7 @@ window = {
 										}
 										blockoverride "extra" {
 											text_single = {
-												raw_text = ", ausgewählt"
+												raw_text = "[Localize('ocr_gui_0218')]"
 												visible = "[GUITrackItem.IsCurrentBuildingSelected]"
 												align = left
 											}
@@ -4505,7 +4505,7 @@ window = {
 										}
 										blockoverride "extra" {
 											text_single = {
-												raw_text = ", ausgewählt"
+												raw_text = "[Localize('ocr_gui_0218')]"
 												visible = "[GUITrackItem.IsNextBuildingSelected]"
 												align = left
 											}
@@ -4530,7 +4530,7 @@ window = {
 												}
 												blockoverride "extra" {
 													text_single = {
-														raw_text = ", ausgewählt"
+														raw_text = "[Localize('ocr_gui_0218')]"
 														visible = "[BuildingLevelItem.IsSelected]"
 														align = left
 													}
@@ -4618,7 +4618,7 @@ window = {
 			button_text = {
 				layoutpolicy_horizontal = expanding
 			    blockoverride "text" {
-			        raw_text = "[Select_CString(GetVariableSystem.Exists('hide_holding_desc'), 'Ausblenden', 'Anzeigen')] Beschreibungen, Umschalt D."
+			        raw_text = "[Select_CString(GetVariableSystem.Exists('hide_holding_desc'), 'Hide', 'Show')] [Localize('ocr_gui_0002')]"
 			    }
 				shortcut = mapmode_house_secondary
 				onclick = "[GetVariableSystem.Toggle('hide_holding_desc')]"
@@ -4725,13 +4725,13 @@ types OCR {
 				}
 
 				text_single = {
-					raw_text = "Button deaktiviert."
+					raw_text = "[Localize('ocr_gui_1111')]"
 					visible = "[Not(GUIBuildingItem.IsBuildingButtonEnabled)]"
 				}
 
 				block "normal" {
 					text_single = {
-						raw_text = "Build neu, Enter."
+						raw_text = "[Localize('ocr_gui_1112')]"
 						visible = "[And(And(GUIBuildingItem.IsBuildNewIconShown, GUIBuildingItem.IsBuildingButtonEnabled), Not(GUIBuildingItem.HasLevel))]"
 
 						button = {
@@ -4743,19 +4743,19 @@ types OCR {
 
 				block "special" {
 					text_single = {
-						raw_text = "Build neu."
+						raw_text = "[Localize('ocr_gui_1113')]"
 						visible = "[And(And(GUIBuildingItem.IsBuildNewIconShown, GUIBuildingItem.IsBuildingButtonEnabled), Not(GUIBuildingItem.HasLevel))]"
 					}
 				}
 
 				text_single = {
-					raw_text = "Bau: [GUIBuildingItem.GetConstructingProgress|0]%."
+					raw_text = "[Localize('ocr_gui_1037')] [GUIBuildingItem.GetConstructingProgress|0]%."
 					tooltip = "[GUIBuildingItem.GetTooltip]"
 					visible = "[GUIBuildingItem.IsConstructing]"
 				}
 
 				text_single = {
-					raw_text = "Gebäude deaktiviert."
+					raw_text = "[Localize('ocr_gui_1114')]"
 					visible = "[GUIBuildingItem.IsBuildingDisabled]"
 				}
 
@@ -4788,7 +4788,7 @@ types OCR {
 				# }
 				text_single = {
 					visible = "[ObjectsEqual(Province.Self, Scope.GetProvince)]"
-					raw_text = "hier"
+					raw_text = "[Localize('ocr_gui_1115')]"
 				}
 			}
 			block "sea_info" {}
@@ -4814,7 +4814,7 @@ types OCR {
 			}
 			text_single = {
 				visible = "[ObjectsEqual(Province.Self, Scope.GetProvince)]"
-				raw_text = "hier"
+				raw_text = "[Localize('ocr_gui_1115')]"
 			}
 		}
 		blockoverride "dot" {
@@ -4837,7 +4837,7 @@ types OCR {
 
 			text_single = {
 				visible = "[GreaterThan_CFixedPoint( GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('province', Title.GetProvince.MakeScope).ScriptValue('enemies_in_the_county'), '(CFixedPoint)0' )]"
-				raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('province', Title.GetProvince.MakeScope).ScriptValue('enemies_in_the_county')] Feinde,"
+				raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('province', Title.GetProvince.MakeScope).ScriptValue('enemies_in_the_county')] [Localize('ocr_gui_1116')]"
 			}
 
 			text_single = {
@@ -4874,14 +4874,14 @@ types OCR {
 
 
 			text_single = {
-				raw_text = "dein Grafschaft,"
+				raw_text = "[Localize('ocr_gui_1117')]"
 				visible = "[ObjectsEqual(Title.GetHolder, GetPlayer)]"
 			}
 
 			text_single = {
 				visible = "[And(ObjectsEqual(Title.GetHolder.GetTopLiege, GetPlayer), Not(ObjectsEqual(Title.GetHolder, GetPlayer)))]"
 
-				raw_text = "in deinem Reich,"
+				raw_text = "[Localize('ocr_gui_1118')]"
 			}
 
 			flowcontainer = {
@@ -4911,7 +4911,7 @@ types OCR {
 					block "holder" {
 						visible = "[Not(ObjectsEqual(Title.GetHolder, GetPlayer))]"
 					}
-					raw_text = "gehalten von [Title.GetHolder.GetFirstNameNoTooltip] von [Title.GetHolder.GetPrimaryTitle.GetNameNoTierNoTooltip]."
+					raw_text = "[Localize('ocr_gui_0114')] [Title.GetHolder.GetFirstNameNoTooltip] [Localize('ocr_gui_0199')] [Title.GetHolder.GetPrimaryTitle.GetNameNoTierNoTooltip]."
 				}
 
 				text_single = {
@@ -5000,7 +5000,7 @@ types OCR {
 
 		text_single = {
 			block "task" {
-				raw_text = "Converting [Title.GetCountyData.GetFaith.GetAdjective] Glaube."
+				raw_text = "Converting [Title.GetCountyData.GetFaith.GetAdjective] [Localize('ocr_gui_1074')]"
 			}
 		}
 
@@ -5024,7 +5024,7 @@ types OCR {
 
 		text_single = {
 			block "skill" {
-				raw_text = "[Character.GetSkill('learning')] Bildung."
+				raw_text = "[Character.GetSkill('learning')] [Localize('ocr_gui_1119')]"
 			}
 		}
 
@@ -5045,7 +5045,7 @@ types OCR {
 
 		text_single = {
 			block "task" {
-				raw_text = "Finding secrets in [HoldingView.GetCountyTitle.GetHolder.GetFirstNamePossessiveOrMyNoTooltip] Hof."
+				raw_text = "Finding secrets in [HoldingView.GetCountyTitle.GetHolder.GetFirstNamePossessiveOrMyNoTooltip] [Localize('ocr_gui_1070')]"
 			}
 		}
 
@@ -5063,7 +5063,7 @@ types OCR {
 
 		text_single = {
 			block "skill" {
-				raw_text = "[Character.GetSkill('learning')] Ränkespiel."
+				raw_text = "[Character.GetSkill('learning')] [Localize('ocr_gui_1120')]"
 			}
 		}
 
@@ -5080,7 +5080,7 @@ types OCR {
 		onclick = "[OpenGameViewData('holding_view', Scope.GetProvince)]"
 		onrightclick = "[Scope.GetProvince.PanCameraTo]"
 		blockoverride "text" {
-			raw_text = "[Select_CString(Holding.IsEmpty, Scope.GetProvince.GetTerrain.GetNameNoTooltip, Holding.GetPrimaryBuildingType.GetTypeName)] von [Holding.GetNameNoTooltip],"
+			raw_text = "[Select_CString(Holding.IsEmpty, Scope.GetProvince.GetTerrain.GetNameNoTooltip, Holding.GetPrimaryBuildingType.GetTypeName)] [Localize('ocr_gui_0199')] [Holding.GetNameNoTooltip],"
 		}
 		blockoverride "extra" {
 			block "direction" {
@@ -5104,13 +5104,13 @@ types OCR {
 				text_single = {
 					datacontext = "[Scope.GetProvince.GetCounty.GetTitle]"
 					visible = "[Not(ObjectsEqual(Title.GetHolder, GetPlayer))]"
-					raw_text = "gehalten von [Title.GetHolder.GetFirstNameNoTooltip]."
+					raw_text = "[Localize('ocr_gui_0114')] [Title.GetHolder.GetFirstNameNoTooltip]."
 				}
 			}
 			text_single = {
 				datacontext = "[Scope.GetProvince.GetCounty.GetTitle.GetHolder.GetTopLiege]"
 				visible = "[ObjectsEqual(Character.Self, GetPlayer)]"
-				raw_text = "in deinem Reich."
+				raw_text = "[Localize('ocr_gui_0115')]"
 			}
 		}
 	}
@@ -5120,7 +5120,7 @@ types OCR {
 		visible = "[Or(DataModelHasItems( Province.MakeScope.GetList('adjacent_seas') ), DataModelHasItems( Province.MakeScope.GetList('adjacent_rivers') ))]"
 		blockoverride "text" {
 			margin_left = -3
-			raw_text = "on shores von"
+			raw_text = "[Localize('ocr_gui_1121')]"
 		}
 		blockoverride "extra" {
 			flowcontainer = {
@@ -5144,14 +5144,14 @@ types OCR {
 
 				text_single = {
 					visible = "[GreaterThan_int32(GetDataModelSize(Province.MakeScope.GetList('adjacent_seas')), '(int32)1')]"
-					raw_text = "[GetDataModelSize(Province.MakeScope.GetList('adjacent_seas'))] Meere"
+					raw_text = "[GetDataModelSize(Province.MakeScope.GetList('adjacent_seas'))] [Localize('ocr_gui_0691')]"
 				}
 
 				text_single = {
 					block "and" {
 						visible = "[Or(DataModelHasItems(Province.MakeScope.GetList('adjacent_counties')), DataModelHasItems(Province.MakeScope.GetList('adjacent_rivers')))]"
 					}
-					raw_text = "und"
+					raw_text = "[Localize('ocr_gui_0241')]"
 				}
 			}
 
@@ -5181,7 +5181,7 @@ types OCR {
 
 				text_single = {
 					visible = "[GreaterThan_int32(GetDataModelSize(Province.MakeScope.GetList('adjacent_rivers')), '(int32)1')]"
-					raw_text = "[GetDataModelSize(Province.MakeScope.GetList('adjacent_rivers'))] Flüsse"
+					raw_text = "[GetDataModelSize(Province.MakeScope.GetList('adjacent_rivers'))] [Localize('ocr_gui_0690')]"
 				}
 
 			}
@@ -5494,7 +5494,7 @@ types CountyViewTypes
 
 			text_single = {
 				visible = "[Not(GUIPotentialBuildingItem.CanConstruct)]"
-				raw_text = "Deaktiviert,"
+				raw_text = "[Localize('ocr_gui_0461')]"
 			}
 
 
@@ -5527,7 +5527,7 @@ types CountyViewTypes
 
 						text_single = {
 							visible = "[LessThan_CFixedPoint(GetPlayer.GetGold, ValueBreakdown.GetFixedPointValue)]"
-							raw_text = "benötigt [Subtract_CFixedPoint(ValueBreakdown.GetFixedPointValue, GetPlayer.GetGold)|0] mehr."
+							raw_text = "[Localize('ocr_gui_0546')] [Subtract_CFixedPoint(ValueBreakdown.GetFixedPointValue, GetPlayer.GetGold)|0] [Localize('ocr_gui_0089')]"
 						}
 					}
 
@@ -5548,7 +5548,7 @@ types CountyViewTypes
 
 						text_single = {
 							visible = "[LessThan_CFixedPoint(GetPlayer.GetPrestige, ValueBreakdown.GetFixedPointValue)]"
-							raw_text = "benötigt [Subtract_CFixedPoint(ValueBreakdown.GetFixedPointValue, GetPlayer.GetPrestige)|0] mehr."
+							raw_text = "[Localize('ocr_gui_0546')] [Subtract_CFixedPoint(ValueBreakdown.GetFixedPointValue, GetPlayer.GetPrestige)|0] [Localize('ocr_gui_0089')]"
 						}
 
 					}
@@ -5570,7 +5570,7 @@ types CountyViewTypes
 
 						text_single = {
 							visible = "[LessThan_CFixedPoint(GetPlayer.GetPiety, ValueBreakdown.GetFixedPointValue)]"
-							raw_text = "benötigt [Subtract_CFixedPoint(ValueBreakdown.GetFixedPointValue, GetPlayer.GetPiety)|0] mehr."
+							raw_text = "[Localize('ocr_gui_0546')] [Subtract_CFixedPoint(ValueBreakdown.GetFixedPointValue, GetPlayer.GetPiety)|0] [Localize('ocr_gui_0089')]"
 						}
 					}
 				}
@@ -5607,7 +5607,7 @@ types CountyViewTypes
 						visible = "[IsIndexFirst]"
 
 						text_single = {
-							raw_text = "Hat"
+							raw_text = "[Localize('ocr_gui_0809')]"
 						}
 
 						text_single = {
@@ -5628,13 +5628,13 @@ types CountyViewTypes
 
 						text_single = {
 							margin_left = -3
-							raw_text = "[AddTextIf(GreaterThan_int32(PdxGuiWidget.AccessParent.AccessParent.AccessParent.AccessParent.CountVisibleChildren, '(int32)1'), 's, one')] zu"
+							raw_text = "[AddTextIf(GreaterThan_int32(PdxGuiWidget.AccessParent.AccessParent.AccessParent.AccessParent.CountVisibleChildren, '(int32)1'), 's, one')] [Localize('ocr_gui_0057')]"
 						}
 					}
 
 					text_single = {
 						visible = "[Not(IsIndexFirst)]"
-						raw_text = "und zu"
+						raw_text = "[Localize('ocr_gui_1122')]"
 					}
 				}
 				blockoverride "extra" {
@@ -5652,7 +5652,7 @@ types CountyViewTypes
 
 					text_single = {
 						visible = "[ObjectsEqual(Scope.GetProvince.GetCounty.GetCount.GetTopLiege, Province.GetCounty.GetCount.GetTopLiege)]"
-						raw_text = "same Reich."
+						raw_text = "[Localize('ocr_gui_1123')]"
 					}
 					text_single = {
 						visible = "[Not(ObjectsEqual(Scope.GetProvince.GetCounty.GetCount.GetTopLiege, Province.GetCounty.GetCount.GetTopLiege))]"

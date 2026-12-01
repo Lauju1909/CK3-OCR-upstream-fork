@@ -169,7 +169,7 @@
 
 								blockoverride "dropdown_item_properties"
 								{
-									raw_text = "[GameRuleCategory.GetName] Kategorie"
+									raw_text = "[GameRuleCategory.GetName] [Localize('ocr_gui_0226')]"
 								}
 
 								blockoverride "dropdown_size"
@@ -244,7 +244,7 @@
 												onclick = "[PdxGuiWidget.Hide]"
 
 												blockoverride "text" {
-													raw_text = "[IndexNumber], Anzeigen [Add_int32(Multiply_int32(PdxGuiWidget.GetIndexInDataModel, '(int32)40'), '(int32)1')] zu [Min_int32(Multiply_int32(IndexNumber, '(int32)40'), GetDataModelSize(JominiGameRules.GetVisibleSettings))]."
+													raw_text = "[IndexNumber][Localize('ocr_gui_0227')] [Add_int32(Multiply_int32(PdxGuiWidget.GetIndexInDataModel, '(int32)40'), '(int32)1')] [Localize('ocr_gui_0057')] [Min_int32(Multiply_int32(IndexNumber, '(int32)40'), GetDataModelSize(JominiGameRules.GetVisibleSettings))]."
 												}
 
 												shortcuts_list = {
@@ -273,7 +273,7 @@
 											onclick = "[PdxGuiWidget.Hide]"
 											using = close_window_ocr
 											blockoverride "text" {
-												raw_text = "Zeige [Add_int32(Multiply_int32(PdxGuiWidget.GetIndexInDataModel, '(int32)40'), '(int32)1')] zu [Min_int32(Multiply_int32(IndexNumber, '(int32)40'), GetDataModelSize(JominiGameRules.GetVisibleSettings))], return mit Escape."
+												raw_text = "[Localize('ocr_gui_0046')] [Add_int32(Multiply_int32(PdxGuiWidget.GetIndexInDataModel, '(int32)40'), '(int32)1')] [Localize('ocr_gui_0057')] [Min_int32(Multiply_int32(IndexNumber, '(int32)40'), GetDataModelSize(JominiGameRules.GetVisibleSettings))][Localize('ocr_gui_0228')]"
 											}
 										}
 
@@ -420,7 +420,7 @@
 							button_text = {
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
-									raw_text = "Vorherige Option, Z,"
+									raw_text = "[Localize('ocr_gui_0229')]"
 								}
 								shortcut = decrease_speed_2
 								shortcut = speed_1
@@ -433,7 +433,7 @@
 							button_text = {
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
-									raw_text = "Nächste Option, X."
+									raw_text = "[Localize('ocr_gui_0230')]"
 								}
 								shortcut = increase_speed_2
 								shortcut = speed_2
@@ -449,7 +449,7 @@
 				button_text = {
 					layoutpolicy_horizontal = expanding
 				    blockoverride "text" {
-				        raw_text = "Schließen, Escape"
+				        raw_text = "[Localize('ocr_gui_0231')]"
 				    }
 					using = close_window_ocr
 					onclick = "[GetVariableSystem.Clear('selected_rule')]"
@@ -483,7 +483,7 @@ types GameRuleTypes
 			button_text = {
 				shortcut = decrease_speed_2
 				blockoverride "text" {
-					raw_text = "Vorherige Z,"
+					raw_text = "[Localize('ocr_gui_0232')]"
 				}
 				visible = "[And( IsHost, Not( HasGameStartedForTheFirstTime ) )]"
 				block "onclick_prev" {
@@ -495,7 +495,7 @@ types GameRuleTypes
 			button_text = {
 				shortcut = increase_speed_2
 				blockoverride "text" {
-					raw_text = "Nächste X."
+					raw_text = "[Localize('ocr_gui_0233')]"
 				}
 				visible = "[And( IsHost, Not( HasGameStartedForTheFirstTime ) )]"
 				block "onclick_next" {
@@ -810,7 +810,7 @@ types GameRuleTypes
 				blockoverride "extra" {
 					text_single = {
 						margin_left = -3
-						raw_text = ", Steuerung S"
+						raw_text = "[Localize('ocr_gui_0234')]"
 					}
 				}
 				shortcut = map_mode_economy_buildings
@@ -869,7 +869,7 @@ types GameRuleTypes
 				blockoverride "editbox_label"
 				{
 					layoutpolicy_horizontal = expanding
-					raw_text = "Du kannst start typing, drücke Enter zu save."
+					raw_text = "[Localize('ocr_gui_0235')]"
 				}
 
 				blockoverride "editbox_properties"

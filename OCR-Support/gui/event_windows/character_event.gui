@@ -101,7 +101,7 @@ types OCR {
 
 				block "event_name" {
 					text_single = {
-						raw_text = "Ereignis,"
+						raw_text = "[Localize('ocr_gui_1796')]"
 					}
 				}
 
@@ -182,7 +182,7 @@ types OCR {
 
 						text_single = {
 							layoutpolicy_horizontal = expanding
-							raw_text = "Apologies, custom widgets like these can nur exist in one Fenster."
+							raw_text = "[Localize('ocr_gui_1797')]"
 							visible = "[Is('forced_ocr')]"
 							margin_bottom = 10
 						}
@@ -209,7 +209,7 @@ types OCR {
 
 							text_single = {
 								layoutpolicy_horizontal = expanding
-								raw_text = "[GetDataModelSize(EventWindowData.GetOptions)] Optionen:"
+								raw_text = "[GetDataModelSize(EventWindowData.GetOptions)] [Localize('ocr_gui_1100')]"
 								margin_bottom = 5
 							}
 
@@ -250,7 +250,7 @@ types OCR {
 						text_single = {
 							visible = "[GetVariableSystem.Exists('event_options')]"
 							layoutpolicy_horizontal = expanding
-							raw_text = "End von Optionen."
+							raw_text = "[Localize('ocr_gui_1798')]"
 						}
 
 						vbox = {
@@ -270,7 +270,7 @@ types OCR {
 									spacing = 3
 
 									text_single = {
-										raw_text = "Du sind"
+										raw_text = "[Localize('ocr_gui_0852')]"
 									}
 
 									text_single = {
@@ -312,7 +312,7 @@ types OCR {
 
 										text_single = {
 											visible = "[ObjectsEqual(GetPlayer.GetCapitalLocation, Province.Self)]"
-											raw_text = "Deine Hauptstadt."
+											raw_text = "[Localize('ocr_gui_1619')]"
 										}
 									}
 								}
@@ -329,7 +329,7 @@ types OCR {
 									spacing = 3
 
 									text_single = {
-										raw_text = "Warnung,"
+										raw_text = "[Localize('ocr_gui_0381')]"
 									}
 
 									text_single = {
@@ -375,7 +375,7 @@ types OCR {
 							visible = "[Or(Or(EventWindowData.HasArtifact('lower_left_portrait'), EventWindowData.HasArtifact('lower_center_portrait')), EventWindowData.HasArtifact('lower_right_portrait'))]"
 							text_single = {
 								layoutpolicy_horizontal = expanding
-								raw_text = "Artefakte:"
+								raw_text = "[Localize('ocr_gui_1799')]"
 							}
 
 							flowcontainer = {
@@ -412,7 +412,7 @@ types OCR {
 							text_single = {
 								layoutpolicy_horizontal = expanding
 								visible = "[GreaterThan_int32(PdxGuiWidget.AccessParent.FindChild('characters').CountVisibleChildren, '(int32)0')]"
-								raw_text = "[PdxGuiWidget.AccessParent.FindChild('characters').CountVisibleChildren] Charaktere:"
+								raw_text = "[PdxGuiWidget.AccessParent.FindChild('characters').CountVisibleChildren] [Localize('ocr_gui_1800')]"
 							}
 
 							flowcontainer = {
@@ -450,12 +450,12 @@ types OCR {
 
 						text_single = {
 							layoutpolicy_horizontal = expanding
-							raw_text = "Numbers von 1 zu 5 wählen Optionen."
+							raw_text = "[Localize('ocr_gui_1801')]"
 						}
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "[Select_CString(Not(GetVariableSystem.Exists('event_desc')), 'Anzeigen', 'Ausblenden')] Option Effekte, Umschalt E."
+								raw_text = "[Select_CString(Not(GetVariableSystem.Exists('event_desc')), 'Show', 'Hide')] [Localize('ocr_gui_1802')]"
 							}
 							shortcut = map_mode_dejure_empires
 							# onclick = "[PdxGuiTriggerAllAnimations('dismiss_toast')]"
@@ -470,7 +470,7 @@ types OCR {
 									visible = "[Not(GetPlayer.MakeScope.Var('slow_events').IsSet)]"
 								}
 								blockoverride "text" {
-									raw_text = "Ereignisse slow down Geschwindigkeit zu 2, Umschalt W."
+									raw_text = "[Localize('ocr_gui_1803')]"
 								}
 								onclick = "[Click('slow_events')]"
 							}
@@ -481,14 +481,14 @@ types OCR {
 									visible = "[GetPlayer.MakeScope.Var('pause_event').IsSet]"
 								}
 								blockoverride "text" {
-									raw_text = "stay paused after Ereignis, Steuerung W."
+									raw_text = "[Localize('ocr_gui_1804')]"
 								}
 								onclick = "[Click('pause_event')]"
 							}
 							button_text = {
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
-									raw_text = "[Select_CString(Not(GetVariableSystem.Exists('event_desc')), 'Ausblenden', 'Anzeigen')] Beschreibung, Umschalt D."
+									raw_text = "[Select_CString(Not(GetVariableSystem.Exists('event_desc')), 'Hide', 'Show')] [Localize('ocr_gui_1805')]"
 								}
 								shortcut = mapmode_house_secondary
 								onclick = "[GetVariableSystem.Clear('event_options')]"
@@ -1772,7 +1772,7 @@ types OCR {
 			}
 
 			text_single = {
-				raw_text = "Deaktiviert"
+				raw_text = "[Localize('ocr_gui_0222')]"
 				visible = "[Not(EventOption.IsValid)]"
 			}
 
@@ -1859,17 +1859,17 @@ types OCR {
 							ignoreinvisible = yes
 
 							text_single = {
-								raw_text = "Gain Anspannung."
+								raw_text = "[Localize('ocr_gui_1806')]"
 								visible = "[And(OptionEffectItem.IsGain,Not(OptionEffectItem.IsCritical))]"
 							}
 
 							text_single = {
-								raw_text = "Lose Anspannung."
+								raw_text = "[Localize('ocr_gui_1807')]"
 								visible = "[OptionEffectItem.IsLoss]"
 							}
 
 							text_single = {
-								raw_text = "Critical Anspannung gain."
+								raw_text = "[Localize('ocr_gui_1808')]"
 								visible = "[OptionEffectItem.IsCritical]"
 							}
 						}
@@ -1905,14 +1905,14 @@ types OCR {
 			}
 			text_single = {
 				visible = "[Not(Character.IsLocalPlayer)]"
-				raw_text = "[Character.GetOpinionOf( GetPlayer )|=0] Meinung,"
+				raw_text = "[Character.GetOpinionOf( GetPlayer )|=0] [Localize('ocr_gui_0290')]"
 			}
 			flowcontainer = {
 				ignoreinvisible = yes
 				visible = "[Not(Character.IsLocalPlayer)]"
 				text_single = {
 					visible = "[And(Character.HasLandedTitles, Character.IsAlive)]"
-					raw_text = "[Character.GetMilitaryStrengthText] Mann."
+					raw_text = "[Character.GetMilitaryStrengthText] [Localize('ocr_gui_0361')]"
 				}
 			}
 			text_single = {

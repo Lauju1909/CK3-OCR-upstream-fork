@@ -299,7 +299,7 @@ widget = {
 
 						text_single = {
 							layoutpolicy_horizontal = expanding
-							raw_text = "Hauptmenü."
+							raw_text = "[Localize('ocr_gui_0189')]"
 						}
 
 						button_text = {
@@ -309,7 +309,7 @@ widget = {
 						    }
 							blockoverride "extra" {
 								text_single = {
-									raw_text = " Änderungen anzeigen."
+									raw_text = " [Localize('ocr_gui_0190')]"
 								}
 							}
 							onclick = "[Set('frontend_view', 'mod_changes')]"
@@ -353,10 +353,10 @@ widget = {
 								    direction = vertical
 
 									text_single = {
-										raw_text = "[AddTextIf(SaveGameItem.HasMissingDLCs, 'Cannot ')]Fortsetzen[AddTextIf(Not(SaveGameItem.HasMissingDLCs), ', hotkey Enter')]."
+										raw_text = "[AddTextIf(SaveGameItem.HasMissingDLCs, 'Cannot ')][Localize('ocr_gui_0191')][AddTextIf(Not(SaveGameItem.HasMissingDLCs), ', hotkey Enter')]."
 									}
 									text_single = {
-										raw_text = "Letzter Spielstand: [SaveGameItem.GetName]."
+										raw_text = "[Localize('ocr_gui_0192')] [SaveGameItem.GetName]."
 										max_width = 700
 									}
 
@@ -366,13 +366,13 @@ widget = {
 									}
 
 									text_single = {
-										raw_text = "Missing DLCs, siehe Tooltip."
+										raw_text = "[Localize('ocr_gui_0193')]"
 										tooltip = "[SaveGameItem.GetMissingDLCInfo]"
 										visible = "[SaveGameItem.HasMissingDLCs]"
 									}
 
 									text_single = {
-										raw_text = "Achievements blocked von game rules."
+										raw_text = "[Localize('ocr_gui_0194')]"
 										visible = "[SaveGameItem.HasAchievementBlockingGameRules]"
 										tooltip = "[SaveGameItem.GetAchievementBlockingGameRulesInfo]"
 									}
@@ -400,7 +400,7 @@ widget = {
 						text_single = {
 							margin_left = 10
 							layoutpolicy_horizontal = expanding
-							raw_text = "Fortsetzen nicht möglich,"
+							raw_text = "[Localize('ocr_gui_0195')]"
 							visible = "[Not(FrontEndLoadView.CanDoContinue)]"
 						}
 
@@ -416,7 +416,7 @@ widget = {
 							layoutpolicy_horizontal = expanding
 
 							blockoverride "text" {
-								raw_text = "Neues Spiel starten, Taste 1."
+								raw_text = "[Localize('ocr_gui_0196')]"
 							}
 						}
 
@@ -463,7 +463,7 @@ widget = {
 								blockoverride "extra" {
 									comma = {}
 									text_single = {
-										raw_text = "Umschalt W."
+										raw_text = "[Localize('ocr_gui_0197')]"
 									}
 								}
 							}
@@ -471,14 +471,14 @@ widget = {
 							button_text = {
 								onclick = "[Set('frontend_view', 'week')]"
 								blockoverride "text" {
-									raw_text = "Spielen als"
+									raw_text = "[Localize('ocr_gui_0198')]"
 								}
 								blockoverride "extra" {
 									text_single = {
 										raw_text = "[BookmarkCharacter.GetName]"
 									}
 									text_single = {
-										raw_text = "von [BookmarkCharacter.GetTitleName]."
+										raw_text = "[Localize('ocr_gui_0199')] [BookmarkCharacter.GetTitleName]."
 									}
 								}
 							}
@@ -523,7 +523,7 @@ widget = {
 							layoutpolicy_horizontal = expanding
 							visible = "[Or( Not( StatusIsLoggedIn ), StatusIsUserNameEmpty )]"
 					    blockoverride "text" {
-					        raw_text = "Anmelden für Mehrspieler."
+					        raw_text = "[Localize('ocr_gui_0200')]"
 					    }
 							onclick = "[FrontEndMainView.OnLogin]"
 						}
@@ -573,7 +573,7 @@ widget = {
 							blockoverride "pre" {
 								text_single = {
 									margin_right = 3
-									raw_text = "Anzeigen"
+									raw_text = "[Localize('ocr_gui_0201')]"
 								}
 							}
 							blockoverride "text" {
@@ -613,7 +613,7 @@ widget = {
 							blockoverride "extra" {
 								text_single = {
 									margin_left = -3
-									raw_text = ", Steuerung A."
+									raw_text = "[Localize('ocr_gui_0202')]"
 								}
 							}
 							shortcut = map_mode_dejure_counties
@@ -651,7 +651,7 @@ widget = {
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						raw_text = "[CountItems] deaktivierte DLCs:"
+						raw_text = "[CountItems] [Localize('ocr_gui_0203')]"
 
 						hbox = {
 							datamodel = "[FrontEndMainView.GetDlcCollection.GetDlcs]"
@@ -681,7 +681,7 @@ widget = {
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						raw_text = "[CountItems] aktivierte DLCs:"
+						raw_text = "[CountItems] [Localize('ocr_gui_0204')]"
 
 						hbox = {
 							datamodel = "[FrontEndMainView.GetDlcCollection.GetDlcs]"
@@ -712,7 +712,7 @@ widget = {
 					button_text = {
 						layoutpolicy_horizontal = expanding
 						blockoverride "text" {
-							raw_text = "Disable OCR Modus, Umschalt F 11."
+							raw_text = "[Localize('ocr_gui_0205')]"
 
 						}
 						shortcut = screenshot_map
@@ -819,7 +819,7 @@ widget = {
 					onclick = "[Clear('frontend_view')]"
 					layoutpolicy_horizontal = expanding
 				    blockoverride "text" {
-						raw_text = "Ändern notes. Schließen mit Escape."
+						raw_text = "[Localize('ocr_gui_0206')]"
 				    }
 				}
 				hbox = {
@@ -886,7 +886,7 @@ widget = {
 							comma = {}
 
 							text_single = {
-								raw_text = "Escape zu schließen."
+								raw_text = "[Localize('ocr_gui_0207')]"
 							}
 						}
 					}
@@ -905,7 +905,7 @@ widget = {
 						comma = {}
 
 						text_single = {
-							raw_text = "von [BookmarkCharacter.GetTitleName]."
+							raw_text = "[Localize('ocr_gui_0199')] [BookmarkCharacter.GetTitleName]."
 						}
 
 						# text_single = {
@@ -915,7 +915,7 @@ widget = {
 
 					button_text = {
 						blockoverride "text" {
-							raw_text = "Neues Spiel starten."
+							raw_text = "[Localize('ocr_gui_0208')]"
 						}
 						blockoverride "extra" {
 							datacontext = "[GetGameRules]"
@@ -924,11 +924,11 @@ widget = {
 							}
 							text_single = {
 								visible = "[Not( CanGetAchievements )]"
-								raw_text = "deaktiviert."
+								raw_text = "[Localize('ocr_gui_0209')]"
 							}
 							text_single = {
 								visible = "[CanGetAchievements]"
-								raw_text = "aktiviert."
+								raw_text = "[Localize('ocr_gui_0210')]"
 							}
 						}
 						onclick = "[FrontEndMainView.StartGameWithChallengeCharacter]"
@@ -939,7 +939,7 @@ widget = {
 						name = "game_rules_button"
 						onclick = "[OpenGameRules]"
 						blockoverride "text" {
-							raw_text = "Öffne game rules. R."
+							raw_text = "[Localize('ocr_gui_0211')]"
 						}
 					}
 
@@ -975,7 +975,7 @@ widget = {
 						comma = {}
 
 						text_single = {
-							raw_text = "Reich: [BookmarkCharacter.GetGovernmentType.GetNameNoTooltip]."
+							raw_text = "[Localize('ocr_gui_0212')] [BookmarkCharacter.GetGovernmentType.GetNameNoTooltip]."
 						}
 					}
 
@@ -989,7 +989,7 @@ widget = {
 						}
 
 						text_single = {
-							raw_text = "related achievements, see Tooltips."
+							raw_text = "[Localize('ocr_gui_0213')]"
 						}
 					}
 
@@ -1016,7 +1016,7 @@ widget = {
 					}
 
 					text_single = {
-						raw_text = "Beschreibung:"
+						raw_text = "[Localize('ocr_gui_0154')]"
 					}
 
 					text_multi = {
@@ -2172,7 +2172,7 @@ types FrontendTypes {
 
 
 				button_frontend = {
-					raw_text = "Enable OCR Modus, Umschalt F11."
+					raw_text = "[Localize('ocr_gui_0214')]"
 					onclick = "[GetVariableSystem.Clear('ocr')]"
 					onclick = "[GetVariableSystem.Clear('tooltip_focus')]"
 					onclick = "[GetVariableSystem.Clear('hide_tooltips')]"

@@ -87,11 +87,11 @@
 
 						text_single = {
 							visible = "[Not(Character.GetLiege.IsLocalPlayer)]"
-							raw_text = "Meinung von Lehnsherr."
+							raw_text = "[Localize('ocr_gui_1357')]"
 						}
 
 						text_single = {
-							raw_text = "[Character.GetOpinionOf( GetPlayer )] von du."
+							raw_text = "[Character.GetOpinionOf( GetPlayer )] [Localize('ocr_gui_1358')]"
 							tooltip = "[Character.GetOpinionBreakdownText( GetPlayer )]"
 						}
 
@@ -106,7 +106,7 @@
 						text_single = {
 							tooltip = "[CharacterListItem.GetText('military_strength_tooltip')]"
 							name = "military_total_strength"
-							raw_text = "[CharacterListItem.GetInt('military_strength')] Soldaten."
+							raw_text = "[CharacterListItem.GetInt('military_strength')] [Localize('ocr_gui_0629')]"
 						}
 
 						text_single = {
@@ -155,12 +155,12 @@ types OCROpnionTypes {
 		block "dread" {
 			text_single = {
 				visible = "[EqualTo_int32(Character.GetDreadEffectIconFrameFor( Character.GetLiege ), '(int32)2')]"
-				raw_text = "Intimidated von Lehnsherr."
+				raw_text = "[Localize('ocr_gui_1359')]"
 				tooltip = "[Character.GetDreadEffectTooltipFor( Character.GetLiege )]"
 			}
 			text_single = {
 				visible = "[EqualTo_int32(Character.GetDreadEffectIconFrameFor( Character.GetLiege ), '(int32)3')]"
-				raw_text = "Terrified von Lehnsherr."
+				raw_text = "[Localize('ocr_gui_1360')]"
 				tooltip = "[Character.GetDreadEffectTooltipFor( Character.GetLiege )]"
 			}
 		}

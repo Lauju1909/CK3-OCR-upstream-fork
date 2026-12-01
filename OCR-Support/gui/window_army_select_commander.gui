@@ -29,7 +29,7 @@ window = {
 
 				blockoverride "header_text"
 				{
-					raw_text = "Wähle Befehlshaber für [CSelectCommanderWindow.GetArmy.GetName]."
+					raw_text = "[Localize('ocr_gui_0795')] [CSelectCommanderWindow.GetArmy.GetName]."
 				}
 
 
@@ -276,7 +276,7 @@ types army_select_commander
 			# }
 
 			text_single = {
-				raw_text = "Deaktiviert."
+				raw_text = "[Localize('ocr_gui_0166')]"
 				visible = "[Not(CharacterListItem.IsSelectable)]"
 			}
 
@@ -304,7 +304,7 @@ types army_select_commander
 			    }
 				blockoverride "extra" {
 					text_single = {
-						raw_text = " Deaktiviert."
+						raw_text = " [Localize('ocr_gui_0166')]"
 						visible = "[Not(Character.IsPlayerInteractionValid('recruit_guest_interaction'))]"
 					}
 				}
@@ -327,7 +327,7 @@ types army_select_commander
 				tooltip = "[Character.GetCommanderLeadingOwnAdvantageDesc( GetPlayer )]"
 
 				text_single = {
-					raw_text = "Vorteil:"
+					raw_text = "[Localize('ocr_gui_0796')]"
 				}
 
 				text_single = {
@@ -340,7 +340,7 @@ types army_select_commander
 				tooltip = "[Character.GetProwessBreakdown]"
 				spacing = 5
 				text_single = {
-					raw_text = "Kampfgeschick:"
+					raw_text = "[Localize('ocr_gui_0797')]"
 				}
 
 				text_single = {

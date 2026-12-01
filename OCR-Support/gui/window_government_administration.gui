@@ -36,11 +36,11 @@
 					comma = {}
 					text_single = {
 						visible = "[Isnt('admin_tab')]"
-						raw_text = "[GetPlayer.Custom('GetProvincePluralConceptNoTooltip')] Reiter,"
+						raw_text = "[GetPlayer.Custom('GetProvincePluralConceptNoTooltip')] [Localize('ocr_gui_1152')]"
 					}
 					text_single = {
 						visible = "[Has('admin_tab', 'families')]"
-						raw_text = "[Localize('administraction_tab_families')] Reiter."
+						raw_text = "[Localize('administraction_tab_families')] [Localize('ocr_gui_1300')]"
 					}
 					text_single = {
 						visible = "[Has('admin_tab', 'directives')]"
@@ -75,7 +75,7 @@
 					}
 					blockoverride "extra" {
 						text_single = {
-							raw_text = "ist [Title.GetStateFaith.GetNameNoTooltip],"
+							raw_text = "[Localize('ocr_gui_0083')] [Title.GetStateFaith.GetNameNoTooltip],"
 						}
 						text_single = {
 							raw_text = "bav_counties_of_wrong_faith"
@@ -84,7 +84,7 @@
 						text_single = {
 							visible = "[Decision.IsShownForPlayer]"
 							tooltip = "[Decision.GetShortDescForPlayer]"
-							raw_text = "klicken zum Ändern."
+							raw_text = "[Localize('ocr_gui_1301')]"
 						}
 					}
 				}
@@ -104,7 +104,7 @@
 					shortcut = find_title_shortcut
 					onclick = "[Set('filtered_actions', 'yes')]"
 					blockoverride "text" {
-						raw_text = "[GetNumberOfValidInteractionsWithFilter(Character.Self, 'admin_liege')] admin Lehnsherr interactions, V."
+						raw_text = "[GetNumberOfValidInteractionsWithFilter(Character.Self, 'admin_liege')] [Localize('ocr_gui_1302')]"
 					}
 
 					onclick = "[ToggleFilteredCharacterInteractionMenu(Character.Self, 'admin_liege')]"
@@ -114,7 +114,7 @@
 					shortcut = army_split_half
 					onclick = "[Set('admin_tab', 'families')]"
 					blockoverride "text" {
-						raw_text = "[Localize('administraction_tab_families')], F. [GetPlayer.Custom('GetProvincePluralConceptNoTooltip')] Liste unten."
+						raw_text = "[Localize('administraction_tab_families')], F. [GetPlayer.Custom('GetProvincePluralConceptNoTooltip')] [Localize('ocr_gui_1303')]"
 					}
 				}
 
@@ -124,7 +124,7 @@
 					onclick = "[Set('admin_tab', 'directives')]"
 					onclick = "[GetScriptedGui('refresh_directives').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					blockoverride "text" {
-						raw_text = "Ändern directives in bulk, C."
+						raw_text = "[Localize('ocr_gui_1304')]"
 					}
 				}
 
@@ -145,7 +145,7 @@
 
 						blockoverride "dropdown_active_item_properties"
 						{
-							raw_text = "Sortiert nach [ThemeOrderOption.GetName], in [Select_CString(Not(GovernmentAdministrationWindow.GetSortOrder), 'absteigend', 'aufsteigend')] Reihenfolge, umschalten Umschalt D."
+							raw_text = "[Localize('ocr_gui_0834')] [ThemeOrderOption.GetName], in [Select_CString(Not(GovernmentAdministrationWindow.GetSortOrder), 'descending', 'ascending')] [Localize('ocr_gui_1305')]"
 						}
 
 						blockoverride "dropdown_item_properties"
@@ -187,7 +187,7 @@
 							}
 							text_single = {
 								visible = "[GovernmentAdministrationWindow.ShouldGroupByHouse]"
-								raw_text = "number keys wählen houses."
+								raw_text = "[Localize('ocr_gui_1306')]"
 							}
 						}
 					}
@@ -197,11 +197,11 @@
 						visible = "[Not(GovernmentAdministrationWindow.ShouldGroupByHouse)]"
 						onclick = "[PdxGuiTriggerAllAnimations('fold_all_themes')]"
 						blockoverride "text" {
-							raw_text = "Collapse alle, Umschalt E."
+							raw_text = "[Localize('ocr_gui_1307')]"
 						}
 						blockoverride "extra" {
 							text_single = {
-								raw_text = "Number keys wählen themes."
+								raw_text = "[Localize('ocr_gui_1308')]"
 							}
 						}
 					}
@@ -218,7 +218,7 @@
 					onclick = "[Clear('admin_tab')]"
 					shortcut = map_mode_cultures
 					blockoverride "text" {
-						raw_text = "Wechseln zu [GetPlayer.Custom('GetProvincePluralConceptNoTooltip')], T."
+						raw_text = "[Localize('ocr_gui_0991')] [GetPlayer.Custom('GetProvincePluralConceptNoTooltip')], T."
 					}
 				}
 				button_text = {
@@ -230,11 +230,11 @@
 						}
 					}
 					blockoverride "text" {
-						raw_text = "Collapse alle, Umschalt E."
+						raw_text = "[Localize('ocr_gui_1307')]"
 					}
 					blockoverride "extra" {
 						text_single = {
-							raw_text = "Number keys umschalten groups."
+							raw_text = "[Localize('ocr_gui_1309')]"
 						}
 						margin_bottom = 5
 					}
@@ -265,7 +265,7 @@
 					}
 
 					text_single = {
-						raw_text = "Apply a neu directive für [GetDataModelSize(GetPlayer.MakeScope.GetList(Get(Get('selected_group_directive'))))] Vasallen[AddTextIf(Isnt('global_directive'), ' with ')][Localize(Concatenate(Get(Get('selected_group_directive')), '_name'))]."
+						raw_text = "[Localize('ocr_gui_1310')] [GetDataModelSize(GetPlayer.MakeScope.GetList(Get(Get('selected_group_directive'))))] [Localize('ocr_gui_1311')][AddTextIf(Isnt('global_directive'), ' with ')][Localize(Concatenate(Get(Get('selected_group_directive')), '_name'))]."
 					}
 
 					flowcontainer = {
@@ -300,7 +300,7 @@
 					}
 
 					text_single = {
-						raw_text = "Affected Vasallen:"
+						raw_text = "[Localize('ocr_gui_1312')]"
 					}
 				}
 			}
@@ -360,7 +360,7 @@
 									}
 									text_single = {
 										visible = "[Is('focused_noble_house')]"
-										raw_text = "Escape zu clear."
+										raw_text = "[Localize('ocr_gui_1313')]"
 									}
 								}
 							}
@@ -380,7 +380,7 @@
 
 									text_single = {
 										layoutpolicy_horizontal = expanding
-										raw_text = "Zeige Einträge von [PageStart('admin_page')] zu [PageEnd('admin_page', '(CFixedPoint)10', AdministrativeHouseItem.GetControlledThemes)]."
+										raw_text = "[Localize('ocr_gui_1314')] [PageStart('admin_page')] [Localize('ocr_gui_0057')] [PageEnd('admin_page', '(CFixedPoint)10', AdministrativeHouseItem.GetControlledThemes)]."
 										margin_left = 5
 									}
 
@@ -407,7 +407,7 @@
 
 											button_text = {
 												blockoverride "text" {
-													raw_text = "Vorherige 10, Z."
+													raw_text = "[Localize('ocr_gui_1315')]"
 												}
 												visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.Var('admin_page').GetValue, '(CFixedPoint)0' )]"
 												onclick = "[GetScriptedGui('prev_admin_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -420,7 +420,7 @@
 									      shortcut = map_mode_landless_rulers
 									      using = paper_flip_back_ocr
 									      blockoverride "text" {
-									        raw_text = "Zurücksetzen, Steuerung R."
+									        raw_text = "[Localize('ocr_gui_0418')]"
 									      }
 									    }
 											expand = {}
@@ -429,7 +429,7 @@
 										button_text = {
 											layoutpolicy_horizontal = expanding
 											blockoverride "text" {
-												raw_text = "Nächste 10, X."
+												raw_text = "[Localize('ocr_gui_1316')]"
 											}
 											onclick = "[GetScriptedGui('next_admin_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 											shortcut = increase_speed_2
@@ -514,7 +514,7 @@
 
 									text_single = {
 										layoutpolicy_horizontal = expanding
-										raw_text = "Zeige Einträge von [PageStart('admin_page')] zu [PageEnd('admin_page', '(CFixedPoint)10', AdministrativeHouseItem.GetControlledThemes)]."
+										raw_text = "[Localize('ocr_gui_1314')] [PageStart('admin_page')] [Localize('ocr_gui_0057')] [PageEnd('admin_page', '(CFixedPoint)10', AdministrativeHouseItem.GetControlledThemes)]."
 										margin_left = 5
 									}
 
@@ -541,7 +541,7 @@
 
 											button_text = {
 												blockoverride "text" {
-													raw_text = "Vorherige 10, Z."
+													raw_text = "[Localize('ocr_gui_1315')]"
 												}
 												visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.Var('admin_page').GetValue, '(CFixedPoint)0' )]"
 												onclick = "[GetScriptedGui('prev_admin_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -554,7 +554,7 @@
 									      shortcut = map_mode_landless_rulers
 									      using = paper_flip_back_ocr
 									      blockoverride "text" {
-									        raw_text = "Zurücksetzen, Steuerung R."
+									        raw_text = "[Localize('ocr_gui_0418')]"
 									      }
 									    }
 											expand = {}
@@ -563,7 +563,7 @@
 										button_text = {
 											layoutpolicy_horizontal = expanding
 											blockoverride "text" {
-												raw_text = "Nächste 10, X."
+												raw_text = "[Localize('ocr_gui_1316')]"
 											}
 											onclick = "[GetScriptedGui('next_admin_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 											shortcut = increase_speed_2
@@ -683,18 +683,18 @@
 						onclick = "[Set('selected_group_directive', 'global_directive')]"
 
 						blockoverride "text" {
-							raw_text = "V, Ändern directive für alle [GetDataModelSize(GetPlayer.MakeScope.GetList('all_available_vassals_for_directive'))] Vasallen."
+							raw_text = "[Localize('ocr_gui_1317')] [GetDataModelSize(GetPlayer.MakeScope.GetList('all_available_vassals_for_directive'))] [Localize('ocr_gui_1318')]"
 						}
 						blockoverride "extra" {
 							text_single = {
 								visible = "[GreaterThan_CFixedPoint(GetPlayer.MakeScope.ScriptValue('vassals_refuse_directive'), '(CFixedPoint)0')]"
-								raw_text = "[GetPlayer.MakeScope.ScriptValue('vassals_refuse_directive')] mehr can't ändern theirs."
+								raw_text = "[GetPlayer.MakeScope.ScriptValue('vassals_refuse_directive')] [Localize('ocr_gui_1319')]"
 							}
 						}
 					}
 
 					text_single = {
-						raw_text = "Oder wählen a group von Vasallen unten:"
+						raw_text = "[Localize('ocr_gui_1320')]"
 					}
 
 					text_single = {
@@ -791,7 +791,7 @@
 							onclick = "[Set('wrong_counties_list', 'have_wrong_state_faith_counties')]"
 							visible = "[DataModelHasItems(GetPlayer.MakeScope.GetList('have_wrong_state_faith_counties'))]"
 							blockoverride "text" {
-								raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('have_wrong_state_faith_counties'))] [GetPlayer.GetPrimaryTitle.GetStateFaith.GetAdjectiveNoTooltip] Vasallen mit non-[GetPlayer.GetPrimaryTitle.GetStateFaith.GetAdjectiveNoTooltip] Grafschaften,"
+								raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('have_wrong_state_faith_counties'))] [GetPlayer.GetPrimaryTitle.GetStateFaith.GetAdjectiveNoTooltip] [Localize('ocr_gui_1321')][GetPlayer.GetPrimaryTitle.GetStateFaith.GetAdjectiveNoTooltip] [Localize('ocr_gui_0116')]"
 							}
 						}
 
@@ -826,7 +826,7 @@
 							onclick = "[Set('wrong_counties_list', 'have_wrong_culture_counties')]"
 							visible = "[DataModelHasItems(GetPlayer.MakeScope.GetList('have_wrong_culture_counties'))]"
 							blockoverride "text" {
-								raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('have_wrong_culture_counties'))] [GetPlayer.GetCulture.GetNameNoTooltip] Vasallen mit non-[GetPlayer.GetCulture.GetNameNoTooltip] Grafschaften,"
+								raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('have_wrong_culture_counties'))] [GetPlayer.GetCulture.GetNameNoTooltip] [Localize('ocr_gui_1321')][GetPlayer.GetCulture.GetNameNoTooltip] [Localize('ocr_gui_0116')]"
 							}
 						}
 
@@ -940,7 +940,7 @@
 				blockoverride "extra" {
 					comma = {}
 					text_single = {
-						raw_text = "öffnen house Ansicht, H."
+						raw_text = "[Localize('ocr_gui_1322')]"
 					}
 				}
 			}
@@ -965,7 +965,7 @@
 
 					visible = "[Character.HasDomicile]"
 					blockoverride "text" {
-						raw_text = "Öffne [Domicile.GetName], Umschalt Q."
+						raw_text = "[Localize('ocr_gui_0270')] [Domicile.GetName][Localize('ocr_gui_1323')]"
 					}
 					shortcut = map_mode_dejure_duchies
 				}
@@ -1029,7 +1029,7 @@
 						margin_right = 3
 
 					  text_single = {
-					    raw_text = "Zeige von [PageStartGlobal] zu [PageEndGlobal(CharacterSelectionList.GetList)],"
+					    raw_text = "[Localize('ocr_gui_0056')] [PageStartGlobal] [Localize('ocr_gui_0057')] [PageEndGlobal(CharacterSelectionList.GetList)],"
 					  }
 
 					  button_resize_page_ocr = {}
@@ -1305,7 +1305,7 @@ types OCR
 						}
 
 						text_single = {
-							raw_text = "keine successor,"
+							raw_text = "[Localize('ocr_gui_1324')]"
 							visible = "[And( And( And( Title.HasHolder, Not( AdministrativeThemeItem.HasValidSuccessor ) ), Not( Title.GetHolder.IsIndependentRuler ) ), IsAdministrativeRuler( Title.GetHolder ) )]"
 
 							tooltip = "ADMIN_WINDOW_THEME_ADMINISTRATION_NO_VALID_SUCCESSOR_TT"
@@ -1353,7 +1353,7 @@ types OCR
 							spacing = 3
 
 							text_single = {
-								raw_text = "[GuiScope.SetRoot(Title.MakeScope).AddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title')] Grafschaften,"
+								raw_text = "[GuiScope.SetRoot(Title.MakeScope).AddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title')] [Localize('ocr_gui_0116')]"
 							}
 
 							# text_single = {
@@ -1363,7 +1363,7 @@ types OCR
 
 						text_single = {
 							visible = "[Not(Character.IsValid)]" # shouldn't happen? dunno
-							raw_text = "[Title.MakeScope.ScriptValue('counties_in_title_de_facto')] Grafschaften,"
+							raw_text = "[Title.MakeScope.ScriptValue('counties_in_title_de_facto')] [Localize('ocr_gui_0116')]"
 						}
 
 						text_single = {
@@ -1375,7 +1375,7 @@ types OCR
 						text_single = {
 							datacontext = "[Title.GetPreferredCapital.GetProvince]"
 							visible = "[ObjectsEqual(MyCapital, Province.Self)]"
-							raw_text = "deine Hauptstadt,"
+							raw_text = "[Localize('ocr_gui_0113')]"
 						}
 
 						text_single = {
@@ -1385,7 +1385,7 @@ types OCR
 
 						text_single = {
 							visible = "[Not(Title.GetHolder.IsValid)]"
-							raw_text = "keine holder!"
+							raw_text = "[Localize('ocr_gui_1325')]"
 						}
 
 						flowcontainer = {
@@ -1401,12 +1401,12 @@ types OCR
 
 								text_single = {
 									visible = "[IsIndexFirst]"
-									raw_text = "gehalten von"
+									raw_text = "[Localize('ocr_gui_0114')]"
 								}
 
 								text_single = {
 									visible = "[And(ObjectsEqual(Character.GetHouse, GetPlayer.GetHouse), Not(Character.IsLocalPlayer))]"
-									raw_text = "dein kin,"
+									raw_text = "[Localize('ocr_gui_1326')]"
 								}
 							}
 
@@ -1441,7 +1441,7 @@ types OCR
 
 							text_single = {
 								visible = "[IsAdministrativeRuler( Title.GetHolder )]"
-								raw_text = "[Character.MakeScope.ScriptValue( 'governor_efficiency_presented')|0]% Effizienz,"
+								raw_text = "[Character.MakeScope.ScriptValue( 'governor_efficiency_presented')|0][Localize('ocr_gui_0618')]"
 								tooltip = ADMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY_TT
 							}
 
@@ -1467,11 +1467,11 @@ types OCR
 								spacing = 3
 								visible = "[Not(Title.GetHolder.IsIndependentRuler)]"
 								text_single = {
-									raw_text = "Steuer: [Character.MakeScope.ScriptValue('bav_tax_to_liege')|1v],"
+									raw_text = "[Localize('ocr_gui_0845')] [Character.MakeScope.ScriptValue('bav_tax_to_liege')|1v],"
 								}
 
 								text_single = {
-									raw_text = "Aufgebote, [Character.MakeScope.ScriptValue('bav_levies_to_liege')|0v],"
+									raw_text = "[Localize('ocr_gui_0355')] [Character.MakeScope.ScriptValue('bav_levies_to_liege')|0v],"
 								}
 							}
 
@@ -1482,7 +1482,7 @@ types OCR
 
 							text_single = {
 								visible = "[DataModelHasItems(Title.GetControlledMAA)]"
-								raw_text = "Mann at arms: [Title.MakeScope.ScriptValue('bav_conrtolled_title_maa')|v0],"
+								raw_text = "[Localize('ocr_gui_1327')] [Title.MakeScope.ScriptValue('bav_conrtolled_title_maa')|v0],"
 
 								tooltipwidget = {
 									container = {
@@ -1517,7 +1517,7 @@ types OCR
 
 							text_single = {
 								visible = "[DataModelHasItems(Title.GetControlledMAA)]"
-								raw_text = "[GetDataModelSize(Title.GetControlledMAA)] von [Add_CFixedPoint(Character.MakeScope.ScriptValue('bav_maa_title_cap'), Select_CFixedPoint(EqualTo_string(Character.GetHouse.GetHousePowerBonus.GetName, GetHousePowerBonus('army_quartermasters').GetName), '(CFixedPoint)1', '(CFixedPoint)0'))],"
+								raw_text = "[GetDataModelSize(Title.GetControlledMAA)] [Localize('ocr_gui_0199')] [Add_CFixedPoint(Character.MakeScope.ScriptValue('bav_maa_title_cap'), Select_CFixedPoint(EqualTo_string(Character.GetHouse.GetHousePowerBonus.GetName, GetHousePowerBonus('army_quartermasters').GetName), '(CFixedPoint)1', '(CFixedPoint)0'))],"
 							}
 
 							# overlappingitembox = {
@@ -1559,7 +1559,7 @@ types OCR
 
 								text_single = {
 									visible = "[And( And( And( Not( IsAdministrativeRuler( Character ) ), Character.IsValid ), Character.GetLiege.IsPlayer ), Character.IsPlayerInteractionValid('demand_admin_interaction') )]"
-									raw_text = "klicken zum convert zu admin,"
+									raw_text = "[Localize('ocr_gui_1328')]"
 								}
 							}
 						}
@@ -1675,7 +1675,7 @@ types OCR
 				}
 				text_single = {
 					visible = "[Not(Character.IsPlayerInteractionValid('admin_liege_modify_vassal_contract_interaction'))]"
-					raw_text = "Deaktiviert."
+					raw_text = "[Localize('ocr_gui_0166')]"
 				}
 			}
 		}
@@ -1797,7 +1797,7 @@ types OCR
 
 				text_single = {
 					visible = "[IsIndexFirst]"
-					raw_text = "Effizienz"
+					raw_text = "[Localize('ocr_gui_1329')]"
 				}
 
 				comma = {}
@@ -1818,7 +1818,7 @@ types OCR
 					visible = "[GreaterThan_int32( PdxGuiWidget.AccessParent.FindChild('governorships').CountVisibleChildren, '(int32)0')]"
 
 					text_single = {
-						raw_text = "[PdxGuiWidget.AccessParent.AccessParent.FindChild('governorships').CountVisibleChildren] high Titel:"
+						raw_text = "[PdxGuiWidget.AccessParent.AccessParent.FindChild('governorships').CountVisibleChildren] [Localize('ocr_gui_1330')]"
 					}
 				}
 
@@ -1826,7 +1826,7 @@ types OCR
 					visible = "[EqualTo_int32( PdxGuiWidget.AccessParent.FindChild('governorships').CountVisibleChildren, '(int32)0')]"
 
 					text_single = {
-						raw_text = "Keine high Titel."
+						raw_text = "[Localize('ocr_gui_1331')]"
 					}
 				}
 
@@ -1914,7 +1914,7 @@ types OCR
 					layoutpolicy_horizontal = expanding
 
 					text_single = {
-						raw_text = "Zeige houses von [PageStart('noble_families_page')] zu [PageEnd('noble_families_page', GetPlayer.MakeScope.Var('noble_families_page_size').GetValue, AdminFamilyGroupItem.GetFamilyItems)],"
+						raw_text = "[Localize('ocr_gui_1332')] [PageStart('noble_families_page')] [Localize('ocr_gui_0057')] [PageEnd('noble_families_page', GetPlayer.MakeScope.Var('noble_families_page_size').GetValue, AdminFamilyGroupItem.GetFamilyItems)],"
 					}
 
 					button_text = {
@@ -1922,7 +1922,7 @@ types OCR
 						onclick = "[GetScriptedGui('resize_noble_families_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						blockoverride "text" {
 							margin_left = -5
-							raw_text = "Anzeigen [Select_CString(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('noble_families_page_size').GetValue, '(CFixedPoint)10'), '5', '10')] pro Seite, G."
+							raw_text = "[Localize('ocr_gui_0047')] [Select_CString(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('noble_families_page_size').GetValue, '(CFixedPoint)10'), '5', '10')] [Localize('ocr_gui_0414')]"
 						}
 					}
 					expand = {}
@@ -1958,7 +1958,7 @@ types OCR
 						button_text = {
 							visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.Var('noble_families_page').GetValue, '(CFixedPoint)0' )]"
 							blockoverride "text" {
-								raw_text = "Vorherige [GetPlayer.MakeScope.Var('noble_families_page_size').GetValue|0], Z."
+								raw_text = "[Localize('ocr_gui_0417')] [GetPlayer.MakeScope.Var('noble_families_page_size').GetValue|0], Z."
 							}
 							onclick = "[GetScriptedGui('prev_noble_families_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							shortcut = decrease_speed_2
@@ -1970,7 +1970,7 @@ types OCR
 							shortcut = map_mode_landless_rulers
 							using = paper_flip_back_ocr
 							blockoverride "text" {
-								raw_text = "Zurücksetzen, Steuerung R."
+								raw_text = "[Localize('ocr_gui_0418')]"
 							}
 						}
 
@@ -1980,7 +1980,7 @@ types OCR
 					button_text = {
 						layoutpolicy_horizontal = expanding
 						blockoverride "text" {
-							raw_text = "Nächste [GetPlayer.MakeScope.Var('noble_families_page_size').GetValue|0], X."
+							raw_text = "[Localize('ocr_gui_0090')] [GetPlayer.MakeScope.Var('noble_families_page_size').GetValue|0], X."
 						}
 						onclick = "[GetScriptedGui('next_noble_families_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						visible = "[GreaterThan_int32( Subtract_int32( GetDataModelSize( AdminFamilyGroupItem.GetFamilyItems ), FixedPointToInt(GetPlayer.MakeScope.Var('noble_families_page').GetValue )), FixedPointToInt(GetPlayer.MakeScope.Var('noble_families_page_size').GetValue) )]"
@@ -2041,7 +2041,7 @@ types OCR
 					raw_text = "controls"
 				}
 				text_single = {
-					raw_text = "[GuiScope.SetRoot( DynastyHouse.MakeScope ).AddScope('target', GetPlayer.GetTopLiege.MakeScope).ScriptValue('house_land_share')|%0] von the Reich"
+					raw_text = "[GuiScope.SetRoot( DynastyHouse.MakeScope ).AddScope('target', GetPlayer.GetTopLiege.MakeScope).ScriptValue('house_land_share')|%0] [Localize('ocr_gui_1333')]"
 				}
 			}
 
@@ -2050,7 +2050,7 @@ types OCR
 				blockoverride "pre" {
 					text_single = {
 						visible = "[And(IsIndexFirst, Not(Character.IsLocalPlayer))]"
-						raw_text = "Head hat"
+						raw_text = "[Localize('ocr_gui_1334')]"
 					}
 					text_single = {
 						visible = "[Character.IsLocalPlayer]"
@@ -2065,7 +2065,7 @@ types OCR
 				}
 				blockoverride "extra" {
 					text_single = {
-						raw_text = "[Character.GetMilitaryStrengthText] Mann."
+						raw_text = "[Character.GetMilitaryStrengthText] [Localize('ocr_gui_0361')]"
 					}
 				}
 			}
