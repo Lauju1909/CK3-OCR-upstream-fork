@@ -193,7 +193,7 @@
 					}
 
 					button_text = {
-						shortcut = map_mode_11
+						shortcut = map_mode_dejure_empires
 						visible = "[Not(GovernmentAdministrationWindow.ShouldGroupByHouse)]"
 						onclick = "[PdxGuiTriggerAllAnimations('fold_all_themes')]"
 						blockoverride "text" {
@@ -216,13 +216,13 @@
 
 				button_text = {
 					onclick = "[Clear('admin_tab')]"
-					shortcut = map_mode_2
+					shortcut = map_mode_cultures
 					blockoverride "text" {
 						raw_text = "Switch to [GetPlayer.Custom('GetProvincePluralConceptNoTooltip')], T."
 					}
 				}
 				button_text = {
-					shortcut = map_mode_11
+					shortcut = map_mode_dejure_empires
 					onclick = "[PdxGuiTriggerAllAnimations('fold_all_families')]"
 					blockoverride "pre" {
 						text_single = {
@@ -417,7 +417,7 @@
 
 											button_text = {
 									      onclick = "[GetScriptedGui('reset_admin_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-									      shortcut = map_mode_18
+									      shortcut = map_mode_landless_rulers
 									      using = paper_flip_back_ocr
 									      blockoverride "text" {
 									        raw_text = "Reset, Control R."
@@ -551,7 +551,7 @@
 
 											button_text = {
 									      onclick = "[GetScriptedGui('reset_admin_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-									      shortcut = map_mode_18
+									      shortcut = map_mode_landless_rulers
 									      using = paper_flip_back_ocr
 									      blockoverride "text" {
 									        raw_text = "Reset, Control R."
@@ -967,7 +967,7 @@
 					blockoverride "text" {
 						raw_text = "Open [Domicile.GetName], Shift Q."
 					}
-					shortcut = map_mode_9
+					shortcut = map_mode_dejure_duchies
 				}
 
 
@@ -985,7 +985,7 @@
 
 			button_text = {
 				layoutpolicy_horizontal = expanding
-				shortcut = map_mode_1
+				shortcut = map_mode_realms
 				onclick = "[Toggle('noble_house_members')]"
 				blockoverride "pre" {
 					text_single = {
@@ -1651,7 +1651,7 @@ types OCR
 		visible = "[Character.IsPlayerInteractionShown('admin_liege_modify_vassal_contract_interaction')]"
 		enabled = "[Character.IsPlayerInteractionValid('admin_liege_modify_vassal_contract_interaction')]"
 		block "theme_key" {
-			shortcut = map_mode_2
+			shortcut = map_mode_cultures
 		}
 
 		onclick = "[Character.OpenPlayerInteraction('admin_liege_modify_vassal_contract_interaction')]"
@@ -1967,7 +1967,7 @@ types OCR
 
 						button_text = {
 							onclick = "[GetScriptedGui('reset_noble_families_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-							shortcut = map_mode_18
+							shortcut = map_mode_landless_rulers
 							using = paper_flip_back_ocr
 							blockoverride "text" {
 								raw_text = "Reset, Control R."

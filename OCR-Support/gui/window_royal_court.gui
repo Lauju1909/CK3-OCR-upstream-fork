@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "royal_court_window"
 	size = { 100% 100% }
 	parentanchor = center|hcenter
@@ -61,7 +61,7 @@ window = {
 			visible = "[And( Not( VariableSystem.Exists('royal_court_screenshot_window' ) ), Not( RoyalCourtWindow.IsPlacingArtifact ) )]"
 			size = { 0 0 }
 
-			shortcut = map_mode_5
+			shortcut = map_mode_government
 			using = close_window_ocr
 			tooltip = "CLOSE_TOOLTIP"
 			clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_close"
@@ -225,7 +225,7 @@ window = {
 								visible = "[CourtEventWindow.GetEventWindowInsert.HasOpenEvent]"
 								onclick = "[GetVariableSystem.Toggle('hide_event')]"
 								layoutpolicy_horizontal = expanding
-								shortcut = map_mode_1
+								shortcut = map_mode_realms
 								blockoverride "text" {
 									raw_text = "[Select_CString(Is('hide_event'), 'Show', 'Hide')] event window, hotkey E."
 								}
@@ -253,7 +253,7 @@ window = {
 
 											button_text = {
 												onclick = "[CourtEventWindow.OpenEvent( CourtEventItem.Self )]"
-												shortcut = map_mode_1
+												shortcut = map_mode_realms
 												layoutpolicy_horizontal = expanding
 												blockoverride "text" {
 													raw_text = "An event is available. E."
@@ -563,7 +563,7 @@ window = {
 						}
 
 						button_text = {
-							shortcut = map_mode_11
+							shortcut = map_mode_dejure_empires
 							onclick = "[Toggle('grandeur')]"
 							blockoverride "text" {
 								raw_text = "[Select_CString(Is('grandeur'), 'Show', 'Hide')] details, Shift E."
@@ -1219,7 +1219,7 @@ window = {
 									button_text = {
 										layoutpolicy_horizontal = expanding
 										# visible = "[Has('royal_details', 'artifacts')]"
-										shortcut = map_mode_1
+										shortcut = map_mode_realms
 										blockoverride "text" {
 											raw_text = "[Select_CString(GetVariableSystem.Exists('artifact_effects'), 'Hide', 'Show')] effects, E."
 										}
@@ -1246,7 +1246,7 @@ window = {
 									button_text = {
 										layoutpolicy_horizontal = expanding
 										# visible = "[Has('royal_details', 'artifacts')]"
-										shortcut = map_mode_1
+										shortcut = map_mode_realms
 										blockoverride "text" {
 											raw_text = "[Select_CString(GetVariableSystem.Exists('artifact_effects'), 'Hide', 'Show')] effects, E."
 										}
@@ -1385,7 +1385,7 @@ window = {
 									button_text = {
 										layoutpolicy_horizontal = expanding
 										# visible = "[Has('royal_details', 'artifacts')]"
-										shortcut = map_mode_1
+										shortcut = map_mode_realms
 										blockoverride "text" {
 											raw_text = "[Select_CString(GetVariableSystem.Exists('artifact_effects'), 'Hide', 'Show')] effects, E."
 										}

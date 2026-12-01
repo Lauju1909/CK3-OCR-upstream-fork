@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "game_rules"
 	size = { 100% 100% }
 	movable = no
@@ -102,11 +102,11 @@ window = {
 							}
 							button = {
 								onclick = "[Set('game_rules_list', 'yes')]"
-								shortcut = map_mode_1
+								shortcut = map_mode_realms
 							}
 							button = {
 								onclick = "[Clear('game_rules_list')]"
-								shortcut = map_mode_11
+								shortcut = map_mode_dejure_empires
 							}
 						}
 					}
@@ -213,7 +213,7 @@ window = {
 
 								button_text = {
 									layoutpolicy_horizontal = expanding
-									shortcut = map_mode_18
+									shortcut = map_mode_landless_rulers
 									onclick = "[SetOrToggle('show_all_rule_pages', 'yes')]"
 
 									blockoverride "text" {
@@ -811,7 +811,7 @@ types GameRuleTypes
 						raw_text = ", Control S"
 					}
 				}
-				shortcut = map_mode_14
+				shortcut = map_mode_economy_buildings
 				blockoverride "dot" {
 
 				}

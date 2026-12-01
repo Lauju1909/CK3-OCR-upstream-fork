@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ################### LIFESTYLES #######################
 ######################################################
 
@@ -418,7 +418,7 @@ window = {
 							visible = "[Is('focus_on_perks')]"
 
 							button_checked_text = {
-								shortcut = map_mode_2
+								shortcut = map_mode_cultures
 								onclick = "[Toggle('perk_connections')]"
 								blockoverride "visible" {
 									visible = "[Isnt('perk_connections')]"
@@ -429,7 +429,7 @@ window = {
 							}
 
 							button_checked_text = {
-								shortcut = map_mode_1
+								shortcut = map_mode_realms
 								onclick = "[Toggle('lifestyle_perk_desc')]"
 								blockoverride "visible" {
 									visible = "[Isnt('lifestyle_perk_desc')]"
@@ -493,7 +493,7 @@ window = {
 
 									button_checked_text = {
 										onclick = "[Set('showed_perk_tree_tip', 'yes')]"
-										shortcut = map_mode_2
+										shortcut = map_mode_cultures
 										onclick = "[Toggle('perk_connections')]"
 										blockoverride "visible" {
 											visible = "[Isnt('perk_connections')]"
@@ -504,7 +504,7 @@ window = {
 									}
 
 									button_checked_text = {
-										shortcut = map_mode_1
+										shortcut = map_mode_realms
 										onclick = "[Toggle('lifestyle_perk_desc')]"
 										blockoverride "visible" {
 											visible = "[Isnt('lifestyle_perk_desc')]"

@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "admin_vassal_detail_view"
 	widgetid = "admin_vassal_detail_view"
 	using = base_ocr_window
@@ -307,7 +307,7 @@ window = {
 							tooltip_visible = "[Not(Character.IsPlayerInteractionValid('revoke_title_interaction'))]"
 
 							tooltip = "[Character.GetPlayerInteractionTooltip('revoke_title_interaction')]"
-							shortcut = map_mode_18
+							shortcut = map_mode_landless_rulers
 						}
 
 						text_multi_wide = {
@@ -664,7 +664,7 @@ window = {
 
 				button_text = {
 					onclick = "[Toggle('theme_succession')]"
-					shortcut = map_mode_1
+					shortcut = map_mode_realms
 					blockoverride "text" {
 						raw_text = "ADMIN_VASSAL_DETAILS_SUCCESSION_LABEL"
 					}

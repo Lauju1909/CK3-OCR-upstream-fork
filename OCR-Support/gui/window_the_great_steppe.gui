@@ -61,7 +61,7 @@
 			button_text = {
 				layoutpolicy_horizontal = expanding
 				datacontext = "[SteppeWindow.GetPlayerSubRegion]"
-				shortcut = map_mode_1
+				shortcut = map_mode_realms
 				visible = "[Isnt('steppe_tab')]"
 				onclick = "[Set('steppe_tab', 'current_season')]"
 				blockoverride "text" {
@@ -479,7 +479,7 @@
 
 								# season
 								button_text = {
-									shortcut = map_mode_1
+									shortcut = map_mode_realms
 									# onclick = "[]" #TODO
 									blockoverride "text" {
 										raw_text = "[SituationPhase.GetName]"

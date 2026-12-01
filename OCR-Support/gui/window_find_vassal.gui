@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "find_vassal_list_window"
 	layer = top
 	allow_outside = yes
@@ -19,7 +19,7 @@ window = {
 			}
 			button_text = {
 				layoutpolicy_horizontal = expanding
-				shortcut = map_mode_1
+				shortcut = map_mode_realms
 				onclick = "[Toggle('grant_vassal_buttons')]"
 				blockoverride "text" {
 					raw_text = "Grant [FindVassalListWindow.GetTitle.GetNameNoTooltip]"
@@ -50,7 +50,7 @@ window = {
 						onclick = "[FindVassalListWindow.GetTitle.CreateHolderForTitle]"
 						onclick = "[FindVassalListWindow.Close]"
 						tooltip = "[FindVassalListWindow.GetGrantVassalToSameCultureTooltip]"
-						shortcut = map_mode_1
+						shortcut = map_mode_realms
 						blockoverride "pre" {
 							text_single = {
 								raw_text = "E,"

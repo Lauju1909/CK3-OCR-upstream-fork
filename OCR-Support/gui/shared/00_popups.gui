@@ -1,4 +1,4 @@
-types Popups
+﻿types Popups
 {
 	type activity_pulse_action_popup_right_ocr = vbox
 	{
@@ -49,7 +49,7 @@ types Popups
 					layoutpolicy_horizontal = expanding
 
 					button_text = {
-						shortcut = map_mode_2
+						shortcut = map_mode_cultures
 						layoutpolicy_horizontal = expanding
 						onclick = "[PdxGuiTriggerAllAnimations('activity_hide_activity_pulse_popup')]"
 					    blockoverride "text" {

@@ -1,4 +1,4 @@
-
+﻿
 types Cooltips
 {
 	type LandedTitleTooltipBase = object_tooltip_pop_out {
@@ -10,7 +10,7 @@ types Cooltips
 			        raw_text = "Pan camera, shift Q"
 			    }
 				onclick = "[DefaultOnCoatOfArmsRightClick(Title.GetID)]"
-				shortcut = map_mode_9
+				shortcut = map_mode_dejure_duchies
 			}
 
 			# coa_title_small_crown = {
@@ -1716,7 +1716,7 @@ template accolade_type_tooltip {
 
 					button_text = {
 						layoutpolicy_horizontal = expanding
-						shortcut = map_mode_1
+						shortcut = map_mode_realms
 						onclick = "[Toggle('accolade_rank')]"
 					    blockoverride "text" {
 					        raw_text = "[Select_CString(Is('accolade_rank'), 'Show other ranks', 'Skip to fifth rank')], hotkey E."

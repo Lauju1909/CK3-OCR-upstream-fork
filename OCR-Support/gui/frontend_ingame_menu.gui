@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "ingame_pausemenu"
 	# parentanchor = center
 	movable = no
@@ -594,7 +594,7 @@ window = {
 				blockoverride "text" {
 					raw_text = "Mod settings, T."
 				}
-				shortcut = map_mode_2
+				shortcut = map_mode_cultures
 				onclick = "[GetVariableSystem.Set('escape_menu', 'mod settings')]"
 			}
 
@@ -674,7 +674,7 @@ window = {
 			}
 
 			button_text = {
-				shortcut = map_mode_1
+				shortcut = map_mode_realms
 				layoutpolicy_horizontal = expanding
 				onclick = "[Clear('hide_event')]"
 				onclick = "[Clear('event_active')]"
@@ -712,7 +712,7 @@ window = {
 							raw_text = ", Control A"
 						}
 					}
-					shortcut = map_mode_6
+					shortcut = map_mode_dejure_counties
 					blockoverride "dot" { }
 				}
 

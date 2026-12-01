@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ############# STRUGGLE INVOLVEMENT ###################
 ######################################################
 @involved_width = 890
@@ -79,7 +79,7 @@ window = {
 							raw_text = "[Select_CString(GetVariableSystem.Exists('involvement_desc'), 'Show', 'Hide')] your involvement, Hotkey E."
 						}
 						onclick = "[GetVariableSystem.Toggle('involvement_desc')]"
-						shortcut = map_mode_1
+						shortcut = map_mode_realms
 					}
 				}
 

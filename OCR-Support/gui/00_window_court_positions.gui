@@ -507,7 +507,7 @@
 				}
 
 				button_text = {
-					shortcut = map_mode_11
+					shortcut = map_mode_dejure_empires
 					onclick = "[SetOrToggle('cp_desc', 'effects')]"
 					blockoverride "text" {
 						raw_text = "Show effects and requirements, Shift E."
@@ -540,7 +540,7 @@
 					}
 
 					button_text = {
-						shortcut = map_mode_18
+						shortcut = map_mode_landless_rulers
 						blockoverride "text" {
 							raw_text = "COURT_POSITION_REPLACE"
 						}
@@ -575,7 +575,7 @@
 					}
 
 					button_text = {
-						shortcut = map_mode_4
+						shortcut = map_mode_houses
 						visible = "[Not( CourtPositionType.HasAutomationNone( GetPlayer ) )]"
 						blockoverride "text" {
 							raw_text = "Disable automation, Y."
@@ -585,7 +585,7 @@
 					button_text = {
 						enabled = "[IsValidCommand( CourtPositionType.ToggleAutomationCmd )]"
 						onclick = "[PostCommand( CourtPositionType.ToggleAutomationCmd )]"
-						shortcut = map_mode_2
+						shortcut = map_mode_cultures
 
 						tooltip = "COURT_POSITION_TOGGLE_AUTOMATION"
 						blockoverride "disabled" {
@@ -614,7 +614,7 @@
 				visible = "[Has('cp_desc', 'effects')]"
 				button = {
 					using = close_window_ocr
-					shortcut = map_mode_11
+					shortcut = map_mode_dejure_empires
 					onclick = "[Clear('cp_desc')]"
 				}
 
@@ -791,7 +791,7 @@
 					button_checked_text = {
 						layoutpolicy_horizontal = expanding
 						onclick = "[Toggle('group_cps')]"
-						shortcut = map_mode_9
+						shortcut = map_mode_dejure_duchies
 						blockoverride "visible" {
 							visible = "[Isnt('group_cps')]"
 						}

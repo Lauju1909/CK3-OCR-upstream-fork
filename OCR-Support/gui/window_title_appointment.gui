@@ -42,7 +42,7 @@
 
 				button_text = {
 					onclick = "[Toggle('appointment_header')]"
-					shortcut = map_mode_11
+					shortcut = map_mode_dejure_empires
 					blockoverride "text" {
 						alwaystransparent = yes
 						raw_text = "TITLE_APPOINTMENT_HEADER"
@@ -317,7 +317,7 @@
 
 				    button_text = {
 				      onclick = "[GetScriptedGui('reset_title_appointment_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-				      shortcut = map_mode_18
+				      shortcut = map_mode_landless_rulers
 				      using = paper_flip_back_ocr
 				      blockoverride "text" {
 				        raw_text = "Reset, Control R."

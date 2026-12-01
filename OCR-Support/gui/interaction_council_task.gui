@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "council_task_interaction_window"
 	datacontext = "[CouncilTaskInteractionWindow.GetCharacterInteractionConfirmationWindow]"
 	# layer = middle
@@ -144,7 +144,7 @@ window = {
 					}
 
 					button_text = {
-						shortcut = map_mode_1
+						shortcut = map_mode_realms
 						onclick = "[Toggle('council_position_effects')]"
 						blockoverride "text" {
 							raw_text = "Effects, [Collapse('council_position_effects')] E."

@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	# size = { 100% 100% }
 	# name = "blackout"
 	# layer = top
@@ -121,7 +121,7 @@ window = {
 		name = "quick_save"
 		onclick = "[OnPauseMenu]"
 		onclick = "[PdxGuiTriggerAllAnimations('quick_save')]"
-		shortcut = "map_mode_14"
+		shortcut = "map_mode_economy_buildings"
 		visible = "[Not(IsGameViewOpen('ruler_designer'))]"
 	}
 
@@ -147,7 +147,7 @@ window = {
 
 	button = {
 		onclick = "[GetVariableSystem.Toggle('resources')]"
-		shortcut = "map_mode_3"
+		shortcut = "map_mode_religions"
 		visible = "[And(And(Isnt('mp_lobby_tabs'), Not(And(GetTutorial.ShouldBeVisible, Isnt('hide_tutorial')))), Isnt('ocr'))]"
 	}
 
@@ -365,7 +365,7 @@ window = {
 					button_standard = {
 						size = { 40 30 }
 						raw_text = "W"
-						shortcut = map_mode_10
+						shortcut = map_mode_dejure_kingdoms
 						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('north', MakeScopeValue( '(CFixedPoint)1')).End )]"
 						onclick = "[Set('pan_map_grid', 'yes')]"
 					}
@@ -519,12 +519,12 @@ window = {
 		visible = "[And(Not(IsGameViewOpen('ruler_designer')), Isnt('tour_filters'))]"
 		button = {
 			visible = "[And(GetPlayer.IsAdult, Not(IsGameViewOpen('lifestyle')))]"
-			shortcut = map_mode_15
+			shortcut = map_mode_county_control
 			onclick = "[OpenGameViewData( 'lifestyle', GetPlayer.GetID )]"
 		}
 		button = {
 			visible = "[And(Not(GetPlayer.IsAdult), Not(IsGameViewOpen('character_focus')))]"
-			shortcut = map_mode_15
+			shortcut = map_mode_county_control
 			onclick = "[ToggleGameViewData( 'character_focus', GetPlayer.GetID )]"
 		}
 	}
@@ -632,11 +632,11 @@ window = {
 
 				button = {
 					onclick = "[Set('hide_river_info', 'yes')]"
-					shortcut = map_mode_1
+					shortcut = map_mode_realms
 				}
 				button = {
 					onclick = "[Clear('hide_river_info')]"
-					shortcut = map_mode_11
+					shortcut = map_mode_dejure_empires
 				}
 
 				vbox = {
@@ -869,7 +869,7 @@ window = {
 				blockoverride "text" {
 					raw_text = "Pan camera here and refresh, Shift Q."
 				}
-				shortcut = map_mode_9
+				shortcut = map_mode_dejure_duchies
 			}
 		}
 	}

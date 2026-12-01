@@ -1,4 +1,4 @@
-JominiMultiplayerLobby = {
+﻿JominiMultiplayerLobby = {
 	state = {
 		name = _show
 		on_start = "[GetVariableSystem.Set( 'mp_lobby_tabs', 'show_players' )]"
@@ -110,7 +110,7 @@ JominiMultiplayerLobby = {
 
 			button_text = {
 				layoutpolicy_horizontal = expanding
-				shortcut = map_mode_3
+				shortcut = map_mode_religions
 
 				blockoverride "pre" {
 					text_single = {

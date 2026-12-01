@@ -104,7 +104,7 @@
 				}
 				ordered_in_list = {
 					list = holdings
-					order_by = monthly_income
+					order_by = county_opinion
 					min = 0
 
 					root = {
@@ -116,7 +116,7 @@
 				}
 				ordered_in_list = {
 					list = realm_holdings
-					order_by = monthly_income
+					order_by = county_opinion
 					min = 0
 
 					root = {

@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "character_event"
 	using = base_ocr_window
 	layer = events
@@ -457,7 +457,7 @@ types OCR {
 							blockoverride "text" {
 								raw_text = "[Select_CString(Not(GetVariableSystem.Exists('event_desc')), 'Show', 'Hide')] option effects, Shift E."
 							}
-							shortcut = map_mode_11
+							shortcut = map_mode_dejure_empires
 							# onclick = "[PdxGuiTriggerAllAnimations('dismiss_toast')]"
 							onclick = "[GetVariableSystem.Toggle('event_desc')]"
 							onclick = "[GetVariableSystem.Toggle('event_options')]"
@@ -465,7 +465,7 @@ types OCR {
 						block "slow_events" {
 							button_checked_text = {
 								layoutpolicy_horizontal = expanding
-								shortcut = map_mode_10
+								shortcut = map_mode_dejure_kingdoms
 								blockoverride "visible" {
 									visible = "[Not(GetPlayer.MakeScope.Var('slow_events').IsSet)]"
 								}
@@ -476,7 +476,7 @@ types OCR {
 							}
 							button_checked_text = {
 								layoutpolicy_horizontal = expanding
-								shortcut = map_mode_7
+								shortcut = map_mode_court_languages
 								blockoverride "visible" {
 									visible = "[GetPlayer.MakeScope.Var('pause_event').IsSet]"
 								}

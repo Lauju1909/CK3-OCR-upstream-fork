@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "tournament_contest_selection"
 	visible = "[ActivityPlanner.IsPlanningStage( 'phases' )]"
 	size = { 100% 100% }
@@ -486,7 +486,7 @@ types OCR
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							visible = "[ActivityPlanner.IsCharacterInPlanningSubset( PlannedActivityPhase.Self, GetPlayer, 'spectator')]"
-							shortcut = map_mode_1
+							shortcut = map_mode_realms
 
 							blockoverride "text" {
 								raw_text = "participate_in_tournament"
@@ -500,7 +500,7 @@ types OCR
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							visible = "[Not(ActivityPlanner.IsCharacterInPlanningSubset( PlannedActivityPhase.Self, GetPlayer, 'spectator'))]"
-							shortcut = map_mode_11
+							shortcut = map_mode_dejure_empires
 
 							blockoverride "text" {
 								raw_text = "spectate_tournament"

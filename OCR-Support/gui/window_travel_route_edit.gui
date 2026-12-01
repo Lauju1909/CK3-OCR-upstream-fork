@@ -35,7 +35,7 @@
 				# button_text = {
 				# 	layoutpolicy_horizontal = expanding
 				# 	onclick = "[ClickAdd('grab_points_of_interest', GetPlayer, TravelPlanDestination.GetProvince)]"
-				# 	shortcut = map_mode_11
+				# 	shortcut = map_mode_dejure_empires
 				#     blockoverride "text" {
 				#         raw_text = "Reload, Shift E."
 				#     }

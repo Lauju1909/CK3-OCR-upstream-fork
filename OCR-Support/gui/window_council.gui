@@ -1,4 +1,4 @@
-
+﻿
 ######################################################
 ################## COUNCIL WINDOW ####################
 ######################################################
@@ -299,7 +299,7 @@ window = {
 								}
 							}
 							blockoverride "button" {
-								shortcut = map_mode_2
+								shortcut = map_mode_cultures
 								onclick = "[GetVariableSystem.Set('council_focus', 'spouse')]"
 							}
 							datacontext = "[CouncilWindow.GetCouncillor('councillor_spouse')]"
@@ -336,7 +336,7 @@ window = {
 								}
 							}
 							blockoverride "button" {
-								shortcut = map_mode_2
+								shortcut = map_mode_cultures
 								onclick = "[GetVariableSystem.Set('council_focus', 'spouse')]"
 							}
 							datacontext = "[CouncilWindow.GetCouncillor('councillor_vizier')]"
@@ -356,7 +356,7 @@ window = {
 					container = {
 						using = agot_not_nightswatch
 						button = {
-							shortcut = map_mode_2
+							shortcut = map_mode_cultures
 							visible = "[Not(GetVariableSystem.HasValue('council_focus', 'spouse'))]"
 							onclick = "[GetVariableSystem.Set('council_focus', 'spouse')]"
 						}
@@ -2581,7 +2581,7 @@ types OCR {
 						spacing = 3
 
 						button_text = {
-							shortcut = map_mode_2
+							shortcut = map_mode_cultures
 							layoutpolicy_horizontal = expanding
 							onclick = "[GuiCouncilPosition.ShowHideTasks]"
 							datacontext = "[ActiveCouncilTask.GetTaskTypeOrDefault]"
@@ -2593,7 +2593,7 @@ types OCR {
 						}
 
 						button_text = {
-							shortcut = map_mode_2
+							shortcut = map_mode_cultures
 							layoutpolicy_horizontal = expanding
 							onclick = "[GuiCouncilPosition.ShowHideTasks]"
 							datacontext = "[ActiveCouncilTask.GetTaskTypeOrDefault]"
@@ -2665,7 +2665,7 @@ types OCR {
 						spacing = 3
 
 						button_text = {
-							shortcut = map_mode_2
+							shortcut = map_mode_cultures
 							layoutpolicy_horizontal = expanding
 							onclick = "[GuiCouncilPosition.ShowHideTasks]"
 							datacontext = "[ActiveCouncilTask.GetTaskTypeOrDefault]"
@@ -2677,7 +2677,7 @@ types OCR {
 						}
 
 						button_text = {
-							shortcut = map_mode_2
+							shortcut = map_mode_cultures
 							layoutpolicy_horizontal = expanding
 							onclick = "[GuiCouncilPosition.ShowHideTasks]"
 							datacontext = "[ActiveCouncilTask.GetTaskTypeOrDefault]"

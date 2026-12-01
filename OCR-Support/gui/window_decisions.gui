@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "decisions_view"
 	layer = windows_layer
 	movable = no
@@ -117,7 +117,7 @@ window = {
 				button_checked_text = {
 					visible = no
 					layoutpolicy_horizontal = expanding
-					shortcut = map_mode_11
+					shortcut = map_mode_dejure_empires
 					onclick = "[Toggle('enabled_decisions')]"
 					blockoverride "visible" {
 						visible = "[Isnt('enabled_decisions')]"
@@ -149,7 +149,7 @@ window = {
 
 				button_text = {
 					layoutpolicy_horizontal = expanding
-					shortcut = map_mode_11
+					shortcut = map_mode_dejure_empires
 					blockoverride "text" {
 						raw_text = "[GetDataModelSize(DecisionsView.GetDecisionGroupItems)] groups, collapse all with Shift E, expand with E, focus with numbers."
 					}
@@ -158,7 +158,7 @@ window = {
 				}
 
 				button = {
-					shortcut = map_mode_1
+					shortcut = map_mode_realms
 					onclick = "[PdxGuiTriggerAllAnimations('expand_decisions')]"
 					onclick = "[Clear('decision_focus')]"
 				}

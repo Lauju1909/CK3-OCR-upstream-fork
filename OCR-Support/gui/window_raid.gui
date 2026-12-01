@@ -1,4 +1,4 @@
-### RAID WINDOW
+﻿### RAID WINDOW
 window = {
 	name = "raid_window"
 	size = { 625 500 }
@@ -240,7 +240,7 @@ window = {
 				using = tooltip_ne
 				oversound = "event:/SFX/UI/Generic/sfx_ui_generic_icon_pointer_over"
 				clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_icon_select"
-				shortcut = map_mode_9
+				shortcut = map_mode_dejure_duchies
 			}
 		    expand = { }
 		}

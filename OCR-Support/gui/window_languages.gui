@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "languages_window"
 	using = base_ocr_window
 	layer = middle
@@ -143,7 +143,7 @@ window = {
 
 					button_text = {
 						layoutpolicy_horizontal = expanding
-						shortcut = map_mode_1
+						shortcut = map_mode_realms
 						onclick = "[Toggle('switch_languges')]"
 						blockoverride "text" {
 							raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('royal_court_languages'))] [AddTextIf(And(Not(GetPlayer.MakeScope.Var('all_languages').IsSet), GetPlayer.HasRoyalCourt), 'grander ')]languages, [Collapse('switch_languges')] E."
@@ -278,7 +278,7 @@ window = {
 
 		blockoverride "ocr_footer" {
 			button_text = {
-				shortcut = map_mode_11
+				shortcut = map_mode_dejure_empires
 				layoutpolicy_horizontal = expanding
 				onclick = "[GetScriptedGui('find_languages').Execute( GuiScope.SetRoot( Character.MakeScope ).End )]"
 			    blockoverride "text" {

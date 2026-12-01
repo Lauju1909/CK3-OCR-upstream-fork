@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "window_manage_tax_slots"
 	widgetid = "window_manage_tax_slots"
 	using = base_ocr_window
@@ -428,7 +428,7 @@ types OCR
 					}
 
 					tax_slot_interaction_button_ocr = {
-						shortcut = map_mode_2
+						shortcut = map_mode_cultures
 						visible = "[Is('focused_taxslot')]"
 						tooltip = "TAX_SLOT_MANAGE_TAX_PAYERS_BUTTON"
 

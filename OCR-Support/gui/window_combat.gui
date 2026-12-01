@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "combat_window"
 	size = { 100% 100% }
 	gfxtype = windowgfx
@@ -593,7 +593,7 @@ window = {
 							align = left
 						}
 						onclick = "[CombatWindow.GoToProvince]"
-						shortcut = map_mode_9
+						shortcut = map_mode_dejure_duchies
 					}
 				}
 
@@ -726,7 +726,7 @@ window = {
 				button_text = {
 					datacontext = "[CombatWindow.GetCombat.GetProvince]"
 					layoutpolicy_horizontal = expanding
-					shortcut = map_mode_11
+					shortcut = map_mode_dejure_empires
 				    blockoverride "text" {
 				        raw_text = "Reload, Shift E."
 				    }

@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "inventory_view"
 	widgetid = "inventory_view"
 	size = { 100% 100% }
@@ -108,7 +108,7 @@ window = {
 					blockoverride "text" {
 						raw_text = "Court Artifacts, control Q."
 					}
-					shortcut = map_mode_5
+					shortcut = map_mode_government
 					# onclick = "[VariableSystem.Set( 'artifacts_tab', 'artifacts' )]"
 					onclick = "[GetVariableSystem.Set('royal_details', 'artifacts')]"
 					onclick = "[Character.OpenRoyalCourtView( 'throne' )]"
@@ -188,7 +188,7 @@ window = {
 						}
 					}
 					onclick = "[GetScriptedGui('artifacts_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-					shortcut = map_mode_11
+					shortcut = map_mode_dejure_empires
 
 					datacontext = "[GetPlayer.MakeScope.Var('all_artifacts_page')]"
 					datacontext = "[GetScriptedGui('all_artifacts_page')]"
@@ -207,7 +207,7 @@ window = {
 					blockoverride "text" {
 						raw_text = "Show All, Control F."
 					}
-					shortcut = map_mode_15
+					shortcut = map_mode_county_control
 					visible = "[Not(GetScriptedGui('filter_artifacts_all').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ))]"
 					datacontext = "[GetPlayer.MakeScope.Var('all_artifacts_page')]"
 					datacontext = "[GetScriptedGui('all_artifacts_page')]"
@@ -216,7 +216,7 @@ window = {
 
 				button_text = {
 					onclick = "[GetScriptedGui('artifacts_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-					shortcut = map_mode_11
+					shortcut = map_mode_dejure_empires
 
 					datacontext = "[GetPlayer.MakeScope.Var('all_artifacts_page')]"
 					datacontext = "[GetScriptedGui('all_artifacts_page')]"
@@ -279,7 +279,7 @@ window = {
 						}
 
 						button_text = {
-							shortcut = map_mode_1
+							shortcut = map_mode_realms
 							blockoverride "text" {
 								raw_text = "[Select_CString(GetVariableSystem.Exists('artifact_effects'), 'Show', 'Hide')] effects, hotkey E."
 							}
@@ -364,9 +364,9 @@ window = {
 					}
 					button_text = {
 						layoutpolicy_horizontal = expanding
-						shortcut = map_mode_11
+						shortcut = map_mode_dejure_empires
 					    blockoverride "text" {
-					        raw_text = "[AddTextIf(GetVariableSystem.Exists('equipped'), 'Don\'t ')]Show only equipped, Shift E."
+					        raw_text = "[AddTextIf(GetVariableSystem.Exists('equipped'), 'Do not ')]Show only equipped, Shift E."
 					    }
 						visible = "[Not(GetVariableSystem.Exists('claims'))]"
 						onclick = "[GetVariableSystem.Toggle('equipped')]"

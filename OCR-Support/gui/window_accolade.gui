@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ################# ACCOLADE VIEW ###################
 ######################################################
 
@@ -111,7 +111,7 @@ window = {
 
 							button_text = {
 								layoutpolicy_horizontal = expanding
-								shortcut = map_mode_1
+								shortcut = map_mode_realms
 								blockoverride "text" {
 									raw_text = "Rename accolade, E."
 								}
@@ -124,7 +124,7 @@ window = {
 
 						button = {
 							visible = "[Is('accolade_rank_text')]"
-							shortcut = map_mode_11
+							shortcut = map_mode_dejure_empires
 							using = close_window_ocr
 							onclick = "[Clear('accolade_rank_text')]"
 						}
@@ -273,7 +273,7 @@ window = {
 					}
 
 					button_text = {
-						shortcut = map_mode_11
+						shortcut = map_mode_dejure_empires
 						onclick = "[Toggle('accolade_all_ranks')]"
 						layoutpolicy_horizontal = expanding
 						blockoverride "text" {
@@ -369,7 +369,7 @@ window = {
 					}
 
 					button_text = {
-						shortcut = map_mode_1
+						shortcut = map_mode_realms
 						layoutpolicy_horizontal = expanding
 						onclick = "[Toggle('accolade_requirements')]"
 
@@ -1179,7 +1179,7 @@ window = {
 
 				button_text = {
 					onclick = "[Toggle('accoladeview_last_ranks')]"
-					shortcut = map_mode_1
+					shortcut = map_mode_realms
 					visible = "[Isnt('accoladeview_last_ranks')]"
 					layoutpolicy_horizontal = expanding
 					blockoverride "text" {
@@ -1189,13 +1189,13 @@ window = {
 
 				button = {
 					onclick = "[Clear('accolade_all_ranks')]"
-					shortcut = map_mode_11
+					shortcut = map_mode_dejure_empires
 					using = close_window_ocr
 				}
 
 				button = {
 					# using = close_window_ocr
-					shortcut = map_mode_1
+					shortcut = map_mode_realms
 					onclick = "[Clear('accoladeview_last_ranks')]"
 					visible = "[Is('accoladeview_last_ranks')]"
 				}

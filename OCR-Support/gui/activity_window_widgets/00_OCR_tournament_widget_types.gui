@@ -1,4 +1,4 @@
-#
+﻿#
 # Put widgets we reuse within the tournament plugin widgets here.
 #
 types OCR
@@ -82,7 +82,7 @@ types OCR
 
 		# button_text = {
 		# 	layoutpolicy_horizontal = expanding
-		# 	shortcut = map_mode_11
+		# 	shortcut = map_mode_dejure_empires
 		# 	onclick = "[ActivityLocaleWindow.SetAllPhasesGuestSubsetSortingDescending('contestant', 'progress_to_victory_current')]"
 		#     blockoverride "text" {
 		#         raw_text = "Sort by score, shift e."

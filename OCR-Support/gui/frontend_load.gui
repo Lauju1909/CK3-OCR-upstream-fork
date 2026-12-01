@@ -1,4 +1,4 @@
-
+﻿
 widget = {
 	name = "mainmenu_load"
 	size = { 100% 100% }
@@ -124,7 +124,7 @@ types LoadGameTypes
 					button_text = {
 						layoutpolicy_horizontal = expanding
 						onclick = "[GetVariableSystem.Toggle('save_names')]"
-						shortcut = map_mode_10
+						shortcut = map_mode_dejure_kingdoms
 						blockoverride "text" {
 							margin_left = 5
 							raw_text = "[Select_CString( GetVariableSystem.Exists('save_names'), 'Checked', 'Unchecked' )], compact view, Shift W."
@@ -367,7 +367,7 @@ types LoadGameTypes
 
 					block "button_load_save"
 					{
-						onclick = "[FrontEndLoadView.OnLoad]"
+						onclick = "[FrontEndLoadView.OnLoadSavedGameButton]"
 					}
 				}
 

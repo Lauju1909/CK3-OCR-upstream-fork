@@ -1,4 +1,4 @@
-types VANILLA {
+﻿types VANILLA {
 	type window_the_great_steppe = window {
 		using = vanilla
 		parentanchor = top|right
@@ -1087,7 +1087,7 @@ types SituationTypes
 
 				blockoverride "mm_button"
 				{
-					shortcut = "map_mode_19"
+					shortcut = "map_mode_migration_counties"
 				}
 			}
 
@@ -1099,7 +1099,7 @@ types SituationTypes
 
 				blockoverride "mm_button"
 				{
-					shortcut = "map_mode_2"
+					shortcut = "map_mode_cultures"
 				}
 			}
 
@@ -1111,7 +1111,7 @@ types SituationTypes
 
 				blockoverride "mm_button"
 				{
-					shortcut = "map_mode_18"
+					shortcut = "map_mode_landless_rulers"
 				}
 			}
 		}

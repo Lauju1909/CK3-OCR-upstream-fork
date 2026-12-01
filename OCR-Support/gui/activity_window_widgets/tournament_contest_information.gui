@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "tournament_contest_information"
 	visible = "[And(CanDisplayLocaleView('phase_information'), ActivityLocaleWindow.HasSelectedPhase)]"
 	using = base_ocr_window
@@ -114,7 +114,7 @@ window = {
 										onclick = "[Activity.AddCharacterToPhaseSubset(PlannedActivityPhase.Self, GetPlayer, 'contestant')]"
 										onclick = "[Activity.RemoveCharacterFromPhaseSubset(PlannedActivityPhase.Self, GetPlayer, 'spectator')]"
 
-										shortcut = map_mode_1
+										shortcut = map_mode_realms
 
 										blockoverride "text" {
 											raw_text = "participate_in_tournament"
@@ -133,7 +133,7 @@ window = {
 
 										#####
 
-										shortcut = map_mode_11
+										shortcut = map_mode_dejure_empires
 
 										blockoverride "text" {
 											raw_text = "spectate_tournament"

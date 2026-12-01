@@ -1,4 +1,4 @@
-@txt_width = 700
+﻿@txt_width = 700
 
 window = {
 	name = "activity_list"
@@ -85,7 +85,7 @@ window = {
 
 				button_text = {
 					layoutpolicy_horizontal = expanding
-					shortcut = map_mode_11
+					shortcut = map_mode_dejure_empires
 					blockoverride "text" {
 						raw_text = "[PdxGuiWidget.AccessParent.AccessParent.AccessParent.AccessParent.FindChild('activities').CountVisibleChildren] groups, collapse all with Shift E, expand with E, focus with numbers."
 					}
@@ -94,7 +94,7 @@ window = {
 			}
 
 			button = {
-				shortcut = map_mode_1
+				shortcut = map_mode_realms
 				onclick = "[PdxGuiTriggerAllAnimations('expand_activities')]"
 				onclick = "[Clear('activity_focus')]"
 			}

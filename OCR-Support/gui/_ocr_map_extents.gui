@@ -1,4 +1,4 @@
-types OCR {
+﻿types OCR {
 	type farthest_county = button_text {
 		using = prov_click
     visible = "[Title.IsValid]"
@@ -414,7 +414,7 @@ types OCR {
 
 		button_text = {
 			layoutpolicy_horizontal = expanding
-			shortcut = map_mode_18
+			shortcut = map_mode_landless_rulers
 			block "refresh" {}
 			blockoverride "text" {
 				raw_text = "Refresh, Contol R."

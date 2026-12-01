@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "ruler_designer"
 	size = { 100% 100% }
 	movable = no
@@ -697,7 +697,7 @@ window = {
 					button_text = {
 						visible = "[Not(GetVariableSystem.Exists('trait_select_window_open'))]"
 						layoutpolicy_horizontal = expanding
-						shortcut = map_mode_6
+						shortcut = map_mode_dejure_counties
 						blockoverride "text" {
 							text = "RULER_DESIGNER_CHANGE_PORTRAIT"
 						}
@@ -1114,7 +1114,7 @@ window = {
 
 								button_text = {
 									layoutpolicy_horizontal = expanding
-									shortcut = map_mode_1
+									shortcut = map_mode_realms
 									visible = "[Isnt('filter_traits')]"
 									onclick = "[Toggle('show_all_traits')]"
 									blockoverride "text" {
@@ -1190,13 +1190,13 @@ window = {
 									}
 
 									button = {
-										shortcut = map_mode_2
+										shortcut = map_mode_cultures
 										onclick = "[GetVariableSystem.Set('filter_traits', 'misc')]"
 										onclick = "[GetVariableSystem.Set('filter_traits_label', 'poet')]"
 									}
 
 									button = {
-										shortcut = map_mode_4
+										shortcut = map_mode_houses
 										onclick = "[GetVariableSystem.Set('filter_traits', 'game_concept_childhood_trait')]"
 										onclick = "[GetVariableSystem.Set('filter_traits_label', 'pensive')]"
 									}
@@ -1266,7 +1266,7 @@ window = {
 									blockoverride "text" {
 										raw_text = "T, Miscellaneous."
 									}
-									shortcut = map_mode_2
+									shortcut = map_mode_cultures
 									onclick = "[GetVariableSystem.Set('filter_traits', 'misc')]"
 									onclick = "[GetVariableSystem.Set('filter_traits_label', 'poet')]"
 								}
@@ -1276,7 +1276,7 @@ window = {
 									blockoverride "text" {
 										raw_text = "Y, Childhood."
 									}
-									shortcut = map_mode_4
+									shortcut = map_mode_houses
 									onclick = "[GetVariableSystem.Set('filter_traits', 'game_concept_childhood_trait')]"
 									onclick = "[GetVariableSystem.Set('filter_traits_label', 'pensive')]"
 								}
@@ -1693,7 +1693,7 @@ window = {
 									visible = "[Not(RulerDesignerWindow.CanOpenSaveRulerWindow)]"
 								}
 
-								shortcut = map_mode_14
+								shortcut = map_mode_economy_buildings
 								onclick = "[RulerDesignerWindow.OpenSaveRulerWindow]"
 							}
 
@@ -1708,7 +1708,7 @@ window = {
 
 								enabled = "[RulerDesignerWindow.CanOpenLoadRulerWindow]"
 								tooltip = "[RulerDesignerWindow.CanOpenLoadRulerWindowTooltip]"
-								shortcut = map_mode_7
+								shortcut = map_mode_court_languages
 
 								onclick = "[RulerDesignerWindow.OpenLoadRulerWindow]"
 							}
@@ -1870,7 +1870,7 @@ window = {
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							onclick = "[Toggle('anatomy_selection')]"
-							shortcut = map_mode_1
+							shortcut = map_mode_realms
 							blockoverride "text" {
 								raw_text = "Categories"
 							}

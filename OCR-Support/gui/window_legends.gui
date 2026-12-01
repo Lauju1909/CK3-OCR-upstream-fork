@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "legends_window"
 	widgetid = "legends_window"
 	movable = no
@@ -71,7 +71,7 @@ window = {
 					name = "focused_legend"
 
 					blockoverride "toggle" {
-						shortcut = map_mode_11
+						shortcut = map_mode_dejure_empires
 						onclick = "[Toggle('focused_legend')]"
 					}
 					blockoverride "collapse" {
@@ -106,7 +106,7 @@ window = {
 						datacontext = "[LegendsWindow.GetPromotedLegend.GetLegend]"
 
 						blockoverride "toggle" {
-							shortcut = map_mode_1
+							shortcut = map_mode_realms
 							onclick = "[Toggle('your_legend')]"
 						}
 						blockoverride "collapse" {
@@ -820,7 +820,7 @@ types OCRLegends
 				visible = "[Legend.IsValid]"
 			}
 			block "toggle" {
-				shortcut = map_mode_1
+				shortcut = map_mode_realms
 				onclick = "[Toggle('your_legend')]"
 			}
 			blockoverride "text" {

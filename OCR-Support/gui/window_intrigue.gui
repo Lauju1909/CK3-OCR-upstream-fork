@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ##################### INTRIGUE #######################
 ######################################################
 
@@ -147,7 +147,7 @@ window = {
 								layoutpolicy_horizontal = expanding
 								onclick = "[SetOrToggle('focused_scheme', 'yes')]"
 								#TODO visible if more schemes than one
-								shortcut = map_mode_11
+								shortcut = map_mode_dejure_empires
 								blockoverride "extra" {
 									text_single = {
 										raw_text = "[Select_CString( Hasnt('focused_scheme', 'yes'), 'Collapse', 'Expand')]"
@@ -860,7 +860,7 @@ types OCR
 			}
 
 			button_text = {
-				shortcut = map_mode_1
+				shortcut = map_mode_realms
 				name = "open_scheme_prep"
 				visible = "[Not(SchemeItem.GetScheme.GetSchemeType.IsBasic)]"
 

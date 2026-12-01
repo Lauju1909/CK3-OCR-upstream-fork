@@ -172,7 +172,7 @@
 					# 	blockoverride "text" {
 					# 		raw_text = "Move [Domicile.GetType.GetName], E."
 					# 	}
-					# 	shortcut = map_mode_1
+					# 	shortcut = map_mode_realms
 					# 	blockoverride "disabled" {
 					# 		visible = "[Not(Domicile.CanMove)]"
 					# 	}
@@ -1233,7 +1233,7 @@ types OCR {
 
 			button_text = {
 				onclick = "[Toggle('domicile_building_effects')]"
-				shortcut = map_mode_1
+				shortcut = map_mode_realms
 				blockoverride "text" {
 					raw_text = "Effects, [Collapse('domicile_building_effects')] E."
 				}

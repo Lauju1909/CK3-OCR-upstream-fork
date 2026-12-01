@@ -1,4 +1,4 @@
-### DYNASTY LEGACIES WINDOW
+﻿### DYNASTY LEGACIES WINDOW
 
 window = {
 	name = "dynasty_legacy_window"
@@ -85,14 +85,14 @@ window = {
 				shortcut = mapmode_duchies_secondary
 				visible = "[Or(GetVariableSystem.Exists('unlock_legacy'), Dynasty.CanUnlockRelevantPerk)]"
 				blockoverride "text" {
-					raw_text = "[AddTextIf(GetVariableSystem.Exists('unlock_legacy'), 'Don\'t ')]Show only unlockable perks, hotkey U."
+					raw_text = "[AddTextIf(GetVariableSystem.Exists('unlock_legacy'), 'Do not ')]Show only unlockable perks, hotkey U."
 				}
 				onclick = "[GetVariableSystem.Toggle('unlock_legacy')]"
 			}
 
 			button_checked_text = {
 				layoutpolicy_horizontal = expanding
-				shortcut = map_mode_1
+				shortcut = map_mode_realms
 				visible = "[Or(Is('unlock_legacy'), Is('focused_legacy'))]"
 				blockoverride "visible" {
 					visible = "[Is('legacy_desc')]"
@@ -309,7 +309,7 @@ window = {
 
 									# button_checked_text = {
 									# 	layoutpolicy_horizontal = expanding
-									# 	shortcut = map_mode_1
+									# 	shortcut = map_mode_realms
 									# 	blockoverride "visible" {
 									# 		visible = "[Is('legacy_desc')]"
 									# 	}

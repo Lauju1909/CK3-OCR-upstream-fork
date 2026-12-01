@@ -153,7 +153,7 @@
 
 				button_text = {
 					layoutpolicy_horizontal = expanding
-					shortcut = map_mode_10
+					shortcut = map_mode_dejure_kingdoms
 					onclick = "[CustomMessageWindow.Toggle]"
 					tooltip = "MESSAGE_SETTINGS_WINDOW_CUSTOM_MESSAGE_TT"
 					blockoverride "text" {
@@ -177,7 +177,7 @@
 
 				button_text = {
 					layoutpolicy_horizontal = expanding
-					# shortcut = map_mode_11
+					# shortcut = map_mode_dejure_empires
 					# onclick = "[PdxGuiTriggerAllAnimations('collapse_message_groups')]"
 					blockoverride "text" {
 						raw_text = "[GetDataModelSize(MessageSettingsWindow.GetMessageGroupItems)] groups,"
@@ -837,7 +837,7 @@ types OCR {
 
 			button_text = {
 				layoutpolicy_horizontal = expanding
-				# shortcut = map_mode_15
+				# shortcut = map_mode_county_control
 				shortcut = confirm
 				onclick = "[CustomMessageWindow.SendMessage( GetPlayer, GetPlayer )]"
 				onclick = "[CustomMessageWindow.Toggle]"
@@ -861,7 +861,7 @@ types OCR {
 
 			button_text = {
 				layoutpolicy_horizontal = expanding
-				shortcut = map_mode_5
+				shortcut = map_mode_government
 				blockoverride "text" {
 					text = "MESSAGE_SETTINGS_WINDOW_CUSTOM_MESSAGE_DISCARD"
 				}

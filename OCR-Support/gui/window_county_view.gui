@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ################### COUNTY VIEW ######################
 ######################################################
 
@@ -377,7 +377,7 @@ window = {
 
 								button_text = {
 									datacontext = "[GetPlayer.GetDomicile]"
-									shortcut = map_mode_5
+									shortcut = map_mode_government
 									layoutpolicy_horizontal = expanding
 
 									onclick = "[ToggleGameViewData( 'domicile', Domicile.Self )]"
@@ -565,7 +565,7 @@ window = {
 							button_text = {
 								layoutpolicy_horizontal = expanding
 								onclick = "[GetVariableSystem.Set('county_tabs', 'tasks')]"
-								shortcut = map_mode_2
+								shortcut = map_mode_cultures
 								datacontext = "[HoldingView.GetCountyTitle]"
 								datacontext = "[Title.GetHolder]"
 								visible = "[GetScriptedGui('any_task_active').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('target_character', Character.MakeScope).AddScope('county', Title.MakeScope).AddScope('councillor_liege', GetPlayer.MakeScope).End )]"
@@ -852,7 +852,7 @@ window = {
 								visible = "[GreaterThan_CFixedPoint(Province.MakeScope.Var('is_in_regions').GetValue, '(CFixedPoint)0')]"
 
 								button_text = {
-									shortcut = map_mode_18
+									shortcut = map_mode_landless_rulers
 									blockoverride "text" {
 										raw_text = "Belongs to [Province.MakeScope.Var('is_in_regions').GetValue] regions, Control R."
 									}
@@ -873,7 +873,7 @@ window = {
 							button_text = {
 								layoutpolicy_horizontal = expanding
 								onclick = "[GetVariableSystem.Set('county_tabs', 'adjacent counties')]"
-								shortcut = map_mode_6
+								shortcut = map_mode_dejure_counties
 								shortcut = editor_autosave
 								onclick = "[GetScriptedGui('adjacent_counties').Execute( GuiScope.SetRoot( HoldingView.GetCountyTitle.MakeScope ).AddScope( 'player', GetPlayer.MakeScope).AddScope('target', HoldingView.GetProvince.MakeScope).End )]"
 								# visible = "[Or(Or(DataModelHasItems( HoldingView.GetCountyTitle.MakeScope.GetList('adjacent_seas') ), DataModelHasItems( HoldingView.GetCountyTitle.MakeScope.GetList('adjacent_rivers') )), DataModelHasItems( HoldingView.GetCountyTitle.MakeScope.GetList('adjacent_counties') ))]"
@@ -1074,7 +1074,7 @@ window = {
 									}
 								}
 								onclick = "[GetVariableSystem.Set('county_tabs', 'holding')]"
-								shortcut = map_mode_1
+								shortcut = map_mode_realms
 							}
 
 							hbox = {
@@ -1251,7 +1251,7 @@ window = {
 
 							button_text = {
 								onclick = "[GetVariableSystem.Set('county_tabs', 'tasks')]"
-								shortcut = map_mode_2
+								shortcut = map_mode_cultures
 								datacontext = "[HoldingView.GetCountyTitle]"
 								datacontext = "[Title.GetHolder]"
 								visible = "[Not(GetScriptedGui('any_task_active').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('target_character', Character.MakeScope).AddScope('county', Title.MakeScope).AddScope('councillor_liege', GetPlayer.MakeScope).End ))]"
@@ -1902,7 +1902,7 @@ window = {
 										}
 									}
 									onclick = "[GetVariableSystem.Set('holding_tabs', 'buildings')]"
-									shortcut = map_mode_1
+									shortcut = map_mode_realms
 								}
 
 								button = {
@@ -2122,7 +2122,7 @@ window = {
 
 					button_text = {
 						layoutpolicy_horizontal = expanding
-						shortcut = map_mode_1
+						shortcut = map_mode_realms
 						visible = "[GetVariableSystem.HasValue('county_tabs', 'holdings')]"
 						onclick = "[Toggle('holding_buildings')]"
 						blockoverride "extra" {
@@ -2228,7 +2228,7 @@ window = {
 									button = {
 										onclick = "[OpenGameViewData('holding_view', Scope.GetProvince)]"
 										onclick = "[DefaultOnCoatOfArmsRightClick(Scope.GetProvince.GetTitle.GetID)]"
-										shortcut = map_mode_4
+										shortcut = map_mode_houses
 										visible = "[EqualTo_CFixedPoint(Scope.GetProvince.MakeScope.Var('order').GetValue, '(CFixedPoint)6')]"
 										onclick = "[GetVariableSystem.Clear('county_tabs')]"
 									}
@@ -2290,7 +2290,7 @@ window = {
 
 						button_text = {
 							layoutpolicy_horizontal = expanding
-							shortcut = map_mode_11
+							shortcut = map_mode_dejure_empires
 							onclick = "[GetVariableSystem.Set('county_tabs', 'county')]"
 							blockoverride "text" {
 								raw_text = "County info, Shift E."
@@ -2578,7 +2578,7 @@ window = {
 							blockoverride "text" {
 								raw_text = "Pan camera here and refresh, Shift Q."
 							}
-							shortcut = map_mode_9
+							shortcut = map_mode_dejure_duchies
 						}
 
 						expand = { }
@@ -3029,7 +3029,7 @@ window = {
 						button = {
 							onclick = "[DefaultOnCoatOfArmsRightClick(HoldingView.GetProvince.GetCoATitle.GetID)]"
 							onclick = "[PdxGuiTriggerAllAnimations('adjacent_counties')]"
-							shortcut = map_mode_9
+							shortcut = map_mode_dejure_duchies
 						}
 
 						hbox = {
@@ -3127,7 +3127,7 @@ window = {
 									visible = "[Is('county_seas')]"
 									layoutpolicy_horizontal = expanding
 									onclick = "[Toggle('county_seas')]"
-									shortcut = map_mode_1
+									shortcut = map_mode_realms
 									blockoverride "text" {
 										raw_text = "Show seas and rivers, E."
 									}
@@ -3136,7 +3136,7 @@ window = {
 									visible = "[Isnt('county_seas')]"
 									layoutpolicy_horizontal = expanding
 									onclick = "[Toggle('county_seas')]"
-									shortcut = map_mode_1
+									shortcut = map_mode_realms
 									blockoverride "text" {
 										raw_text = "Hide seas and rivers, hotkey E."
 									}
@@ -3199,7 +3199,7 @@ window = {
 
 							button_text = {
 								visible = "[GetPlayer.MakeScope.Var('county_direction').IsSet]"
-								shortcut = map_mode_9
+								shortcut = map_mode_dejure_duchies
 								onclick = "[GetScriptedGui('adjacent_counties').Execute( GuiScope.SetRoot( HoldingView.GetCountyTitle.MakeScope ).AddScope( 'player', GetPlayer.MakeScope).AddScope('target', HoldingView.GetProvince.MakeScope).AddScope('clear_direction', MakeScopeFlag('yes')).End )]"
 								onclick = "[DefaultOnCoatOfArmsRightClick(HoldingView.GetProvince.GetCoATitle.GetID)]"
 								blockoverride "text" {
@@ -3217,7 +3217,7 @@ window = {
 
 						button = {
 							# shift w
-							shortcut = map_mode_10
+							shortcut = map_mode_dejure_kingdoms
 							onclick = "[GetScriptedGui('adjacent_counties').Execute( GuiScope.SetRoot( HoldingView.GetCountyTitle.MakeScope ).AddScope( 'player', GetPlayer.MakeScope).AddScope('target', HoldingView.GetProvince.MakeScope).AddScope('direction', MakeScopeFlag('north')).End )]"
 						}
 
@@ -3241,7 +3241,7 @@ window = {
 
 						container = {
 							# button = {
-							# 	shortcut = map_mode_6
+							# 	shortcut = map_mode_dejure_counties
 							# 	onclick = "[Clear('county_tabs')]"
 							# }
 
@@ -3266,7 +3266,7 @@ window = {
 							}
 							button = {
 								visible =  "[Not(IsDataModelEmpty(HoldingView.GetCountyTitle.MakeScope.GetList('adjacent_counties_across_water')))]"
-								shortcut = map_mode_11
+								shortcut = map_mode_dejure_empires
 								onclick = "[Set('adjacent_counties_ring', 'across_water')]"
 							}
 						}
@@ -3361,7 +3361,7 @@ window = {
 							button = {
 								size = { 400 22 }
 								layoutpolicy_horizontal = expanding
-								shortcut = map_mode_11
+								shortcut = map_mode_dejure_empires
 								onclick = "[Set('adjacent_counties_ring', 'across_water')]"
 
 								flowcontainer = {
@@ -3505,7 +3505,7 @@ window = {
 										onclick = "[OpenGameViewData('holding_view', Scope.GetProvince)]"
 										onclick = "[DefaultOnCoatOfArmsRightClick(Scope.GetProvince.GetTitle.GetID)]"
 										onclick = "[PdxGuiTriggerAllAnimations('adjacent_counties')]"
-										shortcut = map_mode_4
+										shortcut = map_mode_houses
 										visible = "[EqualTo_CFixedPoint(Scope.GetProvince.MakeScope.Var('order').GetValue, '(CFixedPoint)6')]"
 									}
 									button = {
@@ -3545,7 +3545,7 @@ window = {
 				visible = "[Isnt('province_region')]"
 				layoutpolicy_horizontal = expanding
 				onclick = "[GetScriptedGui('refresh_region_province').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'player', GetPlayer.MakeScope).AddScope('target', Province.MakeScope).End )]"
-				shortcut = map_mode_11
+				shortcut = map_mode_dejure_empires
 				blockoverride "text" {
 					raw_text = "[Province.MakeScope.Var('is_in_regions').GetValue] regions that [Province.GetNameNoTooltip] belongs to. Refresh with Shift E."
 				}

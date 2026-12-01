@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "activity_log"
 	using = base_ocr_window
 	layer = top
@@ -94,7 +94,7 @@ window = {
 
 			button_checked_text = {
 				layoutpolicy_horizontal = expanding
-				shortcut = map_mode_1
+				shortcut = map_mode_realms
 				blockoverride "visible" {
 					visible = "[Isnt('hide_selection_log')]"
 				}

@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ############## DECISIONS DETAIL VIEW #################
 ######################################################
 @decision_width = 700
@@ -115,7 +115,7 @@ types DecisionDetailViewTypes
 
 				button_text = {
 					layoutpolicy_horizontal = expanding
-					shortcut = map_mode_1
+					shortcut = map_mode_realms
 					onclick = "[Toggle('decision_effects')]"
 					blockoverride "text" {
 						text = "DECISION_DETAIL_EFFECTS"

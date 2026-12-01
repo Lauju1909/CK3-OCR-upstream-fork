@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "rally_point_window"
 	parentanchor = bottom
 	using = ocr_size
@@ -61,7 +61,7 @@ window = {
 				raw_text = "[RallyPointWindow.GetSelectedRallyPoint.GetName]. Shift Q to pan camera here."
 		    }
 			using = title_pan
-			shortcut = map_mode_9
+			shortcut = map_mode_dejure_duchies
 			datacontext = "[RallyPointWindow.GetSelectedRallyPoint.GetProvince.GetCoATitle]"
 		}
 
@@ -238,7 +238,7 @@ window = {
 		    blockoverride "text" {
 		        raw_text = "Move rally point, E."
 		    }
-				shortcut = map_mode_1
+				shortcut = map_mode_realms
 				onclick = "[RallyPointWindow.OnMove]"
 				enabled = "[RallyPointWindow.CanMoveRallyPoint]"
 				tooltip = "[RallyPointWindow.GetMoveRallyPointTooltip]"

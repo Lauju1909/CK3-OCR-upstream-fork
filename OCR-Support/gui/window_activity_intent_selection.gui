@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "activity_intent_selection"
 	datacontext = "[GetVariableSystem]"
 	layer = middle
@@ -108,7 +108,7 @@ window = {
 										raw_text = ", hotkey T"
 									}
 								}
-								shortcut = map_mode_2
+								shortcut = map_mode_cultures
 								blockoverride "dot" {
 
 								}
@@ -195,7 +195,7 @@ window = {
 
 					button = {
 						using = close_window_ocr
-						shortcut = map_mode_2
+						shortcut = map_mode_cultures
 						onclick = "[GetVariableSystem.Toggle('activity_intent_selection_target_list')]"
 					}
 

@@ -1,4 +1,4 @@
-### TITLE WINDOW
+﻿### TITLE WINDOW
 window = {
 	name = "title_view_window"
 	movable = no
@@ -61,7 +61,7 @@ window = {
 					button = {
 						using = prov_click
 						datacontext = "[TitleViewWindow.GetTitle.GetPreferredCapital]"
-						shortcut = map_mode_9
+						shortcut = map_mode_dejure_duchies
 					}
 
 					hbox = {
@@ -103,7 +103,7 @@ window = {
 							}
 
 							button_text = {
-								shortcut = map_mode_11
+								shortcut = map_mode_dejure_empires
 								onclick = "[ClickAdd('counties_in_title', Title, GetPlayer)]"
 								blockoverride "text" {
 									raw_text = "Reload Shift E."
@@ -120,7 +120,7 @@ window = {
 						layoutpolicy_horizontal = expanding
 						onclick = "[OpenAdminVassalDetailView(Title.Self)]"
 						visible = "[TitleViewWindow.ShowAppointment]"
-						shortcut = map_mode_2
+						shortcut = map_mode_cultures
 						blockoverride "text" {
 							raw_text = "Open [theme|e] view, T."
 						}
@@ -331,7 +331,7 @@ window = {
 
 						button_text = {
 							layoutpolicy_horizontal = expanding
-							shortcut = map_mode_1
+							shortcut = map_mode_realms
 							visible = "[Not(IsLandlessAdventurer(GetPlayer))]"
 							onclick = "[Set('title_tabs', 'counties')]"
 							onclick = "[Click('filter_counties_title_you')]"
@@ -443,7 +443,7 @@ window = {
 							onclick = "[GetVariableSystem.Set('title_tabs', 'adjacent')]"
 							onclick = "[GetScriptedGui('adjacent_titles').Execute( GuiScope.SetRoot( Title.MakeScope ).End )]"
 							# shortcut = speed_3
-							shortcut = map_mode_6
+							shortcut = map_mode_dejure_counties
 							shortcut = editor_autosave
 							blockoverride "pre" {
 								text_single = {
@@ -470,7 +470,7 @@ window = {
 								raw_text = "[GetDataModelSize(Title.MakeScope.GetList('adjacent_titles'))] adjacent titles. Reload with E."
 							}
 							onclick = "[GetScriptedGui('adjacent_titles').Execute( GuiScope.SetRoot( Title.MakeScope ).End )]"
-							shortcut = map_mode_1
+							shortcut = map_mode_realms
 						}
 
 						vbox = {
@@ -582,12 +582,12 @@ window = {
 							blockoverride "text" {
 								raw_text = "Open [SelectLocalization(IsLandlessAdventurer( Character ), 'camp', 'estate')], Shift Q."
 							}
-							shortcut = map_mode_9
+							shortcut = map_mode_dejure_duchies
 						}
 
 						# capital
 						button_text = {
-							shortcut = map_mode_9
+							shortcut = map_mode_dejure_duchies
 							layoutpolicy_horizontal = expanding
 							datacontext = "[TitleViewWindow.GetTitle.GetPreferredCapital]"
 							visible = "[And( And( Title.IsValid, Not( TitleViewWindow.GetTitle.HasFaction ) ), Not(TitleViewWindow.GetTitle.GetHolder.GetGovernment.IsType('landless_adventurer_government') ) )]"

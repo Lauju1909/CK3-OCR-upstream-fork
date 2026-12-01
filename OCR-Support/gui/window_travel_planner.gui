@@ -1709,7 +1709,7 @@ types OCR {
 
 			button_close = {
 				onclick = "[TravelPlanner.CloseEntourageListWindow]"
-				shortcut = map_mode_1
+				shortcut = map_mode_realms
 			}
 
 			# hbox = {
@@ -1790,7 +1790,7 @@ types OCR {
 			button_text = {
 				visible = "[IsIndexFirst]"
 				layoutpolicy_horizontal = expanding
-				shortcut = map_mode_2
+				shortcut = map_mode_cultures
 				blockoverride "text" {
 					raw_text = "Change option."
 				}
@@ -1814,7 +1814,7 @@ types OCR {
 				blockoverride "text" {
 					raw_text = "Change option."
 				}
-				shortcut = map_mode_4
+				shortcut = map_mode_houses
 				blockoverride "extra" {
 					text_single = {
 						raw_text = "hotkey Y."
@@ -1864,7 +1864,7 @@ types OCR {
 				}
 			}
 			block "hotkey" {
-				shortcut = map_mode_4
+				shortcut = map_mode_houses
 			}
 			blockoverride "dot" {
 			}
@@ -2214,7 +2214,7 @@ types OCR {
 									raw_text = ". hotkey E."
 								}
 							}
-							shortcut = map_mode_1
+							shortcut = map_mode_realms
 							onclick = "[TravelPlanner.ToggleEntourageListWindow]"
 						}
 					}
@@ -2300,7 +2300,7 @@ types OCR {
 
 								icon_button_empty_travel_option_ocr = {
 									blockoverride "hotkey" {
-										shortcut = map_mode_2
+										shortcut = map_mode_cultures
 									}
 									blockoverride "hotkey name" {
 										raw_text = "hotkey T"
@@ -2358,7 +2358,7 @@ types OCR {
 							onclick = "[TravelPlanner.OpenTravelRouteEditWindow]"
 
 							# text = "TRAVEL_EDIT_ROUTE_HEADER"
-							shortcut = map_mode_16
+							shortcut = map_mode_epidemics
 							blockoverride "text" {
 								raw_text = "Edit your path, Control E."
 							}
@@ -2791,7 +2791,7 @@ types OCR {
 
 			button_text = {
 				layoutpolicy_horizontal = expanding
-				shortcut = map_mode_11
+				shortcut = map_mode_dejure_empires
 				blockoverride "extra" {
 					text_single = {
 						visible = "[Not(GetVariableSystem.Exists('dangers_done'))]"

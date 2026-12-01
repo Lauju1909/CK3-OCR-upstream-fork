@@ -1,4 +1,4 @@
-template fullscreen_window {
+﻿template fullscreen_window {
 	margin = { 10 5 }
 }
 
@@ -853,7 +853,7 @@ types OcrSharedTypes {
 				block "click" {}
 				block "sclick" {}
 				visible = "[IsIndex('(int32)5')]"
-				shortcut = map_mode_4 #y
+				shortcut = map_mode_houses #y
 			}
 			button = {
 				block "click" {}
@@ -1008,7 +1008,7 @@ types OcrSharedTypes {
 			block "click" { }
 		}
 		button_text = {
-			shortcut = map_mode_2
+			shortcut = map_mode_cultures
 			blockoverride "text" {
 				raw_text = "T"
 			}
@@ -1016,7 +1016,7 @@ types OcrSharedTypes {
 			block "click" { }
 		}
 		button_text = {
-			shortcut = map_mode_4
+			shortcut = map_mode_houses
 			blockoverride "text" {
 				raw_text = "Y"
 			}

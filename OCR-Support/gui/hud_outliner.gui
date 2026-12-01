@@ -1,4 +1,4 @@
-widget = {
+﻿widget = {
 	name = "outliner_window"
 	parentanchor = top
 	size = { 100% 100% }
@@ -65,7 +65,7 @@ widget = {
 						raw_text = "Outliner."
 					}
 					onclick = "[GetScriptedGui('sort_armies').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'location', GetPlayer.GetCapitalLocation.MakeScope ).End )]"
-					shortcut = map_mode_11
+					shortcut = map_mode_dejure_empires
 				}
 
 				# unit hotkeys
@@ -826,7 +826,7 @@ widget = {
 						raw_text = "Reload, Shift E."
 					}
 					onclick = "[GetScriptedGui('sort_armies').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'location', GetPlayer.GetCapitalLocation.MakeScope ).End )]"
-					shortcut = map_mode_11
+					shortcut = map_mode_dejure_empires
 				}
 
 				button_text = {
@@ -836,7 +836,7 @@ widget = {
 					}
 					onclick = "[PdxGuiTriggerAllAnimations('close_outliner_categories')]"
 					onclick = "[Set('close_outliner_categories', 'yes')]"
-					shortcut = map_mode_1
+					shortcut = map_mode_realms
 				}
 
 				button_text = {
@@ -847,12 +847,12 @@ widget = {
 					}
 					visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.Var('army_grouping').GetValue, '(CFixedPoint)1')]"
 					onclick = "[GetVariableSystem.Toggle('compact_units')]"
-					shortcut = map_mode_10
+					shortcut = map_mode_dejure_kingdoms
 				}
 
 				button_text = {
 					layoutpolicy_horizontal = expanding
-					shortcut = map_mode_2
+					shortcut = map_mode_cultures
 
 					onclick = "[GetScriptedGui('army_sorting').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					onclick = "[GetScriptedGui('sort_armies').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'location', GetPlayer.GetCapitalLocation.MakeScope ).End )]"
@@ -909,7 +909,7 @@ widget = {
 
 				button_text = {
 					layoutpolicy_horizontal = expanding
-					shortcut = map_mode_4
+					shortcut = map_mode_houses
 
 					onclick = "[GetScriptedGui('limit_armies').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					onclick = "[GetScriptedGui('sort_armies').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'location', GetPlayer.GetCapitalLocation.MakeScope ).End )]"

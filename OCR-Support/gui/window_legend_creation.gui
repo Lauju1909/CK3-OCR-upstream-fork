@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "legend_creation"
 	datacontext = "[LegendCreationWindow.AccessPotentialProtagonists]"
 	using = base_ocr_window
@@ -22,7 +22,7 @@ window = {
 		}
 		blockoverride "ocr_header" {
 			button_text = {
-				shortcut = map_mode_1
+				shortcut = map_mode_realms
 				layoutpolicy_horizontal = expanding
 				onclick = "[Toggle('hide_create_legend_tip')]"
 				blockoverride "text" {

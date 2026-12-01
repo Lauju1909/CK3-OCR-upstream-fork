@@ -1,4 +1,4 @@
-### DYNASTY HOUSE WINDOW
+﻿### DYNASTY HOUSE WINDOW
 window = {
 	name = "dynasty_house_view"
 	widgetid = "dynasty_house_view"
@@ -128,7 +128,7 @@ window = {
 					layoutpolicy_horizontal = expanding
 					button_text = {
 						layoutpolicy_horizontal = expanding
-						shortcut = map_mode_1
+						shortcut = map_mode_realms
 						onclick = "[Toggle('house_details')]"
 						blockoverride "text" {
 							raw_text = "House details, [Collapse('house_details')] E."
@@ -234,7 +234,7 @@ window = {
 								datacontext = "[DynastyHouse.GetHeadOfHouse]"
 								visible = "[Character.HasDomicile]"
 								datacontext = "[Character.GetDomicile]"
-								shortcut = map_mode_5
+								shortcut = map_mode_government
 								layoutpolicy_horizontal = expanding
 
 								onclick = "[ToggleGameViewData( 'domicile', Domicile.Self )]"
@@ -254,7 +254,7 @@ window = {
 
 								button_text = {
 									layoutpolicy_horizontal = expanding
-									shortcut = map_mode_11
+									shortcut = map_mode_dejure_empires
 									onclick = "[Toggle('house_modifiers')]"
 									blockoverride "pre" {
 										text_single = {
@@ -412,7 +412,7 @@ window = {
 
 					button_text = {
 						layoutpolicy_horizontal = expanding
-						shortcut = map_mode_4
+						shortcut = map_mode_houses
 						onclick = "[Toggle('house_unity')]"
 						visible = "[DynastyHouseView.HasHouseUnity]"
 						blockoverride "text" {
@@ -722,7 +722,7 @@ window = {
 
 								button_text = {
 									layoutpolicy_horizontal = expanding
-									shortcut = map_mode_11
+									shortcut = map_mode_dejure_empires
 									onclick = "[Toggle('dynasty_modifiers')]"
 									blockoverride "pre" {
 										text_single = {
@@ -860,7 +860,7 @@ window = {
 						layoutpolicy_horizontal = expanding
 						onclick = "[Toggle('unity_levels_desc')]"
 						onclick = "[Clear('unity_levels_decisions')]"
-						shortcut = map_mode_1
+						shortcut = map_mode_realms
 						blockoverride "text" {
 							raw_text = "Show effects, E."
 						}

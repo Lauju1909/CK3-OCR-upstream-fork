@@ -1,4 +1,4 @@
-widget = {
+﻿widget = {
 	name = "tournament_my_attending_knights_view"
 	datacontext = "[ActivityLocaleWindow.GetActivity]"
 	visible =  "[CanDisplayLocaleView('my_knights_window')]"
@@ -322,7 +322,7 @@ widget = {
 		}
 		blockoverride "ocr_footer" {
 			button_checked_text = {
-				shortcut = map_mode_1
+				shortcut = map_mode_realms
 				layoutpolicy_horizontal = expanding
 				onclick = "[Toggle('all_contest_skills')]"
 				blockoverride "visible" {

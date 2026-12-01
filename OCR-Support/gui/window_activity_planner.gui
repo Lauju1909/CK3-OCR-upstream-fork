@@ -257,7 +257,7 @@
 									raw_text = ", [Select_CString(Is('order_tour'), 'Select more', 'view all')], E."
 								}
 							}
-							shortcut = map_mode_1
+							shortcut = map_mode_realms
 							onclick = "[Toggle('order_tour')]"
 						}
 
@@ -419,7 +419,7 @@
 									}
 									blockoverride "reset_filters" {
 										button_text = {
-											shortcut = map_mode_15
+											shortcut = map_mode_county_control
 											onclick = "[Click('filter_tour_all_filters')]"
 											onclick = "[PdxGuiTriggerAllAnimations('clear_maa_list')]"
 											visible = "[Show('filter_tour_all_filters')]"
@@ -915,7 +915,7 @@
 			}
 			blockoverride "ocr_footer" {
 				button_text = {
-					shortcut = map_mode_15
+					shortcut = map_mode_county_control
 					onclick = "[Click('filter_tour_all_filters')]"
 					onclick = "[PdxGuiTriggerAllAnimations('clear_maa_list')]"
 					# visible = "[Show('filter_tour_all_filters')]"

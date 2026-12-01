@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ################### FAITH WINDOW #####################
 ######################################################
 
@@ -223,7 +223,7 @@ window = {
 					}
 
 					button_text = {
-						shortcut = map_mode_15
+						shortcut = map_mode_county_control
 						blockoverride "text" {
 							text = "CREATE_REFORM_FAITH_TEXT"
 						}
@@ -715,7 +715,7 @@ window = {
 						}
 
 						button_text = {
-							shortcut = map_mode_2
+							shortcut = map_mode_cultures
 							blockoverride "text" {
 								raw_text = "Title: [Title.GetNameNoTooltip|U], T."
 							}
@@ -1111,7 +1111,7 @@ window = {
 						layoutpolicy_horizontal = expanding
 
 						button_text = {
-							shortcut = map_mode_2
+							shortcut = map_mode_cultures
 							onclick = "[Set('faith_followers_sort', 'yes')]"
 							blockoverride "text" {
 								raw_text = "Sorted by:"
@@ -1134,7 +1134,7 @@ window = {
 
 						button_text = {
 							visible = "[Isnt('faith_followers_sort')]"
-							shortcut = map_mode_18
+							shortcut = map_mode_landless_rulers
 							onclick = "[GetScriptedGui('faith_followers').Execute( GuiScope.SetRoot( Faith.MakeScope ).AddScope('player', GetPlayer.MakeScope ).End )]"
 							blockoverride "extra" {
 								text_single = {
@@ -1276,7 +1276,7 @@ window = {
 
 						button_text = {
 							onclick = "[GetScriptedGui('faith_counties_ocr').Execute( GuiScope.SetRoot( Faith.MakeScope ).AddScope('player', GetPlayer.MakeScope ).End )]"
-							shortcut = map_mode_18
+							shortcut = map_mode_landless_rulers
 							blockoverride "text" {
 								raw_text = "Refresh, Control R."
 							}
@@ -1315,7 +1315,7 @@ window = {
 
 					button_text = {
 						layoutpolicy_horizontal = expanding
-						shortcut = map_mode_18
+						shortcut = map_mode_landless_rulers
 
 						blockoverride "text" {
 							raw_text = "[GetDataModelSize(Faith.MakeScope.GetList('wrong_counties'))] counties. refresh, Control R."
@@ -1349,7 +1349,7 @@ window = {
 
 					button_text = {
 						layoutpolicy_horizontal = expanding
-						shortcut = map_mode_18
+						shortcut = map_mode_landless_rulers
 						onclick = "[GetScriptedGui('adjacent_faiths_ocr').Execute( GuiScope.SetRoot( Faith.MakeScope ).AddScope('player', GetPlayer.MakeScope).End )]"
 						blockoverride "text" {
 							raw_text = "[GetDataModelSize(Faith.MakeScope.GetList('adjacent_faiths'))] faiths, Refresh Control R."

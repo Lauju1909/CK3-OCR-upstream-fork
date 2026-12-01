@@ -1,4 +1,4 @@
-
+﻿
 ### COMBAT PREDICTION
 template combat_prediction_tooltip
 {
@@ -623,7 +623,7 @@ types MapIcons {
 
 		icon = {
 			name = "at_loot_cap"
-			visible = "[Army.IsRaidLootCapped]"
+			visible = "[Army.IsRaidArmy]"
 			size = { 23 23 }
 			texture = "gfx/interface/icons/map_icons/army_icon_at_loot_cap.dds"
 		}

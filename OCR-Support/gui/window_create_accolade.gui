@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ################# CREATE ACCOLADE VIEW ###################
 ######################################################
 
@@ -102,7 +102,7 @@ window = {
 
 							button_text = {
 								layoutpolicy_horizontal = expanding
-								shortcut = map_mode_1
+								shortcut = map_mode_realms
 								blockoverride "text" {
 									raw_text = "Rename accolade, E."
 								}
@@ -193,7 +193,7 @@ window = {
 
 									button_text = {
 										layoutpolicy_horizontal = expanding
-										shortcut = map_mode_11
+										shortcut = map_mode_dejure_empires
 										onclick = "[Toggle('accolade_rank_text')]"
 										blockoverride "text" {
 											raw_text = "Attributes, see tooltips."
@@ -325,7 +325,7 @@ window = {
 							button_text = {
 								visible = "[Isnt('accolade_rank_text')]"
 								layoutpolicy_horizontal = expanding
-								shortcut = map_mode_11
+								shortcut = map_mode_dejure_empires
 								onclick = "[Toggle('accolade_rank_text')]"
 								blockoverride "text" {
 									raw_text = "View all ranks, Shift E."
@@ -373,7 +373,7 @@ window = {
 
 							button_text = {
 								onclick = "[Toggle('accolade_last_ranks')]"
-								shortcut = map_mode_1
+								shortcut = map_mode_realms
 								visible = "[Isnt('accolade_last_ranks')]"
 								layoutpolicy_horizontal = expanding
 							    blockoverride "text" {
@@ -434,14 +434,14 @@ window = {
 
 						button = {
 							visible = "[Is('accolade_rank_text')]"
-							shortcut = map_mode_11
+							shortcut = map_mode_dejure_empires
 							using = close_window_ocr
 							onclick = "[Clear('accolade_rank_text')]"
 						}
 
 						button = {
 							using = close_window_ocr
-							shortcut = map_mode_1
+							shortcut = map_mode_realms
 							onclick = "[Clear('accolade_last_ranks')]"
 							visible = "[Is('accolade_last_ranks')]"
 						}
@@ -691,7 +691,7 @@ window = {
 
 						button_checked_text = {
 							layoutpolicy_horizontal = expanding
-							shortcut = map_mode_10
+							shortcut = map_mode_dejure_kingdoms
 							onclick = "[Toggle('accolade_filter')]"
 							onclick = "[Set('accolade_helper', 'yes')]"
 							blockoverride "text" {

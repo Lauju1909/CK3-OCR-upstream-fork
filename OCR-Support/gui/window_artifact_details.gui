@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "artifact_details_view"
 	size = { 100% 100% }
 	layer = middle
@@ -88,7 +88,7 @@ window = {
 
 							button_text = {
 								layoutpolicy_horizontal = expanding
-								shortcut = map_mode_1
+								shortcut = map_mode_realms
 								blockoverride "text" {
 									raw_text = "Rename artifact, E."
 								}

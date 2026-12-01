@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ##################### CULTURE ########################
 ######################################################
 
@@ -416,7 +416,7 @@ window = {
 
 						button_text = {
 							visible = "[And(And(ObjectsEqual(Culture.GetCultureHead.Self, GetPlayer ), HasDlcFeature( 'reform_culture' )), GetPlayer.IsValid)]"
-							shortcut = map_mode_15
+							shortcut = map_mode_county_control
 							blockoverride "disabled" {
 								visible = "[Culture.IsReforming]"
 							}
@@ -496,7 +496,7 @@ window = {
 
 					button_text = {
 						layoutpolicy_horizontal = expanding
-						shortcut = map_mode_11
+						shortcut = map_mode_dejure_empires
 						blockoverride "text" {
 							raw_text = "Refresh, Shift E."
 						}
@@ -529,7 +529,7 @@ window = {
 						layoutpolicy_horizontal = expanding
 						onclick = "[Click('cultural_acceptance_sorting')]"
 						onclick = "[ClickAdd('culture_list', GetPlayer, Culture)]"
-						shortcut = map_mode_2
+						shortcut = map_mode_cultures
 						blockoverride "text" {
 							raw_text = "Sorted by [Select_CString( GetPlayer.MakeScope.Var('cultural_acceptance_sorting').IsSet, 'acceptance', 'counties' )]. T to sort by [Select_CString( GetPlayer.MakeScope.Var('cultural_acceptance_sorting').IsSet, 'counties', 'acceptance' )]."
 						}
@@ -609,7 +609,7 @@ window = {
 					# 	layoutpolicy_horizontal = expanding
 					#
 					# 	button_text = {
-					# 		shortcut = map_mode_2
+					# 		shortcut = map_mode_cultures
 					# 		onclick = "[Set('culture_followers_sort', 'yes')]"
 					# 		blockoverride "text" {
 					# 			raw_text = "Sorted by:"
@@ -637,7 +637,7 @@ window = {
 						layoutpolicy_horizontal = expanding
 
 						button_text = {
-							shortcut = map_mode_18
+							shortcut = map_mode_landless_rulers
 							layoutpolicy_horizontal = expanding
 							onclick = "[ClickAdd('culture_characters_list', GetPlayer, Culture)]"
 							blockoverride "extra" {
@@ -651,7 +651,7 @@ window = {
 						}
 
 						button_text = {
-							shortcut = map_mode_2
+							shortcut = map_mode_cultures
 							onclick = "[Click('culture_characters_sorting')]"
 							onclick = "[ClickAdd('culture_characters_list', GetPlayer, Culture)]"
 							blockoverride "text" {
@@ -782,7 +782,7 @@ window = {
 
 					button_text = {
 						layoutpolicy_horizontal = expanding
-						shortcut = map_mode_18
+						shortcut = map_mode_landless_rulers
 						onclick = "[GetScriptedGui('adjacent_cultures_ocr').Execute( GuiScope.SetRoot( Culture.MakeScope ).AddScope('player', GetPlayer.MakeScope).End )]"
 						blockoverride "text" {
 							raw_text = "[GetDataModelSize(Culture.MakeScope.GetList('adjacent_cultures'))] cultures, Refresh Control R."
@@ -828,7 +828,7 @@ window = {
 
 					button_text = {
 						layoutpolicy_horizontal = expanding
-						shortcut = map_mode_18
+						shortcut = map_mode_landless_rulers
 						blockoverride "text" {
 							raw_text = "[GetDataModelSize(Culture.MakeScope.GetList('wrong_counties'))] counties. refresh, Control R."
 						}
@@ -862,7 +862,7 @@ window = {
 						layoutpolicy_horizontal = expanding
 
 						button_text = {
-							shortcut = map_mode_11
+							shortcut = map_mode_dejure_empires
 							blockoverride "text" {
 								raw_text = "Refresh, Shift E."
 							}
@@ -1192,7 +1192,7 @@ window = {
 											datacontext = "[GuiCultureTradition.GetTradition]"
 
 											button_text = {
-												shortcut = map_mode_1
+												shortcut = map_mode_realms
 												blockoverride "text" {
 													raw_text = "CULTURE_CLICK_TO_ADD_TRADITION"
 												}
@@ -1302,7 +1302,7 @@ window = {
 
 					button_text = {
 						layoutpolicy_horizontal = expanding
-						shortcut = map_mode_1
+						shortcut = map_mode_realms
 						onclick = "[Toggle('all_eras')]"
 						blockoverride "text" {
 							raw_text = "[Select_CString(Is('all_eras'), 'Hide', 'Show')] all eras, E."

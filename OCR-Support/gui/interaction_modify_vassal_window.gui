@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "modify_vassal_contract_interaction_window"
 	layer = middle
 
@@ -77,7 +77,7 @@ window = {
 
 					button_text = {
 						layoutpolicy_horizontal = expanding
-						shortcut = map_mode_1
+						shortcut = map_mode_realms
 						onclick = "[Toggle('contract_details')]"
 						blockoverride "text" {
 							raw_text = "Details, [Collapse('contract_details')] E."
@@ -393,7 +393,7 @@ window = {
 													button_text = {
 														layoutpolicy_horizontal = expanding
 														onclick = "[Toggle('theme_type_details')]"
-														shortcut = map_mode_11
+														shortcut = map_mode_dejure_empires
 														blockoverride "pre" {
 															text_single = {
 																visible = "[Not(ModifySubjectContractInteractionWindow.IsCurrentObligationLevel( ModifySubjectContractInteractionWindowObligationLevelOption.Self ))]"
@@ -685,7 +685,7 @@ types OCR
 				visible = "[IsIndex('(int32)5')]"
 				raw_text = "T,"
 				button = {
-					shortcut = map_mode_2
+					shortcut = map_mode_cultures
 					enabled = "[ModifySubjectContractInteractionWindow.IsObligationLevelEnabled( ModifySubjectContractInteractionWindowObligationLevelOption.Self )]"
 
 					onclick = "[ModifySubjectContractInteractionWindow.SelectObligationLevel( ModifySubjectContractInteractionWindowObligationLevelOption.Self )]"

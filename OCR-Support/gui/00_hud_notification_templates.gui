@@ -1,4 +1,4 @@
-types Notifications {
+﻿types Notifications {
 
   ######################################################
   ###################### ALERTS ########################
@@ -414,7 +414,7 @@ types Notifications {
             blockoverride "text" {
               raw_text = "Dismiss all, A."
             }
-            shortcut = map_mode_6
+            shortcut = map_mode_dejure_counties
             shortcut = editor_autosave
             onclick = "[PdxGuiTriggerAllAnimations('dismiss_alert')]"
             onclick  = "[GetVariableSystem.Toggle('hide_alerts')]"
@@ -976,7 +976,7 @@ types Notifications {
             raw_text = "Dismiss, T."
           }
           onclick = "[ToastMessageHandler.DismissMessage]"
-          shortcut = map_mode_2
+          shortcut = map_mode_cultures
         }
 
         button_text = {
@@ -3423,7 +3423,7 @@ types OCR {
       }
 
       button = {
-        shortcut = map_mode_18
+        shortcut = map_mode_landless_rulers
         visible = "[GetPlayer.HasRoyalCourt]"
         onclick = "[GetPlayer.OpenRoyalCourtView( 'characters' )]"
       }
@@ -3488,7 +3488,7 @@ types OCR {
           onclick = "[ToggleGameViewData('manage_tax_slots', GetPlayer.GetID)]"
           enabled = "[GetPlayer.HasTaxSlots]"
           visible = "[GetScriptedGui('tycv_have_clan_vassals').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-          shortcut = map_mode_11
+          shortcut = map_mode_dejure_empires
         }
       }
 

@@ -1,4 +1,4 @@
-
+﻿
 widget = {
 	name = "mainmenu_panel_bottom"
 	parentanchor = center
@@ -153,7 +153,7 @@ widget = {
 				size = { 1920 1400 }
 				alwaystransparent = yes
 
-				portrait_texture = "[FrontEndMainView.GetSecondaryCharacterTexture('camera_main_menu_secondary', PdxGetWidgetScreenSize(PdxGuiWidget.Self), '(bool)yes'))]"
+				portrait_texture = "[FrontEndMainView.GetSecondaryCharacterTexture('camera_main_menu_secondary', PdxGetWidgetScreenSize(PdxGuiWidget.Self), '(bool)yes')]"
 				mask = "gfx/portraits/portrait_mask_solid.dds"
 
 				blockoverride "grayscale" {}
@@ -174,7 +174,7 @@ widget = {
 				size = { 1920 1400 }
 				alwaystransparent = yes
 
-				portrait_texture = "[FrontEndMainView.GetSecondaryCharacterTexture('camera_main_menu_secondary_sitting_child', PdxGetWidgetScreenSize(PdxGuiWidget.Self), '(bool)yes'))]"
+				portrait_texture = "[FrontEndMainView.GetSecondaryCharacterTexture('camera_main_menu_secondary_sitting_child', PdxGetWidgetScreenSize(PdxGuiWidget.Self), '(bool)yes')]"
 				mask = "gfx/portraits/portrait_mask_solid.dds"
 
 				blockoverride "grayscale" {}
@@ -216,7 +216,7 @@ widget = {
 				size = { 1920 1400 }
 				alwaystransparent = yes
 
-				portrait_texture = "[FrontEndMainView.GetMainCharacterTexture('camera_main_menu_main', PdxGetWidgetScreenSize(PdxGuiWidget.Self), '(bool)yes'))]"
+				portrait_texture = "[FrontEndMainView.GetMainCharacterTexture('camera_main_menu_main', PdxGetWidgetScreenSize(PdxGuiWidget.Self), '(bool)yes')]"
 				mask = "gfx/portraits/portrait_mask_solid.dds"
 
 				blockoverride "grayscale" {}
@@ -237,7 +237,7 @@ widget = {
 				size = { 1920 1400 }
 				alwaystransparent = yes
 
-				portrait_texture = "[FrontEndMainView.GetMainCharacterTexture('camera_main_menu_main_sitting_child', PdxGetWidgetScreenSize(PdxGuiWidget.Self), '(bool)yes'))]"
+				portrait_texture = "[FrontEndMainView.GetMainCharacterTexture('camera_main_menu_main_sitting_child', PdxGetWidgetScreenSize(PdxGuiWidget.Self), '(bool)yes')]"
 				mask = "gfx/portraits/portrait_mask_solid.dds"
 
 				blockoverride "grayscale" {}
@@ -352,7 +352,7 @@ widget = {
 								    direction = vertical
 
 									text_single = {
-										raw_text = "[AddTextIf(SaveGameItem.HasMissingDLCs, 'Can\'t ')]Continue[AddTextIf(Not(SaveGameItem.HasMissingDLCs), ', hotkey Enter')]."
+										raw_text = "[AddTextIf(SaveGameItem.HasMissingDLCs, 'Cannot ')]Continue[AddTextIf(Not(SaveGameItem.HasMissingDLCs), ', hotkey Enter')]."
 									}
 									text_single = {
 										raw_text = "Last save: [SaveGameItem.GetName]."
@@ -452,7 +452,7 @@ widget = {
 							visible = "[FrontEndMainView.ShouldShowChallengeCharacter]"
 
 							button_text = {
-								shortcut = map_mode_10
+								shortcut = map_mode_dejure_kingdoms
 								onclick = "[Set('frontend_view', 'week')]"
 								blockoverride "text" {
 									raw_text = "CHALLENGE_CHARACTER_SUGGESTION"
@@ -509,7 +509,7 @@ widget = {
 							}
 
 							text_single = {
-								raw_text = "[Select_CString(POPSStatusIsLoggedIn, 'Online', 'Offline')]."
+								raw_text = "[Select_CString(StatusIsLoggedIn, 'Online', 'Offline')]."
 							}
 
 					    expand = { }
@@ -517,7 +517,7 @@ widget = {
 
 						button_text = {
 							layoutpolicy_horizontal = expanding
-							visible = "[Or( Not( POPSStatusIsLoggedIn ), POPStatusIsUserNameEmpty )]"
+							visible = "[Or( Not( StatusIsLoggedIn ), StatusIsUserNameEmpty )]"
 					    blockoverride "text" {
 					        raw_text = "Log in to access multiplayer."
 					    }
@@ -526,7 +526,7 @@ widget = {
 
 						vbox = {
 							layoutpolicy_horizontal = expanding
-							visible = "[And( POPSStatusIsLoggedIn, Not( POPStatusIsUserNameEmpty ) )]"
+							visible = "[And( StatusIsLoggedIn, Not( StatusIsUserNameEmpty ) )]"
 
 							button_text = {
 								layoutpolicy_horizontal = expanding
@@ -562,7 +562,7 @@ widget = {
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							onclick = "[FrontEndMainView.OnLogin]"
-							visible = "[And( POPSStatusIsLoggedIn, Not( POPStatusIsUserNameEmpty ) )]"
+							visible = "[And( StatusIsLoggedIn, Not( StatusIsUserNameEmpty ) )]"
 
 							blockoverride "pre" {
 								text_single = {
@@ -610,7 +610,7 @@ widget = {
 									raw_text = ", Control A."
 								}
 							}
-							shortcut = map_mode_6
+							shortcut = map_mode_dejure_counties
 						}
 						button_text = {
 							shortcut = encyclopedia
@@ -871,7 +871,7 @@ widget = {
 
 					button_text = {
 						using = close_window_ocr
-						shortcut = map_mode_10
+						shortcut = map_mode_dejure_kingdoms
 						onclick = "[Clear('frontend_view')]"
 						blockoverride "text" {
 							text = "CHALLENGE_CHARACTER_SUGGESTION"
@@ -929,7 +929,7 @@ widget = {
 					}
 
 					button_text = {
-						shortcut = map_mode_3
+						shortcut = map_mode_religions
 						name = "game_rules_button"
 						onclick = "[OpenGameRules]"
 						blockoverride "text" {
@@ -2044,7 +2044,7 @@ types FrontendTypes {
 					}
 
 					vbox = {
-						visible = "[And( POPSStatusIsLoggedIn, Not( POPStatusIsUserNameEmpty ) )]"
+						visible = "[And( StatusIsLoggedIn, Not( StatusIsUserNameEmpty ) )]"
 						spacing = 5
 
 						button_frontend = {
@@ -2089,7 +2089,7 @@ types FrontendTypes {
 					}
 
 					vbox = {
-						visible = "[Or( Not( POPSStatusIsLoggedIn ), POPStatusIsUserNameEmpty )]"
+						visible = "[Or( Not( StatusIsLoggedIn ), StatusIsUserNameEmpty )]"
 						spacing = 5
 
 						button_frontend = {

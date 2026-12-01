@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "hired_troop_detail_view"
 	widgetid = "hired_troop_detail_view"
 	datacontext = "[HiredTroopDetailView.GetHiredTroop]"
@@ -194,7 +194,7 @@ window = {
 
 							button_text = {
 								layoutpolicy_horizontal = expanding
-								shortcut = map_mode_1
+								shortcut = map_mode_realms
 								blockoverride "text" {
 									text = "HIRED_TROOPS_VIEW_REASSIGN"
 								}
@@ -248,7 +248,7 @@ window = {
 									enabled = "[Character.IsPlayerInteractionValid('request_ally_title_troops_interaction')]"
 									onclick = "[Character.OpenPlayerInteractionWithTargetTitle('request_ally_title_troops_interaction', HiredTroop.GetTitle)]"
 									tooltip = "[Character.GetPlayerInteractionTooltip('request_ally_title_troops_interaction')]"
-									shortcut = map_mode_1
+									shortcut = map_mode_realms
 
 									blockoverride "text" {
 										text = "HIRED_TROOPS_REQUEST_FROM_GOVERNOR"
@@ -346,7 +346,7 @@ window = {
 
 							button_text = {
 								layoutpolicy_horizontal = expanding
-								shortcut = map_mode_11
+								shortcut = map_mode_dejure_empires
 								name = "extend_button"
 								onclick = "[HiredTroop.Extend]"
 								enabled = "[HiredTroop.CanBeExtended]"

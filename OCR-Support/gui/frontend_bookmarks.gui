@@ -1,4 +1,4 @@
-widget = {
+﻿widget = {
 	name = "frontend_bookmarks"
 	size = { 100% 100% }
 
@@ -289,7 +289,7 @@ widget = {
 								raw_text = ", T"
 							}
 						}
-						shortcut = map_mode_2
+						shortcut = map_mode_cultures
 						onclick = "[GameSetup.OnShowTutorialPrompt]"
 						name = "play_tutorial"
 						blockoverride "dot" {
@@ -583,7 +583,7 @@ widget = {
 								raw_text = ", hotkey R."
 							}
 						}
-						shortcut = map_mode_3
+						shortcut = map_mode_religions
 						onclick = "[OpenGameRules]"
 					}
 
@@ -738,7 +738,7 @@ widget = {
 										raw_text = ", R."
 									}
 								}
-								shortcut = map_mode_3
+								shortcut = map_mode_religions
 								onclick = "[OpenGameRules]"
 							}
 

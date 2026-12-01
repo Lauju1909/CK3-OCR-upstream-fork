@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ############## LIST TYPES AND TEMPLATES ##############
 ######################################################
 
@@ -1561,7 +1561,7 @@ types Lists
 						}
 						block "sort" {}
 						onclick = "[CharacterSelectionList.SortBySkill('(int32)5')]"
-						shortcut = map_mode_10
+						shortcut = map_mode_dejure_kingdoms
 					}
 					expand = { }
 				}
@@ -2090,7 +2090,7 @@ types Pages {
 
   type button_reset_page_ocr = button_text {
     onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('target', MakeScopeFlag('reset')).End )]"
-    shortcut = map_mode_18
+    shortcut = map_mode_landless_rulers
     using = paper_flip_back_ocr
     blockoverride "text" {
       raw_text = "Reset, Control R."

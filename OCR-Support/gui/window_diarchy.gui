@@ -1,4 +1,4 @@
-
+﻿
 window = {
 	name = "diarchy_window"
 	widgetid = "diarchy_window"
@@ -103,7 +103,7 @@ window = {
 							down = "[DiarchyWindow.IsYourDiarchyShown]"
 							button = {
 								visible = "[Not(DiarchyWindow.IsYourDiarchyShown)]"
-								shortcut = map_mode_1
+								shortcut = map_mode_realms
 								onclick = "[DiarchyWindow.SetYourDiarchyTab]"
 							}
 						}
@@ -134,7 +134,7 @@ window = {
 							}
 							button = {
 								visible = "[Not(DiarchyWindow.IsLiegeDiarchyShown)]"
-								shortcut = map_mode_11
+								shortcut = map_mode_dejure_empires
 								onclick = "[DiarchyWindow.SetLiegeDiarchyTab]"
 							}
 

@@ -1,4 +1,4 @@
-types OCR {
+﻿types OCR {
 	type vbox_character_window_ocr = vbox {
 		layoutpolicy_horizontal = expanding
 		layoutpolicy_vertical = expanding
@@ -372,7 +372,7 @@ types OCR {
 
 						# ruler
 						button_text = {
-							shortcut = map_mode_2
+							shortcut = map_mode_cultures
 							layoutpolicy_horizontal = expanding
 							visible = "[Character.HasLandedTitles]"
 							blockoverride "extra" {
@@ -458,26 +458,26 @@ types OCR {
 
 							button = {
 								visible = "[LessThan_int32(Character.GetPrimaryTitle.GetTierFrame, '(int32)4')]"
-								shortcut = map_mode_9
+								shortcut = map_mode_dejure_duchies
 								onclick = "[DefaultOnCoatOfArmsRightClick(Character.GetPrimaryTitle.GetDeJureLiege.GetID)]"
 							}
 
 							button = {
 								visible = "[GreaterThan_int32(Character.GetPrimaryTitle.GetTierFrame, '(int32)3')]"
-								shortcut = map_mode_9
+								shortcut = map_mode_dejure_duchies
 								using = title_pan
 							}
 						}
 
 						# button = {
-						# 	shortcut = map_mode_9
+						# 	shortcut = map_mode_dejure_duchies
 						# 	datacontext = "[Character.GetPrimaryTitle]"
 						# 	visible = "[Title.IsValid]"
 						# 	using = title_pan
 						# }
 
 						button = {
-							shortcut = map_mode_9
+							shortcut = map_mode_dejure_duchies
 							datacontext = "[Character.GetPrimaryTitle]"
 							visible = "[Not(Title.IsValid)]"
 							datacontext = "[Character.GetCurrentLocation]"
@@ -777,7 +777,7 @@ types OCR {
 
 							onclick = "[CharacterWindow.Close]"
 							onclick = "[Character.OpenRoyalCourtView( 'throne' )]"
-							shortcut = map_mode_5
+							shortcut = map_mode_government
 							datacontext = "[Character.GetCourtGrandeurData]"
 								blockoverride "text" {
 										raw_text = "Open [CharYourHerHis( Character )] royal court, Control Q."
@@ -1120,7 +1120,7 @@ types OCR {
 							onclick = "[GetVariableSystem.Set('expand_view', 'neighbours')]"
 							onclick = "[GetScriptedGui('holdings_list').Execute( GuiScope.SetRoot( Character.MakeScope ).AddScope('player', GetPlayer.MakeScope).End )]"
 							using = expanded_view
-							shortcut = map_mode_6
+							shortcut = map_mode_dejure_counties
 							shortcut = editor_autosave
 						}
 					}
@@ -1439,7 +1439,7 @@ types OCR {
 				onclick = "[GetVariableSystem.Clear('expand_view')]"
 				onclick = "[GetScriptedGui('close_expanded_view').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 				using = close_window_ocr
-				shortcut = "map_mode_1"
+				shortcut = "map_mode_realms"
 			}
 
 			hbox = {
@@ -1564,7 +1564,7 @@ types OCR {
 					visible = "[GetVariableSystem.HasValue('expand_view', 'counties')]"
 
 					button_text = {
-						shortcut = map_mode_15
+						shortcut = map_mode_county_control
 						onclick = "[Click('clear_county_filters')]"
 						visible = "[Show('clear_county_filters')]"
 						onclick = "[GetScriptedGui('holdings_list').Execute( GuiScope.SetRoot( Character.MakeScope ).AddScope('player', GetPlayer.MakeScope).End )]"
@@ -1576,7 +1576,7 @@ types OCR {
 						blockoverride "text" {
 							raw_text = "Reload with Shift E."
 						}
-						shortcut = map_mode_11
+						shortcut = map_mode_dejure_empires
 						onclick = "[GetScriptedGui('holdings_list').Execute( GuiScope.SetRoot( Character.MakeScope ).AddScope('player', GetPlayer.MakeScope).End )]"
 						visible = "[Or(GetVariableSystem.HasValue('counties_tabs', 'holdings'), Not(GetVariableSystem.Exists('counties_tabs')))]"
 					}
@@ -1684,7 +1684,7 @@ types OCR {
 
 						button_text = {
 							layoutpolicy_horizontal = expanding
-							shortcut = map_mode_1
+							shortcut = map_mode_realms
 							onclick = "[Toggle('legit_levels')]"
 							blockoverride "text" {
 								raw_text = "View all levels, E."
@@ -1715,7 +1715,7 @@ types OCR {
 						}
 
 						button = {
-							shortcut = map_mode_1
+							shortcut = map_mode_realms
 							onclick = "[Clear('legit_levels')]"
 						}
 
@@ -1920,7 +1920,7 @@ types OCR {
 								button_text = {
 									onclick = "[Click('county_tax')]"
 									onclick = "[GetScriptedGui('holdings_list').Execute( GuiScope.SetRoot( Character.MakeScope ).AddScope('player', GetPlayer.MakeScope).End )]"
-									shortcut = map_mode_2
+									shortcut = map_mode_cultures
 									blockoverride "text" {
 										raw_text = "[GetDataModelSize(Character.MakeScope.GetList('counties'))] personal counties"
 									}
@@ -2637,7 +2637,7 @@ types OCR {
 
 					button_text = {
 						visible = "[GetVariableSystem.HasValue('expand_view', 'neighbours')]"
-						shortcut = map_mode_1
+						shortcut = map_mode_realms
 						onclick = "[Toggle('collapse_neighbours')]"
 						blockoverride "text" {
 							raw_text = "[Character.MakeScope.ScriptValue('neighbours_sval')] Rulers, [Character.MakeScope.ScriptValue('neighbours_at_war_sval')] at war, [Collapse('collapse_neighbours')] E"
@@ -3511,7 +3511,7 @@ types OCR {
 
 					    button_text = {
 					      onclick = "[GetScriptedGui('reset_court_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-					      shortcut = map_mode_18
+					      shortcut = map_mode_landless_rulers
 					      using = paper_flip_back_ocr
 					      blockoverride "text" {
 					        raw_text = "Reset, Control R."
@@ -3632,7 +3632,7 @@ types OCR {
 
 							button_text = {
 								onclick = "[GetScriptedGui('reset_char_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-								shortcut = map_mode_18
+								shortcut = map_mode_landless_rulers
 								using = paper_flip_back_ocr
 								blockoverride "text" {
 									raw_text = "Reset, Control R."

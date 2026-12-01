@@ -1,4 +1,4 @@
-
+﻿
 ######################################################
 ################### MILTARY VIEW #####################
 ######################################################
@@ -277,7 +277,7 @@ window = {
 							onclick = "[PostCommand( GetToggleCompanionAICommand )]"
 							visible = "[GetPlayer.HasCompanionAI]"
 							clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_checkbox"
-							shortcut = map_mode_10
+							shortcut = map_mode_dejure_kingdoms
 							blockoverride "text" {
 								raw_text = "Automation is enabled, Shift W. Can't raise or disband manually."
 							}
@@ -285,7 +285,7 @@ window = {
 
 						button_text = {
 							visible = "[Not(GetPlayer.HasActiveCompanionAISetting('raise_armies'))]"
-							shortcut = map_mode_16
+							shortcut = map_mode_epidemics
 					    blockoverride "text" {
 				        raw_text = "RAISE_ALL"
 					    }
@@ -389,7 +389,7 @@ window = {
 							onclick = "[PostCommand( GetToggleCompanionAICommand )]"
 							visible = "[Not(GetPlayer.HasCompanionAI)]"
 							clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_confirm"
-							shortcut = map_mode_10
+							shortcut = map_mode_dejure_kingdoms
 							blockoverride "text" {
 								raw_text = "Enable automation, Shift W."
 							}
@@ -397,7 +397,7 @@ window = {
 
 						button_text = {
 							onclick = "[MilitaryView.ShowArmyAutomationOptions]"
-							shortcut = map_mode_7
+							shortcut = map_mode_court_languages
 							blockoverride "text" {
 								raw_text = "Automation settings, Control W."
 							}
@@ -460,7 +460,7 @@ window = {
 										button = {
 											visible = "[IsIndexFirst]"
 											enabled = "[Not(IsGameViewOpen('accolade_view'))]"
-											shortcut = map_mode_1
+											shortcut = map_mode_realms
 											onclick = "[RallyPointItem.OnClick]"
 										}
 										blockoverride "text" {
@@ -605,7 +605,7 @@ window = {
 
 										button_text = {
 											layoutpolicy_horizontal = expanding
-											shortcut = map_mode_6
+											shortcut = map_mode_dejure_counties
 											onclick = "[Toggle('men_at_arms')]"
 
 											blockoverride "extra" {
@@ -624,7 +624,7 @@ window = {
 										}
 
 										button_text = {
-											shortcut = map_mode_11
+											shortcut = map_mode_dejure_empires
 											layoutpolicy_horizontal = expanding
 											blockoverride "disabled" {
 												visible = "[Not(PlayerCanRaiseAnyMenAtArmsRallyPoint)]"
@@ -649,7 +649,7 @@ window = {
 											layoutpolicy_horizontal = expanding
 											datacontext = "[MilitaryView.GetMilitaryItem]"
 											visible = "[And( GetPlayer.GetGovernment.IsType( 'landless_adventurer_government' ), Character.IsPlayerInteractionShown('refill_maa_interaction') )]"
-											shortcut = map_mode_18
+											shortcut = map_mode_landless_rulers
 
 											name = "adventurer_refill_shortcut"
 											datacontext = "[GetPlayer]"
@@ -670,7 +670,7 @@ window = {
 											layoutpolicy_horizontal = expanding
 											datacontext = "[MilitaryView.GetMilitaryItem]"
 											visible = "[And( GetPlayer.GetGovernment.IsType( 'landless_adventurer_government' ), Character.IsPlayerInteractionShown('reinforce_soldiers_interaction') )]"
-											shortcut = map_mode_17
+											shortcut = map_mode_legends
 
 											name = "adventurer_reinforce_shortcut"
 											datacontext = "[GetPlayer]"
@@ -691,7 +691,7 @@ window = {
 
 									button_text = {
 										layoutpolicy_horizontal = expanding
-										shortcut = map_mode_2
+										shortcut = map_mode_cultures
 										onclick = "[MilitaryItem.OnClick]"
 										blockoverride "disabled" {
 											visible = "[Not(MilitaryItem.CanCreateAnyMAAType)]"
@@ -1383,7 +1383,7 @@ window = {
 								blockoverride "text" {
 									raw_text = "Sorted by [GetPlayer.MakeScope.Var('sort_wars').GetFlagName]. Change, hotkey T."
 								}
-								shortcut = map_mode_2
+								shortcut = map_mode_cultures
 								onclick = "[GetVariableSystem.Set('war_sorting', 'yes')]"
 							}
 						}
@@ -1406,7 +1406,7 @@ window = {
 						    blockoverride "text" {
 						        raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('ongoing_wars'))] wars. Refresh the list, Shift E."
 						    }
-							shortcut = map_mode_11
+							shortcut = map_mode_dejure_empires
 							onclick = "[GetScriptedGui('ongoing_wars_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						}
 
@@ -1545,7 +1545,7 @@ window = {
 			button = {
 				onclick = "[GetVariableSystem.Clear('war_sorting')]"
 				using = close_window_ocr
-				shortcut = map_mode_2
+				shortcut = map_mode_cultures
 			}
 
 			vbox = {
@@ -2487,7 +2487,7 @@ types OCR {
 	type vbox_imperial_armies_ocr = vbox
 	{
 		button_text = {
-			shortcut = map_mode_1
+			shortcut = map_mode_realms
 			layoutpolicy_horizontal = expanding
 			onclick = "[Toggle('personal_title_armies')]"
 			blockoverride "text" {
@@ -2676,7 +2676,7 @@ types OCR {
 			button_text = {
 				visible = "[MilitaryView.IsControllingOtherTitlesTroops]"
 				onclick = "[Toggle('armies_you_command')]"
-				shortcut = map_mode_11
+				shortcut = map_mode_dejure_empires
 				blockoverride "text" {
 					raw_text = "[PdxGuiWidget.AccessParent.AccessParent.AccessParent.FindChild('armies_you_command').CountVisibleChildren]"
 				}
@@ -2832,7 +2832,7 @@ types OCR {
 		button_checked_text = {
 			layoutpolicy_horizontal = expanding
 			visible = "[GetPlayer.IsIndependentRuler]"
-			shortcut = map_mode_15
+			shortcut = map_mode_county_control
 			onclick = "[Toggle('insta_hire_title_troops')]"
 			blockoverride "visible" {
 				visible = "[Isnt('insta_hire_title_troops')]"
@@ -2875,7 +2875,7 @@ types OCR {
 
 		button_text = {
 			layoutpolicy_horizontal = expanding
-			shortcut = map_mode_18
+			shortcut = map_mode_landless_rulers
 			onclick = "[Toggle('reassigned_title_armies')]"
 			visible = "[GreaterThan_int32(PdxGuiWidget.AccessParent.AccessParent.AccessParent.FindChild('reassigned').CountVisibleChildren, '(int32)0')]"
 			blockoverride "text" {
@@ -3157,7 +3157,7 @@ types OCR {
 			onclick = "[PostCommand( GetToggleCompanionAICommand )]"
 			visible = "[GetPlayer.HasCompanionAI]"
 			clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_checkbox"
-			shortcut = map_mode_10
+			shortcut = map_mode_dejure_kingdoms
 			blockoverride "text" {
 				raw_text = "Army automation is enabled, Shift W."
 			}
@@ -3167,7 +3167,7 @@ types OCR {
 			onclick = "[PostCommand( GetToggleCompanionAICommand )]"
 			visible = "[Not(GetPlayer.HasCompanionAI)]"
 			clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_confirm"
-			shortcut = map_mode_10
+			shortcut = map_mode_dejure_kingdoms
 			blockoverride "text" {
 				raw_text = "Enable army automation, Shift W."
 			}

@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ##################### STRUGGLE #######################
 ######################################################
 window = {
@@ -88,7 +88,7 @@ window = {
 								visible = "[GreaterThanOrEqualTo_int32(GetDataModelSize(StruggleWindow.GetEndingDecisions), '(int32)2')]"
 
 								blockoverride onclick {
-									shortcut = map_mode_1
+									shortcut = map_mode_realms
 									onclick = "[VariableSystem.Toggle('showing_ending_decisions')]"
 								}
 							}
@@ -98,7 +98,7 @@ window = {
 								visible = "[LessThanOrEqualTo_int32(GetDataModelSize(StruggleWindow.GetEndingDecisions), '(int32)1')]"
 
 								blockoverride onclick {
-									shortcut = map_mode_1
+									shortcut = map_mode_realms
 									onclick = "[StruggleWindow.OnSingleDecisionClick]"
 								}
 							}
@@ -203,7 +203,7 @@ window = {
 						}
 
 						button_text = {
-							shortcut = map_mode_1
+							shortcut = map_mode_realms
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
 								raw_text = "Close decisions."
@@ -470,7 +470,7 @@ window = {
 						}
 
 						button_checked_text = {
-							shortcut = map_mode_11
+							shortcut = map_mode_dejure_empires
 							layoutpolicy_horizontal = expanding
 							onclick = "[Toggle('time_catalysts')]"
 							blockoverride "visible" {
@@ -676,7 +676,7 @@ window = {
 
 					button_text = {
 						layoutpolicy_horizontal = expanding
-						shortcut = map_mode_1
+						shortcut = map_mode_realms
 						onclick = "[Toggle('decision_desc')]"
 						blockoverride "text" {
 							raw_text = "Description,"
@@ -844,7 +844,7 @@ types OCR {
 					direction = vertical
 
 					button_text = {
-						shortcut = map_mode_1
+						shortcut = map_mode_realms
 						visible = "[Or(Or(Isnt('war_effects'), Isnt('faith_effects')), Or(Isnt('culture_effects'), Isnt('other_effects')))]"
 						onclick = "[Set('war_effects', 'yes')]"
 						onclick = "[Set('faith_effects', 'yes')]"
@@ -1479,7 +1479,7 @@ types Struggle
 
 				blockoverride "mm_button"
 				{
-					shortcut = "map_mode_1"
+					shortcut = "map_mode_realms"
 				}
 			}
 
@@ -1491,7 +1491,7 @@ types Struggle
 
 				blockoverride "mm_button"
 				{
-					shortcut = "map_mode_3"
+					shortcut = "map_mode_religions"
 				}
 			}
 
@@ -1503,7 +1503,7 @@ types Struggle
 
 				blockoverride "mm_button"
 				{
-					shortcut = "map_mode_2"
+					shortcut = "map_mode_cultures"
 				}
 			}
 		}

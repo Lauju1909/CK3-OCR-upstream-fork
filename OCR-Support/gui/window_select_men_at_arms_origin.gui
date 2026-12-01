@@ -409,7 +409,7 @@ types OCR {
 			blockoverride "text" {
 				raw_text = "Refresh, Shift E."
 			}
-			shortcut = map_mode_11
+			shortcut = map_mode_dejure_empires
 			block "refresh" {
 				onclick = "[PdxGuiTriggerAllAnimations('clear_maa_list')]"
 			}

@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "army_window"
 	datacontext = "[ArmyWindow.GetArmy]"
 
@@ -282,7 +282,7 @@ window = {
 									tooltip_visible = "[Not(ArmyWindow.CanDetachFromUnit)]"
 									tooltip = "[ArmyWindow.BuildDetachFromUnitTooltip]"
 									onclick = "[ArmyWindow.DetachFromUnit]"
-									shortcut = map_mode_2
+									shortcut = map_mode_cultures
 									blockoverride "pre" {
 										text_single = {
 											margin_left = -3
@@ -388,7 +388,7 @@ window = {
 
 							# error_button = {
 							# 	layoutpolicy_horizontal = expanding
-							# 	shortcut = map_mode_6
+							# 	shortcut = map_mode_dejure_counties
 							# }
 
 
@@ -436,7 +436,7 @@ window = {
 											}
 											onclick = "[ArmyWindow.ToggleReorganizationWindow]"
 											enabled = "[ArmyWindow.CanReorgSelected]"
-											shortcut = map_mode_4
+											shortcut = map_mode_houses
 										}
 									}
 
@@ -1133,7 +1133,7 @@ window = {
 													}
 													onclick = "[DefaultOnCoatOfArmsRightClick(Army.GetLocation.GetCoATitle.GetID)]"
 													onclick = "[SelectedUnitItem.OnRightClick]"
-													shortcut = map_mode_9
+													shortcut = map_mode_dejure_duchies
 												}
 											}
 										}
@@ -1314,7 +1314,7 @@ window = {
 
 										button_text = {
 											layoutpolicy_horizontal = expanding
-											shortcut = map_mode_2
+											shortcut = map_mode_cultures
 											blockoverride "text" {
 												margin_left = -3
 												raw_text = "Attach, T."
@@ -1371,7 +1371,7 @@ window = {
 
 										# army itself
 										button_text = {
-											shortcut = map_mode_1
+											shortcut = map_mode_realms
 											datacontext = "[GetPlayer.MakeScope.Var('closest_enemy').Army]"
 											datacontext = "[Army.GetLocation]"
 
@@ -1861,7 +1861,7 @@ window = {
 											raw_text = ", Control A."
 										}
 									}
-									shortcut = map_mode_6
+									shortcut = map_mode_dejure_counties
 									onclick = "[GetScriptedGui('adjacent_counties').Execute( GuiScope.SetRoot( Army.GetLocation.GetCounty.GetTitle.MakeScope ).AddScope( 'player', GetPlayer.MakeScope).AddScope('target', Army.GetLocation.MakeScope).End )]"
 									onclick = "[GetVariableSystem.Set('army_tabs', 'adjacencies')]"
 								}
@@ -2386,7 +2386,7 @@ window = {
 
 													button_text = {
 														layoutpolicy_horizontal = expanding
-														shortcut = map_mode_2
+														shortcut = map_mode_cultures
 														blockoverride "text" {
 															raw_text = "Attach to allies to follow them, T."
 														}
@@ -2473,7 +2473,7 @@ window = {
 														enabled = "[ArmyWindow.CanSplitHalfSelected]"
 
 														onclick = "[ArmyWindow.SplitHalfSelected]"
-														shortcut = map_mode_5
+														shortcut = map_mode_government
 														tooltip = "[ArmyWindow.BuildSplitHalfTooltip]"
 														tooltip_visible = "[Not(ArmyWindow.CanSplitHalfSelected)]"
 														blockoverride "text" {
@@ -2498,7 +2498,7 @@ window = {
 														name = "unit_custom_split_button"
 														enabled = "[ArmyWindow.CanSplitCustomSelected]"
 														tooltip_visible = "[Not(ArmyWindow.CanSplitCustomSelected)]"
-														shortcut = map_mode_7
+														shortcut = map_mode_court_languages
 
 														tooltip = "[ArmyWindow.BuildSplitCustomTooltip]"
 														onclick = "[ArmyWindow.ToggleSplitArmyWindow]"
@@ -3086,7 +3086,7 @@ window = {
 													raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('hostile_forts'))] other hostile forts,"
 												}
 												blockoverride "hide" {
-													shortcut = map_mode_2
+													shortcut = map_mode_cultures
 													onclick = "[GetVariableSystem.Toggle('hostile_forts')]"
 												}
 												blockoverride "shortcut" {
@@ -3158,7 +3158,7 @@ window = {
 														raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('raid_targets'))] close raid targets."
 													}
 													onclick = "[GetScriptedGui('raid_targets').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('army', ArmyWindow.GetArmy.MakeScope).End )]"
-													shortcut = map_mode_11
+													shortcut = map_mode_dejure_empires
 												}
 
 												vbox = {
@@ -3851,7 +3851,7 @@ window = {
 												blockoverride "text" {
 													raw_text = "Close all categories, E."
 												}
-												shortcut = map_mode_1
+												shortcut = map_mode_realms
 												onclick = "[PdxGuiTriggerAllAnimations('hide_fort_group')]"
 											}
 
@@ -3862,7 +3862,7 @@ window = {
 												blockoverride "text" {
 													raw_text = "Reload, Shift E."
 												}
-												shortcut = map_mode_11
+												shortcut = map_mode_dejure_empires
 												onclick = "[PdxGuiTriggerAllAnimations('refresh_first_army')]"
 											}
 
@@ -3873,7 +3873,7 @@ window = {
 													raw_text = "Close all categories, E."
 												}
 												onclick = "[PdxGuiTriggerAllAnimations('close_outliner_categories')]"
-												shortcut = map_mode_1
+												shortcut = map_mode_realms
 											}
 											button_text = {
 												layoutpolicy_horizontal = expanding
@@ -3905,11 +3905,11 @@ window = {
 														raw_text = "[Select_CString(GetVariableSystem.Exists('compact_units'), 'Hide', 'Show')] unit details, Shift W."
 													}
 													onclick = "[GetVariableSystem.Toggle('compact_units')]"
-													shortcut = map_mode_10
+													shortcut = map_mode_dejure_kingdoms
 												}
 												button_text = {
 													layoutpolicy_horizontal = expanding
-													shortcut = map_mode_2
+													shortcut = map_mode_cultures
 
 													onclick = "[GetScriptedGui('army_sorting').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 													onclick = "[PdxGuiTriggerAllAnimations('refresh_first_army')]"
@@ -3967,7 +3967,7 @@ window = {
 
 												button_text = {
 													layoutpolicy_horizontal = expanding
-													shortcut = map_mode_4
+													shortcut = map_mode_houses
 
 													onclick = "[GetScriptedGui('limit_armies').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 													onclick = "[PdxGuiTriggerAllAnimations('refresh_first_army')]"
@@ -3994,7 +3994,7 @@ window = {
 														button_text = {
 															onclick = "[DefaultOnCoatOfArmsRightClick(Army.GetLocation.GetCoATitle.GetID)]"
 															onclick = "[SelectedUnitItem.OnRightClick]"
-															shortcut = map_mode_9
+															shortcut = map_mode_dejure_duchies
 
 															state = {
 																name = pan_to_army
@@ -4014,7 +4014,7 @@ window = {
 											# 	blockoverride "text" {
 											# 		raw_text = "Hide all details, E."
 											# 	}
-											# 	shortcut = map_mode_1
+											# 	shortcut = map_mode_realms
 											# }
 										}
 									}

@@ -1,4 +1,4 @@
-##################################################################
+﻿##################################################################
 ################# ARMY AUTOMATION OPTIONS VIEW ###################
 ##################################################################
 
@@ -319,7 +319,7 @@ window = {
 						onclick = "[PostCommand( GetToggleCompanionAICommand )]"
 						visible = "[Not(GetPlayer.HasCompanionAI)]"
 						clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_confirm"
-						shortcut = map_mode_10
+						shortcut = map_mode_dejure_kingdoms
 						blockoverride "text" {
 							raw_text = "Enable automation, Shift W."
 						}
@@ -330,7 +330,7 @@ window = {
 						onclick = "[PostCommand( GetToggleCompanionAICommand )]"
 						visible = "[GetPlayer.HasCompanionAI]"
 						clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_checkbox"
-						shortcut = map_mode_10
+						shortcut = map_mode_dejure_kingdoms
 						blockoverride "text" {
 							raw_text = "Automation is enabled, Shift W."
 						}
@@ -338,7 +338,7 @@ window = {
 
 					button_text = {
 						layoutpolicy_horizontal = expanding
-						shortcut = map_mode_18
+						shortcut = map_mode_landless_rulers
 						blockoverride "text" {
 							text = "AOV_SET_TO_DEFAULT"
 						}

@@ -2348,7 +2348,7 @@ widget = {
 				}
 
 				button_text = {
-					shortcut = map_mode_6
+					shortcut = map_mode_dejure_counties
 					layoutpolicy_horizontal = expanding
 					onclick = "[Activity.OpenActivityView]"
 					# onclick = "[ToggleGameViewData('activity_window', Activity.Self)]"
@@ -2385,7 +2385,7 @@ widget = {
 					}
 
 					button = {
-						shortcut = map_mode_9
+						shortcut = map_mode_dejure_duchies
 						datacontext = "[GetPlayer.GetCurrentLocation]"
 						using = prov_pan
 						visible = "[Character.IsTraveling]"
@@ -2399,7 +2399,7 @@ widget = {
 							raw_text = "Currently in [TravelPlanData.GetCurrentLocation.GetName], [DistanceTo(MyCapital, Province)|0] [DaysTo(MyCapital, Province)] [Direction(MyCapital, Province)]. Shift Q to pan the camera."
 						}
 						button = {
-							shortcut = map_mode_9
+							shortcut = map_mode_dejure_duchies
 							datacontext = "[GetPlayer.GetCurrentLocation]"
 							using = prov_pan
 						}
@@ -2417,7 +2417,7 @@ widget = {
 					# button_text = {
 					# 	visible = "[Not(ShowRoot('is_land', Province))]"
 					# 	using = prov_pan
-					# 	shortcut = map_mode_9
+					# 	shortcut = map_mode_dejure_duchies
 					# 	datacontext = "[TravelPlanData.GetCurrentLocation]"
 					# 	layoutpolicy_horizontal = expanding
 					# 		blockoverride "text" {
@@ -2428,7 +2428,7 @@ widget = {
 					# button_text = {
 					# 	visible = "[ShowRoot('is_land', Province)]"
 					# 	onclick = "[DefaultOnCoatOfArmsRightClick(Province.GetCoATitle.GetID)]"
-					# 	shortcut = map_mode_9
+					# 	shortcut = map_mode_dejure_duchies
 					# 	datacontext = "[TravelPlanData.GetCurrentLocation]"
 					# 	layoutpolicy_horizontal = expanding
 					# 		blockoverride "text" {
@@ -2463,7 +2463,7 @@ widget = {
 				button_text = {
 					# using = NoWindowsOpen
 					datacontext = "[GetPlayer.GetDomicile]"
-					shortcut = map_mode_5
+					shortcut = map_mode_government
 					onclick = "[ToggleGameViewData( 'domicile', Domicile.Self )]"
 					blockoverride "text" {
 						raw_text = "Your [Domicile.GetType.GetNameNoTooltip] is in [Domicile.GetLocation.GetTerrain.GetNameNoTooltip] of [Domicile.GetLocation.GetNameNoTooltip],"
@@ -2668,7 +2668,7 @@ widget = {
 					button_text = {
 						visible = "[GetVariableSystem.Exists('event_active')]"
 						onclick = "[GetVariableSystem.Toggle('hide_event')]"
-						shortcut = map_mode_1
+						shortcut = map_mode_realms
 						blockoverride "text" {
 							raw_text = "[Select_CString(Is('hide_event'), 'Show', 'Hide')] event window, hotkey E."
 						}
@@ -2785,7 +2785,7 @@ widget = {
 									raw_text = ", Control L."
 								}
 							}
-							shortcut = map_mode_17
+							shortcut = map_mode_legends
 
 							tooltip = "[GetDisbandAllTooltip]"
 						}
@@ -2995,7 +2995,7 @@ widget = {
 									button = {
 										visible = "[IsIndexFirst]"
 										onclick = "[WarItem.OnClick]"
-										shortcut = map_mode_10
+										shortcut = map_mode_dejure_kingdoms
 
 									}
 								}
@@ -3164,7 +3164,7 @@ widget = {
 
 						item = {
 							button_text = {
-								shortcut = map_mode_16
+								shortcut = map_mode_epidemics
 								blockoverride "text" {
 										raw_text = "Struggle, Control E"
 								}
@@ -3198,7 +3198,7 @@ widget = {
 
 						item = {
 							button_text = {
-								shortcut = map_mode_16
+								shortcut = map_mode_epidemics
 								blockoverride "text" {
 									raw_text = "Struggle, Control E"
 								}
@@ -3363,7 +3363,7 @@ widget = {
 						button_text = {
 							name = "hud_camp_button"
 							widgetid = "hud_camp_button"
-							shortcut = "map_mode_5"
+							shortcut = "map_mode_government"
 							datacontext = "[Character.GetDomicile]"
 							visible = "[Character.HasDomicile]"
 
@@ -3450,7 +3450,7 @@ widget = {
 								visible = "[GetScriptedGui('tycv_have_clan_vassals').IsShown( GuiScope.SetRoot( Character.MakeScope ).End )]"
 
 								button_text = {
-									shortcut = map_mode_11
+									shortcut = map_mode_dejure_empires
 									visible = "[Character.HasTaxSlots]"
 									blockoverride "extra" {
 										text_single = {
@@ -3579,7 +3579,7 @@ widget = {
 
 						button_text = {
 							onclick = "[GetVariableSystem.Toggle('resources')]"
-							shortcut = map_mode_3
+							shortcut = map_mode_religions
 							visible = "[Isnt('mp_lobby_tabs')]"
 							blockoverride "text" {
 								raw_text = "Resources, R."
@@ -5017,96 +5017,96 @@ types HUD
 		# Mapmodes
 		button_normal = {
 		  onclick = "[SetMapMode('players_0')]"
-		  shortcut = "map_mode_8"
+		  shortcut = "map_mode_players"
 		  enabled = "[Or(GameHasMultiplePlayers, InDebugMode)]"
 		}
 
 		button_normal = {
 		  onclick = "[SetMapMode('dejure_duchies_0')]"
-		  shortcut = "map_mode_9"
+		  shortcut = "map_mode_dejure_duchies"
 		  shortcut = "mapmode_duchies_secondary"
 		}
 
 		button_normal = {
 		  onclick = "[SetMapMode('dejure_kingdoms_0')]"
-		  shortcut = "map_mode_10"
+		  shortcut = "map_mode_dejure_kingdoms"
 		  shortcut = "mapmode_kingdoms_secondary"
 
 		}
 
 		button_normal = {
 		  onclick = "[SetMapMode('dejure_empires_0')]"
-		  shortcut = "map_mode_11"
+		  shortcut = "map_mode_dejure_empires"
 		  shortcut = "mapmode_empires_secondary"
 		}
 
 		button_normal = {
 		  onclick = "[SetMapMode('religions_0')]"
-		  shortcut = "map_mode_3"
+		  shortcut = "map_mode_religions"
 		  shortcut = "mapmode_faith_secondary"
 		}
 
 		button_normal = {
 		  onclick = "[SetMapMode('cultures_0')]"
-		  shortcut = "map_mode_2"
+		  shortcut = "map_mode_cultures"
 		  shortcut = "mapmode_culture_secondary"
 		}
 
 		button_normal = {
 		  onclick = "[SetMapMode('houses_0')]"
-		  shortcut = "map_mode_4"
+		  shortcut = "map_mode_houses"
 		  shortcut = "mapmode_house_secondary"
 		}
 
 		button_normal = {
 		  onclick = "[SetMapMode('realms_0')]"
 		  onclick = "[ClearExploringRealms]"
-		  shortcut = "map_mode_1"
+		  shortcut = "map_mode_realms"
 		}
 
 		button_normal = {
 		  onclick = "[SetMapMode('government_0')]"
-		  shortcut = "map_mode_5"
+		  shortcut = "map_mode_government"
 		}
 
 		button_normal = {
 		  onclick = "[SetMapMode('epidemics_0')]"
-		  shortcut = "map_mode_16"
+		  shortcut = "map_mode_epidemics"
 		}
 
 		button_normal = {
 		  onclick = "[SetMapMode('legends_0')]"
-		  shortcut = "map_mode_17"
+		  shortcut = "map_mode_legends"
 		}
 
 		button_normal = {
 		  onclick = "[SetMapMode('dejure_counties_0')]"
-		  shortcut = "map_mode_6"
+		  shortcut = "map_mode_dejure_counties"
 		}
 
 		button_normal = {
 		  onclick = "[SetMapMode('court_languages_0')]"
-		  shortcut = "map_mode_7"
+		  shortcut = "map_mode_court_languages"
 		}
 
 		button_normal = {
 		  onclick = "[SetMapMode('simple_terrain_0')]"
-		  shortcut = "map_mode_12"
+		  shortcut = "map_mode_simple_terrain"
 		}
 
 		button_normal = {
 		  onclick = "[SetMapMode('county_development_0')]"
-		  shortcut = "map_mode_13"
+		  shortcut = "map_mode_county_prosperity"
 		}
 
 		button_normal = {
 		  onclick = "[SetMapMode( 'economy_buildings' )]"
-		  shortcut = "map_mode_14"
+		  shortcut = "map_mode_economy_buildings"
 		}
 
 		button_normal = {
 		  onclick = "[SetMapMode( 'county_control' )]"
-		  shortcut = "map_mode_15"
+		  shortcut = "map_mode_county_control"
 		}
 
 		button_normal = {

@@ -1,4 +1,4 @@
-types TutorialWindow {
+﻿types TutorialWindow {
 	type tutorial_window = window {
 		alwaystransparent = no
 		parentanchor = center
@@ -410,13 +410,13 @@ types TutorialWindow {
 					visible = "[And(Not(IsGameViewOpen('ruler_designer')), Isnt('tour_filters'))]"
 					button = {
 						visible = "[And(GetPlayer.IsAdult, Not(IsGameViewOpen('lifestyle')))]"
-						shortcut = map_mode_15
+						shortcut = map_mode_county_control
 						onclick = "[OpenGameViewData( 'lifestyle', GetPlayer.GetID )]"
 						onclick = "[Set('hide_tutorial', 'yes')]"
 					}
 					button = {
 						visible = "[And(Not(GetPlayer.IsAdult), Not(IsGameViewOpen('character_focus')))]"
-						shortcut = map_mode_15
+						shortcut = map_mode_county_control
 						onclick = "[ToggleGameViewData( 'character_focus', GetPlayer.GetID )]"
 						onclick = "[Set('hide_tutorial', 'yes')]"
 					}
@@ -444,12 +444,12 @@ types TutorialWindow {
 
 				button_text = {
 					onclick = "[GetVariableSystem.Set('resources', 'yes')]"
-					shortcut = map_mode_3
+					shortcut = map_mode_religions
 					onclick = "[Set('hide_tutorial', 'yes')]"
 				}
 
 				button = {
-					shortcut = map_mode_5
+					shortcut = map_mode_government
 					visible = "[GetPlayer.HasRoyalCourt]"
 					onclick = "[GetPlayer.OpenRoyalCourtView( 'characters' )]"
 					onclick = "[Set('hide_tutorial', 'yes')]"
@@ -517,7 +517,7 @@ types TutorialWindow {
 					onclick = "[OpenGameViewData('manage_tax_slots', GetPlayer.GetID)]"
 					enabled = "[Character.HasTaxSlots]"
 					visible = "[GetPlayer.GetGovernment.IsType( 'clan_government' )]"
-					shortcut = map_mode_11
+					shortcut = map_mode_dejure_empires
 					onclick = "[Set('hide_tutorial', 'yes')]"
 				}
 			}
