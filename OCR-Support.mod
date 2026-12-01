@@ -1,7 +1,9 @@
-version="4.3-de"
+version="4.6.0"
 tags={
 	"Utilities"
+	"Translation"
 }
-name="OCR Support Deutsch (1.18+)"
+name="OCR Support Deutsch (CK3 1.21+)"
+picture="thumbnail.png"
 supported_version="1.21.*"
-path="C:/Users/lauri/OneDrive/Documenti/Paradox Interactive/Crusader Kings III/mod/OCR-Support"
+path="mod/OCR-Support"
