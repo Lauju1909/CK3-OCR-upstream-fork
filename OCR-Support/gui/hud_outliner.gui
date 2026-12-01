@@ -62,7 +62,7 @@
 				button_text = {
 					layoutpolicy_horizontal = expanding
 					blockoverride "text" {
-						raw_text = "Outliner."
+						raw_text = "Übersicht."
 					}
 					onclick = "[GetScriptedGui('sort_armies').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'location', GetPlayer.GetCapitalLocation.MakeScope ).End )]"
 					shortcut = map_mode_dejure_empires
@@ -85,7 +85,7 @@
 						item = {
 							button = {
 								size = { 0 0 }
-								raw_text = "unit"
+								raw_text = "Einheit"
 								onclick = "[PdxGuiWidget.TriggerAnimation('select_first_army')]"
 								shortcut = mapmode_duchies_secondary
 
@@ -247,7 +247,7 @@
 
 								blockoverride "oh_name"
 								{
-									raw_text = "Pinned character[AddTextIf(GreaterThan_int32(Outliner.GetCategoryItemsCount('pinned_character'), '(int32)1'), 's')]"
+									raw_text = "Angehefteter Charakter[AddTextIf(GreaterThan_int32(Outliner.GetCategoryItemsCount('pinned_character'), '(int32)1'), 's')]"
 								}
 
 								blockoverride "oh_count"
@@ -285,16 +285,16 @@
 												visible = "[Character.IsDeadAndValid]"
 												onclick = "[Character.ToggleCharacterPinned]"
 											    blockoverride "text" {
-											        raw_text = "Unpin"
+											        raw_text = "Lösen"
 											    }
 											}
 											text_single = {
 												visible = "[Character.IsDeadAndValid]"
-												raw_text = "Dead,"
+												raw_text = "Tot,"
 											}
 											text_single = {
 												visible = "[Character.IsAtWar]"
-												raw_text = "At war,"
+												raw_text = "Im Krieg,"
 											}
 										}
 										blockoverride "text" {
@@ -304,7 +304,7 @@
 											spacing = 3
 											text_single = {
 												visible = "[Character.IsAlive]"
-												raw_text = "Opinion [Character.GetOpinionOf( GetPlayer )|=]."
+												raw_text = "Meinung [Character.GetOpinionOf( GetPlayer )|=]."
 											}
 											text_single = {
 												raw_text = "[Character.GetRelationToString( GetPlayer )]."
@@ -454,11 +454,11 @@
 												raw_text = "[Outliner.GetCategoryItemsCount('unit')]"
 											}
 											text_single = {
-												raw_text = "army"
+												raw_text = "Armee"
 												visible = "[EqualTo_int32(GetDataModelSize(Outliner.GetUnitItems), '(int32)1')]"
 											}
 											text_single = {
-												raw_text = " armies"
+												raw_text = " Armeen"
 												visible = "[GreaterThan_int32(GetDataModelSize(Outliner.GetUnitItems), '(int32)1')]"
 											}
 											text_single = {
@@ -470,7 +470,7 @@
 
 										blockoverride "oh_count"
 										{
-											raw_text = "Your"
+											raw_text = "Dein"
 										}
 										blockoverride "expanded"
 										{
@@ -528,7 +528,7 @@
 										margin_left = 15
 										text_single = {
 											layoutpolicy_horizontal = expanding
-											raw_text = "Numbers from 1 to 5 select your armies."
+											raw_text = "Ziffern 1 bis 5 wählen deine Armeen."
 										}
 									}
 
@@ -537,7 +537,7 @@
 									# 	visible = "[GreaterThan_int32(GetDataModelSize(Outliner.GetUnitItems), '(int32)1')]"
 									#
 									# 	text_multi_wide = {
-									# 		raw_text = "To select all your armies"
+									# 		raw_text = "Um alle deine Armeen auszuwählen"
 									# 	}
 									#
 									# 	expand = {}
@@ -708,7 +708,7 @@
 									text_single = {
 										visible = "[Not(Show('outliner_provinces'))]"
 										layoutpolicy_horizontal = expanding
-										raw_text = "Right click to unpin."
+										raw_text = "Rechtsklick zum Lösen."
 										margin_left = 10
 									}
 								}
@@ -788,7 +788,7 @@
 													char_name = {
 														blockoverride "pre" {
 															text_single = {
-																raw_text = "held by"
+																raw_text = "gehalten von"
 															}
 														}
 														visible = [Character.IsValid]
@@ -807,7 +807,7 @@
 									text_single = {
 										visible = "[Not(Show('outliner_titles'))]"
 										layoutpolicy_horizontal = expanding
-										raw_text = "Right click to unpin."
+										raw_text = "Rechtsklick zum Lösen."
 										margin_left = 10
 									}
 								}
@@ -832,7 +832,7 @@
 				button_text = {
 					layoutpolicy_horizontal = expanding
 					blockoverride "text" {
-						raw_text = "Close all categories, E."
+						raw_text = "Alle Kategorien schließen, E."
 					}
 					onclick = "[PdxGuiTriggerAllAnimations('close_outliner_categories')]"
 					onclick = "[Set('close_outliner_categories', 'yes')]"
@@ -857,7 +857,7 @@
 					onclick = "[GetScriptedGui('army_sorting').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					onclick = "[GetScriptedGui('sort_armies').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'location', GetPlayer.GetCapitalLocation.MakeScope ).End )]"
 					blockoverride "text" {
-						raw_text = "Armies are sorted by [Select_CString( GetScriptedGui('army_sorting').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'size. Sort by distance', 'distance. Sort by size.')], hotkey T."
+						raw_text = "Armies are sorted by [Select_CString( GetScriptedGui('army_sorting').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'size. Sort by distance', 'distance. Sort by size.')], Taste T."
 					}
 				}
 				button_text = {
@@ -869,14 +869,14 @@
 					blockoverride "pre" {
 						spacing = 3
 						text_single = {
-							raw_text = "Group by"
+							raw_text = "Gruppieren nach"
 						}
 
 						text_single = {
 							raw_text = "[GetPlayer.Custom('army_ungrouping')],"
 						}
 						text_single = {
-							raw_text = "Page Down."
+							raw_text = "Bild ab."
 						}
 					}
 
@@ -892,7 +892,7 @@
 					blockoverride "pre" {
 						spacing = 3
 						text_single = {
-							raw_text = "Group by"
+							raw_text = "Gruppieren nach"
 						}
 
 						text_single = {
@@ -900,7 +900,7 @@
 						}
 
 						text_single = {
-							raw_text = "Page Up."
+							raw_text = "Bild auf."
 						}
 					}
 
@@ -1102,7 +1102,7 @@ types OCR {
 							text_single = {
 								visible = "[ObjectsEqual(Army.GetLocation.GetID, GetPlayer.GetCapitalLocation.GetID)]"
 
-								raw_text = " In your capital."
+								raw_text = " In deiner Hauptstadt."
 							}
 
 							text_single = {
@@ -1176,18 +1176,18 @@ types OCR {
 									visible = "[GetScriptedGui('is_army_in_combat').IsShown( GuiScope.SetRoot( Army.MakeScope ).End )]"
 								}
 								text_single = {
-									raw_text = "Your"
+									raw_text = "Dein"
 									block "your_allies" {
 									}
 								}
 								text_single = {
 									block "allies" {
 									}
-									raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('province', Army.GetLocation.MakeScope).ScriptValue('allies_in_the_province')] against"
+									raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('province', Army.GetLocation.MakeScope).ScriptValue('allies_in_the_province')] gegen"
 								}
 
 								text_single = {
-									raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('province', Army.GetLocation.MakeScope).ScriptValue('enemies_in_the_province')] enemies."
+									raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('province', Army.GetLocation.MakeScope).ScriptValue('enemies_in_the_province')] Feinde."
 								}
 								# container = {
 								# 	block "fighting" {
@@ -1241,7 +1241,7 @@ types OCR {
 						}
 
 						text_single = {
-							raw_text = "Raiders, "
+							raw_text = "Plünderer, "
 							visible = "[Army.IsRaidArmy]"
 						}
 
@@ -1257,7 +1257,7 @@ types OCR {
 									margin_left = 1
 								}
 								blockoverride "text" {
-									raw_text = "led by [Army.GetOwner.GetPrimaryTitle.GetNameNoTierNoTooltip]."
+									raw_text = "angeführt von [Army.GetOwner.GetPrimaryTitle.GetNameNoTierNoTooltip]."
 								}
 								blockoverride "extra" {
 									text_single = {
@@ -1308,7 +1308,7 @@ types OCR {
 									}
 									using = char_click
 									blockoverride "text" {
-										raw_text = "[Character.GetCommanderAdvantage] advantage,"
+										raw_text = "[Character.GetCommanderAdvantage] Vorteil,"
 									}
 									visible = "[And(Character.IsValid, Not(Army.IsRecentlyDisembarked))]"
 								}
@@ -1320,19 +1320,19 @@ types OCR {
 									}
 									using = char_click
 									blockoverride "text" {
-										raw_text = "[Subtract_int32(Character.GetCommanderAdvantage, '(int32)30')] advantage,"
+										raw_text = "[Subtract_int32(Character.GetCommanderAdvantage, '(int32)30')] Vorteil,"
 									}
 									visible = "[And(Character.IsValid, Army.IsRecentlyDisembarked)]"
 								}
 
 								text_single = {
 									visible = "[And(Not(Character.IsValid), Army.IsRecentlyDisembarked)]"
-									raw_text = "-30 advantage,"
+									raw_text = "-30 Vorteil,"
 								}
 
 								text_single = {
 									visible = "[Army.IsRecentlyDisembarked]"
-									raw_text = " disembarked for [Army.GetDisembarkPenaltyDays] days."
+									raw_text = " ausgeschifft für [Army.GetDisembarkPenaltyDays] Tage."
 								}
 
 								# text_single = {
@@ -1342,7 +1342,7 @@ types OCR {
 
 								text_single = {
 									visible = "[Not(Character.IsValid)]"
-									raw_text = "No leader."
+									raw_text = "Kein Befehlshaber."
 								}
 							}
 
@@ -1361,7 +1361,7 @@ types OCR {
 									}
 									using = char_click
 									blockoverride "text" {
-										raw_text = "[Character.GetCommanderAdvantage] advantage,"
+										raw_text = "[Character.GetCommanderAdvantage] Vorteil,"
 									}
 									visible = "[And(Character.IsValid, Not(Army.IsRecentlyDisembarked))]"
 								}
@@ -1374,7 +1374,7 @@ types OCR {
 									}
 									using = char_click
 									blockoverride "text" {
-										raw_text = "[Subtract_int32(Character.GetCommanderAdvantage, '(int32)30')] advantage,"
+										raw_text = "[Subtract_int32(Character.GetCommanderAdvantage, '(int32)30')] Vorteil,"
 									}
 									visible = "[And(Character.IsValid, Army.IsRecentlyDisembarked)]"
 								}
@@ -1382,12 +1382,12 @@ types OCR {
 								text_single = {
 									datacontext = "[Army.GetCommander]"
 									visible = "[And(Not(Character.IsValid), Army.IsRecentlyDisembarked)]"
-									raw_text = "-30 advantage,"
+									raw_text = "-30 Vorteil,"
 								}
 
 								text_single = {
 									visible = "[Army.IsRecentlyDisembarked]"
-									raw_text = " disembarked for [Army.GetDisembarkPenaltyDays] days."
+									raw_text = " ausgeschifft für [Army.GetDisembarkPenaltyDays] Tage."
 								}
 
 								text_single = {
@@ -1397,7 +1397,7 @@ types OCR {
 
 								text_single = {
 									visible = "[Not(Army.GetCommander.IsValid)]"
-									raw_text = "No leader."
+									raw_text = "Kein Befehlshaber."
 								}
 							}
 						}
@@ -1489,7 +1489,7 @@ types OCR {
 							text_single = {
 								visible = "[ObjectsEqual(Army.GetLocation.GetID, GetPlayer.GetCapitalLocation.GetID)]"
 
-								raw_text = "In your capital."
+								raw_text = "In deiner Hauptstadt."
 							}
 
 							flowcontainer = {
@@ -1576,7 +1576,7 @@ types OCR {
 										}
 
 										text_single = {
-											raw_text = "Levies"
+											raw_text = "Aufgebote"
 											visible = "[TroopItem.IsLevies]"
 										}
 
@@ -1619,7 +1619,7 @@ types OCR {
 							spacing = 3
 
 							text_single = {
-								raw_text = "Moving to"
+								raw_text = "Marschiert nach"
 								visible = "[And(And(And(Army.IsMoving, Not(Army.IsEmbarked)), Not(GetScriptedGui('is_army_in_combat').IsShown( GuiScope.SetRoot( Army.MakeScope ).End ))), Not(Army.IsRetreating))]"
 							}
 
@@ -1632,13 +1632,13 @@ types OCR {
 								visible = "[Not(GetScriptedGui('is_army_in_combat').IsShown( GuiScope.SetRoot( Army.MakeScope ).End ))]"
 								ignoreinvisible = yes
 								text_single = {
-									raw_text = "Retreating to"
+									raw_text = "Zieht sich zurück nach"
 									visible = "[And(Army.IsRetreating, Not(Army.IsEmbarked))]"
 								}
 							}
 
 							text_single = {
-								raw_text = "Sailing to"
+								raw_text = "Segelt nach"
 								visible = "[And(Army.IsEmbarked, Army.IsMoving)]"
 							}
 
@@ -1752,7 +1752,7 @@ types OCR {
 
 			blockoverride "extra" {
 				text_single = {
-					raw_text = ", [GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('hostiles_inside')] total"
+					raw_text = ", [GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('hostiles_inside')] gesamt"
 					visible = "[GreaterThan_int32(GetDataModelSize(GetPlayer.MakeScope.GetList('hostiles_inside')), '(int32)1')]"
 				}
 				text_single = {
@@ -1818,7 +1818,7 @@ types OCR {
 
 			blockoverride "extra" {
 				text_single = {
-					raw_text = ", [GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('hostiles_inside_liege')] total"
+					raw_text = ", [GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('hostiles_inside_liege')] gesamt"
 					visible = "[GreaterThan_int32(GetDataModelSize(GetPlayer.MakeScope.GetList('hostiles_inside_liege')), '(int32)1')]"
 				}
 				text_single = {
@@ -1884,7 +1884,7 @@ types OCR {
 
 			blockoverride "extra" {
 				text_single = {
-					raw_text = ", [GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('hostiles_outside')] total"
+					raw_text = ", [GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('hostiles_outside')] gesamt"
 					visible = "[GreaterThan_int32(GetDataModelSize(GetPlayer.MakeScope.GetList('hostiles_outside')), '(int32)1')]"
 				}
 				text_single = {
@@ -1951,7 +1951,7 @@ types OCR {
 
 			blockoverride "extra" {
 				text_single = {
-					raw_text = ", [GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('in_the_fog')] total"
+					raw_text = ", [GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('in_the_fog')] gesamt"
 					# visible = "[GreaterThan_int32(GetDataModelSize(GetPlayer.MakeScope.GetList('in_the_fog')), '(int32)1')]"
 				}
 				text_single = {
@@ -2028,7 +2028,7 @@ types OCR {
 
 			blockoverride "extra" {
 				text_single = {
-					raw_text = ", [GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('allies_total')] total"
+					raw_text = ", [GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('allies_total')] gesamt"
 					visible = "[GreaterThan_int32(GetDataModelSize(GetPlayer.MakeScope.GetList('allied_units')), '(int32)1')]"
 				}
 				text_single = {
@@ -2167,7 +2167,7 @@ types Outliner {
 						visible = "[Not(IsNomad( GetPlayer ))]"
 
 						text_single = {
-							raw_text = "Tax, [Holding.GetIncome|1]."
+							raw_text = "Steuern, [Holding.GetIncome|1]."
 						}
 
 						text_single = {

@@ -94,7 +94,7 @@
 							}
 
 							text_single = {
-								raw_text = ", [RallyPointWindow.GetTotalLocalLevies] total"
+								raw_text = ", [RallyPointWindow.GetTotalLocalLevies] gesamt"
 							}
 
 							text_single = {

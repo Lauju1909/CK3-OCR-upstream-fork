@@ -99,11 +99,11 @@ window = {
 								}
 
 								text_single = {
-									raw_text = "[Character.GetSkill( 'prowess' )] prowess,"
+									raw_text = "[Character.GetSkill( 'prowess' )] Kampfgeschick,"
 								}
 
 								text_single = {
-									raw_text = "[Character.GetOpinionOf( GetPlayer.Self )|0] opinion."
+									raw_text = "[Character.GetOpinionOf( GetPlayer.Self )|0] Meinung."
 								}
 
 								expand = { }
@@ -469,7 +469,7 @@ window = {
 													blockoverride "extra" {
 														text_single = {
 															visible = "[And(Not(Accolade.CanBeSuccessor( Character.Self )), Not(Character.IsGuest))]"
-															raw_text = "Can't pick"
+															raw_text = "Nicht wählbar"
 														}
 														flowcontainer = {
 															visible = "[Not(Character.IsGuest)]"
@@ -493,10 +493,10 @@ window = {
 														}
 
 														text_single = {
-															raw_text = "[Character.GetSkill( 'prowess' )] prowess,"
+															raw_text = "[Character.GetSkill( 'prowess' )] Kampfgeschick,"
 														}
 														text_single = {
-															raw_text = "[Character.GetOpinionOf( GetPlayer )|=] opinion."
+															raw_text = "[Character.GetOpinionOf( GetPlayer )|=] Meinung."
 														}
 														text_single = {
 															raw_text = "[Character.GetRelationToString( GetPlayer )]."
@@ -731,7 +731,7 @@ window = {
 													blockoverride "extra" {
 														text_single = {
 															visible = "[And(Not(Accolade.CanBeSuccessor( Character.Self )), Not(Character.IsGuest))]"
-															raw_text = "Can't pick"
+															raw_text = "Nicht wählbar"
 														}
 														flowcontainer = {
 															visible = "[Not(Character.IsGuest)]"
@@ -755,10 +755,10 @@ window = {
 														}
 
 														text_single = {
-															raw_text = "[Character.GetSkill( 'prowess' )] prowess,"
+															raw_text = "[Character.GetSkill( 'prowess' )] Kampfgeschick,"
 														}
 														text_single = {
-															raw_text = "[Character.GetOpinionOf( GetPlayer )|=] opinion."
+															raw_text = "[Character.GetOpinionOf( GetPlayer )|=] Meinung."
 														}
 														text_single = {
 															raw_text = "[Character.GetRelationToString( GetPlayer )]."
@@ -1011,7 +1011,7 @@ window = {
 											blockoverride "extra" {
 												text_single = {
 													visible = "[And(Not(Accolade.CanBeSuccessor( Character.Self )), Not(Character.IsGuest))]"
-													raw_text = "Can't pick"
+													raw_text = "Nicht wählbar"
 												}
 												flowcontainer = {
 													visible = "[Not(Character.IsGuest)]"
@@ -1035,10 +1035,10 @@ window = {
 												}
 
 												text_single = {
-													raw_text = "[Character.GetSkill( 'prowess' )] prowess,"
+													raw_text = "[Character.GetSkill( 'prowess' )] Kampfgeschick,"
 												}
 												text_single = {
-													raw_text = "[Character.GetOpinionOf( GetPlayer )|=] opinion."
+													raw_text = "[Character.GetOpinionOf( GetPlayer )|=] Meinung."
 												}
 												text_single = {
 													raw_text = "[Character.GetRelationToString( GetPlayer )]."

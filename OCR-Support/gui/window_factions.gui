@@ -72,7 +72,7 @@ window = {
 
 						text_single = {
 							visible = "[GetVariableSystem.HasValue( 'factions_view_tabs', 'against_you' )]"
-							raw_text = "Selected"
+							raw_text = "Ausgewählt"
 						}
 					}
 				}
@@ -93,7 +93,7 @@ window = {
 
 						text_single = {
 							visible = "[GetVariableSystem.HasValue( 'factions_view_tabs', 'against_liege' )]"
-							raw_text = "Selected"
+							raw_text = "Ausgewählt"
 						}
 					}
 				}
@@ -202,10 +202,10 @@ window = {
 													}
 													blockoverride "extra" {
 														text_single = {
-															raw_text = "[Character.GetMilitaryStrengthText] men,"
+															raw_text = "[Character.GetMilitaryStrengthText] Mann,"
 														}
 														text_single = {
-															raw_text = "Opinion [Character.GetOpinionOf(GetPlayer)]."
+															raw_text = "Meinung [Character.GetOpinionOf(GetPlayer)]."
 															tooltip = "[Character.GetOpinionBreakdownText( GetPlayer )]"
 														}
 														text_single = {
@@ -1117,10 +1117,10 @@ types  FactionWindow
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "[Character.GetMilitaryStrengthText] men, [FactionCharacterMember.CalcPower|%0]."
+									raw_text = "[Character.GetMilitaryStrengthText] Mann, [FactionCharacterMember.CalcPower|%0]."
 								}
 								text_single = {
-									raw_text = "Opinion [Character.GetOpinionOf(GetPlayer)]."
+									raw_text = "Meinung [Character.GetOpinionOf(GetPlayer)]."
 									tooltip = "[Character.GetOpinionBreakdownText( GetPlayer )]"
 								}
 								text_single = {
@@ -1173,7 +1173,7 @@ types  FactionWindow
 									raw_text = "[FactionCountyMember.CalcPower|%0]."
 								}
 								text_single = {
-									raw_text = "Opinion "
+									raw_text = "Meinung "
 								}
 								text_single = {
 									text = "FACTIONS_WINDOW_COUNTY_OPINION"

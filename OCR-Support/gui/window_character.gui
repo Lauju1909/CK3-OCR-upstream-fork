@@ -475,7 +475,7 @@ types CharOCRTypes {
 						visible = "[Not(EqualTo_string(Province.GetHolding.GetType.GetKey, ''))]"
 					}
 					text_single = {
-						raw_text = "Levies: [Province.GetHolding.GetMaxLevySize|0]."
+						raw_text = "Aufgebote: [Province.GetHolding.GetMaxLevySize|0]."
 						visible = "[Not(EqualTo_string(Province.GetHolding.GetType.GetKey, ''))]"
 					}
 					text_single = {
@@ -527,7 +527,7 @@ types CharOCRTypes {
 			}
 			text_single = {
 				visible = "[Character.IsAtWar]"
-				raw_text = "at war,"
+				raw_text = "im Krieg,"
 			}
 			# text_single = {
 			# 	raw_text = "[Character.GetPrimaryTitle.GetRankConcept],"
@@ -542,7 +542,7 @@ types CharOCRTypes {
 			# 	raw_text = "[Scope.GetCharacter.GetFirstNameNicknamedOrMe],"
 			# }
 			text_single = {
-				raw_text = "[Character.GetMilitaryStrengthText|0] men,"
+				raw_text = "[Character.GetMilitaryStrengthText|0] Mann,"
 			}
 			# text_single = {
 			# 	raw_text = "[Character.MakeScope.ScriptValue('current_military_strength_sval')] script"
@@ -582,7 +582,7 @@ types CharOCRTypes {
 				visible = "[And(Not(Character.IsIndependentRuler), Character.HasLandedTitles)]"
 		    blockoverride "extra" {
 					text_single = {
-						raw_text = "Vassal in [Character.GetLiege.GetPrimaryTitle.GetNameNoTooltip], [Character.GetLiege.RealmSize] counties."
+						raw_text = "Vassal in [Character.GetLiege.GetPrimaryTitle.GetNameNoTooltip], [Character.GetLiege.RealmSize] Grafschaften."
 					}
 
 					text_single = {
@@ -593,7 +593,7 @@ types CharOCRTypes {
 						raw_text = "[Character.GetAge],"
 					}
 					text_single = {
-						raw_text = "Page Up."
+						raw_text = "Bild auf."
 					}
 		    }
 				onclick = "[DefaultOnCharacterClick(Character.GetLiege.GetID)]"
@@ -625,7 +625,7 @@ types CharOCRTypes {
 
 					text_single = {
 						visible = "[And(Character.HasRelationTo( Character.GetLiege ), Character.HasLiege)]"
-						raw_text = "You are"
+						raw_text = "Du bist"
 					}
 				}
 
@@ -748,18 +748,18 @@ types CharOCRTypes {
 			 ignoreinvisible = yes
 
 			 text_single = {
-				 raw_text = "Stress level: [Character.GetStressLevel],"
+				 raw_text = "Anspannungsstufe: [Character.GetStressLevel],"
 				 visible = "[And(Not(Character.IsDeadAndValid), GreaterThan_int32(Character.GetStress, '(int32)0'))]"
 				 tooltip = "[Character.GetHealthInfo]"
 			 }
 
 			 text_single = {
 				 visible = "[And(Not(Character.IsDeadAndValid), GreaterThan_int32(Character.GetStress, '(int32)0'))]"
-				 raw_text = "[GetPlayer.GetStressProgress]% to next level."
+				 raw_text = "[GetPlayer.GetStressProgress]% bis zur nächsten Stufe."
 			 }
 
 			 text_single = {
-				 raw_text = "Stress: [Character.GetStress]."
+				 raw_text = "Anspannung: [Character.GetStress]."
 				 visible = "[Not(Character.IsDeadAndValid)]"
 				 tooltip = "[Character.GetHealthInfo]"
 			 }
@@ -859,7 +859,7 @@ types CharOCRTypes {
 							layoutpolicy_horizontal = expanding
 							blockoverride "pre" {
 								text_single = {
-									raw_text = "Dead,"
+									raw_text = "Tot,"
 									visible = "[Character.IsDeadAndValid]"
 								}
 
@@ -899,13 +899,13 @@ types CharOCRTypes {
 	type opinion_text = text_single {
 		visible = "[And(Not(Character.IsLocalPlayer), CharacterWindow.GetCharacter.IsLocalPlayer)]"
 		margin_left = -3
-		raw_text = ", opinion [Character.GetOpinionOf(GetPlayer)|=]"
+		raw_text = ", Meinung [Character.GetOpinionOf(GetPlayer)|=]"
 		tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 	}
 
 	type text_opinion = text_single {
 		visible = "[And(Not(Character.IsLocalPlayer), CharacterWindow.GetCharacter.IsLocalPlayer)]"
-		raw_text = "[Character.GetOpinionOf(GetPlayer)|=] opinion,"
+		raw_text = "[Character.GetOpinionOf(GetPlayer)|=] Meinung,"
 		tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 	}
 
@@ -929,7 +929,7 @@ types CharOCRTypes {
 					}
 				}
 				blockoverride "text" {
-					raw_text = "[Character.RealmSize] counties."
+					raw_text = "[Character.RealmSize] Grafschaften."
 				}
 				onclick = "[GetVariableSystem.Set('expand_view', 'counties')]"
 				onclick = "[GetVariableSystem.Clear('counties_tabs')]"
@@ -1061,7 +1061,7 @@ types CharOCRTypes {
 
 							text_single = {
 								visible = "[EqualTo_CFixedPoint(Character.MakeScope.ScriptValue('counties_of_this_faith'), IntToFixedPoint(Character.RealmSize))]"
-								raw_text = "All"
+								raw_text = "Alle"
 							}
 							text_single = {
 								raw_text = "[Character.MakeScope.ScriptValue('counties_of_this_faith')] of [CharYourHerHis(Character)]"
@@ -1097,7 +1097,7 @@ types CharOCRTypes {
 
 							text_single = {
 								visible = "[EqualTo_CFixedPoint(Character.MakeScope.ScriptValue('counties_of_this_culture'), IntToFixedPoint(Character.RealmSize))]"
-								raw_text = "All"
+								raw_text = "Alle"
 							}
 							text_single = {
 								raw_text = "[Character.MakeScope.ScriptValue('counties_of_this_culture')] of [CharYourHerHis(Character)]"
@@ -1215,7 +1215,7 @@ types CharOCRTypes {
 					text_single = {
 						using = tooltip_ne
 						tooltip = "[CharacterWindow.GetCharacter.GetProwessBreakdown]"
-						raw_text = "Prowess [CharacterWindow.GetCharacter.GetProwess|0]."
+						raw_text = "Kampfgeschick [CharacterWindow.GetCharacter.GetProwess|0]."
 						default_format = "#high"
 					}
 
@@ -1252,7 +1252,7 @@ types CharOCRTypes {
 					text_single = {
 						layoutpolicy_horizontal = expanding
 						tooltip = "[CharacterWindow.GetCharacter.GetProwessBreakdown]"
-						raw_text = "Prowess [CharacterWindow.GetCharacter.GetProwess|0]."
+						raw_text = "Kampfgeschick [CharacterWindow.GetCharacter.GetProwess|0]."
 					}
 
 					expand = { }
@@ -1274,7 +1274,7 @@ types CharOCRTypes {
 
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "Knows [Character.GetKnownLanguagesString] [languages|E], [Character.MakeScope.ScriptValue('current_extra_languages')|V0] out of [Character.MakeScope.ScriptValue('language_soft_cap')|V0] [Concept('language_limit', 'limit')]."
+					raw_text = "Knows [Character.GetKnownLanguagesString] [languages|E], [Character.MakeScope.ScriptValue('current_extra_languages')|V0] von [Character.MakeScope.ScriptValue('language_soft_cap')|V0] [Concept('language_limit', 'limit')]."
 				}
 			}
 
@@ -1290,7 +1290,7 @@ types CharOCRTypes {
 
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "Current [language_limit|E]: [Character.MakeScope.ScriptValue('current_extra_languages')|V0] out of [Character.MakeScope.ScriptValue('language_soft_cap')|V0]."
+					raw_text = "Current [language_limit|E]: [Character.MakeScope.ScriptValue('current_extra_languages')|V0] von [Character.MakeScope.ScriptValue('language_soft_cap')|V0]."
 				}
 			}
 
@@ -1336,7 +1336,7 @@ types CharOCRTypes {
 					}
 					text_single = {
 						visible = "[CharacterWindow.CanClickFocusButton]"
-						raw_text = "Control F."
+						raw_text = "Strg F."
 					}
 				}
 				visible = "[Character.PlayerCanManageFocus]"
@@ -1426,7 +1426,7 @@ types CharOCRTypes {
 						visible = "[GreaterThan_int32(GetDataModelSize(TraitArrays.GetTraits), '(int32)5')]"
 					}
 						blockoverride "text" {
-								raw_text = "View [Subtract_int32(GetDataModelSize(TraitArrays.GetTraits), '(int32)5')] more.  Hotkey 3, 2."
+								raw_text = "Ansehen [Subtract_int32(GetDataModelSize(TraitArrays.GetTraits), '(int32)5')] more.  Hotkey 3, 2."
 						}
 					onclick = "[GetVariableSystem.Set('expand_view', 'personality')]"
 					onclick = "[GetVariableSystem.Set('personality_view', 'traits')]"
@@ -1480,7 +1480,7 @@ types CharOCRTypes {
 						visible = "[GreaterThan_int32(GetDataModelSize(CharacterWindow.GetTimedModifiers), '(int32)3')]"
 					}
 						blockoverride "text" {
-								raw_text = "View [Subtract_int32(GetDataModelSize(CharacterWindow.GetTimedModifiers), '(int32)3')] more. Hotkey 3, 3."
+								raw_text = "Ansehen [Subtract_int32(GetDataModelSize(CharacterWindow.GetTimedModifiers), '(int32)3')] more. Hotkey 3, 3."
 						}
 					onclick = "[GetVariableSystem.Set('expand_view', 'personality')]"
 					onclick = "[GetVariableSystem.Set('personality_view', 'modifiers')]"
@@ -1500,16 +1500,16 @@ types CharOCRTypes {
 					spacing = 3
 					visible = "[And(Not(Character.IsDeadAndValid), GreaterThan_int32(Character.GetStress, '(int32)0'))]"
 					text_single = {
-						raw_text = "Stress level: [Character.GetStressLevel],"
+						raw_text = "Anspannungsstufe: [Character.GetStressLevel],"
 						tooltip = "[Character.GetHealthInfo]"
 					}
 
 					text_single = {
-						raw_text = "[GetPlayer.GetStressProgress]% to next level."
+						raw_text = "[GetPlayer.GetStressProgress]% bis zur nächsten Stufe."
 					}
 
 					text_single = {
-						raw_text = "Stress: [Character.GetStress]."
+						raw_text = "Anspannung: [Character.GetStress]."
 						tooltip = "[Character.GetHealthInfo]"
 					}
 				}
@@ -1672,7 +1672,7 @@ types CharOCRTypes {
 					}
 
 					text_single = {
-						raw_text = "Page Down."
+						raw_text = "Bild ab."
 					}
 					expand = { }
 				}

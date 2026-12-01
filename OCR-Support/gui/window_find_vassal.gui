@@ -22,7 +22,7 @@
 				shortcut = map_mode_realms
 				onclick = "[Toggle('grant_vassal_buttons')]"
 				blockoverride "text" {
-					raw_text = "Grant [FindVassalListWindow.GetTitle.GetNameNoTooltip]"
+					raw_text = "Verleihen [FindVassalListWindow.GetTitle.GetNameNoTooltip]"
 				}
 				blockoverride "extra" {
 					# , = {}
@@ -117,7 +117,7 @@
 						}
 						blockoverride "toggle_text" {
 							text_single = {
-								raw_text = "Toggle: Shift D."
+								raw_text = "Umschalten: Umschalt D."
 							}
 						}
 

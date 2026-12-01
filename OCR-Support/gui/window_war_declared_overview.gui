@@ -108,7 +108,7 @@ window = {
 								realm_name = {
 									blockoverride "extra" {
 										text_single = {
-											raw_text = " [Character.GetMilitaryStrengthText] men."
+											raw_text = " [Character.GetMilitaryStrengthText] Mann."
 										}
 									}
 								}

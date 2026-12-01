@@ -888,7 +888,7 @@
           spacing = 3
           button_text = {
             blockoverride "text" {
-              raw_text = "Select [PlayerMessageItem.GetLeftCharacter.GetFirstName]."
+              raw_text = "Auswählen [PlayerMessageItem.GetLeftCharacter.GetFirstName]."
             }
             using = char_click
             datacontext = "[PlayerMessageItem.GetLeftCharacter]"
@@ -899,7 +899,7 @@
           button_text = {
             datacontext = "[PlayerMessageItem.GetLeftTitle]"
             blockoverride "text" {
-              raw_text = "Select [PlayerMessageItem.GetLeftTitle.GetNameNoTooltip]."
+              raw_text = "Auswählen [PlayerMessageItem.GetLeftTitle.GetNameNoTooltip]."
             }
             using = title_click
             visible = "[And(Title.IsValid, GreaterThanOrEqualTo_int32(Title.GetTierFrame, '(int32)3'))]"
@@ -909,7 +909,7 @@
           button_text = {
             datacontext = "[PlayerMessageItem.GetLeftTitle]"
             blockoverride "text" {
-              raw_text = "Go to [PlayerMessageItem.GetLeftTitle.GetNameNoTooltip]."
+              raw_text = "Gehe zu [PlayerMessageItem.GetLeftTitle.GetNameNoTooltip]."
             }
             using = prov_click
             visible = "[And(Title.IsValid, LessThan_int32(Title.GetTierFrame, '(int32)3'))]"
@@ -934,7 +934,7 @@
           spacing = 3
           button_text = {
             blockoverride "text" {
-              raw_text = "Select [PlayerMessageItem.GetRightCharacter.GetFirstName]."
+              raw_text = "Auswählen [PlayerMessageItem.GetRightCharacter.GetFirstName]."
             }
             using = char_click
             onclick = "[ToastMessageHandler.DismissMessage]"
@@ -945,7 +945,7 @@
           button_text = {
             datacontext = "[PlayerMessageItem.GetRightTitle]"
             blockoverride "text" {
-              raw_text = "Select [PlayerMessageItem.GetRightTitle.GetNameNoTooltip]."
+              raw_text = "Auswählen [PlayerMessageItem.GetRightTitle.GetNameNoTooltip]."
             }
             using = title_click
             onclick = "[ToastMessageHandler.DismissMessage]"
@@ -955,7 +955,7 @@
           button_text = {
             datacontext = "[PlayerMessageItem.GetRightTitle]"
             blockoverride "text" {
-              raw_text = "Go to [PlayerMessageItem.GetRightTitle.GetNameNoTooltip]."
+              raw_text = "Gehe zu [PlayerMessageItem.GetRightTitle.GetNameNoTooltip]."
             }
             using = prov_click
             onclick = "[ToastMessageHandler.DismissMessage]"
@@ -1733,7 +1733,7 @@
                             layoutpolicy_horizontal = expanding
                             blockoverride "extra" {
                               text_multi_wide = {
-                                raw_text = "[PlayerMessageItem.GetTitle], [Subtract_int32(GetCurrentDate.GetDateAsTotalDays, PlayerMessageItem.GetDate.GetDateAsTotalDays)] days ago."
+                                raw_text = "[PlayerMessageItem.GetTitle], [Subtract_int32(GetCurrentDate.GetDateAsTotalDays, PlayerMessageItem.GetDate.GetDateAsTotalDays)] Tage her."
                               }
                             }
                             onclick = "[ToggleGameViewData('message_settings', FeedMessageItem.GetPlayerMessageItem.GetType)]"
@@ -1744,7 +1744,7 @@
 
                           # text_multi = {
                           #   layoutpolicy_horizontal = expanding
-                          #   raw_text = "[PlayerMessageItem.GetTitle], [Subtract_int32(GetCurrentDate.GetDateAsTotalDays, PlayerMessageItem.GetDate.GetDateAsTotalDays)] days ago."
+                          #   raw_text = "[PlayerMessageItem.GetTitle], [Subtract_int32(GetCurrentDate.GetDateAsTotalDays, PlayerMessageItem.GetDate.GetDateAsTotalDays)] Tage her."
                           #   #GetArrivalDate TODO
                           #   using = wide
                           #   autoresize = yes
@@ -1768,7 +1768,7 @@
                               onclick = "[Toggle('show_feed')]"
                               visible = "[Artifact.IsValid]"
                               blockoverride "text" {
-                                raw_text = "Select [Artifact.GetNameNoTooltip]."
+                                raw_text = "Auswählen [Artifact.GetNameNoTooltip]."
                               }
                               onclick = "[ToggleGameViewData('artifact_details', Artifact.Self)]"
                             }
@@ -1779,7 +1779,7 @@
                               onclick = "[Toggle('show_feed')]"
                               visible = "[Artifact.IsValid]"
                               blockoverride "text" {
-                                raw_text = "Select [Artifact.GetNameNoTooltip]."
+                                raw_text = "Auswählen [Artifact.GetNameNoTooltip]."
                               }
                               onclick = "[ToggleGameViewData('artifact_details', Artifact.Self)]"
                             }
@@ -1787,7 +1787,7 @@
                             button_text = {
                               layoutpolicy_horizontal = expanding
                               blockoverride "text" {
-                                raw_text = "Select [PlayerMessageItem.GetLeftCharacter.GetFirstNameNoTooltip]."
+                                raw_text = "Auswählen [PlayerMessageItem.GetLeftCharacter.GetFirstNameNoTooltip]."
                               }
                               using = char_click
                               onclick = "[GetVariableSystem.Toggle('show_feed')]"
@@ -1798,7 +1798,7 @@
                             button_text = {
                               layoutpolicy_horizontal = expanding
                               blockoverride "text" {
-                                raw_text = "Select [PlayerMessageItem.GetRightCharacter.GetFirstNameNoTooltip]."
+                                raw_text = "Auswählen [PlayerMessageItem.GetRightCharacter.GetFirstNameNoTooltip]."
                               }
                               using = char_click
                               onclick = "[GetVariableSystem.Toggle('show_feed')]"
@@ -1811,7 +1811,7 @@
                               datacontext = "[PlayerMessageItem.GetLeftTitle]"
                               datacontext = "[PlayerMessageItem.GetLeftTitle.GetProvince]"
                               blockoverride "text" {
-                                raw_text = "Go to [PlayerMessageItem.GetLeftTitle.GetNameNoTierNoTooltip]."
+                                raw_text = "Gehe zu [PlayerMessageItem.GetLeftTitle.GetNameNoTierNoTooltip]."
                               }
                               using = prov_click
                               onclick = "[GetVariableSystem.Toggle('show_feed')]"
@@ -1833,7 +1833,7 @@
                               layoutpolicy_horizontal = expanding
                               datacontext = "[PlayerMessageItem.GetRightTitle]"
                               blockoverride "text" {
-                                raw_text = "Select [PlayerMessageItem.GetRightTitle.GetNameNoTooltip]."
+                                raw_text = "Auswählen [PlayerMessageItem.GetRightTitle.GetNameNoTooltip]."
                               }
                               using = title_click
                               onclick = "[GetVariableSystem.Toggle('show_feed')]"
@@ -1844,7 +1844,7 @@
                               layoutpolicy_horizontal = expanding
                               datacontext = "[PlayerMessageItem.GetRightTitle]"
                               blockoverride "text" {
-                                raw_text = "Go to [PlayerMessageItem.GetRightTitle.GetNameNoTooltip]."
+                                raw_text = "Gehe zu [PlayerMessageItem.GetRightTitle.GetNameNoTooltip]."
                               }
                               using = prov_click
                               onclick = "[GetVariableSystem.Toggle('show_feed')]"

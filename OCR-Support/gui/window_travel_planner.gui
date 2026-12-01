@@ -1937,7 +1937,7 @@ types OCR {
 						blockoverride "extra" {
 							text_single = {
 								block "expanded" { }
-								raw_text = "[Select_CString(GetVariableSystem.Exists('travel_planner'), 'Collapsed', 'Expanded')], Page Up."
+								raw_text = "[Select_CString(GetVariableSystem.Exists('travel_planner'), 'Collapsed', 'Expanded')], Bild auf."
 							}
 						}
 						onclick = "[GetVariableSystem.Toggle('travel_planner')]"

@@ -273,7 +273,7 @@
 											onclick = "[PdxGuiWidget.Hide]"
 											using = close_window_ocr
 											blockoverride "text" {
-												raw_text = "Showing [Add_int32(Multiply_int32(PdxGuiWidget.GetIndexInDataModel, '(int32)40'), '(int32)1')] to [Min_int32(Multiply_int32(IndexNumber, '(int32)40'), GetDataModelSize(JominiGameRules.GetVisibleSettings))], return with Escape."
+												raw_text = "Zeige [Add_int32(Multiply_int32(PdxGuiWidget.GetIndexInDataModel, '(int32)40'), '(int32)1')] to [Min_int32(Multiply_int32(IndexNumber, '(int32)40'), GetDataModelSize(JominiGameRules.GetVisibleSettings))], return with Escape."
 											}
 										}
 

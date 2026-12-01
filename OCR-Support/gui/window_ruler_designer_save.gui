@@ -73,7 +73,7 @@ window = {
 					button_text = {
 						layoutpolicy_horizontal = expanding
 					    blockoverride "text" {
-							raw_text = "[Localize('CANCEL')], hotkey Escape."
+							raw_text = "[Localize('CANCEL')], Taste Escape."
 					    }
 						onclick = "[RulerDesignerSaveWindow.Cancel]"
 						using = close_window_ocr
@@ -163,7 +163,7 @@ types SaveLoadRulers
 							}
 
 							text_single = {
-								raw_text = ", Selected"
+								raw_text = ", Ausgewählt"
 								block "selected" {
 									visible = "[RulerDesignerSaveWindow.IsSelectedItem(SaveRulerItem.Self)]"
 								}

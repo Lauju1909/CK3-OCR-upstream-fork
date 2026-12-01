@@ -129,7 +129,7 @@ window = {
 								}
 								text_single = {
 									visible = "[CallAllyWarItem.IsSelected]"
-									raw_text = "Selected,"
+									raw_text = "Ausgewählt,"
 								}
 							}
 					    blockoverride "text" {

@@ -295,7 +295,7 @@ types OCR
 	    }
 		blockoverride "extra" {
 			text_single = {
-				raw_text = "level [Add_int32( CourtAmenitiesWindow.GetCurrentSettingLevel( CourtAmenitiesCategoryItem.Self ), '(int32)1' )]."
+				raw_text = "Stufe [Add_int32( CourtAmenitiesWindow.GetCurrentSettingLevel( CourtAmenitiesCategoryItem.Self ), '(int32)1' )]."
 			}
 			text_single = {
 				visible = "[CourtAmenitiesWindow.IsCategoryOnCooldown( CourtAmenitiesCategoryItem.Self )]"
@@ -398,7 +398,7 @@ types OCR
 							}
 							text_single = {
 								visible = "[EqualTo_int32( CourtAmenitiesSettingItem.GetLevel, CourtAmenitiesWindow.GetCurrentSettingLevel( CourtAmenitiesCategoryItem.Self ) ) ]"
-								raw_text = "Current:"
+								raw_text = "Aktuell:"
 							}
 						}
 					    blockoverride "text" {

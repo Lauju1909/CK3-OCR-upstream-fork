@@ -294,7 +294,7 @@ types LoadGameTypes
 					}
 
 					text_single = {
-						raw_text = "Different checksum."
+						raw_text = "Abweichende Prüfsumme."
 						visible = "[And( SaveGameItem.CanGetAchievements, Not( IsGameChecksumOk ) )]"
 						tooltip = "GAME_CHECKSUM_CHANGED_FROM_SAVE_FILE"
 					}

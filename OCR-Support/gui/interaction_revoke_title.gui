@@ -111,7 +111,7 @@ window = {
 
 				text_single = {
 					name = "domain_limit_result"
-					raw_text = "[RevokeTitlesInteractionWindow.GetResultingDomainSize] out of [CharacterInteractionConfirmationWindow.GetActor.GetDomainLimit]."
+					raw_text = "[RevokeTitlesInteractionWindow.GetResultingDomainSize] von [CharacterInteractionConfirmationWindow.GetActor.GetDomainLimit]."
 
 				}
 

@@ -160,12 +160,12 @@
 
 								text_single = {
 									visible = "[Not(Army.IsRaidArmy)]"
-									raw_text = "men,"
+									raw_text = "Mann,"
 								}
 
 								text_single = {
 									visible = [Army.IsRaidArmy]
-									raw_text = "raiders,"
+									raw_text = "Plünderer,"
 								}
 
 								army_location = {}
@@ -190,7 +190,7 @@
 									}
 
 									text_single = {
-										raw_text = "[Select_CString(ArmyWindow.CanDisband, 'click to', 'cannot')] change."
+										raw_text = "[Select_CString(ArmyWindow.CanDisband, 'click to', 'cannot')] Änderung."
 									}
 								}
 							}
@@ -212,7 +212,7 @@
 
 								text_single = {
 									visible = "[Army.IsTakingRaidAction]"
-									raw_text = "Cannot leave until done."
+									raw_text = "Kann erst nach Abschluss verlassen werden."
 								}
 
 								text_single = {
@@ -224,13 +224,13 @@
 									ignoreinvisible = yes
 									visible = "[Not(GetScriptedGui('is_army_in_combat').IsShown( GuiScope.SetRoot( Army.MakeScope ).End ))]"
 									text_single = {
-										raw_text = "Retreating to"
+										raw_text = "Zieht sich zurück nach"
 										visible = "[And(Army.IsRetreating, Not(Army.IsEmbarked))]"
 									}
 								}
 
 								text_single = {
-									raw_text = "Sailing to"
+									raw_text = "Segelt nach"
 									visible = "[And(Army.IsEmbarked, Army.IsMoving)]"
 								}
 
@@ -253,7 +253,7 @@
 									}
 									blockoverride "extra" {
 										text_single = {
-											raw_text = " hotkey Enter."
+											raw_text = " Taste Enter."
 										}
 									}
 								}
@@ -368,7 +368,7 @@
 
 										text_single = {
 											visible = "[GreaterThan_int32(ArmyWindow.GetFullSupplyCapacity, ArmyWindow.GetCurrentSupply)]"
-											raw_text = " out of [ArmyWindow.GetFullSupplyCapacity] supplies."
+											raw_text = " von [ArmyWindow.GetFullSupplyCapacity] supplies."
 										}
 									}
 								}
@@ -513,12 +513,12 @@
 
 									text_single = {
 										visible = "[Not(Army.IsRaidArmy)]"
-										raw_text = "men,"
+										raw_text = "Mann,"
 									}
 
 									text_single = {
 										visible = [Army.IsRaidArmy]
-										raw_text = "raiders,"
+										raw_text = "Plünderer,"
 									}
 
 									hbox = {
@@ -593,7 +593,7 @@
 
 										text_single = {
 											name = "loot"
-											raw_text = "[Army.GetRaidLoot|0] out of [Army.GetLootCap|0]."
+											raw_text = "[Army.GetRaidLoot|0] von [Army.GetLootCap|0]."
 										}
 									}
 
@@ -685,7 +685,7 @@
 										blockoverride "extra" {
 											spacing = 3
 											text_single = {
-												raw_text = "hotkey Enter."
+												raw_text = "Taste Enter."
 											}
 											text_single = {
 												raw_text = "[Siege.GetSiegingRealmCharacter.GetNameNoTooltip]."
@@ -763,7 +763,7 @@
 
 											text_single = {
 												visible = "[GreaterThan_int32(ArmyWindow.GetFullSupplyCapacity, ArmyWindow.GetCurrentSupply)]"
-												raw_text = " out of [ArmyWindow.GetFullSupplyCapacity] supplies."
+												raw_text = " von [ArmyWindow.GetFullSupplyCapacity] supplies."
 											}
 										}
 									}
@@ -790,7 +790,7 @@
 
 									text_single = {
 										visible = "[Army.IsTakingRaidAction]"
-										raw_text = "Cannot leave until done."
+										raw_text = "Kann erst nach Abschluss verlassen werden."
 									}
 
 									text_single = {
@@ -802,13 +802,13 @@
 										ignoreinvisible = yes
 										visible = "[Not(GetScriptedGui('is_army_in_combat').IsShown( GuiScope.SetRoot( Army.MakeScope ).End ))]"
 										text_single = {
-											raw_text = "Retreating to"
+											raw_text = "Zieht sich zurück nach"
 											visible = "[And(Army.IsRetreating, Not(Army.IsEmbarked))]"
 										}
 									}
 
 									text_single = {
-										raw_text = "Sailing to"
+										raw_text = "Segelt nach"
 										visible = "[And(Army.IsEmbarked, Army.IsMoving)]"
 									}
 
@@ -831,7 +831,7 @@
 										}
 										blockoverride "extra" {
 											text_single = {
-												raw_text = " hotkey Enter."
+												raw_text = " Taste Enter."
 											}
 										}
 									}
@@ -881,7 +881,7 @@
 										}
 										blockoverride "extra" {
 											text_single = {
-												raw_text = ", disabled"
+												raw_text = ", deaktiviert"
 												visible = "[Not(ArmyWindow.CanDetachFromUnit)]"
 											}
 										}
@@ -935,7 +935,7 @@
 
 											text_single = {
 												visible = "[GreaterThan_int32(ArmyWindow.GetFullSupplyCapacity, ArmyWindow.GetCurrentSupply)]"
-												raw_text = " out of [ArmyWindow.GetFullSupplyCapacity]"
+												raw_text = " von [ArmyWindow.GetFullSupplyCapacity]"
 											}
 
 											text_single = {
@@ -1178,7 +1178,7 @@
 
 								blockoverride "extra" {
 									text_single = {
-										raw_text = "Showing"
+										raw_text = "Zeige"
 									}
 
 									text_single = {
@@ -1380,7 +1380,7 @@
 											enabled = "[Not(GetScriptedGui('is_army_in_the_fog').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'army', Army.MakeScope ).End ))]"
 
 											blockoverride "text" {
-												raw_text = "led by [Army.GetOwner.GetPrimaryTitle.GetNameNoTierNoTooltip],"
+												raw_text = "angeführt von [Army.GetOwner.GetPrimaryTitle.GetNameNoTierNoTooltip],"
 											}
 											blockoverride "pre" {
 												flowcontainer = {
@@ -1409,27 +1409,27 @@
 													}
 
 													text_single = {
-														raw_text = "Here."
+														raw_text = "Hier."
 														visible = "[ObjectsEqual(Army.GetLocation.GetID, Province.GetID)]"
 													}
 
 													# text_single = {
-													# 	raw_text = "[Army.GetSoldierCountString] men,"
+													# 	raw_text = "[Army.GetSoldierCountString] Mann,"
 													# 	# visible = "[EqualTo_CFixedPoint(Army.MakeScope.Var('armies').GetValue,]"
 													# 	visible = "[Not(Army.MakeScope.Var('armies').IsSet)]"
 													# }
 
 													text_single = {
-														raw_text = "[GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'province', Army.GetLocation.MakeScope).ScriptValue('enemies_in_the_province')] men,"
+														raw_text = "[GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'province', Army.GetLocation.MakeScope).ScriptValue('enemies_in_the_province')] Mann,"
 													}
 
 													# text_single = {
-													# 	raw_text = "[Army.MakeScope.Var('army_strength').GetValue|0] men,"
+													# 	raw_text = "[Army.MakeScope.Var('army_strength').GetValue|0] Mann,"
 													# 	visible = "[Army.MakeScope.Var('armies').IsSet]"
 													# }
 
 													text_single = {
-														raw_text = "Raiders, "
+														raw_text = "Plünderer, "
 														visible = "[Army.IsRaidArmy]"
 													}
 												}
@@ -1467,7 +1467,7 @@
 													spacing = 3
 
 													text_single = {
-														raw_text = "Moving to"
+														raw_text = "Marschiert nach"
 														visible = "[And(And(And(Army.IsMoving, Not(Army.IsEmbarked)), Not(GetScriptedGui('is_army_in_combat').IsShown( GuiScope.SetRoot( Army.MakeScope ).End ))), Not(Army.IsRetreating))]"
 													}
 
@@ -1475,7 +1475,7 @@
 														ignoreinvisible = yes
 														visible = "[Not(GetScriptedGui('is_army_in_combat').IsShown( GuiScope.SetRoot( Army.MakeScope ).End ))]"
 														text_single = {
-															raw_text = "Retreating to"
+															raw_text = "Zieht sich zurück nach"
 															visible = "[And(Army.IsRetreating, Not(Army.IsEmbarked))]"
 														}
 													}
@@ -1486,7 +1486,7 @@
 													}
 
 													text_single = {
-														raw_text = "Sailing to"
+														raw_text = "Segelt nach"
 														visible = "[And(Army.IsEmbarked, Army.IsMoving)]"
 													}
 
@@ -1534,7 +1534,7 @@
 											using = send_army_click
 
 											blockoverride "text" {
-												raw_text = "led by [Army.GetOwner.GetPrimaryTitle.GetNameNoTierNoTooltip],"
+												raw_text = "angeführt von [Army.GetOwner.GetPrimaryTitle.GetNameNoTierNoTooltip],"
 											}
 											blockoverride "pre" {
 												flowcontainer = {
@@ -1553,7 +1553,7 @@
 													}
 
 													text_single = {
-														raw_text = "Here."
+														raw_text = "Hier."
 														visible = "[ObjectsEqual(Army.GetLocation.GetID, Province.GetID)]"
 													}
 
@@ -1562,12 +1562,12 @@
 													}
 
 													text_single = {
-														raw_text = "men,"
+														raw_text = "Mann,"
 														visible = "[Not(Army.IsRaidArmy)]"
 													}
 
 													text_single = {
-														raw_text = "Raiders,"
+														raw_text = "Plünderer,"
 														visible = "[Army.IsRaidArmy]"
 													}
 												}
@@ -1604,7 +1604,7 @@
 													spacing = 3
 
 													text_single = {
-														raw_text = "Moving to"
+														raw_text = "Marschiert nach"
 														visible = "[And(And(And(Army.IsMoving, Not(Army.IsEmbarked)), Not(GetScriptedGui('is_army_in_combat').IsShown( GuiScope.SetRoot( Army.MakeScope ).End ))), Not(Army.IsRetreating))]"
 													}
 
@@ -1612,13 +1612,13 @@
 														ignoreinvisible = yes
 														visible = "[Not(GetScriptedGui('is_army_in_combat').IsShown( GuiScope.SetRoot( Army.MakeScope ).End ))]"
 														text_single = {
-															raw_text = "Retreating to"
+															raw_text = "Zieht sich zurück nach"
 															visible = "[And(Army.IsRetreating, Not(Army.IsEmbarked))]"
 														}
 													}
 
 													text_single = {
-														raw_text = "Sailing to"
+														raw_text = "Segelt nach"
 														visible = "[And(Army.IsEmbarked, Army.IsMoving)]"
 													}
 
@@ -1717,7 +1717,7 @@
 									text_single = {
 										visible = "[DataModelHasItems(GetPlayer.MakeScope.GetList('war_targets'))]"
 										layoutpolicy_horizontal = expanding
-										raw_text = "Your side controls [GetDataModelSize(GetPlayer.MakeScope.GetList('captured_war_targets'))] out of [GetDataModelSize(GetPlayer.MakeScope.GetList('war_targets'))] war targets."
+										raw_text = "Your side controls [GetDataModelSize(GetPlayer.MakeScope.GetList('captured_war_targets'))] von [GetDataModelSize(GetPlayer.MakeScope.GetList('war_targets'))] Kriegsziele."
 									}
 
 									button_text = {
@@ -1815,12 +1815,12 @@
 
 										text_single = {
 											visible = "[DataModelHasItems(Army.GetLocation.MakeScope.GetList('adjacent_rivers'))]"
-											raw_text = "[GetDataModelSize(Army.GetLocation.MakeScope.GetList('adjacent_rivers'))] rivers"
+											raw_text = "[GetDataModelSize(Army.GetLocation.MakeScope.GetList('adjacent_rivers'))] Flüsse"
 										}
 
 										text_single = {
 											visible = "[DataModelHasItems(Army.GetLocation.MakeScope.GetList('adjacent_seas'))]"
-											raw_text = "[GetDataModelSize(Army.GetLocation.MakeScope.GetList('adjacent_seas'))] seas"
+											raw_text = "[GetDataModelSize(Army.GetLocation.MakeScope.GetList('adjacent_seas'))] Meere"
 										}
 										container = {
 											# visible = "[Not(Army.IsEmbarked)]"
@@ -1837,7 +1837,7 @@
 										}
 										text_single = {
 											visible = no # "[DataModelHasItems(Army.GetLocation.MakeScope.GetList('adjacent_counties'))]"
-											raw_text = "in [GetDataModelSize(Army.GetLocation.MakeScope.GetList('adjacent_counties'))] counties"
+											raw_text = "in [GetDataModelSize(Army.GetLocation.MakeScope.GetList('adjacent_counties'))] Grafschaften"
 										}
 										# text_single = {
 										# 	visible = "[Not(Army.IsEmbarked)]"
@@ -1858,7 +1858,7 @@
 										}
 										text_single = {
 											margin_left = -3
-											raw_text = ", Control A."
+											raw_text = ", Strg A."
 										}
 									}
 									shortcut = map_mode_dejure_counties
@@ -1870,7 +1870,7 @@
 									layoutpolicy_horizontal = expanding
 									visible = "[Not(Army.IsEmbarked)]"
 									blockoverride "text" {
-										raw_text = "View [Army.GetLocation.GetCounty.GetTitle.MakeScope.ScriptValue('holdings_in_county')] holdings in this county"
+										raw_text = "Ansehen [Army.GetLocation.GetCounty.GetTitle.MakeScope.ScriptValue('holdings_in_county')] holdings in this county"
 									}
 									blockoverride "extra" {
 										text_single = {
@@ -1989,7 +1989,7 @@
 
 												text_single = {
 													layoutpolicy_horizontal = expanding
-													raw_text = "Inside [Army.GetLocation.GetCounty.GetTitle.GetHolder.GetTopLiege.GetPrimaryTitle.GetNameNoTierNoTooltip]."
+													raw_text = "Innerhalb [Army.GetLocation.GetCounty.GetTitle.GetHolder.GetTopLiege.GetPrimaryTitle.GetNameNoTierNoTooltip]."
 												}
 
 											    expand = { }
@@ -2086,7 +2086,7 @@
 														datacontext = "[Army.GetLocation]"
 														ignoreinvisible = yes
 														text_single = {
-															raw_text = "Mild winter."
+															raw_text = "Milder Winter."
 															visible = "[Province.HasWinterLevel( '(int32)1' )]"
 														}
 
@@ -2096,7 +2096,7 @@
 														}
 
 														text_single = {
-															raw_text = "Harsh winter."
+															raw_text = "Strenger Winter."
 															visible = "[Province.HasWinterLevel( '(int32)3' )]"
 														}
 														tooltip = "PROVINCE_VIEW_TOOLTIP_WINTER"
@@ -2226,7 +2226,7 @@
 																	}
 
 																	text_single = {
-																		raw_text = "Levies:"
+																		raw_text = "Aufgebote:"
 																		visible = "[TroopItem.IsLevies]"
 																	}
 
@@ -2455,7 +2455,7 @@
 																visible = "[Not(Army.IsRaidArmy)]"
 															}
 															text_single = {
-																raw_text = ", disabled"
+																raw_text = ", deaktiviert"
 																visible = "[Not(ArmyWindow.CanToggleRaiding)]"
 															}
 														}
@@ -2562,7 +2562,7 @@
 														}
 														blockoverride "extra" {
 															text_single = {
-																raw_text = ", disabled"
+																raw_text = ", deaktiviert"
 																visible = "[Not(ArmyWindow.CanSplitSelectedForSiege)]"
 															}
 														}
@@ -2648,11 +2648,11 @@
 
 												blockoverride "extra" {
 													# text_single = {
-													# 	raw_text = ", [GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('your_armies')] total"
+													# 	raw_text = ", [GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('your_armies')] gesamt"
 													# 	visible = "[GreaterThan_int32(GetDataModelSize(GetPlayer.MakeScope.GetList('your_armies')), '(int32)1')]"
 													# }
 													text_single = {
-														raw_text = "Your"
+														raw_text = "Dein"
 													}
 
 													space = { }
@@ -2662,15 +2662,15 @@
 														raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('your_armies'))]"
 													}
 													text_single = {
-														raw_text = "army"
+														raw_text = "Armee"
 														visible = "[EqualTo_int32(GetDataModelSize(GetPlayer.MakeScope.GetList('your_armies')), '(int32)1')]"
 													}
 													text_single = {
-														raw_text = " armies"
+														raw_text = " Armeen"
 														visible = "[GreaterThan_int32(GetDataModelSize(GetPlayer.MakeScope.GetList('your_armies')), '(int32)1')]"
 													}
 													text_single = {
-														raw_text = ", click to [Select_CString(GetVariableSystem.Exists('your_armies'), 'show', 'hide')]"
+														raw_text = ", klicken für [Select_CString(GetVariableSystem.Exists('your_armies'), 'show', 'hide')]"
 														# visible = "[GreaterThan_int32(GetDataModelSize(GetPlayer.MakeScope.GetList('hostiles_inside')), '(int32)1')]"
 													}
 												}
@@ -2710,7 +2710,7 @@
 														#TODO copy to other places
 														blockoverride "same_province" {
 															text_single = {
-																raw_text = "Here."
+																raw_text = "Hier."
 																visible = "[ObjectsEqual(ArmyWindow.GetArmy.GetLocation.GetID, Scope.Army.GetLocation.GetID)]"
 															}
 														}
@@ -2749,7 +2749,7 @@
 											blockoverride "same_province" {
 												text_single = {
 													visible = "[ObjectsEqual(ArmyWindow.GetArmy.GetLocation.GetID, Scope.Army.GetLocation.GetID)]"
-													raw_text = "Here."
+													raw_text = "Hier."
 												}
 											}
 											blockoverride "hide_at_capital" {
@@ -2943,7 +2943,7 @@
 											forts_list = {
 												visible = "[DataModelHasItems(GetPlayer.MakeScope.GetList('captured_war_targets'))]"
 												blockoverride "title" {
-													raw_text = "Your side controls [GetDataModelSize(GetPlayer.MakeScope.GetList('captured_war_targets'))] war targets."
+													raw_text = "Your side controls [GetDataModelSize(GetPlayer.MakeScope.GetList('captured_war_targets'))] Kriegsziele."
 												}
 												blockoverride "hide" {
 													onclick = "[GetVariableSystem.Toggle('captured_war_targets')]"
@@ -2977,7 +2977,7 @@
 											forts_list = {
 												visible = "[DataModelHasItems(GetPlayer.MakeScope.GetList('liege_hostile_forts'))]"
 												blockoverride "title" {
-													raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('liege_hostile_forts'))] war targets."
+													raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('liege_hostile_forts'))] Kriegsziele."
 												}
 												blockoverride "hide" {
 													onclick = "[GetVariableSystem.Toggle('liege_hostile_forts')]"
@@ -3011,7 +3011,7 @@
 											forts_list = {
 												visible = "[DataModelHasItems(GetPlayer.MakeScope.GetList('adjacent_across_water_hostile_forts'))]"
 												blockoverride "title" {
-													raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('adjacent_across_water_hostile_forts'))] war targets."
+													raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('adjacent_across_water_hostile_forts'))] Kriegsziele."
 												}
 												blockoverride "hide" {
 													onclick = "[GetVariableSystem.Toggle('adjacent_across_water_hostile_forts')]"
@@ -3464,7 +3464,7 @@
 													# 	shortcut = speed_1
 													}
 													blockoverride "key_name" {
-														# raw_text = "hotkey 1."
+														# raw_text = "Taste 1."
 													}
 													blockoverride "set" {
 														onclick = "[Set('army_adjacencies', 'rivers')]"
@@ -3616,7 +3616,7 @@
 
 												button_army_adjacency = {
 													blockoverride "text" {
-														raw_text = "[GetDataModelSize(Army.GetLocation.MakeScope.GetList('adjacent_counties'))] counties,"
+														raw_text = "[GetDataModelSize(Army.GetLocation.MakeScope.GetList('adjacent_counties'))] Grafschaften,"
 													}
 													blockoverride "key" {
 														shortcut = speed_3
@@ -3675,7 +3675,7 @@
 															datacontext = "[Province.GetCounty.GetTitle.GetHolder.GetTopLiege]"
 															datacontext = "[Province.GetHolding]"
 															visible = "[And(And(Army.IsRaidArmy, Not(Holding.IsEmpty)), Not(ObjectsEqual(Character.Self, GetPlayer.GetTopLiege)))]" #TODO add immunity
-															raw_text = "[Province.GetRaidLoot|0] loot,"
+															raw_text = "[Province.GetRaidLoot|0] Beute,"
 														}
 
 														text_single = {
@@ -3690,7 +3690,7 @@
 
 														text_single = {
 															visible = "[GreaterThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('province', Province.MakeScope).ScriptValue('enemies_in_the_province'), '(CFixedPoint)0' )]"
-															raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('province', Province.MakeScope).ScriptValue('enemies_in_the_province')] enemies."
+															raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('province', Province.MakeScope).ScriptValue('enemies_in_the_province')] Feinde."
 														}
 
 														text_single = {
@@ -3703,13 +3703,13 @@
 														}
 														text_single = {
 															raw_tooltip = "[Province.GetSupplyLimitDescFor( GetPlayer )]"
-															raw_text = "[Province.GetSupplyLimitFor( GetPlayer )] supply."
+															raw_text = "[Province.GetSupplyLimitFor( GetPlayer )] Versorgung."
 														}
 
 														container = {
 															ignoreinvisible = yes
 															text_single = {
-																raw_text = " Mild winter."
+																raw_text = " Milder Winter."
 																visible = "[Province.HasWinterLevel( '(int32)1' )]"
 															}
 
@@ -3719,7 +3719,7 @@
 															}
 
 															text_single = {
-																raw_text = " Harsh winter."
+																raw_text = " Strenger Winter."
 																visible = "[Province.HasWinterLevel( '(int32)3' )]"
 															}
 															tooltip = "PROVINCE_VIEW_TOOLTIP_WINTER"
@@ -3849,7 +3849,7 @@
 												visible = "[GetVariableSystem.HasValue('army_tabs', 'targets')]"
 												layoutpolicy_horizontal = expanding
 												blockoverride "text" {
-													raw_text = "Close all categories, E."
+													raw_text = "Alle Kategorien schließen, E."
 												}
 												shortcut = map_mode_realms
 												onclick = "[PdxGuiTriggerAllAnimations('hide_fort_group')]"
@@ -3870,7 +3870,7 @@
 												layoutpolicy_horizontal = expanding
 												visible = "[GetVariableSystem.HasValue('army_tabs', 'armies')]"
 												blockoverride "text" {
-													raw_text = "Close all categories, E."
+													raw_text = "Alle Kategorien schließen, E."
 												}
 												onclick = "[PdxGuiTriggerAllAnimations('close_outliner_categories')]"
 												shortcut = map_mode_realms
@@ -3914,7 +3914,7 @@
 													onclick = "[GetScriptedGui('army_sorting').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 													onclick = "[PdxGuiTriggerAllAnimations('refresh_first_army')]"
 													blockoverride "text" {
-														raw_text = "Armies are sorted by [Select_CString( GetScriptedGui('army_sorting').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'size. Sort by distance', 'distance. Sort by size')], hotkey T."
+														raw_text = "Armies are sorted by [Select_CString( GetScriptedGui('army_sorting').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'size. Sort by distance', 'distance. Sort by size')], Taste T."
 													}
 												}
 
@@ -3927,14 +3927,14 @@
 													blockoverride "pre" {
 														spacing = 3
 														text_single = {
-															raw_text = "Group by"
+															raw_text = "Gruppieren nach"
 														}
 
 														text_single = {
 															raw_text = "[GetPlayer.Custom('army_ungrouping')],"
 														}
 														text_single = {
-															raw_text = "Page Down."
+															raw_text = "Bild ab."
 														}
 													}
 
@@ -3950,7 +3950,7 @@
 													blockoverride "pre" {
 														spacing = 3
 														text_single = {
-															raw_text = "Group by"
+															raw_text = "Gruppieren nach"
 														}
 
 														text_single = {
@@ -3958,7 +3958,7 @@
 														}
 
 														text_single = {
-															raw_text = "Page Up."
+															raw_text = "Bild auf."
 														}
 													}
 
@@ -4058,11 +4058,11 @@
 									text_single = {
 										margin_right = 4
 										visible = "[GetScriptedGui('is_civil_war').IsShown( GuiScope.SetRoot( War.MakeScope ).End )]"
-										raw_text = "Civil"
+										raw_text = "Bürger-"
 									}
 								}
 								blockoverride "text" {
-									raw_text = "War against [War.GetPrimaryPlayerEnemy.GetPrimaryTitle.GetNameNoTierNoTooltip]."
+									raw_text = "Krieg gegen [War.GetPrimaryPlayerEnemy.GetPrimaryTitle.GetNameNoTierNoTooltip]."
 								}
 							}
 						}
@@ -4248,7 +4248,7 @@ types FortTypes {
 					}
 				}
 				text_single = {
-					raw_text = "[Scope.GetProvince.GetRaidLoot|0] loot,"
+					raw_text = "[Scope.GetProvince.GetRaidLoot|0] Beute,"
 				}
 
 				text_single = {
@@ -4268,7 +4268,7 @@ types FortTypes {
 				text_single = {
 					datacontext = "[Scope.GetProvince]"
 					visible = "[ObjectsEqual(Army.GetLocation.GetID, Province.GetID)]"
-					raw_text = "Here."
+					raw_text = "Hier."
 				}
 
 				text_single = {
@@ -4305,8 +4305,8 @@ types FortTypes {
 
 					text_single = {
 						visible = "[GreaterThan_int32( FixedPointToInt(Title.GetHolder.MakeScope.ScriptValue('current_military_strength_sval')), Army.GetComposition.GetCurrentNumberOfSoldiers)]"
-						# raw_text = "Owner has [Title.GetHolder.GetMilitaryStrengthText] soldiers,"
-						raw_text = "Owner has [Title.GetHolder.MakeScope.ScriptValue('current_military_strength_sval')|0] men"
+						# raw_text = "Besitzer hat [Title.GetHolder.GetMilitaryStrengthText] Soldaten,"
+						raw_text = "Besitzer hat [Title.GetHolder.MakeScope.ScriptValue('current_military_strength_sval')|0] men"
 					}
 				}
 
@@ -4315,7 +4315,7 @@ types FortTypes {
 
 					text_single = {
 						visible = "[GreaterThan_int32( FixedPointToInt(Title.GetHolder.GetTopLiege.MakeScope.ScriptValue('current_military_strength_sval')), Army.GetComposition.GetCurrentNumberOfSoldiers)]"
-						raw_text = "Liege has [Title.GetHolder.GetTopLiege.GetMilitaryStrengthText] soldiers,"
+						raw_text = "Liege has [Title.GetHolder.GetTopLiege.GetMilitaryStrengthText] Soldaten,"
 					}
 
 					button_text = {
@@ -4471,7 +4471,7 @@ types FortTypes {
 			# }
 
 			text_single = {
-				raw_text = "level [Province.GetFortLevel]."
+				raw_text = "Stufe [Province.GetFortLevel]."
 			}
 
 			hbox = {
@@ -4523,7 +4523,7 @@ types FortTypes {
 				raw_text = "[GuiScope.SetRoot(Army.GetLocation.MakeScope).AddScope('second', Province.MakeScope).Custom('province_direction')]."
 			}
 			text_single = {
-				raw_text = "[Province.GetSupplyLimitFor( GetPlayer )] supply."
+				raw_text = "[Province.GetSupplyLimitFor( GetPlayer )] Versorgung."
 			}
 			block "extra2" { }
 		}
@@ -4591,7 +4591,7 @@ window = {
 			button_text = {
 				datacontext = "[ArmyReorgWindow.GetRightArmyComposition]"
 			    blockoverride "text" {
-					raw_text = "Moving [GetVariableSystem.Get('move_to_new')] to [ArmyComposition.GetName]. Close with Escape."
+					raw_text = "Moving [GetVariableSystem.Get('move_to_new')] to [ArmyComposition.GetName]. Schließen mit Escape."
 			    }
 				visible = "[GetVariableSystem.Exists('move_to_new')]"
 				onclick = "[GetVariableSystem.Clear('move_to_new')]"
@@ -4601,7 +4601,7 @@ window = {
 			button_text = {
 				datacontext = "[ArmyReorgWindow.GetLeftArmyComposition]"
 			    blockoverride "text" {
-					raw_text = "Moving [GetVariableSystem.Get('move_to_old')] to [ArmyComposition.GetName]. Close with Escape."
+					raw_text = "Moving [GetVariableSystem.Get('move_to_old')] to [ArmyComposition.GetName]. Schließen mit Escape."
 			    }
 				visible = "[GetVariableSystem.Exists('move_to_old')]"
 				onclick = "[GetVariableSystem.Clear('move_to_old')]"
@@ -4784,7 +4784,7 @@ window = {
 
 					text_single = {
 						datacontext = "[ArmyReorgWindow.GetLeftArmyComposition]"
-						raw_text = "Select units to move to [ArmyComposition.GetName]:"
+						raw_text = "Einheiten wählen zum Marsch nach [ArmyComposition.GetName]:"
 						layoutpolicy_horizontal = expanding
 					}
 
@@ -4803,7 +4803,7 @@ window = {
 							button_text = {
 								visible = "[TroopItem.IsLevies]"
 							    blockoverride "text" {
-									raw_text = "Levies."
+									raw_text = "Aufgebote."
 							    }
 								onclick = "[GetVariableSystem.Set('move_to_old', 'levies')]"
 							}
@@ -4831,7 +4831,7 @@ window = {
 
 					text_single = {
 						datacontext = "[ArmyReorgWindow.GetRightArmyComposition]"
-						raw_text = "Select units to move to [ArmyComposition.GetName]:"
+						raw_text = "Einheiten wählen zum Marsch nach [ArmyComposition.GetName]:"
 						layoutpolicy_horizontal = expanding
 					}
 
@@ -4850,7 +4850,7 @@ window = {
 							button_text = {
 								visible = "[TroopItem.IsLevies]"
 							    blockoverride "text" {
-									raw_text = "Levies."
+									raw_text = "Aufgebote."
 							    }
 								onclick = "[GetVariableSystem.Set('move_to_new', 'levies')]"
 							}
@@ -5015,14 +5015,14 @@ window = {
 			text_single = {
 				visible = "[Not(GetVariableSystem.Exists('moving_to_old'))]"
 				datacontext = "[ArmyReorgWindow.GetRightArmyComposition]"
-				raw_text = "Select units to move to [ArmyComposition.GetName]:"
+				raw_text = "Einheiten wählen zum Marsch nach [ArmyComposition.GetName]:"
 				layoutpolicy_horizontal = expanding
 			}
 
 			text_single = {
 				visible = "[GetVariableSystem.Exists('moving_to_old')]"
 				datacontext = "[ArmyReorgWindow.GetLeftArmyComposition]"
-				raw_text = "Select units to move to [ArmyComposition.GetName]:"
+				raw_text = "Einheiten wählen zum Marsch nach [ArmyComposition.GetName]:"
 				layoutpolicy_horizontal = expanding
 			}
 
@@ -5137,7 +5137,7 @@ window = {
 
 				text_single = {
 					datacontext = "[AttachToArmyWindow.GetSelectedArmy.GetComposition]"
-					raw_text = "Selected [ArmyComposition.GetSoldierCountString] men,"
+					raw_text = "Ausgewählt [ArmyComposition.GetSoldierCountString] Mann,"
 				}
 
 				text_single = {
@@ -5217,7 +5217,7 @@ window = {
 								spacing = 3
 								text_single = {
 									datacontext = "[UnitItem.GetArmy.GetComposition]"
-									raw_text = "[ArmyComposition.GetSoldierCountString] men,"
+									raw_text = "[ArmyComposition.GetSoldierCountString] Mann,"
 								}
 
 								text_single = {
@@ -5338,7 +5338,7 @@ types ArmyWindow
 			text_single = {
 				visible = "[And(And(Army.IsRaidArmy, Not(Holding.IsEmpty)), Not(ObjectsEqual(Character.Self, GetPlayer.GetTopLiege)))]" #TODO add immunity
 				datacontext = "[Province.GetCounty.GetTitle.GetHolder.GetTopLiege]"
-				raw_text = "[Province.GetRaidLoot|0] loot,"
+				raw_text = "[Province.GetRaidLoot|0] Beute,"
 			}
 
 			text_single = {
@@ -5348,7 +5348,7 @@ types ArmyWindow
 
 			text_single = {
 				visible = "[GreaterThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('province', Province.MakeScope).ScriptValue('enemies_in_the_province'), '(CFixedPoint)0')]"
-				raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('province', Province.MakeScope).ScriptValue('enemies_in_the_province')] enemies."
+				raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('province', Province.MakeScope).ScriptValue('enemies_in_the_province')] Feinde."
 			}
 
 
@@ -5378,7 +5378,7 @@ types ArmyWindow
 				text_single = {
 					datacontext = "[Province.GetCounty.GetTitle.GetHolder.GetTopLiege]"
 					visible = "[Not(ObjectsEqual(Character.Self, GetPlayer.GetTopLiege))]"
-					raw_text = "Owner has [Round( Character.MakeScope.ScriptValue('current_military_strength_sval'))] men."
+					raw_text = "Besitzer hat [Round( Character.MakeScope.ScriptValue('current_military_strength_sval'))] Mann."
 				}
 			}
 		}
@@ -5393,7 +5393,7 @@ types ArmyWindow
 			text_single = {
 				visible = "[And(And(Army.IsRaidArmy, Not(Holding.IsEmpty)), Not(ObjectsEqual(Character.Self, GetPlayer.GetTopLiege)))]" #TODO add immunity
 				datacontext = "[Province.GetCounty.GetTitle.GetHolder.GetTopLiege]"
-				raw_text = "[Province.GetRaidLoot|0] loot,"
+				raw_text = "[Province.GetRaidLoot|0] Beute,"
 			}
 
 			flowcontainer = {
@@ -5408,7 +5408,7 @@ types ArmyWindow
 
 				text_single = {
 					visible = "[GreaterThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('province', Province.MakeScope).ScriptValue('enemies_in_the_province'), '(CFixedPoint)0')]"
-					raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('province', Province.MakeScope).ScriptValue('enemies_in_the_province')] enemies."
+					raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('province', Province.MakeScope).ScriptValue('enemies_in_the_province')] Feinde."
 				}
 			}
 
@@ -5462,7 +5462,7 @@ types ArmyWindow
 				text_single = {
 					datacontext = "[Province.GetCounty.GetTitle.GetHolder.GetTopLiege]"
 					visible = "[Not(ObjectsEqual(Character.Self, GetPlayer.GetTopLiege))]"
-					raw_text = "Owner has [Round( Character.MakeScope.ScriptValue('current_military_strength_sval'))] men."
+					raw_text = "Besitzer hat [Round( Character.MakeScope.ScriptValue('current_military_strength_sval'))] Mann."
 				}
 			}
 		}
@@ -5597,7 +5597,7 @@ types ArmyWindow
 		text_single = {
 			name = "prowess"
 			visible = "[Character.IsValid]"
-			raw_text = "[Character.GetSkill( 'prowess' )] prowess,"
+			raw_text = "[Character.GetSkill( 'prowess' )] Kampfgeschick,"
 		}
 
 		text_single = {
@@ -5869,7 +5869,7 @@ types ArmyWindow
 
 			text_single = {
 				visible = "[ObjectsEqual(Army.GetLocation.GetID, Province.GetID)]"
-				raw_text = "Here."
+				raw_text = "Hier."
 			}
 
 			text_single = {
@@ -5879,7 +5879,7 @@ types ArmyWindow
 
 			text_single = {
 				raw_tooltip = "[Province.GetSupplyLimitDescFor( GetPlayer )]"
-				raw_text = "[Province.GetSupplyLimitFor( GetPlayer )] supply."
+				raw_text = "[Province.GetSupplyLimitFor( GetPlayer )] Versorgung."
 			}
 
 			text_single = {
@@ -5911,7 +5911,7 @@ types ArmyWindow
 			container = {
 				ignoreinvisible = yes
 				text_single = {
-					raw_text = " Mild winter."
+					raw_text = " Milder Winter."
 					visible = "[Province.HasWinterLevel( '(int32)1' )]"
 				}
 
@@ -5921,7 +5921,7 @@ types ArmyWindow
 				}
 
 				text_single = {
-					raw_text = " Harsh winter."
+					raw_text = " Strenger Winter."
 					visible = "[Province.HasWinterLevel( '(int32)3' )]"
 				}
 				tooltip = "PROVINCE_VIEW_TOOLTIP_WINTER"
@@ -5957,10 +5957,10 @@ types ArmyWindow
 					raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('province', Province.MakeScope).ScriptValue('allies_in_the_province')]"
 				}
 				text_single = {
-					raw_text = "against"
+					raw_text = "gegen"
 				}
 				text_single = {
-					raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('province', Province.MakeScope).ScriptValue('enemies_in_the_province')] enemies."
+					raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('province', Province.MakeScope).ScriptValue('enemies_in_the_province')] Feinde."
 				}
 			}
 		}
@@ -6030,14 +6030,14 @@ types ArmyWindow
 
 			blockoverride "extra" {
 				text_single = {
-					raw_text = ", click to [Select_CString(GetVariableSystem.Exists('battles'), 'show', 'hide')]"
+					raw_text = ", klicken für [Select_CString(GetVariableSystem.Exists('battles'), 'show', 'hide')]"
 					# visible = "[GreaterThan_int32(GetDataModelSize(GetPlayer.MakeScope.GetList('battles')), '(int32)1')]"
 				}
 			}
 
 			blockoverride "oh_count"
 			{
-				raw_text = "Your [GetDataModelSize(GetPlayer.MakeScope.GetList('battles'))]"
+				raw_text = "Dein [GetDataModelSize(GetPlayer.MakeScope.GetList('battles'))]"
 			}
 			blockoverride "expanded"
 			{
@@ -6098,7 +6098,7 @@ types ArmyWindow
 
 			blockoverride "extra" {
 				text_single = {
-					raw_text = ", click to [Select_CString(GetVariableSystem.Exists('battles_allies'), 'show', 'hide')]"
+					raw_text = ", klicken für [Select_CString(GetVariableSystem.Exists('battles_allies'), 'show', 'hide')]"
 					# visible = "[GreaterThan_int32(GetDataModelSize(GetPlayer.MakeScope.GetList('battles')), '(int32)1')]"
 				}
 			}
@@ -6137,7 +6137,7 @@ types ArmyWindow
 			text_single = {
 				visible = "[Isnt('army_adjacencies')]"
 				block "key_name" {
-					raw_text = "hotkey 1."
+					raw_text = "Taste 1."
 				}
 			}
 			text_single = {
@@ -6169,7 +6169,7 @@ types ArmyWindow
 			text_single = {
 				visible = "[Isnt('raid_list')]"
 				block "key_name" {
-					raw_text = "hotkey 1."
+					raw_text = "Taste 1."
 				}
 			}
 			text_single = {
@@ -6207,7 +6207,7 @@ types ArmyWindow
 		}
 		blockoverride "pre" {
 			text_single = {
-				raw_text = "[Title.MakeScope.ScriptValue('loot_in_county')|0] loot,"
+				raw_text = "[Title.MakeScope.ScriptValue('loot_in_county')|0] Beute,"
 			}
 		}
 		blockoverride "click" {
@@ -6218,7 +6218,7 @@ types ArmyWindow
 		}
 		blockoverride "county_extra" {
 			text_single = {
-				raw_text = "Owner has [Round(Title.GetHolder.MakeScope.ScriptValue('strongest_liege'))] men."
+				raw_text = "Besitzer hat [Round(Title.GetHolder.MakeScope.ScriptValue('strongest_liege'))] Mann."
 			}
 		}
 	}

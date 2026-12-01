@@ -91,7 +91,7 @@ window = {
 								spacing = 3
 								text_single = {
 									visible = "[BlackmailSecretItem.IsSelected]"
-									raw_text = "Selected,"
+									raw_text = "Ausgewählt,"
 								}
 								text_single = {
 									raw_text = "[BlackmailSecretItem.GetSecret.GetName]."

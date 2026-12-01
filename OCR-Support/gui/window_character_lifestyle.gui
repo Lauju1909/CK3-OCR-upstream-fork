@@ -241,7 +241,7 @@ window = {
 								visible = "[GreaterThan_int32( Character.GetPerkPointsUsed( Lifestyle.Self ), '(int32)0' )]"
 
 								text_single = {
-									raw_text = "[Character.GetPerkPointsUsed( Lifestyle.Self )] out of [Lifestyle.GetPerksInLifestyle] [perks|E]."
+									raw_text = "[Character.GetPerkPointsUsed( Lifestyle.Self )] von [Lifestyle.GetPerksInLifestyle] [perks|E]."
 								}
 								text_single = {
 									text = "LIFESTYLE_POINTS_TO_USE_TEXT"
@@ -376,7 +376,7 @@ window = {
 
 													text_single = {
 														margin_right = 5
-														raw_text = "Disabled."
+														raw_text = "Deaktiviert."
 														visible = "[Not(Or(CharacterLifestyleWindow.CanSelectFocus( FocusType.Self ), EqualTo_string( FocusType.GetKey, Character.GetFocus.GetKey )))]"
 													}
 

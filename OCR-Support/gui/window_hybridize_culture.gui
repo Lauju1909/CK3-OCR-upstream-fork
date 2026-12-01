@@ -106,7 +106,7 @@ window = {
 			      layoutpolicy_horizontal = expanding
 
 			      text_single = {
-			        raw_text = "Showing [Get('culture_creation_tab')],"
+			        raw_text = "Zeige [Get('culture_creation_tab')],"
 			      }
 
 			      space = {}

@@ -106,7 +106,7 @@ window = {
 						text_single = {
 							tooltip = "[CharacterListItem.GetText('military_strength_tooltip')]"
 							name = "military_total_strength"
-							raw_text = "[CharacterListItem.GetInt('military_strength')] soldiers."
+							raw_text = "[CharacterListItem.GetInt('military_strength')] Soldaten."
 						}
 
 						text_single = {

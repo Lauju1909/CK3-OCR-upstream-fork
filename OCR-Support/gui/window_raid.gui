@@ -113,7 +113,7 @@ window = {
 
 			text_single = {
 				name = "attacker_side"
-				raw_text = "[Raid.GetAttackerMen] raiders,"
+				raw_text = "[Raid.GetAttackerMen] Plünderer,"
 			}
 			text_single = {
 				name = "defender_side"
@@ -258,7 +258,7 @@ window = {
 			}
 			blockoverride "extra" {
 				text_single = {
-					raw_text = "[Character.GetMilitaryStrengthText] men."
+					raw_text = "[Character.GetMilitaryStrengthText] Mann."
 				}
 			}
 		}
@@ -274,7 +274,7 @@ window = {
 			}
 			blockoverride "extra" {
 				text_single = {
-					raw_text = "[Character.GetMilitaryStrengthText] men."
+					raw_text = "[Character.GetMilitaryStrengthText] Mann."
 				}
 			}
 		}

@@ -166,7 +166,7 @@ window = {
 											blockoverride "extra" {
 												text_single = {
 													visible = "[SuccessionEventWindow.HasSelectDestinyCharacters]"
-													raw_text = "Shift D."
+													raw_text = "Umschalt D."
 												}
 											}
 
@@ -574,7 +574,7 @@ window = {
 						blockoverride "pre" {
 							spacing = 3
 							text_single = {
-								raw_text = "Selected,"
+								raw_text = "Ausgewählt,"
 								visible = "[SuccessionEventWindow.IsSuccessorTabOpen]"
 							}
 							text_single = {
@@ -602,7 +602,7 @@ window = {
 						blockoverride "pre" {
 							spacing = 3
 							text_single = {
-								raw_text = "Selected,"
+								raw_text = "Ausgewählt,"
 								visible = "[SuccessionEventWindow.IsTitlesTabOpen]"
 							}
 							text_single = {
@@ -629,7 +629,7 @@ window = {
 						blockoverride "pre" {
 							spacing = 3
 							text_single = {
-								raw_text = "Selected,"
+								raw_text = "Ausgewählt,"
 								visible = "[SuccessionEventWindow.IsLineageTabOpen]"
 							}
 							text_single = {
@@ -738,7 +738,7 @@ window = {
 					comma = {}
 
 					text_single = {
-						raw_text = "[CountItems] options:"
+						raw_text = "[CountItems] Optionen:"
 
 						hbox = {
 							datamodel = "[SuccessionEventWindow.GetMainDestinyCharacters]"

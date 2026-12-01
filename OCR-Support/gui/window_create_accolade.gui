@@ -90,11 +90,11 @@ window = {
 								}
 
 								text_single = {
-									raw_text = "[Character.GetSkill( 'prowess' )] prowess,"
+									raw_text = "[Character.GetSkill( 'prowess' )] Kampfgeschick,"
 								}
 
 								text_single = {
-									raw_text = "[Character.GetOpinionOf( GetPlayer.Self )|0] opinion."
+									raw_text = "[Character.GetOpinionOf( GetPlayer.Self )|0] Meinung."
 								}
 
 								expand = { }
@@ -541,10 +541,10 @@ window = {
 															}
 
 															text_single = {
-																raw_text = "[Character.GetSkill( 'prowess' )] prowess,"
+																raw_text = "[Character.GetSkill( 'prowess' )] Kampfgeschick,"
 															}
 															text_single = {
-																raw_text = "[Character.GetOpinionOf( GetPlayer )|=] opinion."
+																raw_text = "[Character.GetOpinionOf( GetPlayer )|=] Meinung."
 															}
 															text_single = {
 																raw_text = "[Character.GetRelationToString( GetPlayer )]."
@@ -594,7 +594,7 @@ window = {
 
 													text_single = {
 														visible = "[GreaterThan_int32(GetDataModelSize(KnightsView.GetPotentialAccoladeTypes( Character.Self )), '(int32)4')]"
-														raw_text = "+ [Subtract_int32(GetDataModelSize(KnightsView.GetPotentialAccoladeTypes( Character.Self )), '(int32)4')] more."
+														raw_text = "+ [Subtract_int32(GetDataModelSize(KnightsView.GetPotentialAccoladeTypes( Character.Self )), '(int32)4')] weitere."
 													}
 
 													expand = { }
@@ -670,7 +670,7 @@ window = {
 															}
 															text_single = {
 																visible = "[GreaterThan_int32(GetDataModelSize(KnightsView.GetPotentialAccoladeTypes( Character.Self )), '(int32)5')]"
-																raw_text = "+ [Subtract_int32(GetDataModelSize(KnightsView.GetPotentialAccoladeTypes( Character.Self )), '(int32)5')] more."
+																raw_text = "+ [Subtract_int32(GetDataModelSize(KnightsView.GetPotentialAccoladeTypes( Character.Self )), '(int32)5')] weitere."
 															}
 
 															text_single = {
@@ -742,7 +742,7 @@ window = {
 
 
 							text_single = {
-								raw_text = "[PdxGuiWidget.AccessParent.AccessParent.FindChild('accolade_types').CountVisibleChildren] options:"
+								raw_text = "[PdxGuiWidget.AccessParent.AccessParent.FindChild('accolade_types').CountVisibleChildren] Optionen:"
 							}
 
 						    expand = { }

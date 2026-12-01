@@ -91,7 +91,7 @@ window = {
 					# 	raw_text = "[Culture.GetPlayerRelationString]."
 					# }
 					text_single = {
-						raw_text = "[Get('culture_view_tabs')] tab,"
+						raw_text = "[Get('culture_view_tabs')] Tab,"
 					}
 				}
 			}
@@ -203,7 +203,7 @@ window = {
 
 						blockoverride "extra" {
 							text_single = {
-								raw_text = "[Culture.MakeScope.ScriptValue('culture_counties')] [Culture.GetNameNoTooltip] counties,"
+								raw_text = "[Culture.MakeScope.ScriptValue('culture_counties')] [Culture.GetNameNoTooltip] Grafschaften,"
 							}
 							text_single = {
 								layoutpolicy_horizontal = expanding
@@ -426,7 +426,7 @@ window = {
 							blockoverride "extra" {
 								comma = {}
 								text_single = {
-									raw_text = "Control F."
+									raw_text = "Strg F."
 								}
 							}
 							name = "reform_culture"
@@ -450,7 +450,7 @@ window = {
 						blockoverride "extra" {
 							comma = {}
 							text_single = {
-								raw_text = "Shift D."
+								raw_text = "Umschalt D."
 							}
 						}
 						# blockoverride "extra" {
@@ -531,7 +531,7 @@ window = {
 						onclick = "[ClickAdd('culture_list', GetPlayer, Culture)]"
 						shortcut = map_mode_cultures
 						blockoverride "text" {
-							raw_text = "Sorted by [Select_CString( GetPlayer.MakeScope.Var('cultural_acceptance_sorting').IsSet, 'acceptance', 'counties' )]. T to sort by [Select_CString( GetPlayer.MakeScope.Var('cultural_acceptance_sorting').IsSet, 'counties', 'acceptance' )]."
+							raw_text = "Sortiert nach [Select_CString( GetPlayer.MakeScope.Var('cultural_acceptance_sorting').IsSet, 'acceptance', 'counties' )]. T to sort by [Select_CString( GetPlayer.MakeScope.Var('cultural_acceptance_sorting').IsSet, 'counties', 'acceptance' )]."
 						}
 					}
 
@@ -560,7 +560,7 @@ window = {
 								}
 
 								text_single = {
-									raw_text = "[Culture.MakeScope.ScriptValue('culture_counties')] counties."
+									raw_text = "[Culture.MakeScope.ScriptValue('culture_counties')] Grafschaften."
 								}
 
 								# text_single = {
@@ -675,7 +675,7 @@ window = {
 					# 	}
 					#
 					# 	text_single = {
-					# 		raw_text = "Sort by:"
+					# 		raw_text = "Sortieren nach:"
 					# 	}
 					#
 					# 	item = {
@@ -737,7 +737,7 @@ window = {
 										}
 										text_single = {
 											visible = "[EqualTo_string(GetPlayer.MakeScope.Var('culture_followers_sort').GetFlagName, 'strength')]"
-											raw_text = "[Character.GetMilitaryStrengthText] men,"
+											raw_text = "[Character.GetMilitaryStrengthText] Mann,"
 										}
 										text_single = {
 											visible = "[EqualTo_string(GetPlayer.MakeScope.Var('culture_followers_sort').GetFlagName, 'sins')]"
@@ -748,7 +748,7 @@ window = {
 											raw_text = "[Character.MakeScope.ScriptValue('num_of_virtues')] virtues,"
 										}
 										text_single = {
-											raw_text = "[Character.RealmSize] counties,"
+											raw_text = "[Character.RealmSize] Grafschaften,"
 										}
 									}
 									# text_single = {
@@ -756,11 +756,11 @@ window = {
 									# }
 
 									text_single = {
-										raw_text = "[Character.RealmSize] counties,"
+										raw_text = "[Character.RealmSize] Grafschaften,"
 									}
 
 									text_single = {
-										raw_text = "[Character.GetMilitaryStrengthText] men,"
+										raw_text = "[Character.GetMilitaryStrengthText] Mann,"
 									}
 
 
@@ -813,7 +813,7 @@ window = {
 										raw_text = "[Culture.GetHeritage.GetNameNoTooltip],"
 									}
 									text_single = {
-										raw_text = "[Culture.MakeScope.ScriptValue('culture_counties')] counties,"
+										raw_text = "[Culture.MakeScope.ScriptValue('culture_counties')] Grafschaften,"
 									}
 									text_distance_capital = {}
 								}
@@ -887,7 +887,7 @@ window = {
 						spacing = 3
 
 						text_single = {
-							raw_text = "[PdxGuiWidget.AccessParent.AccessParent.FindChild('items').CountVisibleChildren] counties"
+							raw_text = "[PdxGuiWidget.AccessParent.AccessParent.FindChild('items').CountVisibleChildren] Grafschaften"
 						}
 
 						text_single = {
@@ -1117,7 +1117,7 @@ window = {
 						}
 
 						text_single = {
-							raw_text = "[GetDataModelSize(Culture.GetTraditions)] out of [Culture.GetMaxNumberOfTraditions] possible."
+							raw_text = "[GetDataModelSize(Culture.GetTraditions)] von [Culture.GetMaxNumberOfTraditions] possible."
 							tooltip = "[Culture.GetMaxNumberOfTraditionsBreakdown]"
 						}
 						expand = { }
@@ -1378,7 +1378,7 @@ window = {
 												layoutpolicy_horizontal = expanding
 
 												text_label_left = {
-													raw_text = "[CultureEra.GetCultureEraProgressEstimation] left. [CultureEra.GetProgress]% done."
+													raw_text = "[CultureEra.GetCultureEraProgressEstimation] übrig. [CultureEra.GetProgress]% done."
 												}
 
 												expand = { }
@@ -1564,7 +1564,7 @@ window = {
 								text_single = {
 									layoutpolicy_horizontal = expanding
 									margin_left = 5
-									raw_text = "Average [Culture.MakeScope.ScriptValue('culture_avg_development')|1] development of [Culture.GetNameNoTooltip] counties."
+									raw_text = "Average [Culture.MakeScope.ScriptValue('culture_avg_development')|1] development of [Culture.GetNameNoTooltip] Grafschaften."
 								}
 							}
 						}
@@ -1602,7 +1602,7 @@ types OCR {
 			onclick = "[PdxGuiTriggerAllAnimations('culture_refresh')]"
 			blockoverride "pre" {
 				text_single = {
-					raw_text = "Showing"
+					raw_text = "Zeige"
 					visible = "[GuiCultureEra.IsSelected]"
 				}
 			}
@@ -1617,7 +1617,7 @@ types OCR {
 				}
 
 				text_single = {
-					raw_text = "[CultureEra.GetNumberOfActiveInnovations] out of [CultureEra.GetNumberOfInnovations]"
+					raw_text = "[CultureEra.GetNumberOfActiveInnovations] von [CultureEra.GetNumberOfInnovations]"
 				}
 
 				text_single = {

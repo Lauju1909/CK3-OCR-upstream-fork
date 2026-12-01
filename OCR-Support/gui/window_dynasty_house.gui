@@ -243,7 +243,7 @@ window = {
 								}
 								blockoverride "extra" {
 									text_single = {
-										raw_text = "Control Q."
+										raw_text = "Strg Q."
 									}
 								}
 							}
@@ -266,7 +266,7 @@ window = {
 									}
 									blockoverride "extra" {
 										text_single = {
-											raw_text = "[Collapse('house_modifiers')] Shift E."
+											raw_text = "[Collapse('house_modifiers')] Umschalt E."
 										}
 									}
 								}
@@ -734,7 +734,7 @@ window = {
 									}
 									blockoverride "extra" {
 										text_single = {
-											raw_text = "[Collapse('dynasty_modifiers')] Shift E."
+											raw_text = "[Collapse('dynasty_modifiers')] Umschalt E."
 										}
 									}
 								}
@@ -995,7 +995,7 @@ window = {
 						layoutpolicy_horizontal = expanding
 
 						text_single = {
-							raw_text = "Sort by:"
+							raw_text = "Sortieren nach:"
 
 						}
 
@@ -1101,7 +1101,7 @@ window = {
 														}
 
 														text_single = {
-															raw_text = " soldiers."
+															raw_text = " Soldaten."
 														}
 													}
 												}

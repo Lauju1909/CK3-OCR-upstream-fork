@@ -166,11 +166,11 @@ types OCR
 					}
 					text_single = {
 						visible = "[ObjectsEqual( ReplacePillarWindow.GetSelectedPillar, CulturePillar.Self )]"
-						raw_text = "Selected,"
+						raw_text = "Ausgewählt,"
 					}
 					text_single = {
 						visible = "[Not(ReplacePillarWindow.CanPickPillar( CulturePillar.Self ))]"
-						raw_text = "Can't pick"
+						raw_text = "Nicht wählbar"
 					}
 				}
 				blockoverride "text" {

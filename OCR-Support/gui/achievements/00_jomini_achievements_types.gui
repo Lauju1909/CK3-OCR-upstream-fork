@@ -66,7 +66,7 @@ types Achievements
 
 			text_single = {
 				visible = "[GUIAchievement.GetAchievement.IsUnlocked]"
-				raw_text = "Unlocked,"
+				raw_text = "Freigeschaltet,"
 			}
 
 			text_single = {

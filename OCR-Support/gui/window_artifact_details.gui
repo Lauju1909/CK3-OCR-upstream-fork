@@ -99,7 +99,7 @@
 							button_text = {
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
-									raw_text = "View [GetDataModelSize(Artifact.GetKills)] kills."
+									raw_text = "Ansehen [GetDataModelSize(Artifact.GetKills)] kills."
 								}
 								visible = "[DataModelHasItems( Artifact.GetKills )]"
 								onclick = "[ToggleGameViewData( 'artifact_kill_list', Artifact.GetID  )]"
@@ -316,7 +316,7 @@
 						}
 						blockoverride "extra" {
 							text_single = {
-								raw_text = ", selected"
+								raw_text = ", ausgewählt"
 								align = left
 								visible = "[GetVariableSystem.HasValue('artifact_tabs', 'desc')]"
 							}
@@ -333,7 +333,7 @@
 						}
 						blockoverride "extra" {
 							text_single = {
-								raw_text = ", selected"
+								raw_text = ", ausgewählt"
 								align = left
 								visible = "[GetVariableSystem.HasValue('artifact_tabs', 'claims')]"
 							}
@@ -349,7 +349,7 @@
 						}
 						blockoverride "extra" {
 							text_single = {
-								raw_text = ", selected"
+								raw_text = ", ausgewählt"
 								align = left
 								visible = "[GetVariableSystem.HasValue('artifact_tabs', 'history')]"
 							}
@@ -458,7 +458,7 @@
 								layoutpolicy_horizontal = expanding
 								datacontext = "[ClaimantEntry.GetArmyComposition]"
 								visible = "[And(GreaterThan_int32(ArmyComposition.GetCurrentNumberOfSoldiers, '(int32)0' ), ClaimantEntry.CanDeclareWarForClaim)]"
-								raw_text = "Has [ArmyComposition.GetSoldierCountString] soldiers."
+								raw_text = "Hat [ArmyComposition.GetSoldierCountString] Soldaten."
 								tooltip = "[ArmyComposition.GetArmyCompositionTooltip]"
 							}
 						}

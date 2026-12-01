@@ -108,7 +108,7 @@ window = {
 						spacing = 3
 
 						text_single = {
-							raw_text = "Current taxpayers: [TaxSlot.GetTaxedVassalsAmount] out of [TaxSlot.GetVassalLimit],"
+							raw_text = "Current taxpayers: [TaxSlot.GetTaxedVassalsAmount] von [TaxSlot.GetVassalLimit],"
 						}
 
 						text_single = {
@@ -182,7 +182,7 @@ window = {
 									comma = {}
 
 									text_single = {
-										raw_text = "Levies:"
+										raw_text = "Aufgebote:"
 									}
 
 									text_single = {
@@ -476,7 +476,7 @@ window = {
 									comma = {}
 
 									text_single = {
-										raw_text = "Levies:"
+										raw_text = "Aufgebote:"
 									}
 
 									text_single = {
@@ -785,7 +785,7 @@ types OCR
 					spacing =3
 
 					text_single = {
-						raw_text = "Selected,"
+						raw_text = "Ausgewählt,"
 						alwaystransparent = yes
 						block "selected_icon" {}
 					}
@@ -843,7 +843,7 @@ types OCR
 			block "taxes" {}
 
 			text_single = {
-				raw_text = "[Character.GetOpinionOf(GetPlayer)|=] opinion,"
+				raw_text = "[Character.GetOpinionOf(GetPlayer)|=] Meinung,"
 				tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 			}
 

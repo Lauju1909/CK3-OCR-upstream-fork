@@ -384,7 +384,7 @@ types ProgressBars
 # 		raw_text = "Max [ComplexBar.GetMaxValue]"
 # 	}
 # 	text_single = {
-# 		raw_text = "Next [ComplexBar.GetNextValue]"
+# 		raw_text = "Weiter [ComplexBar.GetNextValue]"
 # 	}
 # 	text_single = {
 # 		raw_text = "next neutral left width [ComplexBar.GetNeutralMarkerLeftWidth]"

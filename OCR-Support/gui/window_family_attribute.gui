@@ -39,7 +39,7 @@ window = {
 							}
 							text_single = {
 								visible = "[Is('change_fam_attribute')]"
-								raw_text = "[GetDataModelSize(GetAllHousePowerBonuss)] options:"
+								raw_text = "[GetDataModelSize(GetAllHousePowerBonuss)] Optionen:"
 							}
 						}
 					}
@@ -132,7 +132,7 @@ window = {
 					onclick = "[Toggle('fam_attribute_desc')]"
 					shortcut = mapmode_house_secondary
 					blockoverride "text" {
-						raw_text = "Effects [Collapse('fam_attribute_desc')] Shift D."
+						raw_text = "Effects [Collapse('fam_attribute_desc')] Umschalt D."
 					}
 				}
 
@@ -220,7 +220,7 @@ window = {
 						blockoverride "pre" {
 							text_single = {
 								visible = "[ObjectsEqual( HousePowerBonus.Self, DynastyHouse.GetHousePowerBonus )]"
-								raw_text = "Current:"
+								raw_text = "Aktuell:"
 							}
 						}
 						blockoverride "num" {

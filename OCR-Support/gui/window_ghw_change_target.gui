@@ -46,7 +46,7 @@ window= {
 				text_single = {
 					layoutpolicy_horizontal = expanding
 					visible = "[ChangeGHWTargetWindowTitleItem.IsSelected]"
-					raw_text = "Selected [ChangeGHWTargetWindowTitleItem.GetTitle.GetNameNoTooltip]."
+					raw_text = "Ausgewählt [ChangeGHWTargetWindowTitleItem.GetTitle.GetNameNoTooltip]."
 				}
 			}
 		}
@@ -133,7 +133,7 @@ window= {
 										blockoverride "pre" {
 											spacing = 3
 											text_single = {
-												raw_text = "Selected,"
+												raw_text = "Ausgewählt,"
 												visible = "[ChangeGHWTargetWindowTitleItem.IsSelected]"
 											}
 										}
@@ -144,7 +144,7 @@ window= {
 										# blockoverride "extra" {
 										# 	# text_single = {
 										# 	# 	visible = "[Title.GetHolder.IsValid]"
-										# 	# 	raw_text = "Holder has [Title.GetHolder.GetMilitaryStrengthText] soldiers."
+										# 	# 	raw_text = "Holder has [Title.GetHolder.GetMilitaryStrengthText] Soldaten."
 										# 	# }
 										# 	# text_single = {
 										# 	# 	raw_text = "Not created."
@@ -208,7 +208,7 @@ window= {
 													item = {
 														flowcontainer = {
 															text_single = {
-																raw_text = "[Character.GetMilitaryStrengthText] soldiers,"
+																raw_text = "[Character.GetMilitaryStrengthText] Soldaten,"
 															}
 
 															realm_name = { }
@@ -233,7 +233,7 @@ window= {
 									# 		    layoutpolicy_horizontal = expanding
 									#
 									# 			text_single = {
-									# 				raw_text = "[Character.GetMilitaryStrengthText] soldiers,"
+									# 				raw_text = "[Character.GetMilitaryStrengthText] Soldaten,"
 									# 			}
 									#
 									# 			realm_name = { }
@@ -255,7 +255,7 @@ window= {
 											    layoutpolicy_horizontal = expanding
 
 												text_single = {
-													raw_text = "[Character.GetMilitaryStrengthText] soldiers,"
+													raw_text = "[Character.GetMilitaryStrengthText] Soldaten,"
 												}
 
 												realm_name = { }

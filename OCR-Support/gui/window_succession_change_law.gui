@@ -505,7 +505,7 @@ types OCR
 				visible = "[GuiLaw.IsEnacted]"
 			}
 			text_single = {
-				raw_text = "Selected"
+				raw_text = "Ausgewählt"
 				visible = "[GuiLaw.IsSelected]"
 			}
 		}

@@ -69,7 +69,7 @@ window = {
 			error_button = {}
 
 			button_primary = {
-				raw_text = "Next"
+				raw_text = "Weiter"
 				onclick = "[GetScriptedGui('next_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('page', MakeScopeFlag('rules_page')).End )]"
 			}
 

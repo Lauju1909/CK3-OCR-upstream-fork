@@ -224,7 +224,7 @@ types OCR
 				layoutpolicy_horizontal = expanding
 				blockoverride "pre" {
 					text_single = {
-						raw_text = "Select"
+						raw_text = "Auswählen"
 					}
 				}
 				blockoverride "extra" {
@@ -398,7 +398,7 @@ types OCR
 
 				text_single = {
 					tooltip = "[Character.GetOpinionBreakdownText( GetPlayer )]"
-					raw_text = "[Character.GetOpinionOf( GetPlayer )|=] opinion."
+					raw_text = "[Character.GetOpinionOf( GetPlayer )|=] Meinung."
 				}
 			}
 

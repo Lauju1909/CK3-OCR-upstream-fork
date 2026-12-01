@@ -227,7 +227,7 @@
 								layoutpolicy_horizontal = expanding
 								shortcut = map_mode_realms
 								blockoverride "text" {
-									raw_text = "[Select_CString(Is('hide_event'), 'Show', 'Hide')] event window, hotkey E."
+									raw_text = "[Select_CString(Is('hide_event'), 'Show', 'Hide')] Ereignisfenster, Taste E."
 								}
 							}
 
@@ -319,7 +319,7 @@
 									}
 
 									text_single = {
-										raw_text = "level [CourtGrandeurData.GetCurrentLevel]."
+										raw_text = "Stufe [CourtGrandeurData.GetCurrentLevel]."
 									}
 
 									text_single = {
@@ -401,7 +401,7 @@
 									}
 
 									text_single = {
-										raw_text = "at [CourtGrandeurData.GetChangeTowardsBase] a month."
+										raw_text = "at [CourtGrandeurData.GetChangeTowardsBase] pro Monat."
 									}
 
 
@@ -1303,7 +1303,7 @@
 
 									blockoverride "dropdown_active_item_properties"
 									{
-										raw_text = "Sorted by [Localize( CString.GetString )]"
+										raw_text = "Sortiert nach [Localize( CString.GetString )]"
 									}
 
 									blockoverride "dropdown_item_properties"
@@ -1420,7 +1420,7 @@
 
 									blockoverride "dropdown_active_item_properties"
 									{
-										raw_text = "Sorted by [Localize( CString.GetString )]"
+										raw_text = "Sortiert nach [Localize( CString.GetString )]"
 									}
 
 									blockoverride "dropdown_item_properties"
@@ -1959,11 +1959,11 @@
 															visible = "[Not(Character.IsLocalPlayer)]"
 
 															text_single = {
-																raw_text = "[Character.GetOpinionOf( GetPlayer )] opinion,"
+																raw_text = "[Character.GetOpinionOf( GetPlayer )] Meinung,"
 															}
 															text_single = {
 																visible = "[Character.HasLandedTitles]"
-																raw_text = "[Character.GetMilitaryStrengthText] men,"
+																raw_text = "[Character.GetMilitaryStrengthText] Mann,"
 															}
 															text_single = {
 																raw_text = "[Character.GetRelationToString(GetPlayer)]."

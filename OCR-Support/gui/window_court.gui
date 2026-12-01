@@ -192,7 +192,7 @@
 							    onclick = "[GetScriptedGui('resize_court_window_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							    blockoverride "text" {
 							      margin_left = -5
-							      raw_text = "Show [Select_CString(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('court_window_page_size').GetValue, '(CFixedPoint)10'), '5', '10')] per page, G."
+							      raw_text = "Anzeigen [Select_CString(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('court_window_page_size').GetValue, '(CFixedPoint)10'), '5', '10')] pro Seite, G."
 							    }
 							  }
 							}
@@ -253,7 +253,7 @@
 								}
 								blockoverride "toggle_text" {
 								  text_single = {
-								    raw_text = "Toggle: Shift D."
+								    raw_text = "Umschalten: Umschalt D."
 								  }
 								}
 								blockoverride "widget_index" {
@@ -331,7 +331,7 @@
 									    button_text = {
 												visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.Var('court_window_page').GetValue, '(CFixedPoint)0' )]"
 									      blockoverride "text" {
-									        raw_text = "Previous [GetPlayer.MakeScope.Var('court_window_page_size').GetValue|0], Z."
+									        raw_text = "Zurück [GetPlayer.MakeScope.Var('court_window_page_size').GetValue|0], Z."
 									      }
 									      onclick = "[GetScriptedGui('prev_court_window_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 									      shortcut = decrease_speed_2
@@ -343,7 +343,7 @@
 									      shortcut = map_mode_landless_rulers
 									      using = paper_flip_back_ocr
 									      blockoverride "text" {
-									        raw_text = "Reset, Control R."
+									        raw_text = "Zurücksetzen, Strg R."
 									      }
 									    }
 
@@ -353,7 +353,7 @@
 									  button_text = {
 									    layoutpolicy_horizontal = expanding
 									    blockoverride "text" {
-									      raw_text = "Next [GetPlayer.MakeScope.Var('court_window_page_size').GetValue|0], X."
+									      raw_text = "Weiter [GetPlayer.MakeScope.Var('court_window_page_size').GetValue|0], X."
 									    }
 									    onclick = "[GetScriptedGui('next_court_window_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 									    visible = "[GreaterThan_int32( Subtract_int32( GetDataModelSize( CharacterSelectionList.GetList ), FixedPointToInt(GetPlayer.MakeScope.Var('court_window_page').GetValue )), FixedPointToInt(GetPlayer.MakeScope.Var('court_window_page_size').GetValue) )]"

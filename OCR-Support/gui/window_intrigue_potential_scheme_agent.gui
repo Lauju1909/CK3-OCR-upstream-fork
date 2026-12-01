@@ -24,7 +24,7 @@ window = {
 					blockoverride "extra" {
 						comma = {}
 						text_single = {
-							raw_text = "Description [Collapse('agent_desc')] Shift D."
+							raw_text = "Description [Collapse('agent_desc')] Umschalt D."
 						}
 					}
 				}

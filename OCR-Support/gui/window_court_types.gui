@@ -121,7 +121,7 @@ window = {
 										blockoverride "pre" {
 											text_single = {
 												visible = "[ObjectsEqual(CourtTypeSettingItem.Self, CourtTypeWindow.GetActiveCourtTypeItem)]"
-												raw_text = "Current:"
+												raw_text = "Aktuell:"
 											}
 										}
 

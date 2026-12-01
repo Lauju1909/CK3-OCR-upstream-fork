@@ -348,7 +348,7 @@ types OcrSharedTypes {
 
 			text_single = {
 				block "disabled text" {
-					raw_text = "Can't"
+					raw_text = "Nicht möglich:"
 				}
 				# margin_right = 3
 				block "disabled" {
@@ -360,7 +360,7 @@ types OcrSharedTypes {
 				block "selected" {
 					visible = no
 				}
-				raw_text = "Selected,"
+				raw_text = "Ausgewählt,"
 			}
 
 			block "pre" { }
@@ -445,7 +445,7 @@ types OcrSharedTypes {
 
 				text_single = {
 					block "disabled text" {
-						raw_text = "Can't"
+						raw_text = "Nicht möglich:"
 					}
 					# margin_right = 3
 					block "disabled" {
@@ -457,7 +457,7 @@ types OcrSharedTypes {
 					block "selected" {
 						visible = no
 					}
-					raw_text = "Selected,"
+					raw_text = "Ausgewählt,"
 				}
 
 				block "pre" { }
@@ -526,7 +526,7 @@ types OcrSharedTypes {
 				block "opinion" {
 					visible = no
 				}
-				raw_text = "Opinion [Character.GetOpinionOf(GetPlayer)]."
+				raw_text = "Meinung [Character.GetOpinionOf(GetPlayer)]."
 				tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 			}
 			text_single = {
@@ -1092,6 +1092,6 @@ template Background_Area_Border_Solid
 
 template opinion_of_me_text {
 	visible = "[Not(Character.IsLocalPlayer)]"
-	raw_text = "[Character.GetOpinionOf(GetPlayer)] opinion,"
+	raw_text = "[Character.GetOpinionOf(GetPlayer)] Meinung,"
 	tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 }

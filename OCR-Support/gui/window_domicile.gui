@@ -170,7 +170,7 @@
 					# 	enabled = "[Domicile.CanMove]"
 					# 	onclick = "[OpenGameView( 'move_domicile_planner' )]"
 					# 	blockoverride "text" {
-					# 		raw_text = "Move [Domicile.GetType.GetName], E."
+					# 		raw_text = "Bewegen [Domicile.GetType.GetName], E."
 					# 	}
 					# 	shortcut = map_mode_realms
 					# 	blockoverride "disabled" {
@@ -413,7 +413,7 @@
 								}
 
 								text_single = {
-									raw_text = "[GetPlayer.GetGold|0] gold,"
+									raw_text = "[GetPlayer.GetGold|0] Gold,"
 								}
 
 								text_single = {
@@ -612,7 +612,7 @@
 													raw_text = "Leader:"
 												}
 												text_single = {
-													raw_text = "[Character.GetOpinionOf( GetPlayer )|=] opinion,"
+													raw_text = "[Character.GetOpinionOf( GetPlayer )|=] Meinung,"
 													raw_tooltip = "[Character.GetOpinionBreakdownText( GetPlayer )]"
 												}
 											}
@@ -720,7 +720,7 @@ types OCR {
 				text_single = {
 					datacontext = "[Character.GetCurrentLocation]"
 					visible = "[ObjectsEqual( MyCapital, Province.Self )]"
-					raw_text = "here."
+					raw_text = "hier."
 				}
 			}
 		}
@@ -852,7 +852,7 @@ types OCR {
 
 			# text_single = {
 			# 	visible = "[LessThan_CFixedPoint(GetPlayer.GetPrestige, ValueBreakdown.GetFixedPointValue)]"
-			# 	raw_text = "need [Subtract_CFixedPoint(ValueBreakdown.GetFixedPointValue, GetPlayer.GetPrestige)] more."
+			# 	raw_text = "benötigt [Subtract_CFixedPoint(ValueBreakdown.GetFixedPointValue, GetPlayer.GetPrestige)] weitere."
 			# }
 		}
 
@@ -873,7 +873,7 @@ types OCR {
 
 			# text_single = {
 			# 	visible = "[LessThan_CFixedPoint(GetPlayer.GetPiety, ValueBreakdown.GetFixedPointValue)]"
-			# 	raw_text = "need [Subtract_CFixedPoint(ValueBreakdown.GetFixedPointValue, GetPlayer.GetPiety)] more."
+			# 	raw_text = "benötigt [Subtract_CFixedPoint(ValueBreakdown.GetFixedPointValue, GetPlayer.GetPiety)] weitere."
 			# }
 		}
 
@@ -1397,11 +1397,11 @@ types OCR {
 
 		blockoverride "extra" {
 			text_single = {
-				raw_text = "Provisions:"
+				raw_text = "Proviant:"
 			}
 
 			text_single = {
-				raw_text = "[Domicile.GetProvisions|0] out of"
+				raw_text = "[Domicile.GetProvisions|0] von"
 			}
 
 			text_single = {

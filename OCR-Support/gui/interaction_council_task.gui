@@ -166,7 +166,7 @@
 					shortcut = mapmode_house_secondary
 					onclick = "[Toggle('council_position_effects_list')]"
 					blockoverride "text" {
-						raw_text = "[GetDataModelSize(CouncilTaskInteractionWindow.AccessPositions)] positions. Effects [CollapseIf(Isnt('council_position_effects_list'))] Shift D."
+						raw_text = "[GetDataModelSize(CouncilTaskInteractionWindow.AccessPositions)] positions. Effects [CollapseIf(Isnt('council_position_effects_list'))] Umschalt D."
 					}
 				}
 

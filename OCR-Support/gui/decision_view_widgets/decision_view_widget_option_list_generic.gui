@@ -130,7 +130,7 @@ types OCR
 			visible = "[Not(Entry.IsEnabled)]"
 		}
 		blockoverride "disabled text" {
-			raw_text = "Can't pick"
+			raw_text = "Nicht wählbar"
 		}
 
 		blockoverride "text" {

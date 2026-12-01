@@ -83,7 +83,7 @@ window = {
 
 					blockoverride "extra" {
 						text_single = {
-							raw_text = "tab,"
+							raw_text = "Tab,"
 						}
 
 						text_single = {
@@ -106,7 +106,7 @@ window = {
 					blockoverride "extra" {
 
 						text_single = {
-							raw_text = "tab,"
+							raw_text = "Tab,"
 						}
 
 						text_single = {
@@ -807,7 +807,7 @@ types OCR
 					datacontext = "[Scheme.GetTargetCharacter]"
 					visible = "[And(And(Character.IsValid, Not(Scheme.GetSchemeType.IsHostile)), Scheme.GetSchemeType.IsPersonal)]"
 
-					raw_text = "[Character.GetOpinionOf(GetPlayer)|=] opinion,"
+					raw_text = "[Character.GetOpinionOf(GetPlayer)|=] Meinung,"
 					tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 				}
 
@@ -854,7 +854,7 @@ types OCR
 					text_single = {
 						visible = "[SchemeCountermeasureType.IsValid]"
 						datacontext = "[Scheme.GetSchemeCountermeasureProtectingTarget]"
-						raw_text = "countered by [SchemeCountermeasureType.GetName]."
+						raw_text = "gekontert von [SchemeCountermeasureType.GetName]."
 					}
 				}
 			}
@@ -1433,7 +1433,7 @@ types OCR
 						}
 						blockoverride "extra" {
 							text_single = {
-								raw_text = "Can't pick"
+								raw_text = "Nicht wählbar"
 								visible = "[Not(IntrigueWindowCountermeasureItem.IsSelectable)]"
 							}
 							text_single = {

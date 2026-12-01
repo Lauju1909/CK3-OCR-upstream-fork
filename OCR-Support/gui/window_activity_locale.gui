@@ -250,11 +250,11 @@
 					spacing = 3
 
 					text_single = {
-						raw_text = "You have [GetPlayer.MakeScope.Var( 'progress_to_victory' ).GetValue|0] points,"
+						raw_text = "Du hast [GetPlayer.MakeScope.Var( 'progress_to_victory' ).GetValue|0] points,"
 					}
 
 					text_single = {
-						raw_text = "need [Activity.MakeScope.Var( 'progress_to_victory_threshold' ).GetValue|0] to qualify."
+						raw_text = "benötigt [Activity.MakeScope.Var( 'progress_to_victory_threshold' ).GetValue|0] to qualify."
 					}
 
 					expand = { }
@@ -394,7 +394,7 @@
 
 					text_single = {
 						visible = "[GreaterThan_int32(Character.GetStress, '(int32)0')]"
-						raw_text = "[GetPlayer.GetStressProgress]% to next level."
+						raw_text = "[GetPlayer.GetStressProgress]% bis zur nächsten Stufe."
 					}
 
 				    expand = { }
@@ -590,7 +590,7 @@
 							}
 
 							text_single = {
-								raw_text = "hotkey V."
+								raw_text = "Taste V."
 							}
 						}
 					}
@@ -613,11 +613,11 @@
 								spacing = 3
 
 								text_single = {
-									raw_text = "You have [GetPlayer.MakeScope.Var( 'progress_to_victory' ).GetValue|0] points,"
+									raw_text = "Du hast [GetPlayer.MakeScope.Var( 'progress_to_victory' ).GetValue|0] points,"
 								}
 
 								text_single = {
-									raw_text = "need [Activity.MakeScope.Var( 'progress_to_victory_threshold' ).GetValue|0] to qualify."
+									raw_text = "benötigt [Activity.MakeScope.Var( 'progress_to_victory_threshold' ).GetValue|0] to qualify."
 								}
 
 								expand = { }
@@ -644,7 +644,7 @@
 								onclick = "[GetVariableSystem.Toggle( 'expand_tournament_leaderboard' )]"
 								shortcut = character_finder
 								blockoverride "text" {
-									raw_text = "View [GetDataModelSize(ActivityLocaleWindow.GetCurrentPhaseGuestSubset( 'contestant' ))] contestants, C."
+									raw_text = "Ansehen [GetDataModelSize(ActivityLocaleWindow.GetCurrentPhaseGuestSubset( 'contestant' ))] contestants, C."
 								}
 							}
 						}
@@ -1105,7 +1105,7 @@
 
 		text_single = {
 			margin_top = 1
-			raw_text = "Speed [GetCurrentGameSpeed],"
+			raw_text = "Geschwindigkeit [GetCurrentGameSpeed],"
 		}
 
 		text_single = {

@@ -33,7 +33,7 @@ vbox = {
 				layoutpolicy_horizontal = expanding
 				blockoverride "pre" {
 					text_single = {
-						raw_text = "Selected,"
+						raw_text = "Ausgewählt,"
 						visible = "[EventWindowWidgetEnterTextDefaultEntry.IsSelected]"
 					}
 					text_single = {

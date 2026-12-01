@@ -407,7 +407,7 @@
 					onclick = "[Clear('focus_court_position')]"
 
 					blockoverride "text" {
-						raw_text = "Hire [CourtPositionItem.GetNameNoTooltip], C or Enter"
+						raw_text = "Anheuern [CourtPositionItem.GetNameNoTooltip], C or Enter"
 					}
 				}
 
@@ -419,7 +419,7 @@
 					using = c_enter
 
 					blockoverride "text" {
-						raw_text = "Hire [CourtPositionItem.GetNameNoTooltip], C or Enter"
+						raw_text = "Anheuern [CourtPositionItem.GetNameNoTooltip], C or Enter"
 					}
 				}
 

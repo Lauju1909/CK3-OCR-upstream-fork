@@ -88,7 +88,7 @@
 
 								text_single = {
 									visible = "[Character.IsAtWar]"
-									raw_text = "At war,"
+									raw_text = "Im Krieg,"
 								}
 
 								text_single = {
@@ -103,7 +103,7 @@
 								}
 								text_single = {
 									visible = "[Character.IsIncapable]"
-									raw_text = "Incapable,"
+									raw_text = "Unfähig,"
 									tooltip = "trait_incapable"
 								}
 							}
@@ -144,7 +144,7 @@
 						}
 
 						text_single = {
-							raw_text = "[Character.RealmSize] counties,"
+							raw_text = "[Character.RealmSize] Grafschaften,"
 							visible = "[Character.HasLandedTitles]"
 						}
 
@@ -190,7 +190,7 @@
 									block "show_opinion" {
 										visible = "[Not(Character.IsLocalPlayer)]"
 									}
-									raw_text = "[Character.GetOpinionOf(GetPlayer)|=] opinion,"
+									raw_text = "[Character.GetOpinionOf(GetPlayer)|=] Meinung,"
 									tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 								}
 
@@ -327,7 +327,7 @@
 							text_single = {
 								using = tooltip_ne
 								tooltip = "[CharacterWindow.GetCharacter.GetProwessBreakdown]"
-								raw_text = "Prowess [CharacterWindow.GetCharacter.GetProwess|0]."
+								raw_text = "Kampfgeschick [CharacterWindow.GetCharacter.GetProwess|0]."
 								default_format = "#high"
 							}
 							# hbox_skills_grid_character_named_full = {}
@@ -401,7 +401,7 @@
 
 								text_single = {
 									visible = "[And(Character.IsAlive, Not(IsLandlessAdventurer(Character)))]"
-									raw_text = "[Character.RealmSize] counties,"
+									raw_text = "[Character.RealmSize] Grafschaften,"
 								}
 								text_single = {
 									visible = "[GreaterThan_CFixedPoint(Character.MakeScope.ScriptValue('num_of_tributaries'), '(CFixedPoint)0')]"
@@ -573,7 +573,7 @@
 							visible = "[And(GetScriptedGui('is_land_province').IsShown( GuiScope.SetRoot( Character.GetCurrentLocation.MakeScope ).End ), IsLandlessAdventurer(Character))]"
 
 							blockoverride "text" {
-								raw_text = "Inside [Character.GetCurrentLocation.GetCounty.GetCount.GetPrimaryTitle.GetNameNoTooltip], [Character.GetCurrentLocation.GetCounty.GetCount.GetOpinionOf(Character.Self)|+] opinion of [Character.GetFirstNameNicknamedOrMe], Page up."
+								raw_text = "Innerhalb [Character.GetCurrentLocation.GetCounty.GetCount.GetPrimaryTitle.GetNameNoTooltip], [Character.GetCurrentLocation.GetCounty.GetCount.GetOpinionOf(Character.Self)|+] opinion of [Character.GetFirstNameNicknamedOrMe], Page up."
 							}
 
 							onclick = "[DefaultOnCharacterClick(Character.GetCurrentLocation.GetCounty.GetCount.GetID)]"
@@ -632,7 +632,7 @@
 										}
 
 										text_single = {
-											raw_text = ", Page Up."
+											raw_text = ", Bild auf."
 										}
 									}
 								}
@@ -649,7 +649,7 @@
 
 								text_single = {
 									visible = "[Character.ShouldShowDreadEffectIconFor( Character.GetLiege )]"
-									raw_text = "[CharacterWindow.GetCharacter.GetSheHe|U] is intimidated."
+									raw_text = "[CharacterWindow.GetCharacter.GetSheHe|U] ist eingeschüchtert."
 									tooltip = "[Character.GetDreadEffectTooltipFor( Character.GetLiege )]"
 								}
 
@@ -678,7 +678,7 @@
 								}
 
 								text_single = {
-									raw_text = ", Page Up."
+									raw_text = ", Bild auf."
 								}
 								expand = { }
 							}
@@ -697,7 +697,7 @@
 
 								text_single = {
 									visible = "[Character.ShouldShowDreadEffectIconFor( CharacterWindow.GetCourtOwner )]"
-									raw_text = "[CharacterWindow.GetCharacter.GetSheHe|U] is intimidated."
+									raw_text = "[CharacterWindow.GetCharacter.GetSheHe|U] ist eingeschüchtert."
 									tooltip = "[Character.GetDreadEffectTooltipFor( CharacterWindow.GetCourtOwner )]"
 								}
 
@@ -734,7 +734,7 @@
 								}
 
 								text_single = {
-									raw_text = "Page Up."
+									raw_text = "Bild auf."
 								}
 
 								# 1.16
@@ -780,7 +780,7 @@
 							shortcut = map_mode_government
 							datacontext = "[Character.GetCourtGrandeurData]"
 								blockoverride "text" {
-										raw_text = "Open [CharYourHerHis( Character )] royal court, Control Q."
+										raw_text = "Öffnen [CharYourHerHis( Character )] royal court, Control Q."
 								}
 						}
 					}
@@ -826,14 +826,14 @@
 								# 	visible = "[Character.IsAlive]"
 								#
 								# 	text_single = {
-								# 		raw_text = "You are [Character.GetHerHis] heir!"
+								# 		raw_text = "Du bist [Character.GetHerHis] Erbe!"
 								# 		visible = "[ObjectsEqual(Character.GetPrimaryTitle.GetHeir.Self, GetPlayer )]"
 								# 	}
 								# }
 
 								button_text = {
 									blockoverride "text" {
-										raw_text = "Unmarried."
+										raw_text = "Unverheiratet."
 									}
 									blockoverride "extra" {
 										text_single = {
@@ -881,12 +881,12 @@
 											visible = "[GreaterThan_CFixedPoint(Character.MakeScope.ScriptValue('unmarried_children'), '(CFixedPoint)0')]"
 											text_single = {
 												visible = "[LessThan_CFixedPoint(Character.MakeScope.ScriptValue('unmarried_children'), Character.MakeScope.ScriptValue('num_of_living_children'))]"
-												raw_text = "[Character.MakeScope.ScriptValue('unmarried_children')] unmarried."
+												raw_text = "[Character.MakeScope.ScriptValue('unmarried_children')] unverheiratet."
 											}
 
 											text_single = {
 												visible = "[EqualTo_CFixedPoint(Character.MakeScope.ScriptValue('unmarried_children'), Character.MakeScope.ScriptValue('num_of_living_children'))]"
-												raw_text = "unmarried."
+												raw_text = "unverheiratet."
 											}
 										}
 									}
@@ -913,7 +913,7 @@
 									}
 
 									text_single = {
-										raw_text = "You are [Character.GetHerHis] heir!"
+										raw_text = "Du bist [Character.GetHerHis] Erbe!"
 										visible = "[ObjectsEqual(Character.GetPrimaryTitle.GetHeir.Self, GetPlayer )]"
 									}
 								}
@@ -1031,7 +1031,7 @@
 							spacing = 3
 
 							# text_single = {
-							# 	raw_text = "Opinion [Character.GetOpinionOf(GetPlayer)|=]."
+							# 	raw_text = "Meinung [Character.GetOpinionOf(GetPlayer)|=]."
 							# 	tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 							# }
 
@@ -1060,7 +1060,7 @@
 							visible = "[Character.IsAlive]"
 
 							# text_single = {
-							# 	raw_text = "Incapable,"
+							# 	raw_text = "Unfähig,"
 							# 	visible = "[Character.IsIncapable]"
 							# 	tooltip = "trait_incapable"
 							# }
@@ -1110,7 +1110,7 @@
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "[Character.MakeScope.ScriptValue('neighbours_at_war_sval')] at war,"
+									raw_text = "[Character.MakeScope.ScriptValue('neighbours_at_war_sval')] im Krieg,"
 								}
 								text_single = {
 									raw_text = "A."
@@ -1182,7 +1182,7 @@
 
 								text_single = {
 									visible = "[Not(EqualTo_CFixedPoint(Character.GetBalance, '(CFixedPoint)0'))]"
-									raw_text = "[Character.GetBalance|1=] a month."
+									raw_text = "[Character.GetBalance|1=] pro Monat."
 								}
 
 								#TODO
@@ -1205,7 +1205,7 @@
 									tooltip = "[Character.GetInfluenceTooltipWithBalance]"
 
 									text_single = {
-										raw_text = "Influence: [Character.GetInfluence|0]."
+										raw_text = "Einfluss: [Character.GetInfluence|0]."
 									}
 								}
 							}
@@ -1227,7 +1227,7 @@
 
 								text_single = {
 									visible = "[EqualTo_CFixedPoint(Character.GetDread, '(CFixedPoint)0')]"
-									raw_text = "No dread."
+									raw_text = "Kein Schrecken."
 								}
 
 								flowcontainer = {
@@ -1236,12 +1236,12 @@
 									spacing = 3
 
 									text_single = {
-										raw_text = "Dread [Character.GetDread|0],"
+										raw_text = "Schrecken [Character.GetDread|0],"
 										tooltip = "[Character.GetDreadBreakdown]"
 									}
 
 									text_single = {
-										raw_text = "intimidating [Sval('intimidated_or_terrified_vassals', Character)] vassals with [Sval('intimidated_or_terrified_vassals_strength', Character)] troops total."
+										raw_text = "schüchtert ein: [Sval('intimidated_or_terrified_vassals', Character)] Vasallen mit [Sval('intimidated_or_terrified_vassals_strength', Character)] Truppen gesamt."
 									}
 								}
 							}
@@ -1266,16 +1266,16 @@
 							blockoverride "extra" {
 								margin_left = -3
 								text_single = {
-									raw_text = "Legitimacy"
+									raw_text = "Legitimität"
 								}
 								text_single = {
-									raw_text = "level [LegitimacyLevel.GetIndex]" #TODO
+									raw_text = "Stufe [LegitimacyLevel.GetIndex]" #TODO
 								}
 								text_single = {
-									raw_text = "and [Character.GetAverageVassalLegitimacyExpectation.GetIndex] is expected."
+									raw_text = "and [Character.GetAverageVassalLegitimacyExpectation.GetIndex] wird erwartet."
 								}
 								# text_single = {
-								# 	raw_text = "and [Character.GetAveragePowerfulVassalLegitimacyExpectation.GetIndex] for powerful vassals."
+								# 	raw_text = "and [Character.GetAveragePowerfulVassalLegitimacyExpectation.GetIndex] für mächtige Vasallen."
 								# }
 								text_single = {
 									raw_text = "Hotkey L."
@@ -1316,7 +1316,7 @@
 								layoutpolicy_horizontal = expanding
 								visible = "[Character.HasKillsKnownTo( GetPlayer )]"
 								blockoverride "text" {
-									raw_text = "View [GetDataModelSize(Character.GetKills)] known kill[AddTextIf(GreaterThan_int32(GetDataModelSize(Character.GetKills), '(int32)1'), 's')]."
+									raw_text = "Ansehen [GetDataModelSize(Character.GetKills)] known kill[AddTextIf(GreaterThan_int32(GetDataModelSize(Character.GetKills), '(int32)1'), 's')]."
 								}
 								onclick = "[ToggleGameViewData( 'kill_list', Character.GetID  )]"
 								datacontext = "[Character]"
@@ -1446,13 +1446,13 @@
 				layoutpolicy_horizontal = expanding
 
 				text_single = {
-					raw_text = "Showing"
+					raw_text = "Zeige"
 				}
 
 				space = { }
 
 				text_single = {
-					raw_text = "counties"
+					raw_text = "Grafschaften"
 					visible = "[And(GetVariableSystem.HasValue('expand_view', 'counties'), Not(GetVariableSystem.Exists('counties_tabs')))]"
 				}
 
@@ -1477,7 +1477,7 @@
 
 				text_single = {
 					visible = "[GetVariableSystem.HasValue('expand_view', 'neighbours')]"
-					raw_text = "[Character.MakeScope.ScriptValue('neighbours_sval')] adjacent rulers and [GetDataModelSize(Character.MakeScope.GetList('neighbouring_counties'))] counties."
+					raw_text = "[Character.MakeScope.ScriptValue('neighbours_sval')] adjacent rulers and [GetDataModelSize(Character.MakeScope.GetList('neighbouring_counties'))] Grafschaften."
 				}
 
 				button_text = {
@@ -1522,7 +1522,7 @@
 						onclick = "[GetScriptedGui('resize_char_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						blockoverride "text" {
 							margin_left = -5
-							raw_text = "Show [Select_CString(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('char_page_size').GetValue, '(CFixedPoint)10'), '5', '10')] per page, G."
+							raw_text = "Anzeigen [Select_CString(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('char_page_size').GetValue, '(CFixedPoint)10'), '5', '10')] pro Seite, G."
 						}
 					}
 				}
@@ -1541,7 +1541,7 @@
 				    onclick = "[GetScriptedGui('resize_court_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 				    blockoverride "text" {
 				      margin_left = -5
-				      raw_text = "Show [Select_CString(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('court_page_size').GetValue, '(CFixedPoint)10'), '5', '10')] per page, G."
+				      raw_text = "Anzeigen [Select_CString(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('court_page_size').GetValue, '(CFixedPoint)10'), '5', '10')] pro Seite, G."
 				    }
 				  }
 				}
@@ -1574,7 +1574,7 @@
 					}
 					button_text = {
 						blockoverride "text" {
-							raw_text = "Reload with Shift E."
+							raw_text = "Neu laden mit Umschalt E."
 						}
 						shortcut = map_mode_dejure_empires
 						onclick = "[GetScriptedGui('holdings_list').Execute( GuiScope.SetRoot( Character.MakeScope ).AddScope('player', GetPlayer.MakeScope).End )]"
@@ -1744,7 +1744,7 @@
 										visible = "[Has('legit_tier', LegitimacyType.GetFlavorName(LegitimacyLevel.Self))]"
 
 										text_single = {
-											raw_text = "level [PdxGuiWidget.GetIndexInDataModel]."
+											raw_text = "Stufe [PdxGuiWidget.GetIndexInDataModel]."
 										}
 										text_multi_wide = {
 											raw_text = "LEGITIMACY_TRACK_TOOLTIP"
@@ -1845,7 +1845,7 @@
 
 										text_single = {
 											visible = "[EqualTo_CFixedPoint(Character.MakeScope.ScriptValue('counties_of_this_faith'), IntToFixedPoint(Character.RealmSize))]"
-											raw_text = "All"
+											raw_text = "Alle"
 										}
 										text_single = {
 											raw_text = "[Character.MakeScope.ScriptValue('counties_of_this_faith')] of [CharYourHerHis(Character)]"
@@ -1855,7 +1855,7 @@
 											raw_text = "[Character.RealmSize]"
 										}
 										text_single = {
-											raw_text = "counties are [Faith.GetAdjective]."
+											raw_text = "Grafschaften sind [Faith.GetAdjective]."
 										}
 
 										text_single = {
@@ -1885,7 +1885,7 @@
 
 										text_single = {
 											visible = "[EqualTo_CFixedPoint(Character.MakeScope.ScriptValue('counties_of_this_culture'), IntToFixedPoint(Character.RealmSize))]"
-											raw_text = "All"
+											raw_text = "Alle"
 										}
 										text_single = {
 											raw_text = "[Character.MakeScope.ScriptValue('counties_of_this_culture')] of [CharYourHerHis(Character)]"
@@ -1895,7 +1895,7 @@
 											raw_text = "[Character.RealmSize]"
 										}
 										text_single = {
-											raw_text = "counties are [Culture.GetName],"
+											raw_text = "Grafschaften sind [Culture.GetName],"
 										}
 										text_single = {
 											visible = "[GetPlayer.MakeScope.Var('filter_counties_culture').IsSet]"
@@ -2216,16 +2216,16 @@
 
 											text_single = {
 												visible = "[EqualTo_CFixedPoint(GuiScope.SetRoot(Title.MakeScope).AddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title'), Title.MakeScope.ScriptValue('counties_in_title'))]"
-												raw_text = "all"
+												raw_text = "alle"
 											}
 
 											text_single = {
-												raw_text = "[GuiScope.SetRoot(Title.MakeScope).AddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title')] counties"
+												raw_text = "[GuiScope.SetRoot(Title.MakeScope).AddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title')] Grafschaften"
 											}
 
 											text_single = {
 												visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(Title.MakeScope).AddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title'), Title.MakeScope.ScriptValue('counties_in_title'))]"
-												raw_text = "out of [Title.MakeScope.ScriptValue('counties_in_title')]"
+												raw_text = "von [Title.MakeScope.ScriptValue('counties_in_title')]"
 											}
 
 											dot_l = {}
@@ -2337,7 +2337,7 @@
 
 							button_text = {
 								blockoverride "text" {
-									raw_text = "Knights, [Character.MakeScope.ScriptValue('knights_sval')] out of [Character.MakeScope.ScriptValue('knights_max_sval')], see tooltip."
+									raw_text = "Knights, [Character.MakeScope.ScriptValue('knights_sval')] von [Character.MakeScope.ScriptValue('knights_max_sval')], see tooltip."
 								}
 								onmousehierarchyenter = "[GetScriptedGui('knights_list').Execute( GuiScope.SetRoot( Character.MakeScope ).End )]"
 								tooltipwidget = {
@@ -2383,7 +2383,7 @@
 
 							text_single = {
 								visible = "[Not(EqualTo_CFixedPoint(Character.GetBalance, '(CFixedPoint)0'))]"
-								raw_text = "[Character.GetBalance|1=] a month."
+								raw_text = "[Character.GetBalance|1=] pro Monat."
 							}
 						}
 
@@ -2412,7 +2412,7 @@
 							visible = "[Character.GetGovernment.HasRule( 'administrative' )]"
 
 							text_single = {
-								raw_text = "Influence: [Character.GetInfluenceTooltipWithBalance]"
+								raw_text = "Einfluss: [Character.GetInfluenceTooltipWithBalance]"
 							}
 						}
 
@@ -2433,16 +2433,16 @@
 							blockoverride "extra" {
 								margin_left = -3
 								text_single = {
-									raw_text = "Legitimacy"
+									raw_text = "Legitimität"
 								}
 								text_single = {
-									raw_text = "level [LegitimacyLevel.GetIndex]" #TODO
+									raw_text = "Stufe [LegitimacyLevel.GetIndex]" #TODO
 								}
 								text_single = {
-									raw_text = "and [Character.GetAverageVassalLegitimacyExpectation.GetIndex] is expected."
+									raw_text = "and [Character.GetAverageVassalLegitimacyExpectation.GetIndex] wird erwartet."
 								}
 								# text_single = {
-								# 	raw_text = "and [Character.GetAveragePowerfulVassalLegitimacyExpectation.GetIndex] for powerful vassals."
+								# 	raw_text = "and [Character.GetAveragePowerfulVassalLegitimacyExpectation.GetIndex] für mächtige Vasallen."
 								# }
 								text_single = {
 									raw_text = "Hotkey L."
@@ -2460,7 +2460,7 @@
 							}
 
 							text_single = {
-								raw_text = "Renown: [Character.GetDynasty.GetPrestige|0],"
+								raw_text = "Bekanntheit: [Character.GetDynasty.GetPrestige|0],"
 								tooltip = "[Character.GetDynasty.GetPrestigeBreakdown]"
 							}
 
@@ -2484,7 +2484,7 @@
 
 
 							text_single = {
-								raw_text = "Dread [Character.GetDread|0],"
+								raw_text = "Schrecken [Character.GetDread|0],"
 								tooltip = "[Character.GetDreadBreakdown]"
 							}
 
@@ -2498,7 +2498,7 @@
 
 						text_single = {
 							visible = "[EqualTo_CFixedPoint(Character.GetDread, '(CFixedPoint)0')]"
-							raw_text = "No dread."
+							raw_text = "Kein Schrecken."
 						}
 
 						flowcontainer = {
@@ -2616,7 +2616,7 @@
 											datacontext = "[DiplomacyItem.GetLeftReasonCharacter]"
 											blockoverride "pre" {
 												text_single = {
-													raw_text = "Select"
+													raw_text = "Auswählen"
 												}
 											}
 										}
@@ -2625,7 +2625,7 @@
 											datacontext = "[DiplomacyItem.GetRightReasonCharacter]"
 											blockoverride "pre" {
 												text_single = {
-													raw_text = "Select"
+													raw_text = "Auswählen"
 												}
 											}
 										}
@@ -2640,7 +2640,7 @@
 						shortcut = map_mode_realms
 						onclick = "[Toggle('collapse_neighbours')]"
 						blockoverride "text" {
-							raw_text = "[Character.MakeScope.ScriptValue('neighbours_sval')] Rulers, [Character.MakeScope.ScriptValue('neighbours_at_war_sval')] at war, [Collapse('collapse_neighbours')] E"
+							raw_text = "[Character.MakeScope.ScriptValue('neighbours_sval')] Rulers, [Character.MakeScope.ScriptValue('neighbours_at_war_sval')] im Krieg, [Collapse('collapse_neighbours')] E"
 						}
 					}
 
@@ -2657,7 +2657,7 @@
 							layoutpolicy_horizontal = expanding
 
 							text_single = {
-								raw_text = "[GetDataModelSize(Character.MakeScope.GetList('adjacent_rulers'))] Independent, [Character.MakeScope.ScriptValue('adjacent_rulers_at_war')] at war."
+								raw_text = "[GetDataModelSize(Character.MakeScope.GetList('adjacent_rulers'))] Independent, [Character.MakeScope.ScriptValue('adjacent_rulers_at_war')] im Krieg."
 							}
 							item = {
 								adjacent_ruler_button = { }
@@ -2670,7 +2670,7 @@
 							layoutpolicy_horizontal = expanding
 
 							text_single = {
-								raw_text = "[GetDataModelSize(Character.MakeScope.GetList('adjacent_suzerains'))] neighbours through tributaries, [Character.MakeScope.ScriptValue('adjacent_suzerains_at_war')] at war."
+								raw_text = "[GetDataModelSize(Character.MakeScope.GetList('adjacent_suzerains'))] neighbours through tributaries, [Character.MakeScope.ScriptValue('adjacent_suzerains_at_war')] im Krieg."
 							}
 							item = {
 								adjacent_ruler_button = { }
@@ -2684,7 +2684,7 @@
 							layoutpolicy_horizontal = expanding
 
 							text_single = {
-								raw_text = "[GetDataModelSize(Character.MakeScope.GetList('adjacent_vassals'))] fellow vassals, [Character.MakeScope.ScriptValue('adjacent_vassals_at_war')] at war."
+								raw_text = "[GetDataModelSize(Character.MakeScope.GetList('adjacent_vassals'))] fellow vassals, [Character.MakeScope.ScriptValue('adjacent_vassals_at_war')] im Krieg."
 							}
 							item = {
 								adjacent_ruler_button = { }
@@ -2698,7 +2698,7 @@
 							layoutpolicy_horizontal = expanding
 
 							text_single = {
-								raw_text = "[GetDataModelSize(Character.MakeScope.GetList('adjacent_rulers_across_water'))] Across water, [Character.MakeScope.ScriptValue('adjacent_rulers_across_water_at_war')] at war."
+								raw_text = "[GetDataModelSize(Character.MakeScope.GetList('adjacent_rulers_across_water'))] Across water, [Character.MakeScope.ScriptValue('adjacent_rulers_across_water_at_war')] im Krieg."
 							}
 							item = {
 								adjacent_ruler_button = { }
@@ -2816,7 +2816,7 @@
 
 								text_single = {
 									visible = "[GreaterThan_CFixedPoint(Character.MakeScope.ScriptValue('unmarried_children'), '(CFixedPoint)0')]"
-									raw_text = "[Character.MakeScope.ScriptValue('unmarried_children')] unmarried."
+									raw_text = "[Character.MakeScope.ScriptValue('unmarried_children')] unverheiratet."
 								}
 
 								text_single = {
@@ -2840,7 +2840,7 @@
 									raw_text = "[Select_CString( Character.IsFemale, 'Female', 'Male' )],"
 								}
 								text_single = {
-									raw_text = "Unmarried."
+									raw_text = "Unverheiratet."
 									visible = "[Not(Character.GetPrimarySpouseOrBetrothed.IsValid)]"
 								}
 								flowcontainer = {
@@ -2888,7 +2888,7 @@
 
 									text_single = {
 										margin_left = 3
-										raw_text = "[Character.CalcUnusedSecondarySpouseSlots] more slots. "
+										raw_text = "[Character.CalcUnusedSecondarySpouseSlots] weitere Plätze. "
 									}
 
 									button = {
@@ -2937,7 +2937,7 @@
 									text_single = {
 										layoutpolicy_horizontal = expanding
 										margin_left = 3
-										raw_text = "[Character.CalcUnusedConsortSlots] more slots. "
+										raw_text = "[Character.CalcUnusedConsortSlots] weitere Plätze. "
 									}
 
 									button = {
@@ -2955,7 +2955,7 @@
 												visible = "[CharacterWindow.GetCharacter.IsPlayerInteractionValid('find_concubine')]"
 											}
 											text_single = {
-												raw_text = "Disabled, see tooltip."
+												raw_text = "Deaktiviert, siehe Tooltip."
 												visible = "[Not(CharacterWindow.GetCharacter.IsPlayerInteractionValid('find_concubine'))]"
 												tooltip = "[CharacterWindow.GetCharacter.GetPlayerInteractionTooltip('find_concubine')]"
 											}
@@ -3087,7 +3087,7 @@
 
 									text_single = {
 										margin_left = 3
-										raw_text = "[CharacterWindow.CalcUnusedRelationSlots( GetRelation( 'ward' ), '(int32)2' )] more slots. "
+										raw_text = "[CharacterWindow.CalcUnusedRelationSlots( GetRelation( 'ward' ), '(int32)2' )] weitere Plätze. "
 									}
 
 									button = {
@@ -3100,11 +3100,11 @@
 											ignoreinvisible = yes
 
 											text_single = {
-												raw_text = "Educate child."
+												raw_text = "Kind ausbilden."
 												# visible = "[CharacterWindow.GetCharacter.IsPlayerInteractionValid('educate_child_interaction')]"
 											}
 											# text_single = {
-											# 	raw_text = "Disabled, see tooltip."
+											# 	raw_text = "Deaktiviert, siehe Tooltip."
 											# 	visible = "[Not(CharacterWindow.GetCharacter.IsPlayerInteractionValid('educate_child_interaction'))]"
 											# 	# tooltip = "[CharacterWindow.GetCharacter.GetPlayerInteractionTooltip('educate_child_interaction')]"
 											# }
@@ -3192,7 +3192,7 @@
 
 										text_single = {
 											margin_left = 3
-											raw_text = "[CharacterWindow.CalcUnusedRelationSlots( GetRelation( 'guardian' ), '(int32)1' )] more slots. "
+											raw_text = "[CharacterWindow.CalcUnusedRelationSlots( GetRelation( 'guardian' ), '(int32)1' )] weitere Plätze. "
 										}
 
 										button = {
@@ -3205,11 +3205,11 @@
 												ignoreinvisible = yes
 
 												text_single = {
-													raw_text = "Educate child."
+													raw_text = "Kind ausbilden."
 													# visible = "[CharacterWindow.GetCharacter.IsPlayerInteractionValid('educate_child_interaction')]"
 												}
 												# text_single = {
-												# 	raw_text = "Disabled, see tooltip."
+												# 	raw_text = "Deaktiviert, siehe Tooltip."
 												# 	visible = "[Not(CharacterWindow.GetCharacter.IsPlayerInteractionValid('educate_child_interaction'))]"
 												# 	# tooltip = "[CharacterWindow.GetCharacter.GetPlayerInteractionTooltip('educate_child_interaction')]"
 												# }
@@ -3227,7 +3227,7 @@
 
 										text_single = {
 											margin_left = 3
-											raw_text = "[CharacterWindow.CalcUnusedRelationSlots( GetRelation( 'guardian' ), '(int32)1' )] more slots. "
+											raw_text = "[CharacterWindow.CalcUnusedRelationSlots( GetRelation( 'guardian' ), '(int32)1' )] weitere Plätze. "
 										}
 
 										button = {
@@ -3241,11 +3241,11 @@
 												ignoreinvisible = yes
 
 												text_single = {
-													raw_text = "Educate child."
+													raw_text = "Kind ausbilden."
 													visible = "[CharacterWindow.GetCharacter.IsPlayerInteractionValid('offer_guardianship_interaction')]"
 												}
 												text_single = {
-													raw_text = "Disabled, see tooltip."
+													raw_text = "Deaktiviert, siehe Tooltip."
 													visible = "[Not(CharacterWindow.GetCharacter.IsPlayerInteractionValid('offer_guardianship_interaction'))]"
 													tooltip = "[CharacterWindow.GetCharacter.GetPlayerInteractionTooltip('offer_guardianship_interaction')]"
 												}
@@ -3439,7 +3439,7 @@
 				}
 				blockoverride "toggle_text" {
 				  text_single = {
-				    raw_text = "Toggle: Shift D."
+				    raw_text = "Umschalten: Umschalt D."
 				  }
 				}
 				blockoverride "widget_index" {
@@ -3502,7 +3502,7 @@
 					    button_text = {
 								visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.Var('court_page').GetValue, '(CFixedPoint)0' )]"
 					      blockoverride "text" {
-					        raw_text = "Previous [GetPlayer.MakeScope.Var('court_page_size').GetValue|0], Z."
+					        raw_text = "Zurück [GetPlayer.MakeScope.Var('court_page_size').GetValue|0], Z."
 					      }
 					      onclick = "[GetScriptedGui('prev_court_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					      shortcut = decrease_speed_2
@@ -3514,7 +3514,7 @@
 					      shortcut = map_mode_landless_rulers
 					      using = paper_flip_back_ocr
 					      blockoverride "text" {
-					        raw_text = "Reset, Control R."
+					        raw_text = "Zurücksetzen, Strg R."
 					      }
 					    }
 
@@ -3524,7 +3524,7 @@
 					  button_text = {
 					    layoutpolicy_horizontal = expanding
 					    blockoverride "text" {
-					      raw_text = "Next [GetPlayer.MakeScope.Var('court_page_size').GetValue|0], X."
+					      raw_text = "Weiter [GetPlayer.MakeScope.Var('court_page_size').GetValue|0], X."
 					    }
 					    onclick = "[GetScriptedGui('next_court_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					    visible = "[GreaterThan_int32( Subtract_int32( GetDataModelSize( CharacterSelectionList.GetList ), FixedPointToInt(GetPlayer.MakeScope.Var('court_page').GetValue )), FixedPointToInt(GetPlayer.MakeScope.Var('court_page_size').GetValue) )]"
@@ -3568,7 +3568,7 @@
 				}
 				blockoverride "toggle_text" {
 					text_single = {
-						raw_text = "Toggle: Shift D."
+						raw_text = "Umschalten: Umschalt D."
 					}
 				}
 				blockoverride "widget_index" {
@@ -3623,7 +3623,7 @@
 							button_text = {
 								visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.Var('char_page').GetValue, '(CFixedPoint)0' )]"
 								blockoverride "text" {
-									raw_text = "Previous [GetPlayer.MakeScope.Var('char_page_size').GetValue|0], Z."
+									raw_text = "Zurück [GetPlayer.MakeScope.Var('char_page_size').GetValue|0], Z."
 								}
 								onclick = "[GetScriptedGui('prev_char_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 								shortcut = decrease_speed_2
@@ -3635,7 +3635,7 @@
 								shortcut = map_mode_landless_rulers
 								using = paper_flip_back_ocr
 								blockoverride "text" {
-									raw_text = "Reset, Control R."
+									raw_text = "Zurücksetzen, Strg R."
 								}
 							}
 
@@ -3645,7 +3645,7 @@
 					  button_text = {
 					    layoutpolicy_horizontal = expanding
 					    blockoverride "text" {
-					      raw_text = "Next [GetPlayer.MakeScope.Var('char_page_size').GetValue|0], X"
+					      raw_text = "Weiter [GetPlayer.MakeScope.Var('char_page_size').GetValue|0], X"
 					    }
 					    onclick = "[GetScriptedGui('next_char_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					    visible = "[GreaterThan_int32( Subtract_int32( GetDataModelSize( CharacterSelectionList.GetList ), FixedPointToInt(GetPlayer.MakeScope.Var('char_page').GetValue )), FixedPointToInt(GetPlayer.MakeScope.Var('char_page_size').GetValue) )]"

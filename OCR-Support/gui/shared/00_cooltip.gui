@@ -641,12 +641,12 @@ types OCR {
 							visible = "[And(Character.IsAlive, Not(Character.IsLocalPlayer))]"
 
 					    text_single = {
-					    	raw_text = "[Character.GetOpinionOf( GetPlayer )|=0] opinion."
+					    	raw_text = "[Character.GetOpinionOf( GetPlayer )|=0] Meinung."
 					    }
 
 							text_single = {
 								visible = "[Character.HasLandedTitles]"
-								raw_text = "[Character.GetMilitaryStrengthText] men."
+								raw_text = "[Character.GetMilitaryStrengthText] Mann."
 							}
 
 					    expand = { }
@@ -1088,12 +1088,12 @@ template unit_icon_item_tooltip_ocr {
 
 						text_single = {
 							visible = "[Army.IsRetreating]"
-							raw_text = "Retreating to"
+							raw_text = "Zieht sich zurück nach"
 						}
 
 						text_single = {
 							visible = "[Not(Army.IsRetreating)]"
-							raw_text = "Moving to"
+							raw_text = "Marschiert nach"
 						}
 						text_single = {
 							layoutpolicy_horizontal = expanding
@@ -1175,7 +1175,7 @@ template unit_icon_item_tooltip_ocr {
 									}
 
 									text_single = {
-										raw_text = "Levies:"
+										raw_text = "Aufgebote:"
 										visible = "[TroopItem.IsLevies]"
 									}
 

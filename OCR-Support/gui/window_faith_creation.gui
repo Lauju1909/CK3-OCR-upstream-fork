@@ -123,7 +123,7 @@ window = {
 						dot = { }
 
 						text_single = {
-							raw_text = " You have [GetPlayer.GetPiety]."
+							raw_text = " Du hast [GetPlayer.GetPiety]."
 							visible = "[GreaterThan_int32( FaithCreationWindow.CalcPietyMissing, '(int32)0' )]"
 						}
 					}
@@ -438,7 +438,7 @@ window = {
 							dot = { }
 
 							text_single = {
-								raw_text = " You have [GetPlayer.GetPiety]."
+								raw_text = " Du hast [GetPlayer.GetPiety]."
 								visible = "[GreaterThan_int32( FaithCreationWindow.CalcPietyMissing, '(int32)0' )]"
 							}
 							expand = { }
@@ -921,7 +921,7 @@ window = {
 									    }
 										blockoverride "extra" {
 											text_single = {
-												raw_text = ", disabled"
+												raw_text = ", deaktiviert"
 												visible = "[Not(GuiFaithCreationDoctrineItem.CanPick)]"
 											}
 											text_single = {

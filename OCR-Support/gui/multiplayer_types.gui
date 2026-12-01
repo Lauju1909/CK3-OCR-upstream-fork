@@ -149,7 +149,7 @@
 
 						text_single = {
 							layoutpolicy_horizontal = expanding
-							raw_text = "Sort by:"
+							raw_text = "Sortieren nach:"
 						}
 
 						### SERVER/GAME NAME ###
@@ -440,7 +440,7 @@
 													spacing = 3
 
 													text_single = {
-														raw_text = "Can't"
+														raw_text = "Nicht möglich:"
 														visible = "[Not(JominiServer.IsSameVersion)]"
 
 													}
@@ -1236,7 +1236,7 @@ types JominiMultiplayerLobby
 			blockoverride "extra" {
 				text_single = {
 					visible = "[LobbyView.IsInvite]"
-					raw_text = ", Selected"
+					raw_text = ", Ausgewählt"
 				}
 				dot = { }
 			}
@@ -1254,7 +1254,7 @@ types JominiMultiplayerLobby
 			}
 			blockoverride "extra" {
 				text_single = {
-					raw_text = ", Selected"
+					raw_text = ", Ausgewählt"
 					visible = "[LobbyView.IsPublicNoCrossplay]"
 				}
 				dot = { }
@@ -1271,7 +1271,7 @@ types JominiMultiplayerLobby
 			}
 			blockoverride "extra" {
 				text_single = {
-					raw_text = ", Selected"
+					raw_text = ", Ausgewählt"
 					visible = "[LobbyView.IsPublicCrossplay]"
 				}
 				dot = { }
@@ -1996,7 +1996,7 @@ types JominiMultiplayerLobby
 									visible = "[Character.HasLandedTitles]"
 
 									text_single = {
-										raw_text = "[Character.GetMilitaryStrengthText] soldiers, [Character.RealmSize] counties."
+										raw_text = "[Character.GetMilitaryStrengthText] Soldaten, [Character.RealmSize] Grafschaften."
 									}
 
 									text_single = {
@@ -2521,7 +2521,7 @@ types JominiMultiplayerLobby
 											raw_text = ", tab 1"
 										}
 										text_single = {
-											raw_text = ", selected"
+											raw_text = ", ausgewählt"
 											visible = "[GetVariableSystem.HasValue( 'mp_lobby_tabs', 'show_players' )]"
 										}
 										dot = { }
@@ -2542,7 +2542,7 @@ types JominiMultiplayerLobby
 											raw_text = ", tab 2"
 										}
 										text_single = {
-											raw_text = ", selected"
+											raw_text = ", ausgewählt"
 											visible = "[GetVariableSystem.HasValue( 'mp_lobby_tabs', 'show_settings' )]"
 										}
 										dot = { }
@@ -2897,7 +2897,7 @@ types JominiMultiplayerGameTypes
 					spacing = 3
 
 					text_single = {
-						raw_text = "[Character.RealmSize] counties."
+						raw_text = "[Character.RealmSize] Grafschaften."
 					}
 					block "direction" { }
 					text_single = {
@@ -2926,7 +2926,7 @@ types JominiMultiplayerGameTypes
 						raw_text = "[Character.GetFaith.GetAdjectiveNoTooltip]."
 					}
 					# text_single = {
-					# 	raw_text = "[Character.GetMilitaryStrengthText] soldiers."
+					# 	raw_text = "[Character.GetMilitaryStrengthText] Soldaten."
 					# }
 				}
 			}

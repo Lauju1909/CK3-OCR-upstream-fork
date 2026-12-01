@@ -1016,7 +1016,7 @@ types CourtPosition
 
 			text_single = {
 				name = "value"
-				raw_text = "Speed [Max_CFixedPoint(Character.GetTravelSpeedAptitude, '(CFixedPoint)0' )|0],"
+				raw_text = "Geschwindigkeit [Max_CFixedPoint(Character.GetTravelSpeedAptitude, '(CFixedPoint)0' )|0],"
 			}
 		}
 

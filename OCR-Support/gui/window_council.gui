@@ -176,7 +176,7 @@ window = {
 						blockoverride "extra" {
 							text_single = {
 								visible = "[Not(StringIsEmpty(CouncilWindow.GetPositionAtLiege))]"
-								raw_text = "You are [GetPlayer.GetLiege.GetHerHis] [CouncilWindow.GetPositionAtLiege]."
+								raw_text = "Du bist [GetPlayer.GetLiege.GetHerHis] [CouncilWindow.GetPositionAtLiege]."
 							}
 						}
 						onclick = "[CouncilWindow.SetLiegeCouncil]"
@@ -2391,7 +2391,7 @@ types OCR {
 
 							text_single = {
 								visible = "[Not(Character.IsLocalPlayer)]"
-								raw_text = "[Character.GetOpinionOf(GetPlayer)|=] opinion."
+								raw_text = "[Character.GetOpinionOf(GetPlayer)|=] Meinung."
 								tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 							}
 							text_single = {
@@ -2527,7 +2527,7 @@ types OCR {
 										visible = "[And(Not(GuiPotentialCouncilTask.CanSelect), Not(CouncilWindow.IsLiegeCouncilShown))]"
 										datacontext = "[GuiPotentialCouncilTask.GetCouncilTaskType]"
 
-										raw_text = "Can't [CouncilTaskType.GetName]."
+										raw_text = "Nicht möglich: [CouncilTaskType.GetName]."
 
 										tooltipwidget = {
 											invalid_potential_council_task_icon_tooltip_widget = {
@@ -2600,7 +2600,7 @@ types OCR {
 							visible = "[Not(GuiCouncilPosition.ArePotentialTasksVisible)]"
 
 							blockoverride "text" {
-								raw_text = "Task, [CouncilTaskType.GetName], hotkey T."
+								raw_text = "Task, [CouncilTaskType.GetName], Taste T."
 							}
 						}
 					}
@@ -2684,7 +2684,7 @@ types OCR {
 							visible = "[Not(GuiCouncilPosition.ArePotentialTasksVisible)]"
 
 							blockoverride "text" {
-								raw_text = "Task, [CouncilTaskType.GetName], hotkey T."
+								raw_text = "Task, [CouncilTaskType.GetName], Taste T."
 							}
 						}
 					}
@@ -2859,11 +2859,11 @@ types OCR {
 					raw_text = "[Character.GetTitledFirstNameOrMeNoTooltip]."
 				}
 				text_single = {
-					raw_text = "[Character.GetOpinionOf(GetPlayer)|=] opinion."
+					raw_text = "[Character.GetOpinionOf(GetPlayer)|=] Meinung."
 				}
 				text_single = {
 					visible = "[Character.IsMyPowerfulVassal]"
-					raw_text = "[Character.GetMilitaryStrengthText] soldiers."
+					raw_text = "[Character.GetMilitaryStrengthText] Soldaten."
 				}
 				text_single = {
 					visible = "[Character.IsTheocraticLesseeOf( GetPlayer )]"

@@ -109,12 +109,12 @@ types OCR
 								}
 
 								text_single = {
-									raw_text = "left."
+									raw_text = "übrig."
 								}
 
 								text_single = {
 									layoutpolicy_horizontal = expanding
-									raw_text = "[Inspiration.GetProgress] out of [GetDefine( 'NInspiration', 'MAX_PROGRESS')] steps, [Inspiration.GetProgressChance]% chance to progress every month."
+									raw_text = "[Inspiration.GetProgress] von [GetDefine( 'NInspiration', 'MAX_PROGRESS')] steps, [Inspiration.GetProgressChance]% chance to progress every month."
 								}
 
 						    expand = { }
@@ -242,11 +242,11 @@ types OCR
 			}
 			text_single = {
 				visible = "[And( Inspiration.GetSponsor.IsValid, Not( Inspiration.IsComplete ) )]"
-				raw_text = "left,"
+				raw_text = "übrig,"
 			}
 			text_single = {
 				visible = "[ObjectsEqual( InspirationsWindow.GetSelectedInspiration, Inspiration.Self )]"
-				raw_text = "Selected,"
+				raw_text = "Ausgewählt,"
 			}
 		}
 		blockoverride "extra" {
@@ -320,7 +320,7 @@ types OCR
 					onclick = "[SetOrToggle('royal_details', 'inspirations')]"
 					blockoverride "extra" {
 						text_single = {
-							raw_text = "+ [Subtract_int32(GetDataModelSize(InspirationsWindow.GetPotentialInspirations), '(int32)3')] more."
+							raw_text = "+ [Subtract_int32(GetDataModelSize(InspirationsWindow.GetPotentialInspirations), '(int32)3')] weitere."
 						}
 					}
 				}

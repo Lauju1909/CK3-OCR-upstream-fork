@@ -101,7 +101,7 @@ types OCR {
 							}
 
 							text_single = {
-								raw_text = "[Character.RealmSize] counties."
+								raw_text = "[Character.RealmSize] Grafschaften."
 								tooltip = "REALM_WINDOW_SIZE_TT"
 								# visible = "[NotEqualTo_int32(Character.GetPrimaryTitle.GetTierFrame, '(int32)2')]" #nonbaron
 							}
@@ -152,7 +152,7 @@ types OCR {
 
 						text_single = {
 							visible = "[Or(IsIndexFirst, Not(GetPlayer.UsesObedience))]"
-							raw_text = "opinion,"
+							raw_text = "Meinung,"
 						}
 
 						text_single = {
@@ -214,7 +214,7 @@ types OCR {
 
 						text_single = {
 							visible = "[Character.ShouldShowDreadEffectIconFor( Character.GetLiege )]"
-							raw_text = "[CharacterWindow.GetCharacter.GetSheHe|U] is intimidated."
+							raw_text = "[CharacterWindow.GetCharacter.GetSheHe|U] ist eingeschüchtert."
 							tooltip = "[Character.GetDreadEffectTooltipFor( Character.GetLiege )]"
 						}
 
@@ -290,7 +290,7 @@ types OCR {
 
 									text_single = {
 										visible = "[Or(And(Character.GetGovernment.IsType('clan_government'), Character.IsAssignedAsTaxpayer), Not(Character.GetGovernment.IsType('clan_government')))]"
-										raw_text = "Tax, [MyRealmWindowVassalItem.GetCachedTax|=1]."
+										raw_text = "Steuern, [MyRealmWindowVassalItem.GetCachedTax|=1]."
 										alwaystransparent = yes
 										tooltipwidget = {
 											my_realm_window_contribution_tooltip = {
@@ -323,7 +323,7 @@ types OCR {
 									text_single = {
 										visible = "[Or(And(Character.GetGovernment.IsType('clan_government'), Character.IsAssignedAsTaxpayer), Not(Character.GetGovernment.IsType('clan_government')))]"
 										alwaystransparent = yes
-										raw_text =  "Levies: [MyRealmWindowVassalItem.GetCachedLeviesFormatted]."
+										raw_text =  "Aufgebote: [MyRealmWindowVassalItem.GetCachedLeviesFormatted]."
 										tooltipwidget = {
 											my_realm_window_contribution_tooltip = {
 												datacontext = "[MyRealmWindowVassalItem.GetLeviesBreakdown]"
@@ -401,7 +401,7 @@ types OCR {
 								button_text = {
 									blockoverride "pre" {
 										text_single = {
-											raw_text = "Can't"
+											raw_text = "Nicht möglich:"
 											visible = "[Not(Character.IsPlayerInteractionValid('liege_modify_vassal_contract_interaction'))]"
 										}
 									}
@@ -611,7 +611,7 @@ types OCR {
 											visible = "[CharacterSelectionList.IsSortingBySkill('(int32)4')]"
 										}
 										text_single = {
-											raw_text = "[Character.GetSkill('prowess')] prowess,"
+											raw_text = "[Character.GetSkill('prowess')] Kampfgeschick,"
 											align = left
 											visible = "[CharacterSelectionList.IsSortingBySkill('(int32)5')]"
 										}
@@ -770,7 +770,7 @@ types OCR {
 									block "show_opinion" {
 										visible = "[And(And(And(Not(Character.IsLocalPlayer), Character.IsAlive), GetPlayer.IsValid), Isnt('ocr'))]"
 									}
-									raw_text = "[Character.GetHerHis|U] opinion, [Character.GetOpinionOf(GetPlayer)]."
+									raw_text = "[Character.GetHerHis|U] Meinung, [Character.GetOpinionOf(GetPlayer)]."
 									tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 									align = left
 								}
@@ -788,7 +788,7 @@ types OCR {
 
 								block "strength" {
 									text_single = {
-										raw_text = "Soldiers: [Character.GetMilitaryStrengthText]."
+										raw_text = "Soldaten: [Character.GetMilitaryStrengthText]."
 										visible = "[And(Character.HasLandedTitles, Character.IsAlive)]"
 									}
 								}
@@ -1415,7 +1415,7 @@ types Lists
 		}
 		text_single = {
 			block "prowess" {}
-			raw_text = "Prowess [Character.GetSkill('prowess')],"
+			raw_text = "Kampfgeschick [Character.GetSkill('prowess')],"
 			tooltip = "prowess_concept"
 		}
 	}
@@ -1445,7 +1445,7 @@ types Lists
 		}
 		text_single = {
 			block "prowess" {}
-			raw_text = "Prowess [Character.GetSkill('prowess')],"
+			raw_text = "Kampfgeschick [Character.GetSkill('prowess')],"
 			tooltip = "prowess_concept"
 		}
 	}
@@ -1808,7 +1808,7 @@ types Lists
 			block "page_index" {}
 
 		  text_single = {
-		    raw_text = "Showing from [PageStartGlobal] to [Min_CFixedPoint(Add_CFixedPoint(Scope.GetValue, GlobalPageSize), IntToFixedPoint(PdxGuiWidget.AccessParent.AccessParent.FindChild('items').CountVisibleChildren))],"
+		    raw_text = "Zeige ab [PageStartGlobal] to [Min_CFixedPoint(Add_CFixedPoint(Scope.GetValue, GlobalPageSize), IntToFixedPoint(PdxGuiWidget.AccessParent.AccessParent.FindChild('items').CountVisibleChildren))],"
 
 		  }
 
@@ -1879,7 +1879,7 @@ types Lists
 			block "page_index" {}
 
 		  text_single = {
-		    raw_text = "Showing from [PageStartGlobal] to [Min_CFixedPoint(Add_CFixedPoint(Scope.GetValue, vassals_per_page), IntToFixedPoint(PdxGuiWidget.AccessParent.AccessParent.FindChild('items').CountVisibleChildren))],"
+		    raw_text = "Zeige ab [PageStartGlobal] to [Min_CFixedPoint(Add_CFixedPoint(Scope.GetValue, vassals_per_page), IntToFixedPoint(PdxGuiWidget.AccessParent.AccessParent.FindChild('items').CountVisibleChildren))],"
 
 		  }
 
@@ -1940,7 +1940,7 @@ types Lists
 		  spacing = 3
 
 		  text_single = {
-		    raw_text = "Showing from [PageStartGlobal] to [Min_CFixedPoint(Add_CFixedPoint(Scope.GetValue, GlobalPageSize), IntToFixedPoint(PdxGuiWidget.AccessParent.AccessParent.FindChild('items').CountVisibleChildren))],"
+		    raw_text = "Zeige ab [PageStartGlobal] to [Min_CFixedPoint(Add_CFixedPoint(Scope.GetValue, GlobalPageSize), IntToFixedPoint(PdxGuiWidget.AccessParent.AccessParent.FindChild('items').CountVisibleChildren))],"
 
 		  }
 
@@ -2042,7 +2042,7 @@ template reverse_order_key {
 	}
 	blockoverride "toggle_text" {
 		text_single = {
-			raw_text = "Toggle: Shift D."
+			raw_text = "Umschalten: Umschalt D."
 		}
 	}
 }
@@ -2057,7 +2057,7 @@ types Pages {
     }
     blockoverride "text" {
       margin_left = -5
-      raw_text = "Show [Select_CString(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('global_page_size').GetValue, '(CFixedPoint)10'), '5', '10')] per page, G."
+      raw_text = "Anzeigen [Select_CString(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('global_page_size').GetValue, '(CFixedPoint)10'), '5', '10')] pro Seite, G."
     }
   }
 
@@ -2066,7 +2066,7 @@ types Pages {
 			visible = "[GreaterThan_CFixedPoint( Scope.GetValue, '(CFixedPoint)0' )]"
 		}
     blockoverride "text" {
-      raw_text = "Previous [GetPlayer.MakeScope.Var('global_page_size').GetValue|0], Z."
+      raw_text = "Zurück [GetPlayer.MakeScope.Var('global_page_size').GetValue|0], Z."
     }
     onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('target', MakeScopeFlag('prev')).End )]"
     shortcut = decrease_speed_2
@@ -2081,7 +2081,7 @@ types Pages {
     }
     layoutpolicy_horizontal = expanding
     blockoverride "text" {
-      raw_text = "Next [GetPlayer.MakeScope.Var('global_page_size').GetValue|0], X."
+      raw_text = "Weiter [GetPlayer.MakeScope.Var('global_page_size').GetValue|0], X."
     }
     onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('target', MakeScopeFlag('next')).End )]"
     using = paper_flip_forward_ocr
@@ -2093,7 +2093,7 @@ types Pages {
     shortcut = map_mode_landless_rulers
     using = paper_flip_back_ocr
     blockoverride "text" {
-      raw_text = "Reset, Control R."
+      raw_text = "Zurücksetzen, Strg R."
     }
   }
   type page_buttons_ocr = vbox {
@@ -2160,7 +2160,7 @@ types Pages {
     }
     blockoverride "toggle_text" {
       text_single = {
-        raw_text = "Toggle: Shift D."
+        raw_text = "Umschalten: Umschalt D."
       }
     }
 
@@ -2181,7 +2181,7 @@ types Pages {
     }
     blockoverride "toggle_text" {
       text_single = {
-        raw_text = "Toggle: Shift D."
+        raw_text = "Umschalten: Umschalt D."
       }
     }
 

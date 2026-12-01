@@ -523,7 +523,7 @@
 					}
 					blockoverride "extra" {
 						text_single = {
-							raw_text = "[Collapse('bookmark_desc')] Shift D."
+							raw_text = "[Collapse('bookmark_desc')] Umschalt D."
 						}
 					}
 					shortcut = mapmode_house_secondary
@@ -899,7 +899,7 @@
 											spacer = { size = { 0 10 }}
 
 											text_single = {
-												raw_text = "Description:"
+												raw_text = "Beschreibung:"
 												visible = "[GetVariableSystem.Exists( 'show_character_info' )]"
 												layoutpolicy_horizontal = expanding
 											}
@@ -3353,7 +3353,7 @@ types OCR {
 
 		blockoverride "extra" {
 			text_single = {
-				raw_text = ", Selected"
+				raw_text = ", Ausgewählt"
 				visible = "[GameSetup.IsBookmarkSelected( Bookmark.Self )]"
 				align = left
 			}

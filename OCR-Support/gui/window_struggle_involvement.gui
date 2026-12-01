@@ -105,7 +105,7 @@ window = {
 								raw_text = "tab 1"
 							}
 							text_single = {
-								raw_text = "Selected"
+								raw_text = "Ausgewählt"
 								visible = "[StruggleInvolvementWindow.IsShowingParticipants]"
 							}
 						}
@@ -132,7 +132,7 @@ window = {
 								raw_text = "tab 2"
 							}
 							text_single = {
-								raw_text = "Selected"
+								raw_text = "Ausgewählt"
 								visible = "[StruggleInvolvementWindow.IsShowingFaiths]"
 							}
 						}
@@ -158,7 +158,7 @@ window = {
 								raw_text = "tab 3"
 							}
 							text_single = {
-								raw_text = "Selected"
+								raw_text = "Ausgewählt"
 								visible = "[StruggleInvolvementWindow.IsShowingCultures]"
 							}
 						}
@@ -196,7 +196,7 @@ window = {
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "Selected"
+									raw_text = "Ausgewählt"
 									visible = "[StruggleInvolvementWindow.IsShowingAllParticipants]"
 								}
 							}
@@ -212,7 +212,7 @@ window = {
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "Selected"
+									raw_text = "Ausgewählt"
 									visible = "[StruggleInvolvementWindow.IsShowingInvolvedParticipants]"
 								}
 							}
@@ -228,7 +228,7 @@ window = {
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "Selected"
+									raw_text = "Ausgewählt"
 									visible = "[StruggleInvolvementWindow.IsShowingInterloperParticipants]"
 								}
 							}

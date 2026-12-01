@@ -252,7 +252,7 @@ types CharacterInteraction
 							}
 
 							text_single = {
-								raw_text = "soldiers,"
+								raw_text = "Soldaten,"
 							}
 
 							text_single = {
@@ -438,7 +438,7 @@ types CharacterInteraction
 						}
 
 						text_single = {
-							raw_text = "Selected"
+							raw_text = "Ausgewählt"
 							visible = "[InteractionTitleItem.IsSelected]"
 						}
 
@@ -506,7 +506,7 @@ types CharacterInteraction
 				blockoverride "pre" {
 					text_single = {
 						visible = "[ObjectsEqual( CharacterInteractionConfirmationWindow.GetSelectedArtifact, Artifact.Self )]"
-						raw_text = "Selected,"
+						raw_text = "Ausgewählt,"
 					}
 				}
 		    blockoverride "text" {
@@ -1029,7 +1029,7 @@ types CharacterInteraction
 						align = left
 					}
 					text_single = {
-						raw_text = ", Selected"
+						raw_text = ", Ausgewählt"
 						align = left
 						visible = "[InteractionEffectsDescription.IsShowingOnAcceptEffects]"
 					}
@@ -1053,7 +1053,7 @@ types CharacterInteraction
 						align = left
 					}
 					text_single = {
-						raw_text = ", Selected"
+						raw_text = ", Ausgewählt"
 						align = left
 						visible = "[InteractionEffectsDescription.IsShowingIntermediaryDeclineEffect]"
 					}
@@ -1077,7 +1077,7 @@ types CharacterInteraction
 						align = left
 					}
 					text_single = {
-						raw_text = ", Selected"
+						raw_text = ", Ausgewählt"
 						align = left
 						visible = "[InteractionEffectsDescription.IsShowingRecipientDeclineEffect]"
 					}
@@ -1112,11 +1112,11 @@ types CharacterInteraction
 				layoutpolicy_horizontal = expanding
 				blockoverride "pre" {
 					text_single = {
-						raw_text = "Showing"
+						raw_text = "Zeige"
 						visible = "[InteractionEffectsDescription.IsShowingOnAcceptEffects]"
 					}
 					text_single = {
-						raw_text = "Show"
+						raw_text = "Anzeigen"
 						visible = "[Not(InteractionEffectsDescription.IsShowingOnAcceptEffects)]"
 					}
 					space = { }
@@ -1136,11 +1136,11 @@ types CharacterInteraction
 				visible = "[InteractionEffectsDescription.IsIntermediaryVisible]"
 				blockoverride "pre" {
 					text_single = {
-						raw_text = "Showing"
+						raw_text = "Zeige"
 						visible = "[InteractionEffectsDescription.IsShowingIntermediaryDeclineEffect]"
 					}
 					text_single = {
-						raw_text = "Show"
+						raw_text = "Anzeigen"
 						visible = "[Not(InteractionEffectsDescription.IsShowingIntermediaryDeclineEffect)]"
 					}
 					space = { }
@@ -1156,11 +1156,11 @@ types CharacterInteraction
 				layoutpolicy_horizontal = expanding
 				blockoverride "pre" {
 					text_single = {
-						raw_text = "Showing"
+						raw_text = "Zeige"
 						visible = "[Not(InteractionEffectsDescription.IsShowingRecipientDeclineEffect)]"
 					}
 					text_single = {
-						raw_text = "Show"
+						raw_text = "Anzeigen"
 						visible = "[InteractionEffectsDescription.IsShowingRecipientDeclineEffect]"
 					}
 					space = { }
@@ -1667,7 +1667,7 @@ types CharacterInteraction
 	# 					visible = "[Not(And( OptionItem.IsValid, And( OptionItem.CanBeChanged, OptionItem.CanSetLevel( int32.GetInt ) ) ))]"
 	# 				}
 	# 				text_single = {
-	# 					raw_text = "Selected,"
+	# 					raw_text = "Ausgewählt,"
 	# 					visible = "[EqualTo_int32( OptionItem.GetCurrentLevel, int32.GetInt)]" #TODO
 	# 				}
 	# 			}
@@ -1749,7 +1749,7 @@ types CharacterInteraction
 						# visible = "[EqualTo_int32( OptionItem.GetNumLevels, '(int32)0' )]"
 						blockoverride "pre" {
 							text_single = {
-								raw_text = "Can't pick"
+								raw_text = "Nicht wählbar"
 								visible = "[Not(And(OptionItem.IsValid, OptionItem.CanBeChanged))]"
 							}
 							text_single = {
@@ -1826,7 +1826,7 @@ types CharacterInteraction
 								visible = "[Not( And(OptionItem.IsValid, OptionItem.CanBeChanged) )]"
 							}
 							text_single = {
-								raw_text = "Selected,"
+								raw_text = "Ausgewählt,"
 								visible = "[OptionItem.HasOption]" #TODO
 							}
 
@@ -1881,7 +1881,7 @@ types InteractionCharacterList
 				  spacing = 3
 
 				  text_single = {
-				    raw_text = "Showing from [PageStartGlobal] to [PageEndGlobal(CharacterSelectionList.GetList)],"
+				    raw_text = "Zeige ab [PageStartGlobal] to [PageEndGlobal(CharacterSelectionList.GetList)],"
 				  }
 
 				  button_resize_page_ocr = {

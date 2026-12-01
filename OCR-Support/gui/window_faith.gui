@@ -73,7 +73,7 @@ window = {
 
 						text_single = {
 							visible = "[ObjectsEqual( GetPlayer.GetFaith, Faith.Self )]"
-							raw_text = "Your"
+							raw_text = "Dein"
 						}
 
 						text_single = {
@@ -230,7 +230,7 @@ window = {
 						blockoverride "extra" {
 							, = {}
 							text_single = {
-								raw_text = "Control F."
+								raw_text = "Strg F."
 							}
 						}
 						visible = "[ObjectsEqual(Faith.Self, GetPlayer.GetFaith )]"
@@ -393,10 +393,10 @@ window = {
 					blockoverride "extra" {
 						text_single = {
 							visible = "[GetScriptedGui('all_holy_sites_held_by_faith').IsShown( GuiScope.SetRoot( Faith.MakeScope ).End )]"
-							raw_text = "all"
+							raw_text = "alle"
 						}
 						text_single = {
-							raw_text = "[Faith.MakeScope.ScriptValue('faith_holy_sites_held')] held by [Faith.GetAdherentNamePlural]."
+							raw_text = "[Faith.MakeScope.ScriptValue('faith_holy_sites_held')] gehalten von [Faith.GetAdherentNamePlural]."
 						}
 					}
 				}
@@ -1014,10 +1014,10 @@ window = {
 						}
 						text_single = {
 							visible = "[GetScriptedGui('all_holy_sites_held_by_faith').IsShown( GuiScope.SetRoot( Faith.MakeScope ).End )]"
-							raw_text = "all"
+							raw_text = "alle"
 						}
 						text_single = {
-							raw_text = "[Faith.MakeScope.ScriptValue('faith_holy_sites_held')] held by [Faith.GetAdherentNamePlural]."
+							raw_text = "[Faith.MakeScope.ScriptValue('faith_holy_sites_held')] gehalten von [Faith.GetAdherentNamePlural]."
 						}
 					}
 
@@ -1158,7 +1158,7 @@ window = {
 						}
 
 						text_single = {
-							raw_text = "Sort by:"
+							raw_text = "Sortieren nach:"
 						}
 
 						item = {
@@ -1220,7 +1220,7 @@ window = {
 										}
 										text_single = {
 											visible = "[EqualTo_string(GetPlayer.MakeScope.Var('faith_followers_sort').GetFlagName, 'strength')]"
-											raw_text = "[Character.GetMilitaryStrengthText] men,"
+											raw_text = "[Character.GetMilitaryStrengthText] Mann,"
 										}
 										text_single = {
 											visible = "[EqualTo_string(GetPlayer.MakeScope.Var('faith_followers_sort').GetFlagName, 'sins')]"
@@ -1231,7 +1231,7 @@ window = {
 											raw_text = "[Character.MakeScope.ScriptValue('num_of_virtues')] virtues,"
 										}
 										text_single = {
-											raw_text = "[Character.RealmSize] counties,"
+											raw_text = "[Character.RealmSize] Grafschaften,"
 										}
 									}
 									# text_single = {
@@ -1266,10 +1266,10 @@ window = {
 							onclick = "[GetScriptedGui('faith_counties_ocr').Execute( GuiScope.SetRoot( Faith.MakeScope ).AddScope('player', GetPlayer.MakeScope ).End )]"
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "[GetDataModelSize(Faith.MakeScope.GetList('faith_counties'))] counties[AddTextIf(GetPlayer.MakeScope.Var('faith_counties_filter').IsSet, ' held by non-believers')]."
+									raw_text = "[GetDataModelSize(Faith.MakeScope.GetList('faith_counties'))] Grafschaften[AddTextIf(GetPlayer.MakeScope.Var('faith_counties_filter').IsSet, ' held by non-believers')]."
 								}
 								text_single = {
-									raw_text = "Show [Select_CString(GetPlayer.MakeScope.Var('faith_counties_filter').IsSet, 'all', 'held by non-believers')] F,"
+									raw_text = "Anzeigen [Select_CString(GetPlayer.MakeScope.Var('faith_counties_filter').IsSet, 'all', 'held by non-believers')] F,"
 								}
 							}
 						}
@@ -1380,7 +1380,7 @@ window = {
 										raw_text = "[Faith.GetReligion.GetNameNoTooltip],"
 									}
 									text_single = {
-										raw_text = "[Faith.GetNumberOfCountiesOfFaith] counties,"
+										raw_text = "[Faith.GetNumberOfCountiesOfFaith] Grafschaften,"
 									}
 									text_distance_capital = {}
 								}
@@ -1640,7 +1640,7 @@ window = {
 
 									text_single = {
 										name = "counties"
-										raw_text = " [Faith.GetNumberOfCountiesOfFaith] counties,"
+										raw_text = " [Faith.GetNumberOfCountiesOfFaith] Grafschaften,"
 									}
 
 									text_single = {
@@ -1660,7 +1660,7 @@ window = {
 
 								text_single = {
 									name = "counties"
-									raw_text = "[Faith.GetNumberOfCountiesOfFaith] counties,"
+									raw_text = "[Faith.GetNumberOfCountiesOfFaith] Grafschaften,"
 								}
 
 								text_single = {

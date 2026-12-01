@@ -61,10 +61,10 @@ window = {
 				datacontext = "[CallAllyInteractionNotificationWindow.GetPrimaryAlly]"
 				blockoverride "extra" {
 					text_single = {
-						raw_text = " [Character.GetMilitaryStrengthText] men,"
+						raw_text = " [Character.GetMilitaryStrengthText] Mann,"
 					}
 					text_single = {
-						raw_text = " Opinion [Character.GetOpinionOf( GetPlayer )]."
+						raw_text = " Meinung [Character.GetOpinionOf( GetPlayer )]."
 					}
 				}
 			}
@@ -92,7 +92,7 @@ window = {
 									blockoverride "pre" {
 										spacing = 3
 										text_single = {
-											raw_text = "[Character.GetMilitaryStrengthText] men,"
+											raw_text = "[Character.GetMilitaryStrengthText] Mann,"
 										}
 									}
 								}
@@ -120,7 +120,7 @@ window = {
 				datacontext = "[CallAllyInteractionNotificationWindow.GetPrimaryEnemy]"
 				blockoverride "extra" {
 					text_single = {
-						raw_text = " [Character.GetMilitaryStrengthText] men."
+						raw_text = " [Character.GetMilitaryStrengthText] Mann."
 					}
 				}
 			}
@@ -148,7 +148,7 @@ window = {
 									blockoverride "pre" {
 										spacing = 3
 										text_single = {
-											raw_text = "[Character.GetMilitaryStrengthText] men,"
+											raw_text = "[Character.GetMilitaryStrengthText] Mann,"
 										}
 									}
 								}

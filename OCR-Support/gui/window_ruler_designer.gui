@@ -704,7 +704,7 @@
 						blockoverride "extra" {
 							comma = {}
 							text_single = {
-								raw_text = "Control A."
+								raw_text = "Strg A."
 							}
 						}
 						onclick = "[VariableSystem.Set( 'appearance_customization_window_open', 'ethnicity_selection' )]"
@@ -2350,7 +2350,7 @@
 						name = "title_finish_button"
 						visible = "[VariableSystem.HasValue( 'coat_of_arms_customization_open', 'title' )]"
 						blockoverride "text" {
-							raw_text = "[Localize('FINISH')], hotkey Escape."
+							raw_text = "[Localize('FINISH')], Taste Escape."
 						}
 						using = close_window_ocr
 
@@ -2368,7 +2368,7 @@
 						using = close_window_ocr
 
 						blockoverride "text" {
-							raw_text = "[Localize('FINISH')], hotkey Escape."
+							raw_text = "[Localize('FINISH')], Taste Escape."
 						}
 
 						# tooltip = "RULER_DESIGNER_FINISH_CUSTOMIZE_DYNASTY"
@@ -2820,7 +2820,7 @@ types ruler_designer_types
 		    }
 				blockoverride "extra" {
 					text_single = {
-						raw_text = "Selected,"
+						raw_text = "Ausgewählt,"
 						visible = "[RulerDesignerWindow.HasTrait( Trait.Self )]"
 					}
 					text_single = {
@@ -3228,7 +3228,7 @@ types ruler_designer_types
 			# tooltip = "[RulerDesignerWindow.CanPickTraitDesc( Trait.Self )]"
 			blockoverride "extra" {
 				text_single = {
-					raw_text = "Selected,"
+					raw_text = "Ausgewählt,"
 					visible = "[RulerDesignerWindow.HasTrait( Trait.Self )]"
 				}
 				text_single = {

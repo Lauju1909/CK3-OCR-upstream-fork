@@ -133,7 +133,7 @@ window = {
 
 						text_single = {
 							visible = "[DataModelHasItems(WarOverviewWindow.GetLeftSideParticipantItems)]"
-							raw_text = "and [GetDataModelSize(WarOverviewWindow.GetLeftSideParticipantItems)] all[Select_CString(GreaterThan_int32(WarOverviewWindow.GetLeftSideParticipantItems, '(int32)1'), 'ies', 'y')]"
+							raw_text = "and [GetDataModelSize(WarOverviewWindow.GetLeftSideParticipantItems)] alle[Select_CString(GreaterThan_int32(WarOverviewWindow.GetLeftSideParticipantItems, '(int32)1'), 'ies', 'y')]"
 
 							tooltipwidget = {
 								flowcontainer = {
@@ -177,7 +177,7 @@ window = {
 
 						text_single = {
 							visible = "[DataModelHasItems(WarOverviewWindow.GetRightSideParticipantItems)]"
-							raw_text = "and [GetDataModelSize(WarOverviewWindow.GetRightSideParticipantItems)] all[Select_CString(GreaterThan_int32(GetDataModelSize(WarOverviewWindow.GetRightSideParticipantItems), '(int32)1'), 'ies', 'y')]"
+							raw_text = "and [GetDataModelSize(WarOverviewWindow.GetRightSideParticipantItems)] alle[Select_CString(GreaterThan_int32(GetDataModelSize(WarOverviewWindow.GetRightSideParticipantItems), '(int32)1'), 'ies', 'y')]"
 
 							tooltipwidget = {
 								flowcontainer = {
@@ -235,7 +235,7 @@ window = {
 							visible = "[WarOverviewWindow.CanSendVictoryDemand]"
 						}
 						text_single = {
-							raw_text = "Can't"
+							raw_text = "Nicht möglich:"
 							visible = "[Not(WarOverviewWindow.CanSendVictoryDemand)]"
 						}
 					}

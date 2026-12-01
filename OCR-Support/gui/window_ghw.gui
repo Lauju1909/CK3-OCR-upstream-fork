@@ -80,7 +80,7 @@ window = {
 			layoutpolicy_horizontal = expanding
 
 			text_single = {
-				raw_text = "War against"
+				raw_text = "Krieg gegen"
 			}
 
 			button_text = {
@@ -94,7 +94,7 @@ window = {
 						raw_text = "[Character.GetPrimaryTitle.GetNameNoTierNoTooltip],"
 					}
 					text_single = {
-						raw_text = "[Character.RealmSize] counties."
+						raw_text = "[Character.RealmSize] Grafschaften."
 					}
 					# text_single = {
 					# 	raw_text = "[GuiScope.SetRoot(Title.MakeScope).AddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title')] of them in [Title.GetNameNoTierNoTooltip]."
@@ -126,7 +126,7 @@ window = {
 						raw_text = "[Character.GetNameNoTooltip]."
 					}
 					text_single = {
-						raw_text = "Has [GuiScope.SetRoot(Title.MakeScope).AddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title')] counties in the title."
+						raw_text = "Hat [GuiScope.SetRoot(Title.MakeScope).AddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title')] counties in the title."
 					}
 			    }
 			}
@@ -168,7 +168,7 @@ window = {
 						}
 
 						text_single = {
-							raw_text = " against [GreatHolyWar.GetTargetCharacter.GetFaith.GetName]."
+							raw_text = " gegen [GreatHolyWar.GetTargetCharacter.GetFaith.GetName]."
 						}
 
 					    expand = { }
@@ -757,7 +757,7 @@ window = {
 						layoutpolicy_horizontal = expanding
 						blockoverride "pre" {
 							text_single = {
-								raw_text = "View"
+								raw_text = "Ansehen"
 								visible = "[DataModelHasItems(GreatHolyWar.GetPledgedAttackers)]"
 								align = left
 							}
@@ -801,7 +801,7 @@ window = {
 						layoutpolicy_horizontal = expanding
 						blockoverride "pre" {
 							text_single = {
-								raw_text = "View"
+								raw_text = "Ansehen"
 								visible = "[DataModelHasItems(GreatHolyWar.GetPledgedDefenders)]"
 								align = left
 							}
@@ -852,7 +852,7 @@ window = {
 							align = left
 						}
 						text_single = {
-							raw_text = ", Selected"
+							raw_text = ", Ausgewählt"
 							visible = "[GetVariableSystem.HasValue( 'ghw_tab', 'attackers' )]"
 							align = left
 						}
@@ -872,7 +872,7 @@ window = {
 							align = left
 						}
 						text_single = {
-							raw_text = ", Selected"
+							raw_text = ", Ausgewählt"
 							visible = "[GetVariableSystem.HasValue( 'ghw_tab', 'defenders' )]"
 							align = left
 						}
@@ -1017,7 +1017,7 @@ types GHWTypes {
 					hbox = {
 						visible = "[Not(GreatHolyWar.HasWarStarted)]"
 						text_single = {
-							raw_text = "[Character.GetMilitaryStrengthText] soldiers."
+							raw_text = "[Character.GetMilitaryStrengthText] Soldaten."
 							margin_bottom = 2
 						}
 						space = { }

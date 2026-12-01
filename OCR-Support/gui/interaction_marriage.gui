@@ -100,7 +100,7 @@ window = {
 					onclick = "[GetScriptedGui('resize_marriage_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					blockoverride "text" {
 						margin_left = -5
-						raw_text = "Show [Select_CString(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('marriage_page_size').GetValue, '(CFixedPoint)10'), '5', '10')] per page, G."
+						raw_text = "Anzeigen [Select_CString(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('marriage_page_size').GetValue, '(CFixedPoint)10'), '5', '10')] pro Seite, G."
 					}
 				}
 				expand = {}
@@ -480,7 +480,7 @@ window = {
 						}
 						blockoverride "toggle_text" {
 							text_single = {
-								raw_text = "Toggle: Shift D."
+								raw_text = "Umschalten: Umschalt D."
 							}
 						}
 
@@ -549,7 +549,7 @@ window = {
 								    button_text = {
 											visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.Var('marriage_page').GetValue, '(CFixedPoint)0' )]"
 								      blockoverride "text" {
-								        raw_text = "Previous [GetPlayer.MakeScope.Var('marriage_page_size').GetValue|0], Z."
+								        raw_text = "Zurück [GetPlayer.MakeScope.Var('marriage_page_size').GetValue|0], Z."
 								      }
 								      onclick = "[GetScriptedGui('prev_marriage_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 								      shortcut = decrease_speed_2
@@ -561,7 +561,7 @@ window = {
 								      shortcut = map_mode_landless_rulers
 								      using = paper_flip_back_ocr
 								      blockoverride "text" {
-								        raw_text = "Reset, Control R."
+								        raw_text = "Zurücksetzen, Strg R."
 								      }
 								    }
 
@@ -572,7 +572,7 @@ window = {
 								    layoutpolicy_horizontal = expanding
 										using = paper_flip_forward_ocr
 								    blockoverride "text" {
-								      raw_text = "Next [GetPlayer.MakeScope.Var('marriage_page_size').GetValue|0], X"
+								      raw_text = "Weiter [GetPlayer.MakeScope.Var('marriage_page_size').GetValue|0], X"
 								    }
 								    onclick = "[GetScriptedGui('next_marriage_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 								    shortcut = increase_speed_2
@@ -858,7 +858,7 @@ types OCR {
 											visible = "[CharacterSelectionList.IsSortingBySkill('(int32)4')]"
 										}
 										text_single = {
-											raw_text = "[Character.GetSkill('prowess')] prowess,"
+											raw_text = "[Character.GetSkill('prowess')] Kampfgeschick,"
 											align = left
 											visible = "[CharacterSelectionList.IsSortingBySkill('(int32)5')]"
 										}
@@ -979,7 +979,7 @@ types OCR {
 									block "show_opinion" {
 										visible = "[And(And(Not(Character.IsLocalPlayer), Character.IsAlive), GetPlayer.IsValid)]"
 									}
-									raw_text = "[Character.GetOpinionOf(GetPlayer)|=] opinion."
+									raw_text = "[Character.GetOpinionOf(GetPlayer)|=] Meinung."
 									margin_left = -3
 									margin_right = 3
 									tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"

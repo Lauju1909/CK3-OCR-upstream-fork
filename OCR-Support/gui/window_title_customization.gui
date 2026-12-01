@@ -203,7 +203,7 @@
 					}
 					blockoverride "extra" {
 						text_single = {
-							raw_text = ", hotkey Escape."
+							raw_text = ", Taste Escape."
 						}
 					}
 					blockoverride "disabled" {

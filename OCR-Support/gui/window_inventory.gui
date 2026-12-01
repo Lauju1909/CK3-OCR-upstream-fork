@@ -183,7 +183,7 @@
 						}
 
 						text_single = {
-							raw_text = "artifacts."
+							raw_text = "Artefakte."
 							visible = "[GetScriptedGui('filter_artifacts_all').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						}
 					}
@@ -314,11 +314,11 @@
 
 							button_text = {
 						    blockoverride "text" {
-					        raw_text = "All [Inventory.GetNumOfArtifactInCategory( 'inventory' )] artifacts"
+					        raw_text = "Alle [Inventory.GetNumOfArtifactInCategory( 'inventory' )] artifacts"
 						    }
 								blockoverride "extra" {
 									text_single = {
-										raw_text = ", Selected"
+										raw_text = ", Ausgewählt"
 										visible = "[And(Not( InventoryView.HasSelectedSlot ), Isnt('court_artifacts'))]"
 										align = left
 									}
@@ -346,7 +346,7 @@
 											visible = "[And( InventoryView.GetCharacter.IsLocalPlayer, GreaterThan_int32( LocalPlayerNewArtifacts.GetNumNewArtifactsOfSlot( InventorySlotType.GetSlotTypeString ), '(int32)0' ) )]"
 										}
 										text_single = {
-											raw_text = ", Selected"
+											raw_text = ", Ausgewählt"
 											align = left
 											visible = "[InventoryView.SelectedSlotHasType( InventorySlotType.Self )]"
 										}
@@ -685,7 +685,7 @@
 					button_text = {
 						layoutpolicy_horizontal = expanding
 						blockoverride "text" {
-							raw_text = "Sorted by [Select_CString(GetScriptedGui('sort_rarity').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'rarity', 'distance')]. Sort by [Select_CString(GetScriptedGui('sort_rarity').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'distance', 'rarity')]."
+							raw_text = "Sortiert nach [Select_CString(GetScriptedGui('sort_rarity').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'rarity', 'distance')]. Sort by [Select_CString(GetScriptedGui('sort_rarity').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'distance', 'rarity')]."
 						}
 						onclick = "[GetScriptedGui('sort_rarity').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						onclick = "[GetScriptedGui('artifacts_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -715,7 +715,7 @@
 							blockoverride "extra" {
 								text_single = {
 									visible = "[GetScriptedGui('filter_artifacts_helmet').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-									raw_text = ", Selected"
+									raw_text = ", Ausgewählt"
 									align = left
 								}
 								dot = { }
@@ -733,7 +733,7 @@
 							blockoverride "extra" {
 								text_single = {
 									visible = "[GetScriptedGui('filter_artifacts_regalia').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-									raw_text = ", Selected"
+									raw_text = ", Ausgewählt"
 									align = left
 								}
 								dot = { }
@@ -751,7 +751,7 @@
 							blockoverride "extra" {
 								text_single = {
 									visible = "[GetScriptedGui('filter_artifacts_primary_armament').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-									raw_text = ", Selected"
+									raw_text = ", Ausgewählt"
 									align = left
 								}
 								dot = { }
@@ -769,7 +769,7 @@
 							blockoverride "extra" {
 								text_single = {
 									visible = "[GetScriptedGui('filter_artifacts_armor').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-									raw_text = ", Selected"
+									raw_text = ", Ausgewählt"
 									align = left
 								}
 								dot = { }
@@ -787,7 +787,7 @@
 							blockoverride "extra" {
 								text_single = {
 									visible = "[GetScriptedGui('filter_artifacts_miscellaneous').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-									raw_text = ", Selected"
+									raw_text = ", Ausgewählt"
 									align = left
 								}
 								dot = { }
@@ -2106,7 +2106,7 @@ types InventoryViewTypes
 					}
 					blockoverride "extra" {
 						text_single = {
-							raw_text = "[Character.GetMilitaryStrengthText] soldiers."
+							raw_text = "[Character.GetMilitaryStrengthText] Soldaten."
 						}
 					}
 				}

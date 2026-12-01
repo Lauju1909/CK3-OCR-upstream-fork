@@ -21,7 +21,7 @@ window = {
 
 						text_single = {
 							visible = "[DiarchyWindow.IsYourDiarchyShown]"
-							raw_text = "Your"
+							raw_text = "Dein"
 						}
 
 						text_single = {
@@ -85,7 +85,7 @@ window = {
 							blockoverride "pre" {
 								text_single = {
 									visible = "[DiarchyWindow.IsYourDiarchyShown]"
-									raw_text = "Showing"
+									raw_text = "Zeige"
 								}
 								text_single = {
 									raw_text = "Switch to"
@@ -116,7 +116,7 @@ window = {
 							blockoverride "pre" {
 								text_single = {
 									visible = "[DiarchyWindow.IsLiegeDiarchyShown]"
-									raw_text = "Showing"
+									raw_text = "Zeige"
 								}
 								text_single = {
 									raw_text = "Switch to"
@@ -254,7 +254,7 @@ window = {
 									}
 									blockoverride "extra" {
 										text_single = {
-											raw_text = "[Collapse('diarch_section')] hotkey 1."
+											raw_text = "[Collapse('diarch_section')] Taste 1."
 										}
 									}
 									shortcut = speed_1
@@ -413,7 +413,7 @@ window = {
 											blockoverride "pre" {
 												text_single = {
 													visible = "[DiarchyWindow.IsMandateActive( Mandate.Self )]"
-													raw_text = "Selected,"
+													raw_text = "Ausgewählt,"
 												}
 											}
 											blockoverride "disabled" {
@@ -569,7 +569,7 @@ window = {
 												blockoverride "marker_text"
 												{
 													visible = no
-													raw_text = "level [DiarchyWindow.GetLevelForSwing( ComplexBarItem.GetValue )]."
+													raw_text = "Stufe [DiarchyWindow.GetLevelForSwing( ComplexBarItem.GetValue )]."
 												}
 
 												blockoverride "marker_tooltip"
@@ -657,7 +657,7 @@ window = {
 											}
 
 											text_single = {
-												raw_text = "Opinion [Character.GetOpinionOf(GetPlayer)]."
+												raw_text = "Meinung [Character.GetOpinionOf(GetPlayer)]."
 												tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 											}
 

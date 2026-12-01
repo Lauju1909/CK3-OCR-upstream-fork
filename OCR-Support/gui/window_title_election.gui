@@ -87,7 +87,7 @@ window = {
 				shortcut = map_mode_dejure_empires
 				blockoverride "extra" {
 					text_single = {
-						raw_text = "Overview [Collapse('election_header')] Shift E."
+						raw_text = "Overview [Collapse('election_header')] Umschalt E."
 					}
 				}
 			}
@@ -320,7 +320,7 @@ window = {
 								raw_text = ", C"
 							}
 							text_single = {
-								raw_text = ", Selected"
+								raw_text = ", Ausgewählt"
 								visible = "[Not(GetVariableSystem.Exists('election_view_candidates'))]"
 							}
 							dot = { }
@@ -340,7 +340,7 @@ window = {
 								raw_text = ", E"
 							}
 							text_single = {
-								raw_text = ", Selected"
+								raw_text = ", Ausgewählt"
 								visible = "[GetVariableSystem.Exists('election_view_candidates')]"
 							}
 							dot = { }

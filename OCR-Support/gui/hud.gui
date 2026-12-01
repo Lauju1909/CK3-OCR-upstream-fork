@@ -311,7 +311,7 @@ widget = {
 			button_text = {
 				visible = "[And(Not(GetVariableSystem.Exists('hide_alerts')), Or(DataModelHasItems(InGameTopbar.GetAlertItems), DataModelHasItems(InGameTopbar.GetDiplomaticItems)))]"
 				blockoverride "text" {
-					raw_text = "[Add_int32(GetDataModelSize(InGameTopbar.GetAlertItems), GetDataModelSize(InGameTopbar.GetDiplomaticItems))] alerts, Shift A."
+					raw_text = "[Add_int32(GetDataModelSize(InGameTopbar.GetAlertItems), GetDataModelSize(InGameTopbar.GetDiplomaticItems))] Warnungen, Umschalt A."
 				}
 				blockoverride "extra" {
 					flowcontainer = {
@@ -1539,7 +1539,7 @@ widget = {
 								flowcontainer = {
 									# direction = vertical
 									text_single = {
-										raw_text = "Gold: [GetPlayer.GetGold|0]. Income"
+										raw_text = "Gold: [GetPlayer.GetGold|0]. Einkommen"
 									}
 									widget = {
 										size = { 5 0 }
@@ -1592,7 +1592,7 @@ widget = {
 										max_width = 50
 									}
 									text_single = {
-										raw_text = " per month."
+										raw_text = " pro Monat."
 									}
 								}
 							}
@@ -1623,7 +1623,7 @@ widget = {
 					visible = "[GetPlayer.GetGovernment.HasRule( 'administrative' )]"
 
 					text_single = {
-						raw_text = "Influence: [GetPlayer.GetInfluence|0],"
+						raw_text = "Einfluss: [GetPlayer.GetInfluence|0],"
 					}
 					text_single = {
 						raw_text = "[PlayerValueItem.GetBalance|1=]."
@@ -1665,12 +1665,12 @@ widget = {
 						resizeparent = yes
 						spacing = 5
 						text_single = {
-							raw_text = "Warning, Domain"
+							raw_text = "Warnung, Domäne"
 						}
 
 						text_single = {
 							name = "value"
-							raw_text = "[Character.GetDomainSize] out of [Character.GetDomainLimit]."
+							raw_text = "[Character.GetDomainSize] von [Character.GetDomainLimit]."
 						}
 					}
 				}
@@ -1689,7 +1689,7 @@ widget = {
 							blockoverride "header" {
 								text_single = {
 									layoutpolicy_horizontal = expanding
-									raw_text = "Prestige gain:"
+									raw_text = "Prestige-Zuwachs:"
 								}
 							}
 						}
@@ -1745,7 +1745,7 @@ widget = {
 							blockoverride "header" {
 								text_single = {
 									layoutpolicy_horizontal = expanding
-									raw_text = "Piety gain:"
+									raw_text = "Frömmigkeits-Zuwachs:"
 								}
 							}
 						}
@@ -1756,7 +1756,7 @@ widget = {
 						resizeparent = yes
 						spacing = 3
 						text_single = {
-							raw_text = "Piety:"
+							raw_text = "Frömmigkeit:"
 						}
 
 						text_single = {
@@ -1796,19 +1796,19 @@ widget = {
 					blockoverride "extra" {
 						margin_left = -3
 						text_single = {
-							raw_text = "Legitimacy"
+							raw_text = "Legitimität"
 						}
 						text_single = {
-							raw_text = "level [LegitimacyLevel.GetIndex]," #TODO
+							raw_text = "Stufe [LegitimacyLevel.GetIndex]," #TODO
 						}
 						text_single = {
-							raw_text = "and [Character.GetAverageVassalLegitimacyExpectation.GetIndex] is expected."
+							raw_text = "and [Character.GetAverageVassalLegitimacyExpectation.GetIndex] wird erwartet."
 						}
 						# text_single = {
-						# 	raw_text = "and [Character.GetAveragePowerfulVassalLegitimacyExpectation.GetIndex] for powerful vassals."
+						# 	raw_text = "and [Character.GetAveragePowerfulVassalLegitimacyExpectation.GetIndex] für mächtige Vasallen."
 						# }
 						text_single = {
-							raw_text = "[Character.GetLegitimacy|V^] out of [LegitimacyType.GetMaxLegitimacy( Character.Self )|V^] points"
+							raw_text = "[Character.GetLegitimacy|V^] von [LegitimacyType.GetMaxLegitimacy( Character.Self )|V^] Punkte"
 						}
 
 						dot_l = {}
@@ -1831,7 +1831,7 @@ widget = {
 							blockoverride "header" {
 								text_single = {
 									layoutpolicy_horizontal = expanding
-									raw_text = "Renown gain:"
+									raw_text = "Bekanntheits-Zuwachs:"
 								}
 							}
 						}
@@ -1843,7 +1843,7 @@ widget = {
 						spacing = 3
 
 						text_single = {
-							raw_text = "Renown:"
+							raw_text = "Bekanntheit:"
 						}
 
 						flowcontainer = {
@@ -1929,7 +1929,7 @@ widget = {
 						ignoreinvisible = yes
 
 						text_single = {
-							raw_text = "Soldiers:"
+							raw_text = "Soldaten:"
 						}
 
 						flowcontainer = {
@@ -1943,7 +1943,7 @@ widget = {
 								}
 
 								text_single = {
-									raw_text = " out of [ArmyComposition.GetMaxNumberOfSoldiers]."
+									raw_text = " von [ArmyComposition.GetMaxNumberOfSoldiers]."
 								}
 
 								text_single = {
@@ -1963,7 +1963,7 @@ widget = {
 
 					visible = "[GetPlayer.GetGovernment.HasRule( 'administrative' )]"
 					blockoverride "text" {
-						raw_text = "Imperial armies: [GetPlayer.GetTopLiege.MakeScope.ScriptValue('realm_title_maa')]. You own [Val('personal_title_maa')] and command [Val('only_controlled_title_maa')]."
+						raw_text = "Kaiserliche Armeen: [GetPlayer.GetTopLiege.MakeScope.ScriptValue('realm_title_maa')]. Du besitzt [Val('personal_title_maa')] und befehligst [Val('only_controlled_title_maa')]."
 					}
 				}
 				button = {
@@ -1985,12 +1985,12 @@ widget = {
 						resizeparent = yes
 						spacing = 5
 						text_single = {
-							raw_text = "Domain:"
+							raw_text = "Domäne:"
 						}
 
 						text_single = {
 							name = "value"
-							raw_text = "[Character.GetDomainSize] out of [Character.GetDomainLimit]."
+							raw_text = "[Character.GetDomainSize] von [Character.GetDomainLimit]."
 						}
 					}
 				}
@@ -2004,7 +2004,7 @@ widget = {
 				text_single = {
 					layoutpolicy_horizontal = expanding
 					visible = "[EqualTo_CFixedPoint(Character.GetDread, '(CFixedPoint)0')]"
-					raw_text = "No dread."
+					raw_text = "Kein Schrecken."
 				}
 
 				flowcontainer = {
@@ -2014,12 +2014,12 @@ widget = {
 					spacing = 3
 
 					text_single = {
-						raw_text = "Dread [Character.GetDread|0],"
+						raw_text = "Schrecken [Character.GetDread|0],"
 						tooltip = "[Character.GetDreadBreakdown]"
 					}
 
 					text_single = {
-						raw_text = "intimidating [Sval('intimidated_or_terrified_vassals', Character)] vassals with [Sval('intimidated_or_terrified_vassals_strength', Character)] troops total."
+						raw_text = "schüchtert ein: [Sval('intimidated_or_terrified_vassals', Character)] Vasallen mit [Sval('intimidated_or_terrified_vassals_strength', Character)] Truppen gesamt."
 					}
 				}
 			}
@@ -2031,18 +2031,18 @@ widget = {
 				datacontext = "[GetPlayer]"
 
 				text_single = {
-					raw_text = "Stress level: [Character.GetStressLevel],"
+					raw_text = "Anspannungsstufe: [Character.GetStressLevel],"
 					visible = "[GreaterThan_int32(Character.GetStress, '(int32)0')]"
 					tooltip = "[Character.GetHealthInfo]"
 				}
 
 				text_single = {
 					visible = "[GreaterThan_int32(Character.GetStress, '(int32)0')]"
-					raw_text = "[GetPlayer.GetStressProgress]% to next level."
+					raw_text = "[GetPlayer.GetStressProgress]% bis zur nächsten Stufe."
 				}
 
 				text_single = {
-					raw_text = "Stress: [Character.GetStress]."
+					raw_text = "Anspannung: [Character.GetStress]."
 					tooltip = "[Character.GetHealthInfo]"
 				}
 
@@ -2073,7 +2073,7 @@ widget = {
 		}
 
 		text_single = {
-			raw_text = "Stress: 0."
+			raw_text = "Anspannung: 0."
 		}
 
 		text_single = {
@@ -2213,7 +2213,7 @@ icon = {
 
 		text_single = {
 			margin_top = 1
-			raw_text = "Speed [GetCurrentGameSpeed],"
+			raw_text = "Geschwindigkeit [GetCurrentGameSpeed],"
 		}
 
 
@@ -2224,19 +2224,19 @@ icon = {
 
 			text_single = {
 				margin_top = 1
-				raw_text = "Paused"
+				raw_text = "Pausiert"
 				visible = "[IsGamePaused]"
 			}
 
 			text_single = {
 				margin_top = 1
-				raw_text = "by event"
+				raw_text = "durch Ereignis"
 				visible = "[IsPausedByEvent]"
 			}
 
 			text_single = {
 				margin_top = 1
-				raw_text = "by you"
+				raw_text = "von dir"
 				visible = "[IsPausedByMe]"
 			}
 
@@ -2315,7 +2315,7 @@ widget = {
 						visible = "[Is('toast_extras')]"
 				}
 				text_single = {
-						raw_text = "Dismiss"
+						raw_text = "Schließen"
 				}
 
 				# widget = {
@@ -2353,7 +2353,7 @@ widget = {
 					onclick = "[Activity.OpenActivityView]"
 					# onclick = "[ToggleGameViewData('activity_window', Activity.Self)]"
 					blockoverride "text" {
-						raw_text = "Activity: [Activity.GetType.GetName], [AddTextIf( Is('act_event'), 'Event pending, ')]Control A."
+						raw_text = "Aktivität: [Activity.GetType.GetName], [AddTextIf( Is('act_event'), 'Event pending, ')]Strg A."
 					}
 				}
 			}
@@ -2376,10 +2376,10 @@ widget = {
 						onclick = "[Character.ZoomCameraTo]"
 						blockoverride "extra" {
 							text_single = {
-								raw_text = "Travelling to [TravelPlanData.GetFinalDestination.GetProvince.GetNameNoTooltip],"
+								raw_text = "Reist nach [TravelPlanData.GetFinalDestination.GetProvince.GetNameNoTooltip],"
 							}
 							text_single = {
-								raw_text = "[TravelPlanData.GetFinalDestination.GetEstimatedArrivalDate.GetTimeDiffFromNow] left, [TravelPlanData.GetFinalDestinationProgress|%0]."
+								raw_text = "[TravelPlanData.GetFinalDestination.GetEstimatedArrivalDate.GetTimeDiffFromNow] übrig, [TravelPlanData.GetFinalDestinationProgress|%0]."
 							}
 						}
 					}
@@ -2396,7 +2396,7 @@ widget = {
 						datacontext = "[TravelPlanData.GetCurrentLocation]"
 						visible = "[Not(ObjectsEqual(MyCapital, Province.Self))]"
 						blockoverride "text" {
-							raw_text = "Currently in [TravelPlanData.GetCurrentLocation.GetName], [DistanceTo(MyCapital, Province)|0] [DaysTo(MyCapital, Province)] [Direction(MyCapital, Province)]. Shift Q to pan the camera."
+							raw_text = "Derzeit in [TravelPlanData.GetCurrentLocation.GetName], [DistanceTo(MyCapital, Province)|0] [DaysTo(MyCapital, Province)] [Direction(MyCapital, Province)]. Umschalt Q für Kamera."
 						}
 						button = {
 							shortcut = map_mode_dejure_duchies
@@ -2410,7 +2410,7 @@ widget = {
 						datacontext = "[TravelPlanData.GetNextDestination.GetProvince]"
 						visible = "[Not(ObjectsEqual(TravelPlanData.GetNextDestination, TravelPlanData.GetFinalDestination))]"
 							blockoverride "text" {
-							raw_text = "moving to [TravelPlanData.GetNextDestination.GetProvince.GetName], [TravelPlanData.GetNextDestination.GetEstimatedArrivalDate.GetTimeDiffFromNow] left."
+							raw_text = "bewegt sich nach [TravelPlanData.GetNextDestination.GetProvince.GetName], [TravelPlanData.GetNextDestination.GetEstimatedArrivalDate.GetTimeDiffFromNow] übrig."
 							}
 					}
 
@@ -2421,7 +2421,7 @@ widget = {
 					# 	datacontext = "[TravelPlanData.GetCurrentLocation]"
 					# 	layoutpolicy_horizontal = expanding
 					# 		blockoverride "text" {
-					# 				raw_text = "Pan camera to your character, Shift Q."
+					# 				raw_text = "Kamera auf deinen Charakter zentrieren, Umschalt Q."
 					# 		}
 					# }
 					#
@@ -2432,7 +2432,7 @@ widget = {
 					# 	datacontext = "[TravelPlanData.GetCurrentLocation]"
 					# 	layoutpolicy_horizontal = expanding
 					# 		blockoverride "text" {
-					# 				raw_text = "Pan camera to your character, Shift Q."
+					# 				raw_text = "Kamera auf deinen Charakter zentrieren, Umschalt Q."
 					# 		}
 					# }
 				}
@@ -2466,7 +2466,7 @@ widget = {
 					shortcut = map_mode_government
 					onclick = "[ToggleGameViewData( 'domicile', Domicile.Self )]"
 					blockoverride "text" {
-						raw_text = "Your [Domicile.GetType.GetNameNoTooltip] is in [Domicile.GetLocation.GetTerrain.GetNameNoTooltip] of [Domicile.GetLocation.GetNameNoTooltip],"
+						raw_text = "Dein [Domicile.GetType.GetNameNoTooltip] is in [Domicile.GetLocation.GetTerrain.GetNameNoTooltip] of [Domicile.GetLocation.GetNameNoTooltip],"
 					}
 					blockoverride "extra" {
 						flowcontainer = {
@@ -2477,11 +2477,11 @@ widget = {
 							tooltip = "[Domicile.GetProvisionsBreakdown]"
 
 							text_single = {
-								raw_text = "Provisions:"
+								raw_text = "Proviant:"
 							}
 
 							text_single = {
-								raw_text = "[Domicile.GetProvisions|0] out of"
+								raw_text = "[Domicile.GetProvisions|0] von"
 							}
 
 							text_single = {
@@ -2490,7 +2490,7 @@ widget = {
 						}
 
 						text_single = {
-							raw_text = "Control Q."
+							raw_text = "Strg Q."
 						}
 					}
 					# blockoverride "extra" {
@@ -2529,7 +2529,7 @@ widget = {
 
 				}
 				blockoverride "text" {
-					raw_text = "Open [Situation.GetNameNoTooltip], W."
+					raw_text = "Öffnen [Situation.GetNameNoTooltip], W."
 				}
 				blockoverride "extra" {
 				}
@@ -2623,7 +2623,7 @@ widget = {
 				onclick = "[GetVariableSystem.Clear('hide_tutorial')]"
 				shortcut = go_to_capital
 				blockoverride "text" {
-					raw_text = "Open tutorial, hotkey Home."
+					raw_text = "Tutorial öffnen, Taste Pos1."
 				}
 			}
 
@@ -2670,14 +2670,14 @@ widget = {
 						onclick = "[GetVariableSystem.Toggle('hide_event')]"
 						shortcut = map_mode_realms
 						blockoverride "text" {
-							raw_text = "[Select_CString(Is('hide_event'), 'Show', 'Hide')] event window, hotkey E."
+							raw_text = "[Select_CString(Is('hide_event'), 'Show', 'Hide')] Ereignisfenster, Taste E."
 						}
 					}
 
 					button_text = {
 						datacontext = "[AccessLocalPlayerCachedData.AccessNewArtifacts]"
 							blockoverride "text" {
-									raw_text = "You have [LocalPlayerNewArtifacts.GetNumNewArtifacts] new artifacts. Hotkey i."
+									raw_text = "Du hast [LocalPlayerNewArtifacts.GetNumNewArtifacts] neue Artefakte. Taste I."
 							}
 						shortcut = mapmode_kingdoms_secondary
 						onclick = "[ToggleGameViewData( 'inventory', GetPlayer.GetID )]"
@@ -2707,7 +2707,7 @@ widget = {
 					button_text = {
 						datacontext = "[GetPlayer]"
 						blockoverride "text" {
-								raw_text = "View [Character.GetDiarchyTypeName], Page Up."
+								raw_text = "Ansehen [Character.GetDiarchyTypeName], Bild auf."
 						}
 						shortcut = zoom_out
 						onclick = "[ToggleGameViewData( 'diarchy', Character.GetID )]"
@@ -2749,7 +2749,7 @@ widget = {
 							background = { using = Background_Area_Solid margin = { 5 3 } }
 							datacontext = "[GetPlayer]"
 							blockoverride "text" {
-								raw_text = "Click here with Control slash to not split armies"
+								raw_text = "Mit Strg Minus klicken, um Armeen nicht zu teilen"
 							}
 							blockoverride "dot" { }
 							visible = "[And( Character.IsAtWar, Not(Character.HasRaisedRegiments))]"
@@ -2782,7 +2782,7 @@ widget = {
 							blockoverride "extra" {
 								text_single = {
 									margin_left = -3
-									raw_text = ", Control L."
+									raw_text = ", Strg L."
 								}
 							}
 							shortcut = map_mode_legends
@@ -2797,31 +2797,31 @@ widget = {
 						visible = "[GetPlayer.HasActiveCompanionAISetting('raise_armies')]"
 
 						text_single = {
-							raw_text = "Armies are"
+							raw_text = "Armeen sind"
 						}
 
 						text_single = {
 							visible = "[GetPlayer.HasRaisedRegiments]"
-							raw_text = "raised and"
+							raw_text = "ausgehoben und"
 						}
 
 						text_single = {
-							raw_text = "automated"
+							raw_text = "automatisiert"
 						}
 
 						text_single = {
 							visible = "[And(Not(GetPlayer.HasRaisedRegiments), GetPlayer.IsAtWar)]"
-							raw_text = "and should be raised soon"
+							raw_text = "und sollten bald ausgehoben werden"
 						}
 
 						text_single = {
 							visible = "[And(Not(GetPlayer.HasRaisedRegiments), Not(GetPlayer.IsAtWar))]"
-							raw_text = "and will be raised once you're at war"
+							raw_text = "und werden ausgehoben, sobald Krieg herrscht"
 						}
 
 						text_single = {
 							visible = "[And(GetPlayer.HasRaisedRegiments, Not(GetPlayer.IsAtWar))]"
-							raw_text = "and should be dismissed soon."
+							raw_text = "und sollten bald aufgelöst werden."
 						}
 
 						dot_l = {}
@@ -2856,7 +2856,7 @@ widget = {
 								item = {
 									button_text = {
 											blockoverride "text" {
-													raw_text = "Holy War."
+													raw_text = "Heiliger Krieg."
 											}
 										blockoverride "extra" {
 											text_single = {
@@ -2873,7 +2873,7 @@ widget = {
 
 							button_text = {
 								blockoverride "text" {
-									raw_text = "Holy War."
+									raw_text = "Heiliger Krieg."
 								}
 								blockoverride "extra" {
 									text_single = {
@@ -2882,7 +2882,7 @@ widget = {
 										align = left
 									}
 									# text_single = {
-									# 	raw_text = " Your rank"
+									# 	raw_text = " Dein Rang"
 									# 	visible = "[GreatHolyWar.HasWarStarted]"
 									# }
 								}
@@ -2905,7 +2905,7 @@ widget = {
 									onclick = "[DefaultOnCharacterClick(Character.GetID)]"
 										blockoverride "text" {
 										max_width = 580
-												raw_text = " Raided by [Character.GetPrimaryTitle.GetNameNoTierNoTooltip], [GetPlayer.GetRaidHostilityEnd( Character.Self ).GetTimeDiffFromNow] until hostilities end."
+												raw_text = " Geplündert von [Character.GetPrimaryTitle.GetNameNoTierNoTooltip], [GetPlayer.GetRaidHostilityEnd( Character.Self ).GetTimeDiffFromNow] bis die Feindseligkeiten enden."
 										}
 								}
 							}
@@ -2921,7 +2921,7 @@ widget = {
 									onclick = "[DefaultOnCharacterClick(Character.GetID)]"
 										blockoverride "text" {
 										max_width = 580
-												raw_text = " Raiding [Character.GetPrimaryTitle.GetNameNoTierNoTooltip], [GetPlayer.GetRaidHostilityEnd( Character.Self ).GetTimeDiffFromNow] until hostilities end."
+												raw_text = " Plündert [Character.GetPrimaryTitle.GetNameNoTierNoTooltip], [GetPlayer.GetRaidHostilityEnd( Character.Self ).GetTimeDiffFromNow] bis die Feindseligkeiten enden."
 										}
 								}
 							}
@@ -2952,23 +2952,23 @@ widget = {
 									}
 									blockoverride "pre" {
 										text_single = {
-											raw_text = "Hidden"
+											raw_text = "Versteckt"
 											margin_right = 4
 											visible = "[GetScriptedGui('hide_units_in_war').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('target', WarItem.GetWar.MakeScope).End )]"
 										}
 										text_single = {
 											margin_right = 4
-											raw_text = "Liege"
+											raw_text = "Lehnsherr"
 											visible = "[Not(WarItem.IsPlayerParticipant)]"
 										}
 										text_single = {
 											margin_right = 4
 											visible = "[GetScriptedGui('is_civil_war').IsShown( GuiScope.SetRoot( WarItem.GetWar.MakeScope ).End )]"
-											raw_text = "Civil"
+											raw_text = "Bürger-"
 										}
 									}
 										blockoverride "text" {
-												raw_text = "War against [WarItem.GetWar.GetPrimaryPlayerEnemy.GetPrimaryTitle.GetNameNoTierNoTooltip]"
+												raw_text = "Krieg gegen [WarItem.GetWar.GetPrimaryPlayerEnemy.GetPrimaryTitle.GetNameNoTierNoTooltip]"
 										max_width = 560
 										}
 									blockoverride "extra" {
@@ -2978,15 +2978,15 @@ widget = {
 										}
 										text_single = {
 											visible = "[EqualTo_CFixedPoint(WarItem.GetWarScoreFraction, '(CFixedPoint)0')]"
-											raw_text = ", zero percent."
+											raw_text = ", null Prozent."
 										}
 										text_single = {
 											visible = "[WarItem.CanEnforceVictory]"
-											raw_text = " You can enforce demands!"
+											raw_text = " Du kannst Forderungen durchsetzen!"
 										}
 										text_single = {
 											visible = "[IsIndexFirst]"
-											raw_text = "Shift W."
+											raw_text = "Umschalt W."
 										}
 									}
 									onclick = "[WarItem.OnClick]"
@@ -3005,7 +3005,7 @@ widget = {
 						text_single = {
 							margin_left = 5
 							visible = "[GreaterThan_int32(GetDataModelSize(InGameBottomBar.GetWarItems), '(int32)1')]"
-							raw_text = "You can right click a war to hide it from lists."
+							raw_text = "Rechtsklick auf einen Krieg blendet ihn aus Listen aus."
 						}
 
 						button_text = {
@@ -3013,7 +3013,7 @@ widget = {
 							# visible = "[And(And(Not(Or(Or(IsGameViewOpen('dynasty_view'), IsGameViewOpen('holding_view')), IsGameViewOpen('lifestyle'))), Not(IsGameViewOpen('character'))), Not(IsGameViewOpen('ruler_designer')))]"
 							visible = "[And(Character.HasRaisedRegiments, Not(IsGameViewOpen('holding_view')))]"
 							blockoverride "text" {
-								raw_text = "Press U to select your first unit."
+								raw_text = "Drücke U, um deine erste Armee auszuwählen."
 							}
 
 							shortcut = "mapmode_duchies_secondary"
@@ -3109,7 +3109,7 @@ widget = {
 										datacontext = "[Scheme.GetTargetCharacter]"
 										visible = "[And(And(Character.IsValid, Not(BottomBarSchemeItem.GetScheme.GetSchemeType.IsHostile)), Scheme.GetSchemeType.IsPersonal)]"
 
-										raw_text = "[Character.GetOpinionOf(GetPlayer)|=] opinion,"
+										raw_text = "[Character.GetOpinionOf(GetPlayer)|=] Meinung,"
 										tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 									}
 
@@ -3117,12 +3117,12 @@ widget = {
 
 									text_single = {
 										visible = "[GreaterThan_int32( Scheme.GetAgentCharges, '(int32)0' )]"
-										raw_text = "advantages [Scheme.GetAgentCharges],"
+										raw_text = "Vorteile [Scheme.GetAgentCharges],"
 									}
 
 									text_single = {
 										visible = "[GreaterThan_int32( Scheme.GetAgentCharges, '(int32)4' )]"
-										raw_text = "can execute."
+										raw_text = "kann ausgeführt werden."
 									}
 
 									container = {
@@ -3132,7 +3132,7 @@ widget = {
 										text_single = {
 											visible = "[SchemeCountermeasureType.IsValid]"
 											datacontext = "[Scheme.GetSchemeCountermeasureProtectingTarget]"
-											raw_text = "countered by [SchemeCountermeasureType.GetName]."
+											raw_text = "gekontert von [SchemeCountermeasureType.GetName]."
 										}
 									}
 
@@ -3166,7 +3166,7 @@ widget = {
 							button_text = {
 								shortcut = map_mode_epidemics
 								blockoverride "text" {
-										raw_text = "Struggle, Control E"
+										raw_text = "Ringen, Strg E"
 								}
 								onclick = "[ToggleGameViewData('struggle', Struggle.GetID)]"
 								clicksound = "event:/DLC/FP2/SFX/UI/fp2_struggle_view_open"
@@ -3176,13 +3176,13 @@ widget = {
 										visible = "[Not(Struggle.IsInTransitionPhase)]"
 									}
 									text_single = {
-										raw_text = ", In transition, [Struggle.GetTransitionCompeleteDate.GetTimeDiffFromNow]."
+										raw_text = ", im Übergang, [Struggle.GetTransitionCompeleteDate.GetTimeDiffFromNow]."
 										visible = "[Struggle.IsInTransitionPhase]"
 
 									}
 									#TODO!
 									text_single = {
-										raw_text = " Moving to [Struggle.GetCurrentLeadingPhase.GetNameNoTooltip], [Struggle.GetPhaseValue(Struggle.GetCurrentLeadingPhase)] out of [Struggle.GetPhaseDurationValue]."
+										raw_text = " Marschiert nach [Struggle.GetCurrentLeadingPhase.GetNameNoTooltip], [Struggle.GetPhaseValue(Struggle.GetCurrentLeadingPhase)] von [Struggle.GetPhaseDurationValue]."
 									}
 								}
 								datacontext = "[GetPlayer]"
@@ -3200,7 +3200,7 @@ widget = {
 							button_text = {
 								shortcut = map_mode_epidemics
 								blockoverride "text" {
-									raw_text = "Struggle, Control E"
+									raw_text = "Ringen, Strg E"
 								}
 								onclick = "[ToggleGameViewData('struggle', Struggle.GetID)]"
 								clicksound = "event:/DLC/FP2/SFX/UI/fp2_struggle_view_open"
@@ -3210,15 +3210,15 @@ widget = {
 										visible = "[Not(Struggle.IsInTransitionPhase)]"
 									}
 									text_single = {
-										raw_text = ", In transition, [Struggle.GetTransitionCompeleteDate.GetTimeDiffFromNow]."
+										raw_text = ", im Übergang, [Struggle.GetTransitionCompeleteDate.GetTimeDiffFromNow]."
 										visible = "[Struggle.IsInTransitionPhase]"
 									}
 									# text_single = {
-									# 	raw_text = " Moving to [Struggle.GetCurrentLeadingPhase.GetNameNoTooltip], [Struggle.GetPhaseProgressValue(Struggle.GetCurrentLeadingPhase)] out of [GetDefine('NStruggle', 'PHASE_TRANSITION_THRESHOLD')]."
+									# 	raw_text = " Marschiert nach [Struggle.GetCurrentLeadingPhase.GetNameNoTooltip], [Struggle.GetPhaseProgressValue(Struggle.GetCurrentLeadingPhase)] von [GetDefine('NStruggle', 'PHASE_TRANSITION_THRESHOLD')]."
 									# 	align = left
 									# }
 									text_single = {
-										raw_text = " Moving to [Struggle.GetCurrentLeadingPhase.GetNameNoTooltip], [Struggle.GetPhaseValue(Struggle.GetCurrentLeadingPhase)] out of [GetDefine('NStruggle', 'PHASE_TRANSITION_THRESHOLD')]."
+										raw_text = " Marschiert nach [Struggle.GetCurrentLeadingPhase.GetNameNoTooltip], [Struggle.GetPhaseValue(Struggle.GetCurrentLeadingPhase)] von [GetDefine('NStruggle', 'PHASE_TRANSITION_THRESHOLD')]."
 										align = left
 									}
 								}
@@ -3263,7 +3263,7 @@ widget = {
 						text_single = {
 							name = "player_observer_indication"
 							visible = "[GetPlayer.IsValid]"
-							raw_text = "Observing as [GetPlayer.GetShortUINameNotMeNoTooltip]."
+							raw_text = "Beobachte als [GetPlayer.GetShortUINameNotMeNoTooltip]."
 						}
 
 						button_cancel = {
@@ -3314,14 +3314,14 @@ widget = {
 						text_single = {
 							layoutpolicy_horizontal = expanding
 							margin_left = 3
-							raw_text = "All menus:"
+							raw_text = "Alle Menüs:"
 						}
 
 
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "Your character, F one."
+								raw_text = "Dein Charakter, F1."
 							}
 							onclick = "[PauseMenu.Resume]"
 							onclick = "[ToggleGameViewData( 'character', GetPlayer.GetID )]"
@@ -3370,13 +3370,13 @@ widget = {
 							onclick = "[ToggleGameViewData( 'domicile', Domicile.Self )]"
 							# tooltip = "[Domicile.GetMapPinTooltip( Character.Self )]"
 							blockoverride "text" {
-								raw_text = "Your [SelectLocalization(IsLandlessAdventurer( GetPlayer ), 'camp', 'estate')], Control Q."
+								raw_text = "Dein [SelectLocalization(IsLandlessAdventurer( GetPlayer ), 'camp', 'estate')], Strg Q."
 							}
 						}
 
 						button_text = {
 							blockoverride "text" {
-								raw_text = "[Localize('COURT_BUTTON')], F five."
+								raw_text = "[Localize('COURT_BUTTON')], F5."
 							}
 							onclick = "[ToggleGameViewData( 'court_window', GetPlayer.GetID )]"
 							shortcut = "court_window"
@@ -3418,7 +3418,7 @@ widget = {
 
 						button_text = {
 							blockoverride "text" {
-								raw_text = "Encyclopedia, F ten."
+								raw_text = "Enzyklopädie, F10."
 							}
 							onclick = "[ToggleEncyclopedia]"
 							shortcut = "encyclopedia"
@@ -3454,7 +3454,7 @@ widget = {
 									visible = "[Character.HasTaxSlots]"
 									blockoverride "extra" {
 										text_single = {
-											raw_text = "[Localize('TAX_JURISDICTIONS_BUTTON')], Shift E."
+											raw_text = "[Localize('TAX_JURISDICTIONS_BUTTON')], Umschalt E."
 										}
 									}
 									onclick = "[ToggleGameViewData('manage_tax_slots', GetPlayer.GetID)]"
@@ -3545,7 +3545,7 @@ widget = {
 							visible = "[Character.HasRoyalCourt]"
 							onclick = "[Character.OpenRoyalCourtView( 'characters' )]"
 								blockoverride "text" {
-										raw_text = "Royal court, Control R."
+										raw_text = "Königshof, Strg R."
 								}
 						}
 
@@ -3561,17 +3561,17 @@ widget = {
 							blockoverride "extra" {
 								text_single = {
 									visible = "[GreaterThan_int32( GetPlayer.GetNumPendingCourtEvents, '(int32)0')]"
-									raw_text = "[GetPlayer.GetNumPendingCourtEvents] events."
+									raw_text = "[GetPlayer.GetNumPendingCourtEvents] Ereignisse."
 								}
 
 								text_single = {
 									visible = "[GreaterThan_int32( LocalPlayerNewArtifacts.GetNumNewArtifactsOfCategory( 'court' ), '(int32)0')]"
-									raw_text = "[LocalPlayerNewArtifacts.GetNumNewArtifactsOfCategory( 'court' )] new artifacts."
+									raw_text = "[LocalPlayerNewArtifacts.GetNumNewArtifactsOfCategory( 'court' )] neue Artefakte."
 								}
 
 								text_single = {
 									tooltip = "ROYAL_COURT_STATUS_CGV_EXPECTATIONS"
-									raw_text = "Low grandeur."
+									raw_text = "Niedrige Hofpracht."
 									visible = "[LessThan_int32( CourtGrandeurData.GetCurrentLevel, CourtGrandeurData.GetMinimumExpectedLevel )]"
 								}
 							}
@@ -3582,7 +3582,7 @@ widget = {
 							shortcut = map_mode_religions
 							visible = "[Isnt('mp_lobby_tabs')]"
 							blockoverride "text" {
-								raw_text = "Resources, R."
+								raw_text = "Ressourcen, R."
 							}
 						}
 
@@ -3591,7 +3591,7 @@ widget = {
 							onclick = "[CloseGameView('army')]"
 							onclick = "[ToggleGameView('outliner')]"
 							blockoverride "text" {
-								raw_text = "Outliner, O."
+								raw_text = "Übersicht, O."
 							}
 						}
 
@@ -3600,7 +3600,7 @@ widget = {
 							shortcut = mapmode_kingdoms_secondary
 							visible = "[Isnt('mp_lobby_tabs')]"
 							blockoverride "text" {
-								raw_text = "Inventory, i. [Val('num_artifacts')] artifacts."
+								raw_text = "Inventar, I. [Val('num_artifacts')] Artefakte."
 							}
 						}
 
@@ -3640,7 +3640,7 @@ widget = {
 						button_text = {
 							onclick = "[ToggleGameView( 'character_finder' )]"
 							blockoverride "text" {
-								raw_text = "Character search, C."
+								raw_text = "Charaktersuche, C."
 							}
 							shortcut = "character_finder"
 							onclick = "[Clear('extra_window')]"
@@ -3651,14 +3651,14 @@ widget = {
 							shortcut = find_title_shortcut
 							onclick = "[Clear('extra_window')]"
 							blockoverride "text" {
-								raw_text = "Title search, V."
+								raw_text = "Titelsuche, V."
 							}
 						}
 					}
 
 					button_text = {
 						blockoverride "text" {
-							raw_text = "[Select_CString( Or( And(GetTutorial.ShouldBeVisible, Show('toggle_hud_hotkeys')), And(Not(GetTutorial.ShouldBeVisible), Not(Show('toggle_hud_hotkeys'))) ), 'Hide', 'Show')] menus and shortcuts, Page Down."
+							raw_text = "[Select_CString( Or( And(GetTutorial.ShouldBeVisible, Show('toggle_hud_hotkeys')), And(Not(GetTutorial.ShouldBeVisible), Not(Show('toggle_hud_hotkeys'))) ), 'Hide', 'Show')] Menüs und Tastenkürzel, Bild ab."
 						}
 						shortcut = zoom_in
 						onclick = "[Click('toggle_hud_hotkeys')]"
@@ -6854,7 +6854,7 @@ types OCR {
 	type button_task_contract_banner_ocr = button_text {
 
 		blockoverride "text" {
-			raw_text = "Active contract: [TaskContract.GetType.GetName]."
+			raw_text = "Aktiver Auftrag: [TaskContract.GetType.GetName]."
 		}
 		onclick = "[ToggleGameViewData('task_contract', TaskContract.Self )]"
 	}
@@ -6872,10 +6872,10 @@ types OCR {
 				raw_text = "[Situation.GetTopCurrentPhase.GetRelativeProgress|%0]"
 			}
 			text_single = {
-				raw_text = "[Situation.GetType] situation,"
+				raw_text = "[Situation.GetType] Situation,"
 			}
 			text_single = {
-				raw_text = "[SituationPhase.GetName] phase,"
+				raw_text = "[SituationPhase.GetName] Phase,"
 			}
 		}
 	}

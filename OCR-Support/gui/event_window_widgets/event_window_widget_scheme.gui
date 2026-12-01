@@ -87,7 +87,7 @@ vbox = {
 						datacontext = "[Scheme.GetTargetCharacter]"
 						visible = "[And(Character.IsValid, Not(Scheme.GetSchemeType.IsHostile))]"
 
-						raw_text = "[Character.GetOpinionOf(GetPlayer)|=] opinion,"
+						raw_text = "[Character.GetOpinionOf(GetPlayer)|=] Meinung,"
 						tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 					}
 
@@ -113,7 +113,7 @@ vbox = {
 						text_single = {
 							visible = "[SchemeCountermeasureType.IsValid]"
 							datacontext = "[Scheme.GetSchemeCountermeasureProtectingTarget]"
-							raw_text = "countered by [SchemeCountermeasureType.GetName]."
+							raw_text = "gekontert von [SchemeCountermeasureType.GetName]."
 						}
 					}
 				}
