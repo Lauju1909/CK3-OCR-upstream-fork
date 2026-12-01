@@ -13,11 +13,13 @@
 		name = default_tab
 		trigger_on_create = yes
 		on_start = "[PersonalBeliefsWindow.SetActiveTab( 'tab_tenets' )]"
+		on_start = "[PersonalBeliefsWindow.StartAddPersonalTenet]"
 	}
 
 	state = {
 		name = _show
 		using = Sound_WindowShow_Standard
+		on_start = "[PersonalBeliefsWindow.StartAddPersonalTenet]"
 	}
 
 	state = {
@@ -45,7 +47,7 @@
 				layoutpolicy_horizontal = expanding
 				onclick = "[PersonalBeliefsWindow.Close]"
 				blockoverride "text" {
-					raw_text = "[Localize('PERSONAL_BELIEFS_VIEW_TITLE')]. Schließen mit Escape."
+					raw_text = "[Localize('PERSONAL_BELIEFS_VIEW_TITLE')]. Tasten 1 bis 5 wählen Grundsatz. Schließen mit Escape."
 				}
 			}
 
@@ -81,18 +83,19 @@
 				spacing = 10
 
 				button_text = {
-					shortcut = speed_1
+					shortcut = map_mode_realms
 					onclick = "[PersonalBeliefsWindow.SetActiveTab( 'tab_tenets' )]"
+					onclick = "[PersonalBeliefsWindow.StartAddPersonalTenet]"
 					blockoverride "text" {
-						raw_text = "1, [Localize('PERSONAL_BELIEFS_VIEW_TAB_TENETS')]."
+						raw_text = "[Localize('PERSONAL_BELIEFS_VIEW_TAB_TENETS')], Taste E."
 					}
 				}
 
 				button_text = {
-					shortcut = speed_2
+					shortcut = map_mode_cultures
 					onclick = "[PersonalBeliefsWindow.SetActiveTab( 'tab_doctrines' )]"
 					blockoverride "text" {
-						raw_text = "2, [Localize('PERSONAL_BELIEFS_VIEW_TAB_DOCTRINES')]."
+						raw_text = "[Localize('PERSONAL_BELIEFS_VIEW_TAB_DOCTRINES')], Taste T."
 					}
 				}
 
@@ -122,7 +125,7 @@
 							onclick = "[PersonalBeliefsWindow.StartAddPersonalTenet]"
 							shortcut = map_mode_dejure_counties
 							blockoverride "text" {
-								raw_text = "Freier Platz: [Localize('PERSONAL_BELIEFS_VIEW_TENETS_ADD_LABEL')] (unten einfach anklicken)."
+								raw_text = "Freier Platz: [Localize('PERSONAL_BELIEFS_VIEW_TENETS_ADD_LABEL')] (Tasten 1 bis 5 oder anklicken)."
 							}
 						}
 
@@ -170,7 +173,7 @@
 				}
 			}
 
-			# Available tenets list (directly selectable with 1 click!)
+			# Available tenets list (numbered 1..5 with keyboard shortcuts + clickable!)
 			scrollbox = {
 				visible = "[PersonalBeliefsWindow.IsActiveTab( 'tab_tenets' )]"
 				layoutpolicy_horizontal = expanding
@@ -205,27 +208,39 @@
 											visible = "[Not( TenetItem.IsEmpty )]"
 											layoutpolicy_horizontal = expanding
 
-											button_text = {
-												visible = "[Not( PersonalBeliefsWindow.IsSwappingPersonalTenet )]"
-												layoutpolicy_horizontal = expanding
-												enabled = "[And( Not( TenetItem.IsPersonalTenet ), Character.CanPickAsPersonalTenet( TenetType.Self ) )]"
-												onclick = "[PersonalBeliefsWindow.StartAddPersonalTenet]"
+											# Keyboard shortcuts 1-5 for the first 5 tenets
+											button = {
+												visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)0' ), And( Not( TenetItem.IsPersonalTenet ), Character.CanPickAsPersonalTenet( TenetType.Self ) ) )]"
+												shortcut = speed_1
 												onclick = "[PersonalBeliefsWindow.SelectNewPersonalTenet( TenetItem.GetTenet.Self )]"
-												blockoverride "text" {
-													raw_text = "Wählen: [TenetType.GetBaseNameNoTooltip]."
-												}
-												blockoverride "disabled" {
-													visible = "[Not( And( Not( TenetItem.IsPersonalTenet ), Character.CanPickAsPersonalTenet( TenetType.Self ) ) )]"
-												}
+											}
+											button = {
+												visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)1' ), And( Not( TenetItem.IsPersonalTenet ), Character.CanPickAsPersonalTenet( TenetType.Self ) ) )]"
+												shortcut = speed_2
+												onclick = "[PersonalBeliefsWindow.SelectNewPersonalTenet( TenetItem.GetTenet.Self )]"
+											}
+											button = {
+												visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)2' ), And( Not( TenetItem.IsPersonalTenet ), Character.CanPickAsPersonalTenet( TenetType.Self ) ) )]"
+												shortcut = speed_3
+												onclick = "[PersonalBeliefsWindow.SelectNewPersonalTenet( TenetItem.GetTenet.Self )]"
+											}
+											button = {
+												visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)3' ), And( Not( TenetItem.IsPersonalTenet ), Character.CanPickAsPersonalTenet( TenetType.Self ) ) )]"
+												shortcut = speed_4
+												onclick = "[PersonalBeliefsWindow.SelectNewPersonalTenet( TenetItem.GetTenet.Self )]"
+											}
+											button = {
+												visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)4' ), And( Not( TenetItem.IsPersonalTenet ), Character.CanPickAsPersonalTenet( TenetType.Self ) ) )]"
+												shortcut = speed_5
+												onclick = "[PersonalBeliefsWindow.SelectNewPersonalTenet( TenetItem.GetTenet.Self )]"
 											}
 
 											button_text = {
-												visible = "[PersonalBeliefsWindow.IsSwappingPersonalTenet]"
 												layoutpolicy_horizontal = expanding
 												enabled = "[And( Not( TenetItem.IsPersonalTenet ), Character.CanPickAsPersonalTenet( TenetType.Self ) )]"
 												onclick = "[PersonalBeliefsWindow.SelectNewPersonalTenet( TenetItem.GetTenet.Self )]"
 												blockoverride "text" {
-													raw_text = "Tauschen zu: [TenetType.GetBaseNameNoTooltip]."
+													raw_text = "[Add_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)1' )], Wählen: [TenetType.GetBaseNameNoTooltip]."
 												}
 												blockoverride "disabled" {
 													visible = "[Not( And( Not( TenetItem.IsPersonalTenet ), Character.CanPickAsPersonalTenet( TenetType.Self ) ) )]"
