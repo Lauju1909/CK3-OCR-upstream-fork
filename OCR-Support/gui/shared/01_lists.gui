@@ -1199,16 +1199,84 @@ types Lists
 					block "size_dropdown" {
 						size = { 400 25 }
 					}
-						text = ""
+					text = ""
 
-					text_single = {
+					hbox = {
 						position = { 10 0 }
-						block "text_button_drop" {
-							raw_text = "[CharacterListSortItem.GetName] sorting"
+						spacing = 4
+						text_single = {
+							raw_text = "[IndexNumber],"
 						}
+						text_single = {
+							block "text_button_drop" {
+								raw_text = "[CharacterListSortItem.GetName]"
+							}
+						}
+						expand = {}
 					}
 
 					default_format = "#clickable"
+				}
+
+				button_dropdown = {
+					visible = "[IsIndex('(int32)0')]"
+					size = { 1 1 }
+					shortcut = menu_1
+					shortcut = _kp_1
+				}
+				button_dropdown = {
+					visible = "[IsIndex('(int32)1')]"
+					size = { 1 1 }
+					shortcut = menu_2
+					shortcut = _kp_2
+				}
+				button_dropdown = {
+					visible = "[IsIndex('(int32)2')]"
+					size = { 1 1 }
+					shortcut = menu_3
+					shortcut = _kp_3
+				}
+				button_dropdown = {
+					visible = "[IsIndex('(int32)3')]"
+					size = { 1 1 }
+					shortcut = menu_4
+					shortcut = _kp_4
+				}
+				button_dropdown = {
+					visible = "[IsIndex('(int32)4')]"
+					size = { 1 1 }
+					shortcut = menu_5
+					shortcut = _kp_5
+				}
+				button_dropdown = {
+					visible = "[IsIndex('(int32)5')]"
+					size = { 1 1 }
+					shortcut = menu_6
+					shortcut = _kp_6
+				}
+				button_dropdown = {
+					visible = "[IsIndex('(int32)6')]"
+					size = { 1 1 }
+					shortcut = menu_7
+					shortcut = _kp_7
+				}
+				button_dropdown = {
+					visible = "[IsIndex('(int32)7')]"
+					size = { 1 1 }
+					shortcut = menu_8
+					shortcut = _kp_8
+				}
+				button_dropdown = {
+					visible = "[IsIndex('(int32)8')]"
+					size = { 1 1 }
+					shortcut = menu_9
+					shortcut = _kp_9
+				}
+				button_dropdown = {
+					visible = "[IsIndex('(int32)9')]"
+					size = { 1 1 }
+					shortcut = menu_10
+					shortcut = _kp_0
 				}
 			}
 		}
