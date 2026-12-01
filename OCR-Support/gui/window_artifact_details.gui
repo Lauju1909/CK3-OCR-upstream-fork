@@ -99,7 +99,7 @@
 							button_text = {
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
-									raw_text = "Ansehen [GetDataModelSize(Artifact.GetKills)] kills."
+									raw_text = "View [GetDataModelSize(Artifact.GetKills)] kills."
 								}
 								visible = "[DataModelHasItems( Artifact.GetKills )]"
 								onclick = "[ToggleGameViewData( 'artifact_kill_list', Artifact.GetID  )]"
@@ -311,12 +311,13 @@
 						layoutpolicy_horizontal = expanding
 						onclick = "[GetVariableSystem.Set('artifact_tabs', 'desc')]"
 						shortcut = speed_1
+						shortcut = _kp_1
 						blockoverride "text" {
 							raw_text = "Details, tab 1"
 						}
 						blockoverride "extra" {
 							text_single = {
-								raw_text = ", ausgewählt"
+								raw_text = ", selected"
 								align = left
 								visible = "[GetVariableSystem.HasValue('artifact_tabs', 'desc')]"
 							}
@@ -328,12 +329,13 @@
 						layoutpolicy_horizontal = expanding
 						onclick = "[GetVariableSystem.Set('artifact_tabs', 'claims')]"
 						shortcut = speed_2
+						shortcut = _kp_2
 						blockoverride "text" {
 							raw_text = "[GetDataModelSize(ArtifactDetailsView.GetClaimants)] Claims, tab 2"
 						}
 						blockoverride "extra" {
 							text_single = {
-								raw_text = ", ausgewählt"
+								raw_text = ", selected"
 								align = left
 								visible = "[GetVariableSystem.HasValue('artifact_tabs', 'claims')]"
 							}
@@ -344,12 +346,13 @@
 						layoutpolicy_horizontal = expanding
 						onclick = "[GetVariableSystem.Set('artifact_tabs', 'history')]"
 						shortcut = speed_3
+						shortcut = _kp_3
 						blockoverride "text" {
 							raw_text = "[GetDataModelSize(Artifact.GetHistory.GetEntries)] history events, tab 3"
 						}
 						blockoverride "extra" {
 							text_single = {
-								raw_text = ", ausgewählt"
+								raw_text = ", selected"
 								align = left
 								visible = "[GetVariableSystem.HasValue('artifact_tabs', 'history')]"
 							}
@@ -458,7 +461,7 @@
 								layoutpolicy_horizontal = expanding
 								datacontext = "[ClaimantEntry.GetArmyComposition]"
 								visible = "[And(GreaterThan_int32(ArmyComposition.GetCurrentNumberOfSoldiers, '(int32)0' ), ClaimantEntry.CanDeclareWarForClaim)]"
-								raw_text = "Hat [ArmyComposition.GetSoldierCountString] Soldaten."
+								raw_text = "Has [ArmyComposition.GetSoldierCountString] soldiers."
 								tooltip = "[ArmyComposition.GetArmyCompositionTooltip]"
 							}
 						}

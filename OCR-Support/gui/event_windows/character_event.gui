@@ -209,7 +209,7 @@ types OCR {
 
 							text_single = {
 								layoutpolicy_horizontal = expanding
-								raw_text = "[GetDataModelSize(EventWindowData.GetOptions)] Optionen:"
+								raw_text = "[GetDataModelSize(EventWindowData.GetOptions)] options:"
 								margin_bottom = 5
 							}
 
@@ -270,7 +270,7 @@ types OCR {
 									spacing = 3
 
 									text_single = {
-										raw_text = "Du bist"
+										raw_text = "You are"
 									}
 
 									text_single = {
@@ -1905,14 +1905,14 @@ types OCR {
 			}
 			text_single = {
 				visible = "[Not(Character.IsLocalPlayer)]"
-				raw_text = "[Character.GetOpinionOf( GetPlayer )|=0] Meinung,"
+				raw_text = "[Character.GetOpinionOf( GetPlayer )|=0] opinion,"
 			}
 			flowcontainer = {
 				ignoreinvisible = yes
 				visible = "[Not(Character.IsLocalPlayer)]"
 				text_single = {
 					visible = "[And(Character.HasLandedTitles, Character.IsAlive)]"
-					raw_text = "[Character.GetMilitaryStrengthText] Mann."
+					raw_text = "[Character.GetMilitaryStrengthText] men."
 				}
 			}
 			text_single = {

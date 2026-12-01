@@ -75,7 +75,7 @@
 						onclick = "[Toggle('focused_legend')]"
 					}
 					blockoverride "collapse" {
-						raw_text = "[Collapse('focused_legend')] Umschalt E."
+						raw_text = "[Collapse('focused_legend')] Shift E."
 					}
 					blockoverride "visible" {
 						visible = "[And(Isnt('focused_legend'), Legend.IsValid)]"

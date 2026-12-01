@@ -171,7 +171,7 @@
 											}
 											text_single = {
 												visible = "[ObjectsEqual( ActivityIntentData.GetType, ActivityIntent.Self )]"
-												raw_text = "Ausgewählt,"
+												raw_text = "Selected,"
 											}
 										}
 									}

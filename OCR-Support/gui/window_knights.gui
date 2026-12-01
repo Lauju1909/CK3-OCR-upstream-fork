@@ -280,7 +280,7 @@ window = {
 											layoutpolicy_horizontal = expanding
 											blockoverride "extra3" {
 												text_single = {
-													raw_text = "[Character.GetSkill( 'prowess' )] Kampfgeschick,"
+													raw_text = "[Character.GetSkill( 'prowess' )] prowess,"
 												}
 											}
 										}
@@ -359,7 +359,7 @@ window = {
 						layoutpolicy_horizontal = expanding
 						blockoverride "pre" {
 							text_single = {
-								raw_text = "Anzeigen"
+								raw_text = "Show"
 								visible = "[Not(GetVariableSystem.Exists('hide_km'))]"
 							}
 						}
@@ -551,7 +551,7 @@ window = {
 												}
 
 												text_single = {
-													raw_text = "[Character.GetSkill( 'prowess' )] Kampfgeschick,"
+													raw_text = "[Character.GetSkill( 'prowess' )] prowess,"
 												}
 												text_single = {
 													raw_text = "[Character.GetNameNoTooltip],"

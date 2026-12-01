@@ -2688,7 +2688,7 @@ types OCR {
 
 							text_single = {
 								visible = "[And(EqualTo_int32( Activity.GetPhaseIndexOf( PlannedActivityPhase.Self ), Activity.GetCurrentPhaseIndex ), GreaterThan_int32(GetDataModelSize(Activity.GetPlannedPhases), '(int32)1'))]"
-								raw_text = "Aktuell:"
+								raw_text = "Current:"
 								# tooltip = ""
 							}
 

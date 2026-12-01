@@ -359,7 +359,7 @@
 								blockoverride "extra" {
 									comma = {}
 									text_single = {
-										raw_text = "Umschalt E."
+										raw_text = "Shift E."
 									}
 								}
 
@@ -470,7 +470,7 @@
 
 							text_single = {
 								datacontext = "[HiredTroop.GetMartialSkillItem]"
-								raw_text = "[SkillItem.GetValue] Kriegsführung."
+								raw_text = "[SkillItem.GetValue] Martial."
 							}
 
 							text_single = {
@@ -1415,7 +1415,7 @@ types OCR {
 				}
 				text_single = {
 					datacontext = "[HiredTroop.GetMartialSkillItem]"
-					raw_text = "[SkillItem.GetValue] Kriegsführung."
+					raw_text = "[SkillItem.GetValue] Martial."
 				}
 
 				text_single = {

@@ -43,7 +43,7 @@ window = {
 							visible = "[EpidemicsWindow.HasFocusedEpidemic]"
 							datacontext = "[EpidemicsWindow.GetFocusedEpidemic]"
 							text_single = {
-								raw_text = "Zeige"
+								raw_text = "Showing"
 							}
 							text_single = {
 								visible = "[Is('infected_realm')]"

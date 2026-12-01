@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ############### CHANGE SUCCESSION LAW ################
 ######################################################
 
@@ -61,6 +61,7 @@ window = {
 								layoutpolicy_horizontal = expanding
 								button = {
 									shortcut = speed_1
+									shortcut = _kp_1
 									visible = "[Isnt('succession_law')]"
 									onclick = "[Set('succession_law', 'plural')]"
 								}
@@ -109,6 +110,7 @@ window = {
 								layoutpolicy_horizontal = expanding
 								button = {
 									shortcut = speed_2
+									shortcut = _kp_2
 									visible = "[Isnt('succession_law')]"
 									onclick = "[Set('succession_law', 'single')]"
 								}
@@ -158,6 +160,7 @@ window = {
 								layoutpolicy_horizontal = expanding
 								button = {
 									shortcut = speed_3
+									shortcut = _kp_3
 									visible = "[Isnt('succession_law')]"
 									onclick = "[Set('succession_law', 'other')]"
 								}
@@ -206,6 +209,7 @@ window = {
 								layoutpolicy_horizontal = expanding
 								button = {
 									shortcut = speed_4
+									shortcut = _kp_4
 									visible = "[Isnt('succession_law')]"
 									onclick = "[Set('succession_law', 'appoint')]"
 								}
@@ -505,7 +509,7 @@ types OCR
 				visible = "[GuiLaw.IsEnacted]"
 			}
 			text_single = {
-				raw_text = "Ausgewählt"
+				raw_text = "Selected"
 				visible = "[GuiLaw.IsSelected]"
 			}
 		}

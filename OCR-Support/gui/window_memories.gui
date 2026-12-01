@@ -92,7 +92,7 @@ window = {
 				button_text = {
 					# layoutpolicy_horizontal = expanding
 					blockoverride "text" {
-						raw_text = "Sortiert nach [Select_CString( MemoriesWindow.IsListOrderDescending, 'newest', 'oldest')]."
+						raw_text = "Sorted by [Select_CString( MemoriesWindow.IsListOrderDescending, 'newest', 'oldest')]."
 					}
 					onclick = "[MemoriesWindow.ToggleListOrder]"
 				}

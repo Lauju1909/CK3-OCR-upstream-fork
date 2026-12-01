@@ -276,7 +276,7 @@ types army_select_commander
 			# }
 
 			text_single = {
-				raw_text = "Deaktiviert."
+				raw_text = "Disabled."
 				visible = "[Not(CharacterListItem.IsSelectable)]"
 			}
 
@@ -304,7 +304,7 @@ types army_select_commander
 			    }
 				blockoverride "extra" {
 					text_single = {
-						raw_text = " Deaktiviert."
+						raw_text = " Disabled."
 						visible = "[Not(Character.IsPlayerInteractionValid('recruit_guest_interaction'))]"
 					}
 				}

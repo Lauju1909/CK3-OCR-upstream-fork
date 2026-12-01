@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "window_tax_slot_vassals"
 	using = base_ocr_window
 	layer = middle
@@ -54,6 +54,7 @@ window = {
 			button_text = {
 				layoutpolicy_horizontal = expanding
 				shortcut = speed_1
+				shortcut = _kp_1
 				onclick = "[GetVariableSystem.Set( 'tax_slot_vassal_tab', 'manage_vassals' )]"
 				visible = "[GetVariableSystem.HasValue( 'tax_slot_vassal_tab', 'assign_vassals' )]"
 				blockoverride "pre" {
@@ -75,6 +76,7 @@ window = {
 				layoutpolicy_horizontal = expanding
 				visible = "[GetVariableSystem.HasValue( 'tax_slot_vassal_tab', 'manage_vassals' )]"
 				shortcut = speed_2
+				shortcut = _kp_2
 				onclick = "[GetVariableSystem.Set( 'tax_slot_vassal_tab', 'assign_vassals' )]"
 				blockoverride "pre" {
 					text_single = {
@@ -108,7 +110,7 @@ window = {
 						spacing = 3
 
 						text_single = {
-							raw_text = "Current taxpayers: [TaxSlot.GetTaxedVassalsAmount] von [TaxSlot.GetVassalLimit],"
+							raw_text = "Current taxpayers: [TaxSlot.GetTaxedVassalsAmount] out of [TaxSlot.GetVassalLimit],"
 						}
 
 						text_single = {
@@ -182,7 +184,7 @@ window = {
 									comma = {}
 
 									text_single = {
-										raw_text = "Aufgebote:"
+										raw_text = "Levies:"
 									}
 
 									text_single = {
@@ -476,7 +478,7 @@ window = {
 									comma = {}
 
 									text_single = {
-										raw_text = "Aufgebote:"
+										raw_text = "Levies:"
 									}
 
 									text_single = {
@@ -785,7 +787,7 @@ types OCR
 					spacing =3
 
 					text_single = {
-						raw_text = "Ausgewählt,"
+						raw_text = "Selected,"
 						alwaystransparent = yes
 						block "selected_icon" {}
 					}
@@ -843,7 +845,7 @@ types OCR
 			block "taxes" {}
 
 			text_single = {
-				raw_text = "[Character.GetOpinionOf(GetPlayer)|=] Meinung,"
+				raw_text = "[Character.GetOpinionOf(GetPlayer)|=] opinion,"
 				tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 			}
 

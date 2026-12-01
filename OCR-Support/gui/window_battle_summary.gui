@@ -61,7 +61,7 @@ window = {
 							}
 
 							text_single = {
-								raw_text = "gegen [BattleSummaryWindow.GetRightSideMainParticipant.GetPrimaryTitle.GetNameNoTierNoTooltip]"
+								raw_text = "against [BattleSummaryWindow.GetRightSideMainParticipant.GetPrimaryTitle.GetNameNoTierNoTooltip]"
 							}
 
 							text_single = {
@@ -383,6 +383,7 @@ window = {
 								onclick = "[BattleSummaryWindow.RestoreSort]"
 								enabled = "[Not(BattleSummaryWindow.IsSoldiersShown)]"
 								shortcut = speed_1
+								shortcut = _kp_1
 							}
 
 							button_text = {
@@ -402,6 +403,7 @@ window = {
 								onclick = "[BattleSummaryWindow.OnShowKnights]"
 								onclick = "[BattleSummaryWindow.RestoreSort]"
 								shortcut = speed_2
+								shortcut = _kp_2
 								enabled = "[Not(BattleSummaryWindow.IsKnightsShown)]"
 							}
 
@@ -430,7 +432,7 @@ window = {
 
 									blockoverride "dropdown_active_item_properties"
 									{
-										raw_text = "Sortiert nach [CString.GetString]."
+										raw_text = "Sorted by [CString.GetString]."
 									}
 
 									blockoverride "dropdown_item_properties"
@@ -467,7 +469,7 @@ window = {
 									}
 									blockoverride "extra" {
 										text_single = {
-											raw_text = ", Ausgewählt"
+											raw_text = ", Selected"
 											visible = "[GetVariableSystem.HasValue( 'regiment_tab', 'total' )]"
 										}
 										dot = { }
@@ -486,7 +488,7 @@ window = {
 									}
 									blockoverride "extra" {
 										text_single = {
-											raw_text = ", Ausgewählt"
+											raw_text = ", Selected"
 											visible = "[GetVariableSystem.HasValue( 'regiment_tab', 'main' )]"
 										}
 										dot = { }
@@ -505,7 +507,7 @@ window = {
 									}
 									blockoverride "extra" {
 										text_single = {
-											raw_text = ", Ausgewählt"
+											raw_text = ", Selected"
 											visible = "[GetVariableSystem.HasValue( 'regiment_tab', 'pursuit' )]"
 										}
 										dot = { }
@@ -579,7 +581,7 @@ window = {
 
 								button_text = {
 									blockoverride "text" {
-										raw_text = "Anzeigen [GetDataModelSize(BattleSummaryWindow.GetBattleEvents)] events, hotkey 3."
+										raw_text = "Show [GetDataModelSize(BattleSummaryWindow.GetBattleEvents)] events, hotkey 3."
 									}
 
 									onclick = "[GetVariableSystem.Set( 'knight_tab', 'events' )]"
@@ -588,6 +590,7 @@ window = {
 
 									visible = "[GetVariableSystem.HasValue( 'knight_tab', 'stats' )]"
 									shortcut = speed_3
+									shortcut = _kp_3
 								}
 
 								button_text = {
@@ -600,6 +603,7 @@ window = {
 
 									visible = "[GetVariableSystem.HasValue( 'knight_tab', 'events' )]"
 									shortcut = speed_3
+									shortcut = _kp_3
 								}
 
 								expand = { }
@@ -623,7 +627,7 @@ window = {
 
 									blockoverride "dropdown_active_item_properties"
 									{
-										raw_text = "Sortiert nach [CString.GetString]."
+										raw_text = "Sorted by [CString.GetString]."
 									}
 
 									blockoverride "dropdown_item_properties"
@@ -658,7 +662,7 @@ window = {
 
 											text_single = {
 												layoutpolicy_horizontal = expanding
-												raw_text = "Dein [GetDataModelSize( BattleSummaryWindow.GetLeftKnightsStats )] [BattleSummaryWindow.GetLeftSideMainParticipant.Custom('KnightCulturePlural')]."
+												raw_text = "Your [GetDataModelSize( BattleSummaryWindow.GetLeftKnightsStats )] [BattleSummaryWindow.GetLeftSideMainParticipant.Custom('KnightCulturePlural')]."
 											}
 
 											vbox = {
@@ -852,7 +856,7 @@ types BattleSummary
 			}
 
 			text_single = {
-				raw_text = "[Character.GetProwess|0] Kampfgeschick,"
+				raw_text = "[Character.GetProwess|0] prowess,"
 				tooltip = "[Character.GetProwessBreakdown]"
 			}
 

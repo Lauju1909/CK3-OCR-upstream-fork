@@ -170,7 +170,7 @@
 					# 	enabled = "[Domicile.CanMove]"
 					# 	onclick = "[OpenGameView( 'move_domicile_planner' )]"
 					# 	blockoverride "text" {
-					# 		raw_text = "Bewegen [Domicile.GetType.GetName], E."
+					# 		raw_text = "Move [Domicile.GetType.GetName], E."
 					# 	}
 					# 	shortcut = map_mode_realms
 					# 	blockoverride "disabled" {
@@ -225,6 +225,7 @@
 					# buildings
 					button_text = {
 						shortcut = speed_1
+						shortcut = _kp_1
 						onclick = "[Set('camp_tab', 'buildings')]"
 						blockoverride "extra" {
 							text_single = {
@@ -254,6 +255,7 @@
 					# patrons
 					button_text = {
 						shortcut = speed_2
+						shortcut = _kp_2
 						visible = "[IsLandlessAdventurer( DomicileWindow.GetCharacter )]"
 						onclick = "[Set('camp_tab', 'patrons')]"
 						blockoverride "text" {
@@ -275,6 +277,7 @@
 					button_text = {
 						visible = "[IsLandlessAdventurer( DomicileWindow.GetCharacter )]"
 						shortcut = speed_3
+						shortcut = _kp_3
 						onclick = "[Set('camp_tab', 'followers')]"
 						blockoverride "text" {
 							raw_text = "[GetDataModelSize(Character.GetCourt)] followers,"
@@ -413,7 +416,7 @@
 								}
 
 								text_single = {
-									raw_text = "[GetPlayer.GetGold|0] Gold,"
+									raw_text = "[GetPlayer.GetGold|0] gold,"
 								}
 
 								text_single = {
@@ -612,7 +615,7 @@
 													raw_text = "Leader:"
 												}
 												text_single = {
-													raw_text = "[Character.GetOpinionOf( GetPlayer )|=] Meinung,"
+													raw_text = "[Character.GetOpinionOf( GetPlayer )|=] opinion,"
 													raw_tooltip = "[Character.GetOpinionBreakdownText( GetPlayer )]"
 												}
 											}
@@ -720,7 +723,7 @@ types OCR {
 				text_single = {
 					datacontext = "[Character.GetCurrentLocation]"
 					visible = "[ObjectsEqual( MyCapital, Province.Self )]"
-					raw_text = "hier."
+					raw_text = "here."
 				}
 			}
 		}
@@ -852,7 +855,7 @@ types OCR {
 
 			# text_single = {
 			# 	visible = "[LessThan_CFixedPoint(GetPlayer.GetPrestige, ValueBreakdown.GetFixedPointValue)]"
-			# 	raw_text = "benötigt [Subtract_CFixedPoint(ValueBreakdown.GetFixedPointValue, GetPlayer.GetPrestige)] weitere."
+			# 	raw_text = "need [Subtract_CFixedPoint(ValueBreakdown.GetFixedPointValue, GetPlayer.GetPrestige)] more."
 			# }
 		}
 
@@ -873,7 +876,7 @@ types OCR {
 
 			# text_single = {
 			# 	visible = "[LessThan_CFixedPoint(GetPlayer.GetPiety, ValueBreakdown.GetFixedPointValue)]"
-			# 	raw_text = "benötigt [Subtract_CFixedPoint(ValueBreakdown.GetFixedPointValue, GetPlayer.GetPiety)] weitere."
+			# 	raw_text = "need [Subtract_CFixedPoint(ValueBreakdown.GetFixedPointValue, GetPlayer.GetPiety)] more."
 			# }
 		}
 
@@ -1397,11 +1400,11 @@ types OCR {
 
 		blockoverride "extra" {
 			text_single = {
-				raw_text = "Proviant:"
+				raw_text = "Provisions:"
 			}
 
 			text_single = {
-				raw_text = "[Domicile.GetProvisions|0] von"
+				raw_text = "[Domicile.GetProvisions|0] out of"
 			}
 
 			text_single = {

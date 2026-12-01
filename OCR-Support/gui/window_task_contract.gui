@@ -203,7 +203,7 @@
 						raw_text = "[Collapse('contract_request')]"
 					}
 					text_single = {
-						raw_text = "Umschalt D."
+						raw_text = "Shift D."
 					}
 				}
 			}
@@ -261,7 +261,7 @@
 					onclick = "[Set('contract_request', 'yes')]"
 
 					blockoverride "text" {
-						raw_text = "Zeige"
+						raw_text = "Showing"
 					}
 					blockoverride "extra" {
 

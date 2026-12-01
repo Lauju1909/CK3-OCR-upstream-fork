@@ -96,7 +96,7 @@ window = {
 								spacing = 3
 								text_single = {
 									visible = "[InterfereInWarWarItem.IsSelected]"
-									raw_text = "Ausgewählt,"
+									raw_text = "Selected,"
 								}
 							}
 						    blockoverride "text" {

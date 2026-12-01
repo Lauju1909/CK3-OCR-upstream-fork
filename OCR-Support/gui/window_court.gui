@@ -75,6 +75,7 @@
 					layoutpolicy_horizontal = expanding
 					onclick = "[GetVariableSystem.Set('court_tabs', 'positions')]"
 					shortcut = speed_1
+					shortcut = _kp_1
 
 					blockoverride "pre" {
 						text_single = {
@@ -97,6 +98,7 @@
 					layoutpolicy_horizontal = expanding
 					onclick = "[GetVariableSystem.Set('court_tabs', 'courtiers')]"
 					shortcut = speed_2
+					shortcut = _kp_2
 					blockoverride "pre" {
 						text_single = {
 							raw_text = "2, "
@@ -119,6 +121,7 @@
 					layoutpolicy_horizontal = expanding
 					onclick = "[GetVariableSystem.Set('court_tabs', 'prisoners')]"
 					shortcut = speed_3
+					shortcut = _kp_3
 
 					blockoverride "extra" {
 						text_single = {
@@ -192,7 +195,7 @@
 							    onclick = "[GetScriptedGui('resize_court_window_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							    blockoverride "text" {
 							      margin_left = -5
-							      raw_text = "Anzeigen [Select_CString(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('court_window_page_size').GetValue, '(CFixedPoint)10'), '5', '10')] pro Seite, G."
+							      raw_text = "Show [Select_CString(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('court_window_page_size').GetValue, '(CFixedPoint)10'), '5', '10')] per page, G."
 							    }
 							  }
 							}
@@ -253,7 +256,7 @@
 								}
 								blockoverride "toggle_text" {
 								  text_single = {
-								    raw_text = "Umschalten: Umschalt D."
+								    raw_text = "Toggle: Shift D."
 								  }
 								}
 								blockoverride "widget_index" {
@@ -331,7 +334,7 @@
 									    button_text = {
 												visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.Var('court_window_page').GetValue, '(CFixedPoint)0' )]"
 									      blockoverride "text" {
-									        raw_text = "Zurück [GetPlayer.MakeScope.Var('court_window_page_size').GetValue|0], Z."
+									        raw_text = "Previous [GetPlayer.MakeScope.Var('court_window_page_size').GetValue|0], Z."
 									      }
 									      onclick = "[GetScriptedGui('prev_court_window_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 									      shortcut = decrease_speed_2
@@ -343,7 +346,7 @@
 									      shortcut = map_mode_landless_rulers
 									      using = paper_flip_back_ocr
 									      blockoverride "text" {
-									        raw_text = "Zurücksetzen, Strg R."
+									        raw_text = "Reset, Control R."
 									      }
 									    }
 
@@ -353,7 +356,7 @@
 									  button_text = {
 									    layoutpolicy_horizontal = expanding
 									    blockoverride "text" {
-									      raw_text = "Weiter [GetPlayer.MakeScope.Var('court_window_page_size').GetValue|0], X."
+									      raw_text = "Next [GetPlayer.MakeScope.Var('court_window_page_size').GetValue|0], X."
 									    }
 									    onclick = "[GetScriptedGui('next_court_window_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 									    visible = "[GreaterThan_int32( Subtract_int32( GetDataModelSize( CharacterSelectionList.GetList ), FixedPointToInt(GetPlayer.MakeScope.Var('court_window_page').GetValue )), FixedPointToInt(GetPlayer.MakeScope.Var('court_window_page_size').GetValue) )]"

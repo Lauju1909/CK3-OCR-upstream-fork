@@ -480,7 +480,7 @@ types OCR
 				blockoverride "extra" {
 					text_single = {
 						margin_left = -3
-						raw_text = ", Bild auf."
+						raw_text = ", Page Up."
 					}
 				}
 			}

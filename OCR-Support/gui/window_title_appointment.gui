@@ -57,7 +57,7 @@
 						# 	raw_text = "[Collapse('appointment_header')]"
 						# }
 						# text_single = {
-						# 	raw_text = "Umschalt E."
+						# 	raw_text = "Shift E."
 						# }
 					}
 				}
@@ -196,7 +196,7 @@
 					}
 					blockoverride "toggle_text" {
 					  text_single = {
-					    raw_text = "Umschalten: Umschalt D."
+					    raw_text = "Toggle: Shift D."
 					  }
 					}
 					blockoverride "filters_sort" {}
@@ -206,7 +206,7 @@
 					}
 					blockoverride "count_extra" {
 						text_single = {
-							raw_text = "Zeige ab [PageStart('title_appointment_page')] to [PageEnd('title_appointment_page', GetPlayer.MakeScope.Var('title_appointment_page_size').GetValue, CharacterSelectionList.GetList)],"
+							raw_text = "Showing from [PageStart('title_appointment_page')] to [PageEnd('title_appointment_page', GetPlayer.MakeScope.Var('title_appointment_page_size').GetValue, CharacterSelectionList.GetList)],"
 						}
 
 						space = {}
@@ -216,7 +216,7 @@
 							onclick = "[GetScriptedGui('resize_title_appointment_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							blockoverride "text" {
 								margin_left = -5
-								raw_text = "Anzeigen [Select_CString(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('title_appointment_page_size').GetValue, '(CFixedPoint)10'), '5', '10')] pro Seite, G."
+								raw_text = "Show [Select_CString(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('title_appointment_page_size').GetValue, '(CFixedPoint)10'), '5', '10')] per page, G."
 							}
 						}
 					}
@@ -308,7 +308,7 @@
 				    button_text = {
 				      visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.Var('title_appointment_page').GetValue, '(CFixedPoint)0' )]"
 				      blockoverride "text" {
-				        raw_text = "Zurück [GetPlayer.MakeScope.Var('title_appointment_page_size').GetValue|0], Z."
+				        raw_text = "Previous [GetPlayer.MakeScope.Var('title_appointment_page_size').GetValue|0], Z."
 				      }
 				      onclick = "[GetScriptedGui('prev_title_appointment_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 				      shortcut = decrease_speed_2
@@ -320,7 +320,7 @@
 				      shortcut = map_mode_landless_rulers
 				      using = paper_flip_back_ocr
 				      blockoverride "text" {
-				        raw_text = "Zurücksetzen, Strg R."
+				        raw_text = "Reset, Control R."
 				      }
 				    }
 
@@ -330,7 +330,7 @@
 				  button_text = {
 				    layoutpolicy_horizontal = expanding
 				    blockoverride "text" {
-				      raw_text = "Weiter [GetPlayer.MakeScope.Var('title_appointment_page_size').GetValue|0], X."
+				      raw_text = "Next [GetPlayer.MakeScope.Var('title_appointment_page_size').GetValue|0], X."
 				    }
 				    onclick = "[GetScriptedGui('next_title_appointment_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 				    visible = "[GreaterThan_int32( Subtract_int32( GetDataModelSize( CharacterSelectionList.GetList ), FixedPointToInt(GetPlayer.MakeScope.Var('title_appointment_page').GetValue )), FixedPointToInt(GetPlayer.MakeScope.Var('title_appointment_page_size').GetValue) )]"

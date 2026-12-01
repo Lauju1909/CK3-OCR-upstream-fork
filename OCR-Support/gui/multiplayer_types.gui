@@ -149,7 +149,7 @@
 
 						text_single = {
 							layoutpolicy_horizontal = expanding
-							raw_text = "Sortieren nach:"
+							raw_text = "Sort by:"
 						}
 
 						### SERVER/GAME NAME ###
@@ -440,7 +440,7 @@
 													spacing = 3
 
 													text_single = {
-														raw_text = "Nicht möglich:"
+														raw_text = "Can't"
 														visible = "[Not(JominiServer.IsSameVersion)]"
 
 													}
@@ -1236,7 +1236,7 @@ types JominiMultiplayerLobby
 			blockoverride "extra" {
 				text_single = {
 					visible = "[LobbyView.IsInvite]"
-					raw_text = ", Ausgewählt"
+					raw_text = ", Selected"
 				}
 				dot = { }
 			}
@@ -1254,7 +1254,7 @@ types JominiMultiplayerLobby
 			}
 			blockoverride "extra" {
 				text_single = {
-					raw_text = ", Ausgewählt"
+					raw_text = ", Selected"
 					visible = "[LobbyView.IsPublicNoCrossplay]"
 				}
 				dot = { }
@@ -1271,7 +1271,7 @@ types JominiMultiplayerLobby
 			}
 			blockoverride "extra" {
 				text_single = {
-					raw_text = ", Ausgewählt"
+					raw_text = ", Selected"
 					visible = "[LobbyView.IsPublicCrossplay]"
 				}
 				dot = { }
@@ -1996,7 +1996,7 @@ types JominiMultiplayerLobby
 									visible = "[Character.HasLandedTitles]"
 
 									text_single = {
-										raw_text = "[Character.GetMilitaryStrengthText] Soldaten, [Character.RealmSize] Grafschaften."
+										raw_text = "[Character.GetMilitaryStrengthText] soldiers, [Character.RealmSize] counties."
 									}
 
 									text_single = {
@@ -2521,7 +2521,7 @@ types JominiMultiplayerLobby
 											raw_text = ", tab 1"
 										}
 										text_single = {
-											raw_text = ", ausgewählt"
+											raw_text = ", selected"
 											visible = "[GetVariableSystem.HasValue( 'mp_lobby_tabs', 'show_players' )]"
 										}
 										dot = { }
@@ -2529,6 +2529,7 @@ types JominiMultiplayerLobby
 									visible = "[JominiIsMultiplayerAccessible]"
 									onclick = "[GetVariableSystem.Set( 'mp_lobby_tabs', 'show_players' )]"
 									shortcut = speed_1
+									shortcut = _kp_1
 								}
 
 								button_text = {
@@ -2542,7 +2543,7 @@ types JominiMultiplayerLobby
 											raw_text = ", tab 2"
 										}
 										text_single = {
-											raw_text = ", ausgewählt"
+											raw_text = ", selected"
 											visible = "[GetVariableSystem.HasValue( 'mp_lobby_tabs', 'show_settings' )]"
 										}
 										dot = { }
@@ -2550,6 +2551,7 @@ types JominiMultiplayerLobby
 									visible = "[JominiIsMultiplayerAccessible]"
 									onclick = "[GetVariableSystem.Set( 'mp_lobby_tabs', 'show_settings' )]"
 									shortcut = speed_2
+									shortcut = _kp_2
 								}
 							}
 						}
@@ -2897,7 +2899,7 @@ types JominiMultiplayerGameTypes
 					spacing = 3
 
 					text_single = {
-						raw_text = "[Character.RealmSize] Grafschaften."
+						raw_text = "[Character.RealmSize] counties."
 					}
 					block "direction" { }
 					text_single = {
@@ -2926,7 +2928,7 @@ types JominiMultiplayerGameTypes
 						raw_text = "[Character.GetFaith.GetAdjectiveNoTooltip]."
 					}
 					# text_single = {
-					# 	raw_text = "[Character.GetMilitaryStrengthText] Soldaten."
+					# 	raw_text = "[Character.GetMilitaryStrengthText] soldiers."
 					# }
 				}
 			}
@@ -3043,6 +3045,7 @@ types JominiMultiplayerGameTypes
 					}
 					onclick = "[GetVariableSystem.Set('major_region', 'world_europe')]"
 					shortcut = speed_1
+					shortcut = _kp_1
 				}
 
 				# region
@@ -3053,6 +3056,7 @@ types JominiMultiplayerGameTypes
 					}
 					onclick = "[GetVariableSystem.Set('region', 'world_asia_minor')]"
 					shortcut = speed_2
+					shortcut = _kp_2
 				}
 
 				# major regions
@@ -3063,6 +3067,7 @@ types JominiMultiplayerGameTypes
 					}
 					onclick = "[GetVariableSystem.Set('major_region', 'world_middle_east')]"
 					shortcut = speed_3
+					shortcut = _kp_3
 				}
 				button_text = {
 					layoutpolicy_horizontal = expanding
@@ -3071,6 +3076,7 @@ types JominiMultiplayerGameTypes
 					}
 					onclick = "[GetVariableSystem.Set('major_region', 'world_india')]"
 					shortcut = speed_4
+					shortcut = _kp_4
 				}
 				button_text = {
 					layoutpolicy_horizontal = expanding
@@ -3079,6 +3085,7 @@ types JominiMultiplayerGameTypes
 					}
 					onclick = "[GetVariableSystem.Set('major_region', 'world_africa')]"
 					shortcut = speed_5
+					shortcut = _kp_5
 				}
 				button_text = {
 					layoutpolicy_horizontal = expanding
@@ -3153,6 +3160,7 @@ types JominiMultiplayerGameTypes
 							}
 							onclick = "[GetVariableSystem.Set('second_region', 'world_europe_west')]"
 							shortcut = speed_1
+							shortcut = _kp_1
 						}
 
 						button_text = {
@@ -3162,6 +3170,7 @@ types JominiMultiplayerGameTypes
 							}
 							onclick = "[GetVariableSystem.Set('region', 'world_europe_north')]"
 							shortcut = speed_2
+							shortcut = _kp_2
 						}
 
 						button_text = {
@@ -3171,6 +3180,7 @@ types JominiMultiplayerGameTypes
 							}
 							onclick = "[GetVariableSystem.Set('region', 'world_europe_east')]"
 							shortcut = speed_3
+							shortcut = _kp_3
 						}
 
 						button_text = {
@@ -3180,6 +3190,7 @@ types JominiMultiplayerGameTypes
 							}
 							onclick = "[GetVariableSystem.Set('region', 'world_europe_south_east')]"
 							shortcut = speed_4
+							shortcut = _kp_4
 						}
 
 						button_text = {
@@ -3189,6 +3200,7 @@ types JominiMultiplayerGameTypes
 							}
 							onclick = "[GetVariableSystem.Set('region', 'world_europe_south_italy')]"
 							shortcut = speed_5
+							shortcut = _kp_5
 						}
 					}
 				}
@@ -3205,6 +3217,7 @@ types JominiMultiplayerGameTypes
 						}
 						onclick = "[GetVariableSystem.Set('region', 'world_middle_east_arabia')]"
 						shortcut = speed_1
+						shortcut = _kp_1
 					}
 
 					button_text = {
@@ -3214,6 +3227,7 @@ types JominiMultiplayerGameTypes
 						}
 						onclick = "[GetVariableSystem.Set('region', 'world_middle_east_persia')]"
 						shortcut = speed_2
+						shortcut = _kp_2
 					}
 					button_text = {
 						layoutpolicy_horizontal = expanding
@@ -3222,6 +3236,7 @@ types JominiMultiplayerGameTypes
 						}
 						onclick = "[GetVariableSystem.Set('region', 'world_middle_east_jerusalem')]"
 						shortcut = speed_3
+						shortcut = _kp_3
 					}
 				}
 
@@ -3237,6 +3252,7 @@ types JominiMultiplayerGameTypes
 						}
 						onclick = "[GetVariableSystem.Set('region', 'world_india_bengal')]"
 						shortcut = speed_1
+						shortcut = _kp_1
 					}
 
 					button_text = {
@@ -3246,6 +3262,7 @@ types JominiMultiplayerGameTypes
 						}
 						onclick = "[GetVariableSystem.Set('region', 'world_india_rajastan')]"
 						shortcut = speed_2
+						shortcut = _kp_2
 					}
 
 					button_text = {
@@ -3255,6 +3272,7 @@ types JominiMultiplayerGameTypes
 						}
 						onclick = "[GetVariableSystem.Set('region', 'world_india_deccan')]"
 						shortcut = speed_3
+						shortcut = _kp_3
 					}
 
 				}
@@ -3271,6 +3289,7 @@ types JominiMultiplayerGameTypes
 						}
 						onclick = "[GetVariableSystem.Set('region', 'world_africa_north_west')]"
 						shortcut = speed_1
+						shortcut = _kp_1
 					}
 
 					button_text = {
@@ -3280,6 +3299,7 @@ types JominiMultiplayerGameTypes
 						}
 						onclick = "[GetVariableSystem.Set('region', 'world_africa_west')]"
 						shortcut = speed_2
+						shortcut = _kp_2
 					}
 
 					button_text = {
@@ -3289,6 +3309,7 @@ types JominiMultiplayerGameTypes
 						}
 						onclick = "[GetVariableSystem.Set('region', 'world_india_deccan')]"
 						shortcut = speed_3
+						shortcut = _kp_3
 					}
 
 					button_text = {
@@ -3298,6 +3319,7 @@ types JominiMultiplayerGameTypes
 						}
 						onclick = "[GetVariableSystem.Set('region', 'world_africa_east')]"
 						shortcut = speed_4
+						shortcut = _kp_4
 					}
 
 				}
@@ -3314,6 +3336,7 @@ types JominiMultiplayerGameTypes
 						}
 						onclick = "[GetVariableSystem.Set('region', 'world_steppe_west')]"
 						shortcut = speed_1
+						shortcut = _kp_1
 					}
 					button_text = {
 						layoutpolicy_horizontal = expanding
@@ -3322,6 +3345,7 @@ types JominiMultiplayerGameTypes
 						}
 						onclick = "[GetVariableSystem.Set('region', 'world_steppe_east')]"
 						shortcut = speed_2
+						shortcut = _kp_2
 					}
 					button_text = {
 						layoutpolicy_horizontal = expanding
@@ -3330,6 +3354,7 @@ types JominiMultiplayerGameTypes
 						}
 						onclick = "[GetVariableSystem.Set('region', 'world_steppe_tarim')]"
 						shortcut = speed_3
+						shortcut = _kp_3
 					}
 
 				}
@@ -3362,6 +3387,7 @@ types JominiMultiplayerGameTypes
 						}
 						onclick = "[GetVariableSystem.Set('region', 'world_europe_west_britannia')]"
 						shortcut = speed_1
+						shortcut = _kp_1
 					}
 
 					button_text = {
@@ -3371,6 +3397,7 @@ types JominiMultiplayerGameTypes
 						}
 						onclick = "[GetVariableSystem.Set('region', 'world_europe_west_germania')]"
 						shortcut = speed_2
+						shortcut = _kp_2
 					}
 
 					button_text = {
@@ -3380,6 +3407,7 @@ types JominiMultiplayerGameTypes
 						}
 						onclick = "[GetVariableSystem.Set('region', 'world_europe_west_francia')]"
 						shortcut = speed_3
+						shortcut = _kp_3
 					}
 
 					button_text = {
@@ -3389,6 +3417,7 @@ types JominiMultiplayerGameTypes
 						}
 						onclick = "[GetVariableSystem.Set('region', 'world_europe_west_iberia')]"
 						shortcut = speed_4
+						shortcut = _kp_4
 					}
 				}
 			}

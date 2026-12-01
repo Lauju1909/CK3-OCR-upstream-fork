@@ -678,7 +678,7 @@ types OCR
 			visible = "[Not(PlannerCanPickActivityPhase( ActivityPhase, ActivityPlanner.GetSingleLocationPhase.GetLocation ))]"
 		}
 		blockoverride "disabled text" {
-			raw_text = "Nicht wählbar"
+			raw_text = "Can't pick"
 		}
 		tooltip_visible = "[Not(PlannerCanPickActivityPhase( ActivityPhase, ActivityPlanner.GetSingleLocationPhase.GetLocation ))]"
 
@@ -711,7 +711,7 @@ types OCR
 				visible = "[PlannerCanPickActivityPhase( ActivityPhase, ActivityPlanner.GetSingleLocationPhase.GetLocation )]"
 
 				text_single = {
-					raw_text = "Dein"
+					raw_text = "Your"
 				}
 				hbox_character_archery_contest_aptitude_ocr = {
 					visible = "[IsBowContest]"

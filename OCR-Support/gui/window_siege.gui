@@ -505,7 +505,7 @@ window = {
 				text_single = {
 					datacontext = "[SiegeWindow.GetSiege.GetProvince]"
 					visible = "[Province.HasWinterLevel( '(int32)1' )]"
-					raw_text = "Milder Winter."
+					raw_text = "Mild winter."
 					tooltip = "PROVINCE_VIEW_TOOLTIP_WINTER"
 				}
 				text_single = {
@@ -515,7 +515,7 @@ window = {
 					tooltip = "PROVINCE_VIEW_TOOLTIP_WINTER"
 				}
 				text_single = {
-					raw_text = "Strenger Winter."
+					raw_text = "Harsh winter."
 					datacontext = "[SiegeWindow.GetSiege.GetProvince]"
 					visible = "[Province.HasWinterLevel( '(int32)3' )]"
 					tooltip = "PROVINCE_VIEW_TOOLTIP_WINTER"

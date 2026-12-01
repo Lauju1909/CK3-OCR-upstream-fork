@@ -287,7 +287,7 @@
 									layoutpolicy_horizontal = expanding
 									onclick = "[Toggle('tax_warnings')]"
 									blockoverride "text" {
-										raw_text = "Warnings, [Collapse('tax_warnings')] Umschalt W."
+										raw_text = "Warnings, [Collapse('tax_warnings')] Shift W."
 									}
 								}
 
@@ -338,7 +338,7 @@
 
 							text_single = {
 								layoutpolicy_horizontal = expanding
-								raw_text = "[GetDataModelSize(TaxSlotObligationsWindow.GetObligations)] Optionen:"
+								raw_text = "[GetDataModelSize(TaxSlotObligationsWindow.GetObligations)] options:"
 							}
 
 							item = {

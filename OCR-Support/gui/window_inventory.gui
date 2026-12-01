@@ -90,6 +90,7 @@
 						}
 					}
 					shortcut = speed_4
+					shortcut = _kp_4
 					onclick = "[GetVariableSystem.Clear('claims')]"
 					onclick = "[VariableSystem.Set( 'court_artifacts', 'yes' )]"
 					onclick  = "[Clear('all_artifacts')]"
@@ -183,7 +184,7 @@
 						}
 
 						text_single = {
-							raw_text = "Artefakte."
+							raw_text = "artifacts."
 							visible = "[GetScriptedGui('filter_artifacts_all').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						}
 					}
@@ -314,11 +315,11 @@
 
 							button_text = {
 						    blockoverride "text" {
-					        raw_text = "Alle [Inventory.GetNumOfArtifactInCategory( 'inventory' )] artifacts"
+					        raw_text = "All [Inventory.GetNumOfArtifactInCategory( 'inventory' )] artifacts"
 						    }
 								blockoverride "extra" {
 									text_single = {
-										raw_text = ", Ausgewählt"
+										raw_text = ", Selected"
 										visible = "[And(Not( InventoryView.HasSelectedSlot ), Isnt('court_artifacts'))]"
 										align = left
 									}
@@ -346,7 +347,7 @@
 											visible = "[And( InventoryView.GetCharacter.IsLocalPlayer, GreaterThan_int32( LocalPlayerNewArtifacts.GetNumNewArtifactsOfSlot( InventorySlotType.GetSlotTypeString ), '(int32)0' ) )]"
 										}
 										text_single = {
-											raw_text = ", Ausgewählt"
+											raw_text = ", Selected"
 											align = left
 											visible = "[InventoryView.SelectedSlotHasType( InventorySlotType.Self )]"
 										}
@@ -685,7 +686,7 @@
 					button_text = {
 						layoutpolicy_horizontal = expanding
 						blockoverride "text" {
-							raw_text = "Sortiert nach [Select_CString(GetScriptedGui('sort_rarity').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'rarity', 'distance')]. Sort by [Select_CString(GetScriptedGui('sort_rarity').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'distance', 'rarity')]."
+							raw_text = "Sorted by [Select_CString(GetScriptedGui('sort_rarity').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'rarity', 'distance')]. Sort by [Select_CString(GetScriptedGui('sort_rarity').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'distance', 'rarity')]."
 						}
 						onclick = "[GetScriptedGui('sort_rarity').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						onclick = "[GetScriptedGui('artifacts_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -708,6 +709,7 @@
 							onclick = "[GetScriptedGui('filter_artifacts_helmet').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							onclick = "[GetScriptedGui('artifacts_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							shortcut = speed_1
+							shortcut = _kp_1
 
 						    blockoverride "text" {
 						        raw_text = "Headgear 1"
@@ -715,7 +717,7 @@
 							blockoverride "extra" {
 								text_single = {
 									visible = "[GetScriptedGui('filter_artifacts_helmet').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-									raw_text = ", Ausgewählt"
+									raw_text = ", Selected"
 									align = left
 								}
 								dot = { }
@@ -726,6 +728,7 @@
 							onclick = "[GetScriptedGui('filter_artifacts_regalia').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							onclick = "[GetScriptedGui('artifacts_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							shortcut = speed_2
+							shortcut = _kp_2
 
 						    blockoverride "text" {
 						        raw_text = "Regalia 2"
@@ -733,7 +736,7 @@
 							blockoverride "extra" {
 								text_single = {
 									visible = "[GetScriptedGui('filter_artifacts_regalia').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-									raw_text = ", Ausgewählt"
+									raw_text = ", Selected"
 									align = left
 								}
 								dot = { }
@@ -744,6 +747,7 @@
 							onclick = "[GetScriptedGui('filter_artifacts_primary_armament').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							onclick = "[GetScriptedGui('artifacts_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							shortcut = speed_3
+							shortcut = _kp_3
 
 						    blockoverride "text" {
 						        raw_text = "Weapons 3"
@@ -751,7 +755,7 @@
 							blockoverride "extra" {
 								text_single = {
 									visible = "[GetScriptedGui('filter_artifacts_primary_armament').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-									raw_text = ", Ausgewählt"
+									raw_text = ", Selected"
 									align = left
 								}
 								dot = { }
@@ -762,6 +766,7 @@
 							onclick = "[GetScriptedGui('filter_artifacts_armor').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							onclick = "[GetScriptedGui('artifacts_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							shortcut = speed_4
+							shortcut = _kp_4
 
 						    blockoverride "text" {
 						        raw_text = "Armor 4"
@@ -769,7 +774,7 @@
 							blockoverride "extra" {
 								text_single = {
 									visible = "[GetScriptedGui('filter_artifacts_armor').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-									raw_text = ", Ausgewählt"
+									raw_text = ", Selected"
 									align = left
 								}
 								dot = { }
@@ -780,6 +785,7 @@
 							onclick = "[GetScriptedGui('filter_artifacts_miscellaneous').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							onclick = "[GetScriptedGui('artifacts_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							shortcut = speed_5
+							shortcut = _kp_5
 
 						    blockoverride "text" {
 						        raw_text = "Trinkets 5"
@@ -787,7 +793,7 @@
 							blockoverride "extra" {
 								text_single = {
 									visible = "[GetScriptedGui('filter_artifacts_miscellaneous').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-									raw_text = ", Ausgewählt"
+									raw_text = ", Selected"
 									align = left
 								}
 								dot = { }
@@ -813,30 +819,35 @@
 						onclick = "[GetScriptedGui('filter_artifacts_helmet').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						onclick = "[GetScriptedGui('artifacts_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						shortcut = speed_1
+						shortcut = _kp_1
 					}
 
 					button_text = {
 						onclick = "[GetScriptedGui('filter_artifacts_regalia').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						onclick = "[GetScriptedGui('artifacts_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						shortcut = speed_2
+						shortcut = _kp_2
 					}
 
 					button_text = {
 						onclick = "[GetScriptedGui('filter_artifacts_primary_armament').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						onclick = "[GetScriptedGui('artifacts_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						shortcut = speed_3
+						shortcut = _kp_3
 					}
 
 					button_text = {
 						onclick = "[GetScriptedGui('filter_artifacts_armor').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						onclick = "[GetScriptedGui('artifacts_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						shortcut = speed_4
+						shortcut = _kp_4
 					}
 
 					button_text = {
 						onclick = "[GetScriptedGui('filter_artifacts_miscellaneous').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						onclick = "[GetScriptedGui('artifacts_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						shortcut = speed_5
+						shortcut = _kp_5
 					}
 
 					expand = { }
@@ -2106,7 +2117,7 @@ types InventoryViewTypes
 					}
 					blockoverride "extra" {
 						text_single = {
-							raw_text = "[Character.GetMilitaryStrengthText] Soldaten."
+							raw_text = "[Character.GetMilitaryStrengthText] soldiers."
 						}
 					}
 				}

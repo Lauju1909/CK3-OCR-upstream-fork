@@ -44,7 +44,7 @@
 				}
 
 				text_single = {
-					raw_text = "[Situation.MakeScope.ScriptValue('steppe_size')] Grafschaften."
+					raw_text = "[Situation.MakeScope.ScriptValue('steppe_size')] counties."
 				}
 
 				text_single = {
@@ -153,7 +153,7 @@
 							}
 							, = {}
 							text_single = {
-								raw_text = "[Situation.MakeScope.ScriptValue('all_nomads')], Umschalt E."
+								raw_text = "[Situation.MakeScope.ScriptValue('all_nomads')], Shift E."
 							}
 							text_single = {
 								raw_text = "[Situation.MakeScope.ScriptValue('all_nomads_indy')] fully independent."
@@ -189,7 +189,7 @@
 								datacontext = "[Scope.GetCharacter]"
 								blockoverride "pre" {
 									text_single = {
-										raw_text = "Strongest: [Character.GetPrimaryTitle.GetNameNoTierNoTooltip], [Character.GetMilitaryStrengthText] Soldaten."
+										raw_text = "Strongest: [Character.GetPrimaryTitle.GetNameNoTierNoTooltip], [Character.GetMilitaryStrengthText] soldiers."
 									}
 								}
 							}
@@ -242,7 +242,7 @@
 									}
 
 									text_single = {
-										raw_text = "[Scope.ScriptValue('situation_region_size')] Grafschaften,"
+										raw_text = "[Scope.ScriptValue('situation_region_size')] counties,"
 									}
 
 									text_single = {
@@ -356,7 +356,7 @@
 							char_name = {
 								blockoverride "pre" {
 									text_single = {
-										raw_text = "Dein [CourtPosition.GetName]:"
+										raw_text = "Your [CourtPosition.GetName]:"
 									}
 								}
 								blockoverride "extra" {

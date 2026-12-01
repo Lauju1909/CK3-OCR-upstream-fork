@@ -114,7 +114,7 @@ type artifact_test_helper_window = window {
 
 			button_tab = {
 				layoutpolicy_horizontal = expanding
-				raw_text = "Alle"
+				raw_text = "All"
 				raw_tooltip = "Show all entities in the game"
 				onclick = "[ArtifactHelperWindow.SetEntitiesCategory( 'all' )]"
 				down = "[ArtifactHelperWindow.IsEntitiesCategory( 'all' )]"

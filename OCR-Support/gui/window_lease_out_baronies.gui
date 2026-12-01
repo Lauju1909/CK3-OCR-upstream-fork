@@ -70,7 +70,7 @@ window = {
 								datacontext = "[LeaseOutBaroniesWindowTitleItem.GetTitle]"
 								blockoverride "pre" {
 									text_single = {
-										raw_text = "Ausgewählt"
+										raw_text = "Selected"
 										margin_right = 3
 										visible = "[LeaseOutBaroniesWindowTitleItem.IsSelected]"
 									}
@@ -81,10 +81,10 @@ window = {
 							    }
 								blockoverride "extra" {
 									text_single = {
-										raw_text = " Steuern [Title.GetProvince.GetHolding.GetIncome|1],"
+										raw_text = " Tax [Title.GetProvince.GetHolding.GetIncome|1],"
 									}
 									text_single = {
-										raw_text = " Aufgebote [Title.GetProvince.GetHolding.GetMaxLevySize]."
+										raw_text = " Levies [Title.GetProvince.GetHolding.GetMaxLevySize]."
 									}
 								}
 							}

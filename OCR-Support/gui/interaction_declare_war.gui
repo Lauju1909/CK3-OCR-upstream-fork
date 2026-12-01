@@ -151,7 +151,7 @@ window = {
 											}
 											blockoverride "extra" {
 												text_single = {
-													raw_text = "[Character.GetMilitaryStrengthText] Mann, [Character.GetGold|0] gold."
+													raw_text = "[Character.GetMilitaryStrengthText] men, [Character.GetGold|0] gold."
 												}
 											}
 										}
@@ -174,7 +174,7 @@ window = {
 
 									tooltip = "WAR_DEFENDER_ALLY_TOOLTIP"
 									blockoverride "text" {
-										raw_text = "[Character.GetPrimaryTitle.GetNameNoTierNoTooltip], [Character.GetMilitaryStrengthText] Mann,"
+										raw_text = "[Character.GetPrimaryTitle.GetNameNoTierNoTooltip], [Character.GetMilitaryStrengthText] men,"
 									}
 								}
 							}
@@ -267,7 +267,7 @@ window = {
 
 									blockoverride "pre" {
 										text_single = {
-											raw_text = "Ausgewählt "
+											raw_text = "Selected "
 											visible = "[CasusBelliItem.IsSelected]"
 										}
 									}
@@ -314,7 +314,7 @@ window = {
 
 					blockoverride "pre" {
 						text_single = {
-							raw_text = "Ausgewählt"
+							raw_text = "Selected"
 							visible = "[CasusBelliItem.IsSelected]"
 						}
 					}
@@ -394,7 +394,7 @@ window = {
 										}
 										blockoverride "pre" {
 											text_single = {
-												raw_text = "Ausgewählt"
+												raw_text = "Selected"
 												visible = "[CasusBelliTitleItem.IsSelected]"
 											}
 											text_single = {
@@ -493,7 +493,7 @@ window = {
 										visible = "[Character.IsValid]"
 										blockoverride "pre" {
 											text_single = {
-												raw_text = "Auswählen "
+												raw_text = "Select "
 											}
 										}
 
@@ -657,7 +657,7 @@ window = {
 							text_single = {
 								layoutpolicy_horizontal = expanding
 								datacontext = "[CharacterListItem.GetCharacter]"
-								raw_text = "[Character.GetMilitaryStrengthText] Mann, [Character.GetPrimaryTitle.GetNameNoTierNoTooltip], [Character.GetTitledFirstNameNicknamedNoTooltipRegnal]."
+								raw_text = "[Character.GetMilitaryStrengthText] men, [Character.GetPrimaryTitle.GetNameNoTierNoTooltip], [Character.GetTitledFirstNameNicknamedNoTooltipRegnal]."
 							}
 						}
 					}

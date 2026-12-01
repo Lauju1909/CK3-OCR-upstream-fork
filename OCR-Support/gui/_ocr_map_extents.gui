@@ -25,7 +25,7 @@
 			block "realm" {
 				text_single = {
 					visible = "[Not(Title.GetHolder.GetTopLiege.IsLocalPlayer)]"
-					raw_text = "gehalten von [Title.GetHolder.GetTopLiege.GetPrimaryTitle.GetNameNoTierNoTooltip]."
+					raw_text = "held by [Title.GetHolder.GetTopLiege.GetPrimaryTitle.GetNameNoTierNoTooltip]."
 				}
 
 				text_single = {
@@ -57,7 +57,7 @@
 			}
 			blockoverride "extra" {
 				text_single = {
-					raw_text = "stretches across [Scope.ScriptValue('total_counties_map_extent')] Grafschaften,"
+					raw_text = "stretches across [Scope.ScriptValue('total_counties_map_extent')] counties,"
 				}
 				text_single = {
 					block "tribs" {

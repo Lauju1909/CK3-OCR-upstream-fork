@@ -149,7 +149,7 @@ window = {
 									}
 									blockoverride "extra" {
 										text_single = {
-											raw_text = "[Title.GetHolder.GetMilitaryStrengthText] Mann."
+											raw_text = "[Title.GetHolder.GetMilitaryStrengthText] men."
 										}
 									}
 									onclick = "[DefaultOnCharacterClick(Character.GetID)]"

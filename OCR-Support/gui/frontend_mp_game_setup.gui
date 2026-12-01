@@ -133,7 +133,7 @@
 											}
 											blockoverride "extra" {
 												text_single = {
-													raw_text = ", ausgewählt"
+													raw_text = ", selected"
 													visible = "[MpBookmarkItem.IsSelected]"
 													align = left
 												}
@@ -227,7 +227,7 @@
 							blockoverride "extra" {
 								text_single = {
 									visible = "[GameMpSetup.IsInvite]"
-									raw_text = ", Ausgewählt"
+									raw_text = ", Selected"
 								}
 								dot = { }
 							}
@@ -244,7 +244,7 @@
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = ", Ausgewählt"
+									raw_text = ", Selected"
 									visible = "[GameMpSetup.IsPublicNoCrossplay]"
 								}
 								dot = { }
@@ -261,7 +261,7 @@
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = ", Ausgewählt"
+									raw_text = ", Selected"
 									visible = "[GameMpSetup.IsPublicCrossplay]"
 								}
 								dot = { }

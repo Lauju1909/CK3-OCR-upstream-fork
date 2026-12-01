@@ -80,7 +80,7 @@ window = {
 					comma = {}
 
 					text_single = {
-						raw_text = "Aufgebote:"
+						raw_text = "Levies:"
 					}
 
 					text_single = {
@@ -312,7 +312,7 @@ window = {
 											}
 											text_single = {
 												visible = "[AppointTaxCollectorWindow.IsCharacterSelected(CharacterListItem.Self)]"
-												raw_text = "Ausgewählt"
+												raw_text = "Selected"
 											}
 											tax_collector_aptitude_text = {
 												alwaystransparent = yes
@@ -320,7 +320,7 @@ window = {
 											}
 											comma = {}
 											text_single = {
-												raw_text = "[Character.GetOpinionOf(GetPlayer)|=] Meinung,"
+												raw_text = "[Character.GetOpinionOf(GetPlayer)|=] opinion,"
 												tooltip =  "[Character.GetOpinionBreakdownText(GetPlayer)|=]"
 											}
 										}

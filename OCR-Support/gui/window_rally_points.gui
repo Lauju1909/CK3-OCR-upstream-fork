@@ -94,7 +94,7 @@
 							}
 
 							text_single = {
-								raw_text = ", [RallyPointWindow.GetTotalLocalLevies] gesamt"
+								raw_text = ", [RallyPointWindow.GetTotalLocalLevies] total"
 							}
 
 							text_single = {
@@ -111,6 +111,7 @@
 
 							button_text = {
 								shortcut = speed_1
+								shortcut = _kp_1
 								layoutpolicy_horizontal = expanding
 								onclick = "[RallyPointWindow.OnRaiseAll]"
 								onclick = "[CloseGameView('military')]"
@@ -127,6 +128,7 @@
 
 							button_text = {
 								shortcut = speed_2
+								shortcut = _kp_2
 								layoutpolicy_horizontal = expanding
 								onclick = "[RallyPointWindow.OnRaise]"
 								onclick = "[CloseGameView('military')]"
@@ -142,6 +144,7 @@
 
 							button_text = {
 								shortcut = speed_3
+								shortcut = _kp_3
 								layoutpolicy_horizontal = expanding
 								onclick = "[RallyPointWindow.OnRaiseMenAtArms]"
 								onclick = "[CloseGameView('military')]"
@@ -158,6 +161,7 @@
 
 						button_text = {
 							shortcut = speed_4
+							shortcut = _kp_4
 							layoutpolicy_horizontal = expanding
 							onclick = "[RallyPointWindow.OnRaiseRaid]"
 							onclick = "[CloseGameView('military')]"

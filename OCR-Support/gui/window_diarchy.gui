@@ -21,7 +21,7 @@ window = {
 
 						text_single = {
 							visible = "[DiarchyWindow.IsYourDiarchyShown]"
-							raw_text = "Dein"
+							raw_text = "Your"
 						}
 
 						text_single = {
@@ -85,7 +85,7 @@ window = {
 							blockoverride "pre" {
 								text_single = {
 									visible = "[DiarchyWindow.IsYourDiarchyShown]"
-									raw_text = "Zeige"
+									raw_text = "Showing"
 								}
 								text_single = {
 									raw_text = "Switch to"
@@ -116,7 +116,7 @@ window = {
 							blockoverride "pre" {
 								text_single = {
 									visible = "[DiarchyWindow.IsLiegeDiarchyShown]"
-									raw_text = "Zeige"
+									raw_text = "Showing"
 								}
 								text_single = {
 									raw_text = "Switch to"
@@ -254,10 +254,11 @@ window = {
 									}
 									blockoverride "extra" {
 										text_single = {
-											raw_text = "[Collapse('diarch_section')] Taste 1."
+											raw_text = "[Collapse('diarch_section')] hotkey 1."
 										}
 									}
 									shortcut = speed_1
+									shortcut = _kp_1
 									onclick = "[Toggle('diarch_section')]"
 								}
 
@@ -388,6 +389,7 @@ window = {
 
 								button_text = {
 									shortcut = speed_2
+									shortcut = _kp_2
 								    blockoverride "text" {
 										raw_text = "[GetDataModelSize(DiarchyWindow.GetAvailableMandates)] [mandates|E],"
 								    }
@@ -413,7 +415,7 @@ window = {
 											blockoverride "pre" {
 												text_single = {
 													visible = "[DiarchyWindow.IsMandateActive( Mandate.Self )]"
-													raw_text = "Ausgewählt,"
+													raw_text = "Selected,"
 												}
 											}
 											blockoverride "disabled" {
@@ -496,6 +498,7 @@ window = {
 							}
 							onclick = "[Toggle('scales_section')]"
 							shortcut = speed_3
+							shortcut = _kp_3
 						}
 
 						vbox = {
@@ -569,7 +572,7 @@ window = {
 												blockoverride "marker_text"
 												{
 													visible = no
-													raw_text = "Stufe [DiarchyWindow.GetLevelForSwing( ComplexBarItem.GetValue )]."
+													raw_text = "level [DiarchyWindow.GetLevelForSwing( ComplexBarItem.GetValue )]."
 												}
 
 												blockoverride "marker_tooltip"
@@ -603,6 +606,7 @@ window = {
 						}
 						onclick = "[Toggle('diarch_succession_section')]"
 						shortcut = speed_4
+						shortcut = _kp_4
 					}
 
 					vbox = {
@@ -657,7 +661,7 @@ window = {
 											}
 
 											text_single = {
-												raw_text = "Meinung [Character.GetOpinionOf(GetPlayer)]."
+												raw_text = "Opinion [Character.GetOpinionOf(GetPlayer)]."
 												tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 											}
 

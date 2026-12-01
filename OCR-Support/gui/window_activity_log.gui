@@ -22,7 +22,7 @@
 				}
 
 				text_single = {
-					raw_text = ", [GetDataModelSize(Activity.GetLogEntries)] Ereignisse."
+					raw_text = ", [GetDataModelSize(Activity.GetLogEntries)] events."
 				}
 
 				button_close = {
@@ -307,7 +307,7 @@ types OCR {
 					visible = "[And(Not(Character.IsLocalPlayer), Character.IsValid)]"
 					blockoverride "pre" {
 						text_single = {
-							raw_text = "Auswählen"
+							raw_text = "Select"
 						}
 					}
 					blockoverride "relation" {
@@ -320,7 +320,7 @@ types OCR {
 					visible = "[And(Not(Character.IsLocalPlayer), Character.IsValid)]"
 					blockoverride "pre" {
 						text_single = {
-							raw_text = "Auswählen"
+							raw_text = "Select"
 						}
 					}
 					blockoverride "relation" {
@@ -330,7 +330,7 @@ types OCR {
 				button_text = {
 					layoutpolicy_horizontal = expanding
 					blockoverride "text" {
-						raw_text = "Auswählen [Artifact.GetName]"
+						raw_text = "Select [Artifact.GetName]"
 					}
 					onclick = "[OpenGameViewData('artifact_details', Artifact.Self)]"
 					datacontext = "[ActivityLogEntry.GetArtifact]"

@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ################## CULTURE HYBRIDIZATION #############
 ######################################################
 
@@ -106,7 +106,7 @@ window = {
 			      layoutpolicy_horizontal = expanding
 
 			      text_single = {
-			        raw_text = "Zeige [Get('culture_creation_tab')],"
+			        raw_text = "Showing [Get('culture_creation_tab')],"
 			      }
 
 			      space = {}
@@ -118,6 +118,7 @@ window = {
 			      button_text = {
 			        visible = "[Hasnt('culture_creation_tab', 'pillars')]"
 			        shortcut = speed_1
+			        shortcut = _kp_1
 			        onclick = "[GetVariableSystem.Set( 'culture_creation_tab', 'pillars' )]"
 
 			        blockoverride "pre" {
@@ -135,6 +136,7 @@ window = {
 			        onclick = "[GetVariableSystem.Set( 'culture_creation_tab', 'traditions' )]"
 			        visible = "[Hasnt('culture_creation_tab', 'traditions')]"
 			        shortcut = speed_2
+			        shortcut = _kp_2
 			        blockoverride "pre" {
 			          text_single = {
 			            raw_text = "2,"
@@ -150,6 +152,7 @@ window = {
 			        onclick = "[GetVariableSystem.Set( 'culture_creation_tab', 'aesthetics' )]"
 			        visible = "[Hasnt('culture_creation_tab', 'aesthetics')]"
 			        shortcut = speed_3
+			        shortcut = _kp_3
 			        blockoverride "pre" {
 			          text_single = {
 			            raw_text = "3,"

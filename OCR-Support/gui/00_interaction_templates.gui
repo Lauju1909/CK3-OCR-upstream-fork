@@ -1,4 +1,4 @@
-types CharacterInteraction
+﻿types CharacterInteraction
 {
 	type vbox_sender_portrait_message = vbox {
 		margin = { 10 5 }
@@ -252,7 +252,7 @@ types CharacterInteraction
 							}
 
 							text_single = {
-								raw_text = "Soldaten,"
+								raw_text = "soldiers,"
 							}
 
 							text_single = {
@@ -438,7 +438,7 @@ types CharacterInteraction
 						}
 
 						text_single = {
-							raw_text = "Ausgewählt"
+							raw_text = "Selected"
 							visible = "[InteractionTitleItem.IsSelected]"
 						}
 
@@ -506,7 +506,7 @@ types CharacterInteraction
 				blockoverride "pre" {
 					text_single = {
 						visible = "[ObjectsEqual( CharacterInteractionConfirmationWindow.GetSelectedArtifact, Artifact.Self )]"
-						raw_text = "Ausgewählt,"
+						raw_text = "Selected,"
 					}
 				}
 		    blockoverride "text" {
@@ -1029,7 +1029,7 @@ types CharacterInteraction
 						align = left
 					}
 					text_single = {
-						raw_text = ", Ausgewählt"
+						raw_text = ", Selected"
 						align = left
 						visible = "[InteractionEffectsDescription.IsShowingOnAcceptEffects]"
 					}
@@ -1039,6 +1039,7 @@ types CharacterInteraction
 				down = "[InteractionEffectsDescription.IsShowingOnAcceptEffects]"
 				using = tooltip_ne
 				shortcut = speed_1
+				shortcut = _kp_1
 			}
 
 			button_text = {
@@ -1053,7 +1054,7 @@ types CharacterInteraction
 						align = left
 					}
 					text_single = {
-						raw_text = ", Ausgewählt"
+						raw_text = ", Selected"
 						align = left
 						visible = "[InteractionEffectsDescription.IsShowingIntermediaryDeclineEffect]"
 					}
@@ -1063,6 +1064,7 @@ types CharacterInteraction
 				down = "[Not(InteractionEffectsDescription.IsShowingIntermediaryDeclineEffect)]"
 				using = tooltip_ne
 				shortcut = speed_2
+				shortcut = _kp_2
 			}
 
 			button_text = {
@@ -1077,7 +1079,7 @@ types CharacterInteraction
 						align = left
 					}
 					text_single = {
-						raw_text = ", Ausgewählt"
+						raw_text = ", Selected"
 						align = left
 						visible = "[InteractionEffectsDescription.IsShowingRecipientDeclineEffect]"
 					}
@@ -1087,6 +1089,7 @@ types CharacterInteraction
 				down = "[Not(InteractionEffectsDescription.IsShowingRecipientDeclineEffect)]"
 				using = tooltip_ne
 				shortcut = speed_3
+				shortcut = _kp_3
 			}
 		}
 
@@ -1112,11 +1115,11 @@ types CharacterInteraction
 				layoutpolicy_horizontal = expanding
 				blockoverride "pre" {
 					text_single = {
-						raw_text = "Zeige"
+						raw_text = "Showing"
 						visible = "[InteractionEffectsDescription.IsShowingOnAcceptEffects]"
 					}
 					text_single = {
-						raw_text = "Anzeigen"
+						raw_text = "Show"
 						visible = "[Not(InteractionEffectsDescription.IsShowingOnAcceptEffects)]"
 					}
 					space = { }
@@ -1136,11 +1139,11 @@ types CharacterInteraction
 				visible = "[InteractionEffectsDescription.IsIntermediaryVisible]"
 				blockoverride "pre" {
 					text_single = {
-						raw_text = "Zeige"
+						raw_text = "Showing"
 						visible = "[InteractionEffectsDescription.IsShowingIntermediaryDeclineEffect]"
 					}
 					text_single = {
-						raw_text = "Anzeigen"
+						raw_text = "Show"
 						visible = "[Not(InteractionEffectsDescription.IsShowingIntermediaryDeclineEffect)]"
 					}
 					space = { }
@@ -1156,11 +1159,11 @@ types CharacterInteraction
 				layoutpolicy_horizontal = expanding
 				blockoverride "pre" {
 					text_single = {
-						raw_text = "Zeige"
+						raw_text = "Showing"
 						visible = "[Not(InteractionEffectsDescription.IsShowingRecipientDeclineEffect)]"
 					}
 					text_single = {
-						raw_text = "Anzeigen"
+						raw_text = "Show"
 						visible = "[InteractionEffectsDescription.IsShowingRecipientDeclineEffect]"
 					}
 					space = { }
@@ -1667,7 +1670,7 @@ types CharacterInteraction
 	# 					visible = "[Not(And( OptionItem.IsValid, And( OptionItem.CanBeChanged, OptionItem.CanSetLevel( int32.GetInt ) ) ))]"
 	# 				}
 	# 				text_single = {
-	# 					raw_text = "Ausgewählt,"
+	# 					raw_text = "Selected,"
 	# 					visible = "[EqualTo_int32( OptionItem.GetCurrentLevel, int32.GetInt)]" #TODO
 	# 				}
 	# 			}
@@ -1749,7 +1752,7 @@ types CharacterInteraction
 						# visible = "[EqualTo_int32( OptionItem.GetNumLevels, '(int32)0' )]"
 						blockoverride "pre" {
 							text_single = {
-								raw_text = "Nicht wählbar"
+								raw_text = "Can't pick"
 								visible = "[Not(And(OptionItem.IsValid, OptionItem.CanBeChanged))]"
 							}
 							text_single = {
@@ -1826,7 +1829,7 @@ types CharacterInteraction
 								visible = "[Not( And(OptionItem.IsValid, OptionItem.CanBeChanged) )]"
 							}
 							text_single = {
-								raw_text = "Ausgewählt,"
+								raw_text = "Selected,"
 								visible = "[OptionItem.HasOption]" #TODO
 							}
 
@@ -1881,7 +1884,7 @@ types InteractionCharacterList
 				  spacing = 3
 
 				  text_single = {
-				    raw_text = "Zeige ab [PageStartGlobal] to [PageEndGlobal(CharacterSelectionList.GetList)],"
+				    raw_text = "Showing from [PageStartGlobal] to [PageEndGlobal(CharacterSelectionList.GetList)],"
 				  }
 
 				  button_resize_page_ocr = {

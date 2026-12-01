@@ -79,7 +79,7 @@ widget = {
 							}
 						}
 						blockoverride "text" {
-							raw_text = "[Scope.Title.GetNameNoTierNoTooltip], [Scope.ScriptValue('title_maa_size_ocr')] Mann."
+							raw_text = "[Scope.Title.GetNameNoTierNoTooltip], [Scope.ScriptValue('title_maa_size_ocr')] men."
 						}
 						blockoverride "extra" {
 							datacontext = "[Scope.Title.GetPreferredCapital.GetProvince]"
@@ -113,7 +113,7 @@ widget = {
 					onclick = "[GetScriptedGui('save_last_assigned_title').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('title', Scope.Title.MakeScope).End )]"
 				}
 				blockoverride "province_text" {
-					raw_text = "[Scope.Title.GetNameNoTierNoTooltip], [Scope.ScriptValue('title_maa_size_ocr')|0] Mann."
+					raw_text = "[Scope.Title.GetNameNoTierNoTooltip], [Scope.ScriptValue('title_maa_size_ocr')|0] men."
 				}
 				blockoverride "order" {
 					onclick = "[GetScriptedGui('order_title_armies').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"

@@ -90,11 +90,11 @@ window = {
 								}
 
 								text_single = {
-									raw_text = "[Character.GetSkill( 'prowess' )] Kampfgeschick,"
+									raw_text = "[Character.GetSkill( 'prowess' )] prowess,"
 								}
 
 								text_single = {
-									raw_text = "[Character.GetOpinionOf( GetPlayer.Self )|0] Meinung."
+									raw_text = "[Character.GetOpinionOf( GetPlayer.Self )|0] opinion."
 								}
 
 								expand = { }
@@ -211,6 +211,7 @@ window = {
 											tooltip = "[CreateAccoladeView.GetChangePrimaryTypeTooltip]"
 											tooltip_visible = "[Not(GreaterThan_int32( GetDataModelSize( CreateAccoladeView.GetPotentialTypes ), '(int32)2'))]"
 											shortcut = speed_1
+											shortcut = _kp_1
 											blockoverride "pre" {
 												text_single = {
 													visible = "[GreaterThan_int32( GetDataModelSize( CreateAccoladeView.GetPotentialTypes ), '(int32)2')]"
@@ -255,6 +256,7 @@ window = {
 											tooltip = "[CreateAccoladeView.GetChangeSecondaryTypeTooltip]"
 											tooltip_visible = "[Not(GreaterThan_int32( GetDataModelSize( CreateAccoladeView.GetPotentialTypes ), '(int32)2'))]"
 											shortcut = speed_2
+											shortcut = _kp_2
 											blockoverride "pre" {
 												text_single = {
 													visible = "[GreaterThan_int32( GetDataModelSize( CreateAccoladeView.GetPotentialTypes ), '(int32)2')]"
@@ -541,10 +543,10 @@ window = {
 															}
 
 															text_single = {
-																raw_text = "[Character.GetSkill( 'prowess' )] Kampfgeschick,"
+																raw_text = "[Character.GetSkill( 'prowess' )] prowess,"
 															}
 															text_single = {
-																raw_text = "[Character.GetOpinionOf( GetPlayer )|=] Meinung."
+																raw_text = "[Character.GetOpinionOf( GetPlayer )|=] opinion."
 															}
 															text_single = {
 																raw_text = "[Character.GetRelationToString( GetPlayer )]."
@@ -594,7 +596,7 @@ window = {
 
 													text_single = {
 														visible = "[GreaterThan_int32(GetDataModelSize(KnightsView.GetPotentialAccoladeTypes( Character.Self )), '(int32)4')]"
-														raw_text = "+ [Subtract_int32(GetDataModelSize(KnightsView.GetPotentialAccoladeTypes( Character.Self )), '(int32)4')] weitere."
+														raw_text = "+ [Subtract_int32(GetDataModelSize(KnightsView.GetPotentialAccoladeTypes( Character.Self )), '(int32)4')] more."
 													}
 
 													expand = { }
@@ -670,7 +672,7 @@ window = {
 															}
 															text_single = {
 																visible = "[GreaterThan_int32(GetDataModelSize(KnightsView.GetPotentialAccoladeTypes( Character.Self )), '(int32)5')]"
-																raw_text = "+ [Subtract_int32(GetDataModelSize(KnightsView.GetPotentialAccoladeTypes( Character.Self )), '(int32)5')] weitere."
+																raw_text = "+ [Subtract_int32(GetDataModelSize(KnightsView.GetPotentialAccoladeTypes( Character.Self )), '(int32)5')] more."
 															}
 
 															text_single = {
@@ -742,7 +744,7 @@ window = {
 
 
 							text_single = {
-								raw_text = "[PdxGuiWidget.AccessParent.AccessParent.FindChild('accolade_types').CountVisibleChildren] Optionen:"
+								raw_text = "[PdxGuiWidget.AccessParent.AccessParent.FindChild('accolade_types').CountVisibleChildren] options:"
 							}
 
 						    expand = { }

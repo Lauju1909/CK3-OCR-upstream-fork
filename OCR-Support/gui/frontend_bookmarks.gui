@@ -416,26 +416,31 @@
 							shortcut_bookmark = {
 								visible = "[EqualTo_int32(PdxGuiWidget.GetIndexInDataModel, '(int32)0')]"
 								shortcut = speed_1
+								shortcut = _kp_1
 							}
 
 							shortcut_bookmark = {
 								visible = "[EqualTo_int32(PdxGuiWidget.GetIndexInDataModel, '(int32)1')]"
 								shortcut = speed_2
+								shortcut = _kp_2
 							}
 
 							shortcut_bookmark = {
 								visible = "[EqualTo_int32(PdxGuiWidget.GetIndexInDataModel, '(int32)2')]"
 								shortcut = speed_3
+								shortcut = _kp_3
 							}
 
 							shortcut_bookmark = {
 								visible = "[EqualTo_int32(PdxGuiWidget.GetIndexInDataModel, '(int32)3')]"
 								shortcut = speed_4
+								shortcut = _kp_4
 							}
 
 							shortcut_bookmark = {
 								visible = "[EqualTo_int32(PdxGuiWidget.GetIndexInDataModel, '(int32)4')]"
 								shortcut = speed_5
+								shortcut = _kp_5
 							}
 
 
@@ -523,7 +528,7 @@
 					}
 					blockoverride "extra" {
 						text_single = {
-							raw_text = "[Collapse('bookmark_desc')] Umschalt D."
+							raw_text = "[Collapse('bookmark_desc')] Shift D."
 						}
 					}
 					shortcut = mapmode_house_secondary
@@ -899,7 +904,7 @@
 											spacer = { size = { 0 10 }}
 
 											text_single = {
-												raw_text = "Beschreibung:"
+												raw_text = "Description:"
 												visible = "[GetVariableSystem.Exists( 'show_character_info' )]"
 												layoutpolicy_horizontal = expanding
 											}
@@ -3353,7 +3358,7 @@ types OCR {
 
 		blockoverride "extra" {
 			text_single = {
-				raw_text = ", Ausgewählt"
+				raw_text = ", Selected"
 				visible = "[GameSetup.IsBookmarkSelected( Bookmark.Self )]"
 				align = left
 			}

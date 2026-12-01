@@ -157,7 +157,7 @@
 						}
 
 						text_single = {
-							raw_text = "[CombatWindow.GetAdvantage|0] Vorteil,"
+							raw_text = "[CombatWindow.GetAdvantage|0] advantage,"
 							tooltip = "[CombatWindow.GetAdvantageDescription]"
 							visible = "[Not(CombatWindow.IsCombatInPursuitPhase)]"
 						}
@@ -193,7 +193,7 @@
 
 						text_single = {
 							margin_top = 1
-							raw_text = "gegen"
+							raw_text = "against"
 						}
 
 						button_text = {
@@ -223,7 +223,7 @@
 
 							text_single = {
 								visible = "[CombatWindow.IsCombatInPursuitPhase]"
-								raw_text = "[CombatWindow.GetLeftCombatSide.GetPursuingRetreatingLabel] with [ArmyComposition.GetSoldierCountString] Mann."
+								raw_text = "[CombatWindow.GetLeftCombatSide.GetPursuingRetreatingLabel] with [ArmyComposition.GetSoldierCountString] men."
 							}
 
 							flowcontainer = {
@@ -234,7 +234,7 @@
 								flowcontainer = {
 
 									text_single = {
-										raw_text = "[CombatSide.GetCurrentFightingMen|0] gegen"
+										raw_text = "[CombatSide.GetCurrentFightingMen|0] against"
 									}
 
 									text_single = {
@@ -277,7 +277,7 @@
 								datacontext = "[CombatWindow.GetRightCombatSide]"
 								datacontext = "[CombatSide.GetComposition]"
 								visible = "[CombatWindow.IsCombatInPursuitPhase]"
-								raw_text = " [CombatSide.GetPursuingRetreatingLabel] with [ArmyComposition.GetSoldierCountString] Mann."
+								raw_text = " [CombatSide.GetPursuingRetreatingLabel] with [ArmyComposition.GetSoldierCountString] men."
 							}
 						}
 					}
@@ -318,7 +318,7 @@
 							}
 
 							text_single = {
-								raw_text = "gegen"
+								raw_text = "against"
 							}
 
 							text_single = {
@@ -397,7 +397,7 @@
 						}
 
 						text_single = {
-							raw_text = "gegen"
+							raw_text = "against"
 						}
 
 						text_single = {
@@ -431,7 +431,7 @@
 							}
 
 							text_single = {
-								raw_text = "gegen"
+								raw_text = "against"
 							}
 
 							text_single = {
@@ -705,7 +705,7 @@
 						blockoverride "pre" {
 							spacing = 3
 							text_single = {
-								raw_text = "[GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('province', Province.MakeScope).ScriptValue('allies_in_the_province')] Mann,"
+								raw_text = "[GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('province', Province.MakeScope).ScriptValue('allies_in_the_province')] men,"
 							}
 							text_single = {
 								raw_text = "[Province.GetNameNoTooltip],"

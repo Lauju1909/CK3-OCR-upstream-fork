@@ -682,6 +682,7 @@
 						}
 						onclick = "[GetVariableSystem.Toggle('hidden_basic_designer')]"
 						shortcut = speed_1
+						shortcut = _kp_1
 					}
 
 					button_text = {
@@ -692,6 +693,7 @@
 						visible = "[GetVariableSystem.Exists('hidden_traits_designer')]"
 						onclick = "[GetVariableSystem.Toggle('hidden_traits_designer')]"
 						shortcut = speed_3
+						shortcut = _kp_3
 					}
 
 					button_text = {
@@ -704,7 +706,7 @@
 						blockoverride "extra" {
 							comma = {}
 							text_single = {
-								raw_text = "Strg A."
+								raw_text = "Control A."
 							}
 						}
 						onclick = "[VariableSystem.Set( 'appearance_customization_window_open', 'ethnicity_selection' )]"
@@ -829,6 +831,7 @@
 								}
 								onclick = "[GetVariableSystem.Toggle('hidden_age_designer')]"
 								shortcut = speed_2
+								shortcut = _kp_2
 							}
 
 							text_single = {
@@ -951,6 +954,7 @@
 							}
 							onclick = "[GetVariableSystem.Toggle('hidden_traits_designer')]"
 							shortcut = speed_3
+							shortcut = _kp_3
 						}
 					}
 				}
@@ -1161,30 +1165,35 @@
 									ignoreinvisible = yes
 									button = {
 										shortcut = speed_1
+										shortcut = _kp_1
 										onclick = "[GetVariableSystem.Set('filter_traits', 'game_concept_lifestyle_trait')]"
 										onclick = "[GetVariableSystem.Set('filter_traits_label', 'diplomat')]"
 									}
 
 									button = {
 										shortcut = speed_2
+										shortcut = _kp_2
 										onclick = "[GetVariableSystem.Set('filter_traits', 'game_concept_physical_trait')]"
 										onclick = "[GetVariableSystem.Set('filter_traits_label', 'strong')]"
 									}
 
 									button = {
 										shortcut = speed_3
+										shortcut = _kp_3
 										onclick = "[GetVariableSystem.Set('filter_traits', 'game_concept_fame_trait')]"
 										onclick = "[GetVariableSystem.Set('filter_traits_label', 'deviant')]"
 									}
 
 									button = {
 										shortcut = speed_4
+										shortcut = _kp_4
 										onclick = "[GetVariableSystem.Set('filter_traits', 'game_concept_health_trait')]"
 										onclick = "[GetVariableSystem.Set('filter_traits_label', 'blind')]"
 									}
 
 									button = {
 										shortcut = speed_5
+										shortcut = _kp_5
 										onclick = "[GetVariableSystem.Set('filter_traits', 'game_concept_commander_trait')]"
 										onclick = "[GetVariableSystem.Set('filter_traits_label', 'forder')]"
 									}
@@ -1222,6 +1231,7 @@
 							        raw_text = "1, Lifestyle."
 							    }
 									shortcut = speed_1
+									shortcut = _kp_1
 									onclick = "[GetVariableSystem.Set('filter_traits', 'game_concept_lifestyle_trait')]"
 									onclick = "[GetVariableSystem.Set('filter_traits_label', 'diplomat')]"
 								}
@@ -1231,6 +1241,7 @@
 										raw_text = "2, Physical."
 									}
 									shortcut = speed_2
+									shortcut = _kp_2
 									onclick = "[GetVariableSystem.Set('filter_traits', 'game_concept_physical_trait')]"
 									onclick = "[GetVariableSystem.Set('filter_traits_label', 'strong')]"
 								}
@@ -1240,6 +1251,7 @@
 										raw_text = "3, Fame."
 									}
 									shortcut = speed_3
+									shortcut = _kp_3
 									onclick = "[GetVariableSystem.Set('filter_traits', 'game_concept_fame_trait')]"
 									onclick = "[GetVariableSystem.Set('filter_traits_label', 'deviant')]"
 								}
@@ -1249,6 +1261,7 @@
 										raw_text = "4, Health."
 									}
 									shortcut = speed_4
+									shortcut = _kp_4
 									onclick = "[GetVariableSystem.Set('filter_traits', 'game_concept_health_trait')]"
 									onclick = "[GetVariableSystem.Set('filter_traits_label', 'blind')]"
 								}
@@ -1258,6 +1271,7 @@
 										raw_text = "5, Commander."
 									}
 									shortcut = speed_5
+									shortcut = _kp_5
 									onclick = "[GetVariableSystem.Set('filter_traits', 'game_concept_commander_trait')]"
 									onclick = "[GetVariableSystem.Set('filter_traits_label', 'forder')]"
 								}
@@ -1482,6 +1496,7 @@
 							}
 							onclick = "[GetVariableSystem.Toggle('hidden_sills_designer')]"
 							shortcut = speed_4
+							shortcut = _kp_4
 						}
 
 						vbox = {
@@ -2350,7 +2365,7 @@
 						name = "title_finish_button"
 						visible = "[VariableSystem.HasValue( 'coat_of_arms_customization_open', 'title' )]"
 						blockoverride "text" {
-							raw_text = "[Localize('FINISH')], Taste Escape."
+							raw_text = "[Localize('FINISH')], hotkey Escape."
 						}
 						using = close_window_ocr
 
@@ -2368,7 +2383,7 @@
 						using = close_window_ocr
 
 						blockoverride "text" {
-							raw_text = "[Localize('FINISH')], Taste Escape."
+							raw_text = "[Localize('FINISH')], hotkey Escape."
 						}
 
 						# tooltip = "RULER_DESIGNER_FINISH_CUSTOMIZE_DYNASTY"
@@ -2820,7 +2835,7 @@ types ruler_designer_types
 		    }
 				blockoverride "extra" {
 					text_single = {
-						raw_text = "Ausgewählt,"
+						raw_text = "Selected,"
 						visible = "[RulerDesignerWindow.HasTrait( Trait.Self )]"
 					}
 					text_single = {
@@ -3228,7 +3243,7 @@ types ruler_designer_types
 			# tooltip = "[RulerDesignerWindow.CanPickTraitDesc( Trait.Self )]"
 			blockoverride "extra" {
 				text_single = {
-					raw_text = "Ausgewählt,"
+					raw_text = "Selected,"
 					visible = "[RulerDesignerWindow.HasTrait( Trait.Self )]"
 				}
 				text_single = {

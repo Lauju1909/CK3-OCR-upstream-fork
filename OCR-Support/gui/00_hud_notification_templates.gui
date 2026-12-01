@@ -199,6 +199,7 @@
           button = {
             visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)0' ) )]"
             shortcut = menu_1
+            shortcut = _kp_1
             onclick = "[GUIAlertItem.OnClick]"
             onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
             onclick = "[Clear('hide_tutorial')]"
@@ -206,6 +207,7 @@
           button = {
             visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)1' ) )]"
             shortcut = menu_2
+            shortcut = _kp_2
             onclick = "[GUIAlertItem.OnClick]"
             onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
             onclick = "[Clear('hide_tutorial')]"
@@ -213,6 +215,7 @@
           button = {
             visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)2' ) )]"
             shortcut = menu_3
+            shortcut = _kp_3
             onclick = "[GUIAlertItem.OnClick]"
             onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
             onclick = "[Clear('hide_tutorial')]"
@@ -220,6 +223,7 @@
           button = {
             visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)3' ) )]"
             shortcut = menu_4
+            shortcut = _kp_4
             onclick = "[GUIAlertItem.OnClick]"
             onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
             onclick = "[Clear('hide_tutorial')]"
@@ -227,6 +231,7 @@
           button = {
             visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)4' ) )]"
             shortcut = menu_5
+            shortcut = _kp_5
             onclick = "[GUIAlertItem.OnClick]"
             onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
             onclick = "[Clear('hide_tutorial')]"
@@ -234,6 +239,7 @@
           button = {
             visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)5' ) )]"
             shortcut = menu_6
+            shortcut = _kp_6
             onclick = "[GUIAlertItem.OnClick]"
             onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
             onclick = "[Clear('hide_tutorial')]"
@@ -241,6 +247,7 @@
           button = {
             visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)6' ) )]"
             shortcut = menu_7
+            shortcut = _kp_7
             onclick = "[GUIAlertItem.OnClick]"
             onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
             onclick = "[Clear('hide_tutorial')]"
@@ -248,6 +255,7 @@
           button = {
             visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)7' ) )]"
             shortcut = menu_8
+            shortcut = _kp_8
             onclick = "[GUIAlertItem.OnClick]"
             onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
             onclick = "[Clear('hide_tutorial')]"
@@ -255,6 +263,7 @@
           button = {
             visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)8' ) )]"
             shortcut = menu_9
+            shortcut = _kp_9
             onclick = "[GUIAlertItem.OnClick]"
             onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
             onclick = "[Clear('hide_tutorial')]"
@@ -262,6 +271,7 @@
           button = {
             visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)9' ) )]"
             shortcut = menu_10
+            shortcut = _kp_0
             onclick = "[GUIAlertItem.OnClick]"
             onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
             onclick = "[Clear('hide_tutorial')]"
@@ -1410,111 +1420,131 @@
                       button = {
                         visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)0' ), And( GuiActionItem.IsVisible, Not( GuiActionItem.HasMultipleActions ) ) )]"
                         shortcut = menu_1
+                        shortcut = _kp_1
                         onclick = "[GuiActionItem.GetFirstVisibleActionItem.OnClick]"
                         onclick = "[ActionItemHandler.ToggleList]"
                       }
                       button = {
                         visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)0' ), And( GuiActionItem.IsVisible, GuiActionItem.HasMultipleActions ) )]"
                         shortcut = menu_1
+                        shortcut = _kp_1
                         onclick = "[GuiActionItem.OnClick]"
                       }
                       button = {
                         visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)1' ), And( GuiActionItem.IsVisible, Not( GuiActionItem.HasMultipleActions ) ) )]"
                         shortcut = menu_2
+                        shortcut = _kp_2
                         onclick = "[GuiActionItem.GetFirstVisibleActionItem.OnClick]"
                         onclick = "[ActionItemHandler.ToggleList]"
                       }
                       button = {
                         visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)1' ), And( GuiActionItem.IsVisible, GuiActionItem.HasMultipleActions ) )]"
                         shortcut = menu_2
+                        shortcut = _kp_2
                         onclick = "[GuiActionItem.OnClick]"
                       }
                       button = {
                         visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)2' ), And( GuiActionItem.IsVisible, Not( GuiActionItem.HasMultipleActions ) ) )]"
                         shortcut = menu_3
+                        shortcut = _kp_3
                         onclick = "[GuiActionItem.GetFirstVisibleActionItem.OnClick]"
                         onclick = "[ActionItemHandler.ToggleList]"
                       }
                       button = {
                         visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)2' ), And( GuiActionItem.IsVisible, GuiActionItem.HasMultipleActions ) )]"
                         shortcut = menu_3
+                        shortcut = _kp_3
                         onclick = "[GuiActionItem.OnClick]"
                       }
                       button = {
                         visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)3' ), And( GuiActionItem.IsVisible, Not( GuiActionItem.HasMultipleActions ) ) )]"
                         shortcut = menu_4
+                        shortcut = _kp_4
                         onclick = "[GuiActionItem.GetFirstVisibleActionItem.OnClick]"
                         onclick = "[ActionItemHandler.ToggleList]"
                       }
                       button = {
                         visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)3' ), And( GuiActionItem.IsVisible, GuiActionItem.HasMultipleActions ) )]"
                         shortcut = menu_4
+                        shortcut = _kp_4
                         onclick = "[GuiActionItem.OnClick]"
                       }
                       button = {
                         visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)4' ), And( GuiActionItem.IsVisible, Not( GuiActionItem.HasMultipleActions ) ) )]"
                         shortcut = menu_5
+                        shortcut = _kp_5
                         onclick = "[GuiActionItem.GetFirstVisibleActionItem.OnClick]"
                         onclick = "[ActionItemHandler.ToggleList]"
                       }
                       button = {
                         visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)4' ), And( GuiActionItem.IsVisible, GuiActionItem.HasMultipleActions ) )]"
                         shortcut = menu_5
+                        shortcut = _kp_5
                         onclick = "[GuiActionItem.OnClick]"
                       }
                       button = {
                         visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)5' ), And( GuiActionItem.IsVisible, Not( GuiActionItem.HasMultipleActions ) ) )]"
                         shortcut = menu_6
+                        shortcut = _kp_6
                         onclick = "[GuiActionItem.GetFirstVisibleActionItem.OnClick]"
                         onclick = "[ActionItemHandler.ToggleList]"
                       }
                       button = {
                         visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)5' ), And( GuiActionItem.IsVisible, GuiActionItem.HasMultipleActions ) )]"
                         shortcut = menu_6
+                        shortcut = _kp_6
                         onclick = "[GuiActionItem.OnClick]"
                       }
                       button = {
                         visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)6' ), And( GuiActionItem.IsVisible, Not( GuiActionItem.HasMultipleActions ) ) )]"
                         shortcut = menu_7
+                        shortcut = _kp_7
                         onclick = "[GuiActionItem.GetFirstVisibleActionItem.OnClick]"
                         onclick = "[ActionItemHandler.ToggleList]"
                       }
                       button = {
                         visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)6' ), And( GuiActionItem.IsVisible, GuiActionItem.HasMultipleActions ) )]"
                         shortcut = menu_7
+                        shortcut = _kp_7
                         onclick = "[GuiActionItem.OnClick]"
                       }
                       button = {
                         visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)7' ), And( GuiActionItem.IsVisible, Not( GuiActionItem.HasMultipleActions ) ) )]"
                         shortcut = menu_8
+                        shortcut = _kp_8
                         onclick = "[GuiActionItem.GetFirstVisibleActionItem.OnClick]"
                         onclick = "[ActionItemHandler.ToggleList]"
                       }
                       button = {
                         visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)7' ), And( GuiActionItem.IsVisible, GuiActionItem.HasMultipleActions ) )]"
                         shortcut = menu_8
+                        shortcut = _kp_8
                         onclick = "[GuiActionItem.OnClick]"
                       }
                       button = {
                         visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)8' ), And( GuiActionItem.IsVisible, Not( GuiActionItem.HasMultipleActions ) ) )]"
                         shortcut = menu_9
+                        shortcut = _kp_9
                         onclick = "[GuiActionItem.GetFirstVisibleActionItem.OnClick]"
                         onclick = "[ActionItemHandler.ToggleList]"
                       }
                       button = {
                         visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)8' ), And( GuiActionItem.IsVisible, GuiActionItem.HasMultipleActions ) )]"
                         shortcut = menu_9
+                        shortcut = _kp_9
                         onclick = "[GuiActionItem.OnClick]"
                       }
                       button = {
                         visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)9' ), And( GuiActionItem.IsVisible, Not( GuiActionItem.HasMultipleActions ) ) )]"
                         shortcut = menu_10
+                        shortcut = _kp_0
                         onclick = "[GuiActionItem.GetFirstVisibleActionItem.OnClick]"
                         onclick = "[ActionItemHandler.ToggleList]"
                       }
                       button = {
                         visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)9' ), And( GuiActionItem.IsVisible, GuiActionItem.HasMultipleActions ) )]"
                         shortcut = menu_10
+                        shortcut = _kp_0
                         onclick = "[GuiActionItem.OnClick]"
                       }
 
@@ -3362,6 +3392,7 @@ types OCR {
                 button = {
                   name = "speed_1"
                   shortcut = "speed_1"
+                  shortcut = _kp_1
                   layoutpolicy_horizontal = shrinking
                   layoutpolicy_vertical = expanding
                   size = { 34 18 }
@@ -3401,6 +3432,7 @@ types OCR {
                 button = {
                   name = "speed_2"
                   shortcut = "speed_2"
+                  shortcut = _kp_2
                   layoutpolicy_horizontal = shrinking
                   layoutpolicy_vertical = expanding
                   size = { 34 18 }
@@ -3440,6 +3472,7 @@ types OCR {
                 button = {
                   name = "speed_3"
                   shortcut = "speed_3"
+                  shortcut = _kp_3
                   layoutpolicy_horizontal = shrinking
                   layoutpolicy_vertical = expanding
                   size = { 34 18 }
@@ -3479,6 +3512,7 @@ types OCR {
                 button = {
                   name = "speed_4"
                   shortcut = "speed_4"
+                  shortcut = _kp_4
                   layoutpolicy_horizontal = shrinking
                   layoutpolicy_vertical = expanding
                   size = { 34 18 }
@@ -3518,6 +3552,7 @@ types OCR {
                 button = {
                   name = "speed_5"
                   shortcut = "speed_5"
+                  shortcut = _kp_5
                   layoutpolicy_horizontal = shrinking
                   layoutpolicy_vertical = expanding
                   size = { 34 18 }

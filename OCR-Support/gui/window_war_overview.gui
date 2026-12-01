@@ -1,4 +1,4 @@
-### WAR OVERVIEW WINDOW
+﻿### WAR OVERVIEW WINDOW
 window = {
 	gfxtype = windowgfx
 	name = "war_overview_window"
@@ -133,7 +133,7 @@ window = {
 
 						text_single = {
 							visible = "[DataModelHasItems(WarOverviewWindow.GetLeftSideParticipantItems)]"
-							raw_text = "and [GetDataModelSize(WarOverviewWindow.GetLeftSideParticipantItems)] alle[Select_CString(GreaterThan_int32(WarOverviewWindow.GetLeftSideParticipantItems, '(int32)1'), 'ies', 'y')]"
+							raw_text = "and [GetDataModelSize(WarOverviewWindow.GetLeftSideParticipantItems)] all[Select_CString(GreaterThan_int32(WarOverviewWindow.GetLeftSideParticipantItems, '(int32)1'), 'ies', 'y')]"
 
 							tooltipwidget = {
 								flowcontainer = {
@@ -177,7 +177,7 @@ window = {
 
 						text_single = {
 							visible = "[DataModelHasItems(WarOverviewWindow.GetRightSideParticipantItems)]"
-							raw_text = "and [GetDataModelSize(WarOverviewWindow.GetRightSideParticipantItems)] alle[Select_CString(GreaterThan_int32(GetDataModelSize(WarOverviewWindow.GetRightSideParticipantItems), '(int32)1'), 'ies', 'y')]"
+							raw_text = "and [GetDataModelSize(WarOverviewWindow.GetRightSideParticipantItems)] all[Select_CString(GreaterThan_int32(GetDataModelSize(WarOverviewWindow.GetRightSideParticipantItems), '(int32)1'), 'ies', 'y')]"
 
 							tooltipwidget = {
 								flowcontainer = {
@@ -235,7 +235,7 @@ window = {
 							visible = "[WarOverviewWindow.CanSendVictoryDemand]"
 						}
 						text_single = {
-							raw_text = "Nicht möglich:"
+							raw_text = "Can't"
 							visible = "[Not(WarOverviewWindow.CanSendVictoryDemand)]"
 						}
 					}
@@ -252,6 +252,7 @@ window = {
 					onclick = "[WarOverviewWindow.SetEffectsTabVictory]"
 					enabled = "[Not(WarOverviewWindow.IsPeaceTermsOpen)]"
 					shortcut = speed_1
+					shortcut = _kp_1
 				}
 
 				button_text = {
@@ -269,6 +270,7 @@ window = {
 						}
 					}
 					shortcut = speed_2
+					shortcut = _kp_2
 				}
 
 				button_text = {
@@ -285,6 +287,7 @@ window = {
 						}
 					}
 					shortcut = speed_3
+					shortcut = _kp_3
 				}
 			}
 
@@ -817,6 +820,7 @@ types OCR {
 					        raw_text = "1, Offer a hostage."
 					    }
 						shortcut = speed_1
+						shortcut = _kp_1
 					}
 
 					char_name = {
@@ -844,6 +848,7 @@ types OCR {
 							}
 						}
 						shortcut = speed_1
+						shortcut = _kp_1
 					}
 
 					button_text = {
@@ -863,6 +868,7 @@ types OCR {
 							raw_text = "2, Demand a hostage."
 						}
 						shortcut = speed_2
+						shortcut = _kp_2
 					}
 
 					char_name = {
@@ -890,6 +896,7 @@ types OCR {
 							}
 						}
 						shortcut = speed_2
+						shortcut = _kp_2
 					}
 				}
 

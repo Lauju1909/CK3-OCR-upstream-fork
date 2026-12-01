@@ -176,7 +176,7 @@ window = {
 						blockoverride "extra" {
 							text_single = {
 								visible = "[Not(StringIsEmpty(CouncilWindow.GetPositionAtLiege))]"
-								raw_text = "Du bist [GetPlayer.GetLiege.GetHerHis] [CouncilWindow.GetPositionAtLiege]."
+								raw_text = "You are [GetPlayer.GetLiege.GetHerHis] [CouncilWindow.GetPositionAtLiege]."
 							}
 						}
 						onclick = "[CouncilWindow.SetLiegeCouncil]"
@@ -203,6 +203,7 @@ window = {
 						}
 						blockoverride "button" {
 							shortcut = speed_1
+							shortcut = _kp_1
 							onclick = "[GetVariableSystem.Set('council_focus', 'chancellor')]"
 						}
 						datacontext = "[CouncilWindow.GetCouncillor('councillor_chancellor')]"
@@ -217,6 +218,7 @@ window = {
 						}
 						blockoverride "button" {
 							shortcut = speed_2
+							shortcut = _kp_2
 							onclick = "[GetVariableSystem.Set('council_focus', 'marshal')]"
 						}
 						datacontext = "[CouncilWindow.GetCouncillor('councillor_marshal')]"
@@ -231,6 +233,7 @@ window = {
 						}
 						blockoverride "button" {
 							shortcut = speed_3
+							shortcut = _kp_3
 							onclick = "[GetVariableSystem.Set('council_focus', 'steward')]"
 						}
 						datacontext = "[CouncilWindow.GetCouncillor('councillor_steward')]"
@@ -244,6 +247,7 @@ window = {
 						}
 						blockoverride "button" {
 							shortcut = speed_4
+							shortcut = _kp_4
 							onclick = "[GetVariableSystem.Set('council_focus', 'spymaster')]"
 						}
 						datacontext = "[CouncilWindow.GetCouncillor('councillor_spymaster')]"
@@ -258,6 +262,7 @@ window = {
 						}
 						blockoverride "button" {
 							shortcut = speed_5
+							shortcut = _kp_5
 							onclick = "[GetVariableSystem.Set('council_focus', 'priest')]"
 						}
 						datacontext = "[CouncilWindow.GetCouncillor('councillor_court_chaplain')]"
@@ -364,22 +369,27 @@ window = {
 
 					button = {
 						shortcut = speed_1
+						shortcut = _kp_1
 						onclick = "[GetVariableSystem.Set('council_focus', 'chancellor')]"
 					}
 					button = {
 						shortcut = speed_2
+						shortcut = _kp_2
 						onclick = "[GetVariableSystem.Set('council_focus', 'marshal')]"
 					}
 					button = {
 						shortcut = speed_3
+						shortcut = _kp_3
 						onclick = "[GetVariableSystem.Set('council_focus', 'steward')]"
 					}
 					button = {
 						shortcut = speed_4
+						shortcut = _kp_4
 						onclick = "[GetVariableSystem.Set('council_focus', 'spymaster')]"
 					}
 					button = {
 						shortcut = speed_5
+						shortcut = _kp_5
 						onclick = "[GetVariableSystem.Set('council_focus', 'priest')]"
 					}
 
@@ -2391,7 +2401,7 @@ types OCR {
 
 							text_single = {
 								visible = "[Not(Character.IsLocalPlayer)]"
-								raw_text = "[Character.GetOpinionOf(GetPlayer)|=] Meinung."
+								raw_text = "[Character.GetOpinionOf(GetPlayer)|=] opinion."
 								tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 							}
 							text_single = {
@@ -2527,7 +2537,7 @@ types OCR {
 										visible = "[And(Not(GuiPotentialCouncilTask.CanSelect), Not(CouncilWindow.IsLiegeCouncilShown))]"
 										datacontext = "[GuiPotentialCouncilTask.GetCouncilTaskType]"
 
-										raw_text = "Nicht möglich: [CouncilTaskType.GetName]."
+										raw_text = "Can't [CouncilTaskType.GetName]."
 
 										tooltipwidget = {
 											invalid_potential_council_task_icon_tooltip_widget = {
@@ -2600,7 +2610,7 @@ types OCR {
 							visible = "[Not(GuiCouncilPosition.ArePotentialTasksVisible)]"
 
 							blockoverride "text" {
-								raw_text = "Task, [CouncilTaskType.GetName], Taste T."
+								raw_text = "Task, [CouncilTaskType.GetName], hotkey T."
 							}
 						}
 					}
@@ -2684,7 +2694,7 @@ types OCR {
 							visible = "[Not(GuiCouncilPosition.ArePotentialTasksVisible)]"
 
 							blockoverride "text" {
-								raw_text = "Task, [CouncilTaskType.GetName], Taste T."
+								raw_text = "Task, [CouncilTaskType.GetName], hotkey T."
 							}
 						}
 					}
@@ -2859,11 +2869,11 @@ types OCR {
 					raw_text = "[Character.GetTitledFirstNameOrMeNoTooltip]."
 				}
 				text_single = {
-					raw_text = "[Character.GetOpinionOf(GetPlayer)|=] Meinung."
+					raw_text = "[Character.GetOpinionOf(GetPlayer)|=] opinion."
 				}
 				text_single = {
 					visible = "[Character.IsMyPowerfulVassal]"
-					raw_text = "[Character.GetMilitaryStrengthText] Soldaten."
+					raw_text = "[Character.GetMilitaryStrengthText] soldiers."
 				}
 				text_single = {
 					visible = "[Character.IsTheocraticLesseeOf( GetPlayer )]"

@@ -348,7 +348,7 @@ types OcrSharedTypes {
 
 			text_single = {
 				block "disabled text" {
-					raw_text = "Nicht möglich:"
+					raw_text = "Can't"
 				}
 				# margin_right = 3
 				block "disabled" {
@@ -360,7 +360,7 @@ types OcrSharedTypes {
 				block "selected" {
 					visible = no
 				}
-				raw_text = "Ausgewählt,"
+				raw_text = "Selected,"
 			}
 
 			block "pre" { }
@@ -445,7 +445,7 @@ types OcrSharedTypes {
 
 				text_single = {
 					block "disabled text" {
-						raw_text = "Nicht möglich:"
+						raw_text = "Can't"
 					}
 					# margin_right = 3
 					block "disabled" {
@@ -457,7 +457,7 @@ types OcrSharedTypes {
 					block "selected" {
 						visible = no
 					}
-					raw_text = "Ausgewählt,"
+					raw_text = "Selected,"
 				}
 
 				block "pre" { }
@@ -526,7 +526,7 @@ types OcrSharedTypes {
 				block "opinion" {
 					visible = no
 				}
-				raw_text = "Meinung [Character.GetOpinionOf(GetPlayer)]."
+				raw_text = "Opinion [Character.GetOpinionOf(GetPlayer)]."
 				tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 			}
 			text_single = {
@@ -806,6 +806,7 @@ types OcrSharedTypes {
 			block "sclick" {}
 			visible = "[IsIndex('(int32)0')]"
 			shortcut = speed_1
+			shortcut = _kp_1
 
 			button = {
 				block "click" { }
@@ -822,6 +823,7 @@ types OcrSharedTypes {
 			block "sclick" {}
 			visible = "[IsIndex('(int32)1')]"
 			shortcut = speed_2
+			shortcut = _kp_2
 		}
 
 		button = {
@@ -829,6 +831,7 @@ types OcrSharedTypes {
 			block "sclick" {}
 			visible = "[IsIndex('(int32)2')]"
 			shortcut = speed_3
+			shortcut = _kp_3
 		}
 
 		button = {
@@ -836,6 +839,7 @@ types OcrSharedTypes {
 			block "sclick" {}
 			visible = "[IsIndex('(int32)3')]"
 			shortcut = speed_4
+			shortcut = _kp_4
 		}
 
 		button = {
@@ -843,6 +847,7 @@ types OcrSharedTypes {
 			block "sclick" {}
 			visible = "[IsIndex('(int32)4')]"
 			shortcut = speed_5
+			shortcut = _kp_5
 		}
 
 		container = {
@@ -969,6 +974,7 @@ types OcrSharedTypes {
 		}
 		button_text = {
 			shortcut = speed_1
+			shortcut = _kp_1
 			blockoverride "text" {
 				raw_text = "1"
 			}
@@ -977,6 +983,7 @@ types OcrSharedTypes {
 		}
 		button_text = {
 			shortcut = speed_2
+			shortcut = _kp_2
 			blockoverride "text" {
 				raw_text = "2"
 			}
@@ -985,6 +992,7 @@ types OcrSharedTypes {
 		}
 		button_text = {
 			shortcut = speed_3
+			shortcut = _kp_3
 			blockoverride "text" {
 				raw_text = "3"
 			}
@@ -993,6 +1001,7 @@ types OcrSharedTypes {
 		}
 		button_text = {
 			shortcut = speed_4
+			shortcut = _kp_4
 			blockoverride "text" {
 				raw_text = "4"
 			}
@@ -1001,6 +1010,7 @@ types OcrSharedTypes {
 		}
 		button_text = {
 			shortcut = speed_5
+			shortcut = _kp_5
 			blockoverride "text" {
 				raw_text = "5"
 			}
@@ -1092,6 +1102,6 @@ template Background_Area_Border_Solid
 
 template opinion_of_me_text {
 	visible = "[Not(Character.IsLocalPlayer)]"
-	raw_text = "[Character.GetOpinionOf(GetPlayer)] Meinung,"
+	raw_text = "[Character.GetOpinionOf(GetPlayer)] opinion,"
 	tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 }

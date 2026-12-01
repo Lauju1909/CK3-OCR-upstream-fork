@@ -72,6 +72,7 @@ window = {
 					button_text = {
 						onclick = "[Set('focused_auto_setting','AOV_OPT_COMMANDERS')]"
 						shortcut = speed_1
+						shortcut = _kp_1
 						visible = "[Isnt('focused_auto_setting')]"
 						layoutpolicy_horizontal = expanding
 						blockoverride "pre" {
@@ -111,6 +112,7 @@ window = {
 						  onclick = "[ArmyAutomationOptionsView.SetCommanderAutomated]"
 						  blockoverride "selected" { visible = "[ArmyAutomationOptionsView.IsCommanderAutomated]" }
 							shortcut = speed_1
+							shortcut = _kp_1
 							blockoverride "pre" {
 								text_single = {
 									raw_text = "1,"
@@ -125,6 +127,7 @@ window = {
 						  onclick = "[ArmyAutomationOptionsView.SetCommanderAutomatedNoPlayer]"
 						  blockoverride "selected" { visible = "[ArmyAutomationOptionsView.IsCommanderAutomatedNoPlayer]" }
 							shortcut = speed_2
+							shortcut = _kp_2
 							blockoverride "pre" {
 								text_single = {
 									raw_text = "2,"
@@ -139,6 +142,7 @@ window = {
 						  onclick = "[ArmyAutomationOptionsView.SetCommanderManual]"
 						  blockoverride "selected" { visible = "[ArmyAutomationOptionsView.IsCommanderManual]" }
 							shortcut = speed_3
+							shortcut = _kp_3
 							blockoverride "pre" {
 								text_single = {
 									raw_text = "3,"
@@ -155,6 +159,7 @@ window = {
 					button_text = {
 						onclick = "[Set('focused_auto_setting','AOV_OPT_HIRING')]"
 						shortcut = speed_2
+						shortcut = _kp_2
 						visible = "[Isnt('focused_auto_setting')]"
 						layoutpolicy_horizontal = expanding
 						blockoverride "pre" {
@@ -192,6 +197,7 @@ window = {
 						  blockoverride "text" { text = "AOV_OPT_HIRING_FULL" }
 						  blockoverride "vextra" { text_multi_wide = { raw_text = "AOV_OPT_HIRING_FULL_TT" visible = "[Is('auto_desc')]" } }
 							shortcut = speed_1
+							shortcut = _kp_1
 							blockoverride "pre" {
 								text_single = {
 									raw_text = "1,"
@@ -208,6 +214,7 @@ window = {
 						  blockoverride "vextra" { text_multi_wide = { raw_text = "AOV_OPT_HIRING_EXTEND_TT" visible = "[Is('auto_desc')]" } }
 
 							shortcut = speed_2
+							shortcut = _kp_2
 							blockoverride "pre" {
 								text_single = {
 									raw_text = "2,"
@@ -224,6 +231,7 @@ window = {
 						  blockoverride "vextra" { text_multi_wide = { raw_text = "AOV_OPT_HIRING_MANUAL_TT" visible = "[Is('auto_desc')]" } }
 
 							shortcut = speed_3
+							shortcut = _kp_3
 							blockoverride "pre" {
 								text_single = {
 									raw_text = "3,"
@@ -243,6 +251,7 @@ window = {
 					button_text = {
 						onclick = "[Set('focused_auto_setting','AOV_OPT_RAIDING')]"
 						shortcut = speed_3
+						shortcut = _kp_3
 						visible = "[Isnt('focused_auto_setting')]"
 						layoutpolicy_horizontal = expanding
 						blockoverride "pre" {
@@ -275,6 +284,7 @@ window = {
 						  layoutpolicy_horizontal = expanding
 						  blockoverride "text" { text = "AOV_AUTOMATED" }
 							shortcut = speed_1
+							shortcut = _kp_1
 							blockoverride "pre" {
 								text_single = {
 									raw_text = "1,"
@@ -290,6 +300,7 @@ window = {
 						  layoutpolicy_horizontal = expanding
 						  blockoverride "text" { text = "AOV_MANUAL" }
 							shortcut = speed_2
+							shortcut = _kp_2
 							blockoverride "pre" {
 								text_single = {
 									raw_text = "2,"

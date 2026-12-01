@@ -109,7 +109,7 @@ template ocr_margins
         visible = "[Is('toast_extras')]"
       }
       text_single = {
-        raw_text = "Schließen"
+        raw_text = "Dismiss"
       }
 
       widget = {

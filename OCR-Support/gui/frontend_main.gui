@@ -1,4 +1,4 @@
-
+﻿
 widget = {
 	name = "mainmenu_panel_bottom"
 	parentanchor = center
@@ -299,7 +299,7 @@ widget = {
 
 						text_single = {
 							layoutpolicy_horizontal = expanding
-							raw_text = "Hauptmenü."
+							raw_text = "Main menu."
 						}
 
 						button_text = {
@@ -309,7 +309,7 @@ widget = {
 						    }
 							blockoverride "extra" {
 								text_single = {
-									raw_text = " Änderungshinweise anzeigen."
+									raw_text = " View change notes."
 								}
 							}
 							onclick = "[Set('frontend_view', 'mod_changes')]"
@@ -353,10 +353,10 @@ widget = {
 								    direction = vertical
 
 									text_single = {
-										raw_text = "[AddTextIf(SaveGameItem.HasMissingDLCs, 'Nicht möglich: ')]Fortfahren[AddTextIf(Not(SaveGameItem.HasMissingDLCs), ', Taste Enter')]."
+										raw_text = "[AddTextIf(SaveGameItem.HasMissingDLCs, 'Cannot ')]Continue[AddTextIf(Not(SaveGameItem.HasMissingDLCs), ', hotkey Enter')]."
 									}
 									text_single = {
-										raw_text = "Letzter Spielstand: [SaveGameItem.GetName]."
+										raw_text = "Last save: [SaveGameItem.GetName]."
 										max_width = 700
 									}
 
@@ -366,19 +366,19 @@ widget = {
 									}
 
 									text_single = {
-										raw_text = "Fehlende DLCs, siehe Tooltip."
+										raw_text = "Missing DLCs, see tooltip."
 										tooltip = "[SaveGameItem.GetMissingDLCInfo]"
 										visible = "[SaveGameItem.HasMissingDLCs]"
 									}
 
 									text_single = {
-										raw_text = "Errungenschaften durch Spielregeln blockiert."
+										raw_text = "Achievements blocked by game rules."
 										visible = "[SaveGameItem.HasAchievementBlockingGameRules]"
 										tooltip = "[SaveGameItem.GetAchievementBlockingGameRulesInfo]"
 									}
 
 									text_single = {
-										raw_text = "Abweichende Prüfsumme."
+										raw_text = "Different checksum."
 										visible = "[And( SaveGameItem.CanGetAchievements, Not( IsGameChecksumOk ) )]"
 										tooltip = "GAME_CHECKSUM_CHANGED_FROM_SAVE_FILE"
 									}
@@ -400,7 +400,7 @@ widget = {
 						text_single = {
 							margin_left = 10
 							layoutpolicy_horizontal = expanding
-							raw_text = "Fortfahren nicht möglich,"
+							raw_text = "Can't continue,"
 							visible = "[Not(FrontEndLoadView.CanDoContinue)]"
 						}
 
@@ -412,10 +412,11 @@ widget = {
 							name = "new_game_button"
 							onclick = "[FrontEndMainView.OnNewGame]"
 							shortcut = speed_1
+							shortcut = _kp_1
 							layoutpolicy_horizontal = expanding
 
 							blockoverride "text" {
-								raw_text = "Neues Spiel starten, Taste 1."
+								raw_text = "Start new Game, hotkey 1."
 							}
 						}
 
@@ -431,6 +432,7 @@ widget = {
 							tooltip = FRONTEND_NO_CONTINUE_TT
 							onclick = "[FrontEndMainView.OnLoad]"
 							shortcut = speed_2
+							shortcut = _kp_2
 						}
 
 						flowcontainer = {
@@ -461,7 +463,7 @@ widget = {
 								blockoverride "extra" {
 									comma = {}
 									text_single = {
-										raw_text = "Umschalt W."
+										raw_text = "Shift W."
 									}
 								}
 							}
@@ -469,7 +471,7 @@ widget = {
 							button_text = {
 								onclick = "[Set('frontend_view', 'week')]"
 								blockoverride "text" {
-									raw_text = "Spielen als"
+									raw_text = "Play as"
 								}
 								blockoverride "extra" {
 									text_single = {
@@ -493,6 +495,7 @@ widget = {
 								}
 							}
 							shortcut = speed_3
+							shortcut = _kp_3
 							blockoverride "dot" { }
 							onclick = "[FrontEndMainView.OnSettings]"
 						}
@@ -520,7 +523,7 @@ widget = {
 							layoutpolicy_horizontal = expanding
 							visible = "[Or( Not( StatusIsLoggedIn ), StatusIsUserNameEmpty )]"
 					    blockoverride "text" {
-					        raw_text = "Anmelden, um Mehrspieler zu nutzen."
+					        raw_text = "Log in to access multiplayer."
 					    }
 							onclick = "[FrontEndMainView.OnLogin]"
 						}
@@ -538,6 +541,7 @@ widget = {
 								tooltip = "[JominiGetMultiplayerAccessibleString]"
 								tooltip_visible = "[Not(JominiIsMultiplayerAccessible)]"
 								shortcut = speed_4
+								shortcut = _kp_4
 
 								blockoverride "text" {
 									raw_text = "[Localize('HOST_GAME')], 4."
@@ -553,6 +557,7 @@ widget = {
 								tooltip = "[JominiGetMultiplayerAccessibleString]"
 								tooltip_visible = "[Not(JominiIsMultiplayerAccessible)]"
 								shortcut = speed_5
+								shortcut = _kp_5
 
 								blockoverride "text" {
 									raw_text = "[Localize('FRONTEND_JOIN_MULTIPLAYER')], 5."
@@ -568,7 +573,7 @@ widget = {
 							blockoverride "pre" {
 								text_single = {
 									margin_right = 3
-									raw_text = "Ansehen"
+									raw_text = "View"
 								}
 							}
 							blockoverride "text" {
@@ -608,7 +613,7 @@ widget = {
 							blockoverride "extra" {
 								text_single = {
 									margin_left = -3
-									raw_text = ", Strg A."
+									raw_text = ", Control A."
 								}
 							}
 							shortcut = map_mode_dejure_counties
@@ -646,7 +651,7 @@ widget = {
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						raw_text = "[CountItems] deaktivierte DLCs:"
+						raw_text = "[CountItems] disabled DLCs:"
 
 						hbox = {
 							datamodel = "[FrontEndMainView.GetDlcCollection.GetDlcs]"
@@ -676,7 +681,7 @@ widget = {
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						raw_text = "[CountItems] aktivierte DLCs:"
+						raw_text = "[CountItems] enabled DLCs:"
 
 						hbox = {
 							datamodel = "[FrontEndMainView.GetDlcCollection.GetDlcs]"
@@ -707,7 +712,7 @@ widget = {
 					button_text = {
 						layoutpolicy_horizontal = expanding
 						blockoverride "text" {
-							raw_text = "OCR-Modus deaktivieren, Umschalt F11."
+							raw_text = "Disable OCR mode, Shift F 11."
 
 						}
 						shortcut = screenshot_map
@@ -814,7 +819,7 @@ widget = {
 					onclick = "[Clear('frontend_view')]"
 					layoutpolicy_horizontal = expanding
 				    blockoverride "text" {
-						raw_text = "Änderungshinweise. Schließen mit Escape."
+						raw_text = "Change notes. Close with Escape."
 				    }
 				}
 				hbox = {
@@ -881,7 +886,7 @@ widget = {
 							comma = {}
 
 							text_single = {
-								raw_text = "Escape zum Schließen."
+								raw_text = "Escape to close."
 							}
 						}
 					}
@@ -910,20 +915,20 @@ widget = {
 
 					button_text = {
 						blockoverride "text" {
-							raw_text = "Neues Spiel starten."
+							raw_text = "Start new game."
 						}
 						blockoverride "extra" {
 							datacontext = "[GetGameRules]"
 							text_single = {
-								raw_text = "Errungenschaften"
+								raw_text = "Achievements"
 							}
 							text_single = {
 								visible = "[Not( CanGetAchievements )]"
-								raw_text = "deaktiviert."
+								raw_text = "disabled."
 							}
 							text_single = {
 								visible = "[CanGetAchievements]"
-								raw_text = "aktiviert."
+								raw_text = "enabled."
 							}
 						}
 						onclick = "[FrontEndMainView.StartGameWithChallengeCharacter]"
@@ -934,7 +939,7 @@ widget = {
 						name = "game_rules_button"
 						onclick = "[OpenGameRules]"
 						blockoverride "text" {
-							raw_text = "Spielregeln öffnen, R."
+							raw_text = "Open game rules. R."
 						}
 					}
 
@@ -949,7 +954,7 @@ widget = {
 						comma = {}
 
 						text_single = {
-							raw_text = "Datum: [ChallengeCharacter.GetStartDate.GetStringLong]."
+							raw_text = "Date: [ChallengeCharacter.GetStartDate.GetStringLong]."
 						}
 					}
 
@@ -970,7 +975,7 @@ widget = {
 						comma = {}
 
 						text_single = {
-							raw_text = "Reich: [BookmarkCharacter.GetGovernmentType.GetNameNoTooltip]."
+							raw_text = "Realm: [BookmarkCharacter.GetGovernmentType.GetNameNoTooltip]."
 						}
 					}
 
@@ -984,7 +989,7 @@ widget = {
 						}
 
 						text_single = {
-							raw_text = "zugehörige Errungenschaften, siehe Tooltips."
+							raw_text = "related achievements, see tooltips."
 						}
 					}
 
@@ -998,7 +1003,7 @@ widget = {
 								spacing = 3
 
 								text_single = {
-									raw_text = "Freigeschaltet,"
+									raw_text = "Unlocked,"
 									visible = "[GUIAchievement.GetAchievement.IsUnlocked]"
 								}
 
@@ -1011,7 +1016,7 @@ widget = {
 					}
 
 					text_single = {
-						raw_text = "Beschreibung:"
+						raw_text = "Description:"
 					}
 
 					text_multi = {
@@ -1444,7 +1449,7 @@ widget = {
 
 	button_standard_hover = {
 		visible = "[And(InDebugMode, Is('ocr'))]"
-		raw_text = "Konsole, F11"
+		raw_text = "Console, F11"
 		parentanchor = right|bottom
 		position = { -40 -70 }
 		onclick = "[GetVariableSystem.Toggle('console')]"
@@ -2167,7 +2172,7 @@ types FrontendTypes {
 
 
 				button_frontend = {
-					raw_text = "OCR-Modus aktivieren, Umschalt F11."
+					raw_text = "Enable OCR mode, Shift F11."
 					onclick = "[GetVariableSystem.Clear('ocr')]"
 					onclick = "[GetVariableSystem.Clear('tooltip_focus')]"
 					onclick = "[GetVariableSystem.Clear('hide_tooltips')]"

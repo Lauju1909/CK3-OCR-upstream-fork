@@ -70,7 +70,7 @@ types Miscelaneous
 		text_single = {
 			block "StrengthBalanceTotalStrength"
 			{
-				raw_text = "[GuiMilitaryStrength.GetTargetTotal|0] Mann,"
+				raw_text = "[GuiMilitaryStrength.GetTargetTotal|0] men,"
 			}
 		}
 
@@ -106,7 +106,7 @@ types Miscelaneous
 					blockoverride "pre" {
 						text_single = {
 							block "showing" {
-								raw_text = "Zeige"
+								raw_text = "Showing"
 							}
 						}
 					}

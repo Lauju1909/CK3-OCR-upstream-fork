@@ -868,7 +868,7 @@ types OCR {
 				blockoverride "extra" {
 					comma = {}
 					text_single = {
-						raw_text = "Strg Q."
+						raw_text = "Control Q."
 					}
 				}
 				onclick = "[CustomMessageWindow.Reset]"

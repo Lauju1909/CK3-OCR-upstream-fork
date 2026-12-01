@@ -36,7 +36,7 @@
 					comma = {}
 					text_single = {
 						visible = "[Isnt('admin_tab')]"
-						raw_text = "[GetPlayer.Custom('GetProvincePluralConceptNoTooltip')] Tab,"
+						raw_text = "[GetPlayer.Custom('GetProvincePluralConceptNoTooltip')] tab,"
 					}
 					text_single = {
 						visible = "[Has('admin_tab', 'families')]"
@@ -145,7 +145,7 @@
 
 						blockoverride "dropdown_active_item_properties"
 						{
-							raw_text = "Sortiert nach [ThemeOrderOption.GetName], in [Select_CString(Not(GovernmentAdministrationWindow.GetSortOrder), 'descending', 'ascending')] order, toggle Shift D."
+							raw_text = "Sorted by [ThemeOrderOption.GetName], in [Select_CString(Not(GovernmentAdministrationWindow.GetSortOrder), 'descending', 'ascending')] order, toggle Shift D."
 						}
 
 						blockoverride "dropdown_item_properties"
@@ -420,7 +420,7 @@
 									      shortcut = map_mode_landless_rulers
 									      using = paper_flip_back_ocr
 									      blockoverride "text" {
-									        raw_text = "Zurücksetzen, Strg R."
+									        raw_text = "Reset, Control R."
 									      }
 									    }
 											expand = {}
@@ -554,7 +554,7 @@
 									      shortcut = map_mode_landless_rulers
 									      using = paper_flip_back_ocr
 									      blockoverride "text" {
-									        raw_text = "Zurücksetzen, Strg R."
+									        raw_text = "Reset, Control R."
 									      }
 									    }
 											expand = {}
@@ -683,7 +683,7 @@
 						onclick = "[Set('selected_group_directive', 'global_directive')]"
 
 						blockoverride "text" {
-							raw_text = "V, Change directive for all [GetDataModelSize(GetPlayer.MakeScope.GetList('all_available_vassals_for_directive'))] Vasallen."
+							raw_text = "V, Change directive for all [GetDataModelSize(GetPlayer.MakeScope.GetList('all_available_vassals_for_directive'))] vassals."
 						}
 						blockoverride "extra" {
 							text_single = {
@@ -791,7 +791,7 @@
 							onclick = "[Set('wrong_counties_list', 'have_wrong_state_faith_counties')]"
 							visible = "[DataModelHasItems(GetPlayer.MakeScope.GetList('have_wrong_state_faith_counties'))]"
 							blockoverride "text" {
-								raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('have_wrong_state_faith_counties'))] [GetPlayer.GetPrimaryTitle.GetStateFaith.GetAdjectiveNoTooltip] vassals with non-[GetPlayer.GetPrimaryTitle.GetStateFaith.GetAdjectiveNoTooltip] Grafschaften,"
+								raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('have_wrong_state_faith_counties'))] [GetPlayer.GetPrimaryTitle.GetStateFaith.GetAdjectiveNoTooltip] vassals with non-[GetPlayer.GetPrimaryTitle.GetStateFaith.GetAdjectiveNoTooltip] counties,"
 							}
 						}
 
@@ -826,7 +826,7 @@
 							onclick = "[Set('wrong_counties_list', 'have_wrong_culture_counties')]"
 							visible = "[DataModelHasItems(GetPlayer.MakeScope.GetList('have_wrong_culture_counties'))]"
 							blockoverride "text" {
-								raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('have_wrong_culture_counties'))] [GetPlayer.GetCulture.GetNameNoTooltip] vassals with non-[GetPlayer.GetCulture.GetNameNoTooltip] Grafschaften,"
+								raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('have_wrong_culture_counties'))] [GetPlayer.GetCulture.GetNameNoTooltip] vassals with non-[GetPlayer.GetCulture.GetNameNoTooltip] counties,"
 							}
 						}
 
@@ -965,7 +965,7 @@
 
 					visible = "[Character.HasDomicile]"
 					blockoverride "text" {
-						raw_text = "Öffnen [Domicile.GetName], Shift Q."
+						raw_text = "Open [Domicile.GetName], Shift Q."
 					}
 					shortcut = map_mode_dejure_duchies
 				}
@@ -1029,7 +1029,7 @@
 						margin_right = 3
 
 					  text_single = {
-					    raw_text = "Zeige ab [PageStartGlobal] to [PageEndGlobal(CharacterSelectionList.GetList)],"
+					    raw_text = "Showing from [PageStartGlobal] to [PageEndGlobal(CharacterSelectionList.GetList)],"
 					  }
 
 					  button_resize_page_ocr = {}
@@ -1344,7 +1344,7 @@ types OCR
 						}
 
 						# text_single = {
-						# 	raw_text = "[Title.MakeScope.ScriptValue('counties_in_title_de_facto')|0] Grafschaften."
+						# 	raw_text = "[Title.MakeScope.ScriptValue('counties_in_title_de_facto')|0] counties."
 						# }
 
 						flowcontainer = {
@@ -1353,17 +1353,17 @@ types OCR
 							spacing = 3
 
 							text_single = {
-								raw_text = "[GuiScope.SetRoot(Title.MakeScope).AddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title')] Grafschaften,"
+								raw_text = "[GuiScope.SetRoot(Title.MakeScope).AddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title')] counties,"
 							}
 
 							# text_single = {
-							# 	raw_text = "von [Title.MakeScope.ScriptValue('counties_in_title')]."
+							# 	raw_text = "out of [Title.MakeScope.ScriptValue('counties_in_title')]."
 							# }
 						}
 
 						text_single = {
 							visible = "[Not(Character.IsValid)]" # shouldn't happen? dunno
-							raw_text = "[Title.MakeScope.ScriptValue('counties_in_title_de_facto')] Grafschaften,"
+							raw_text = "[Title.MakeScope.ScriptValue('counties_in_title_de_facto')] counties,"
 						}
 
 						text_single = {
@@ -1401,7 +1401,7 @@ types OCR
 
 								text_single = {
 									visible = "[IsIndexFirst]"
-									raw_text = "gehalten von"
+									raw_text = "held by"
 								}
 
 								text_single = {
@@ -1675,7 +1675,7 @@ types OCR
 				}
 				text_single = {
 					visible = "[Not(Character.IsPlayerInteractionValid('admin_liege_modify_vassal_contract_interaction'))]"
-					raw_text = "Deaktiviert."
+					raw_text = "Disabled."
 				}
 			}
 		}
@@ -1922,7 +1922,7 @@ types OCR
 						onclick = "[GetScriptedGui('resize_noble_families_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						blockoverride "text" {
 							margin_left = -5
-							raw_text = "Anzeigen [Select_CString(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('noble_families_page_size').GetValue, '(CFixedPoint)10'), '5', '10')] pro Seite, G."
+							raw_text = "Show [Select_CString(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('noble_families_page_size').GetValue, '(CFixedPoint)10'), '5', '10')] per page, G."
 						}
 					}
 					expand = {}
@@ -1958,7 +1958,7 @@ types OCR
 						button_text = {
 							visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.Var('noble_families_page').GetValue, '(CFixedPoint)0' )]"
 							blockoverride "text" {
-								raw_text = "Zurück [GetPlayer.MakeScope.Var('noble_families_page_size').GetValue|0], Z."
+								raw_text = "Previous [GetPlayer.MakeScope.Var('noble_families_page_size').GetValue|0], Z."
 							}
 							onclick = "[GetScriptedGui('prev_noble_families_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							shortcut = decrease_speed_2
@@ -1970,7 +1970,7 @@ types OCR
 							shortcut = map_mode_landless_rulers
 							using = paper_flip_back_ocr
 							blockoverride "text" {
-								raw_text = "Zurücksetzen, Strg R."
+								raw_text = "Reset, Control R."
 							}
 						}
 
@@ -1980,7 +1980,7 @@ types OCR
 					button_text = {
 						layoutpolicy_horizontal = expanding
 						blockoverride "text" {
-							raw_text = "Weiter [GetPlayer.MakeScope.Var('noble_families_page_size').GetValue|0], X."
+							raw_text = "Next [GetPlayer.MakeScope.Var('noble_families_page_size').GetValue|0], X."
 						}
 						onclick = "[GetScriptedGui('next_noble_families_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						visible = "[GreaterThan_int32( Subtract_int32( GetDataModelSize( AdminFamilyGroupItem.GetFamilyItems ), FixedPointToInt(GetPlayer.MakeScope.Var('noble_families_page').GetValue )), FixedPointToInt(GetPlayer.MakeScope.Var('noble_families_page_size').GetValue) )]"
@@ -2065,7 +2065,7 @@ types OCR
 				}
 				blockoverride "extra" {
 					text_single = {
-						raw_text = "[Character.GetMilitaryStrengthText] Mann."
+						raw_text = "[Character.GetMilitaryStrengthText] men."
 					}
 				}
 			}

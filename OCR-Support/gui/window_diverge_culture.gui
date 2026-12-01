@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ################## CULTURE DIVERGENCE ################
 ######################################################
 
@@ -123,7 +123,7 @@ window = {
 							layoutpolicy_horizontal = expanding
 
 							text_single = {
-								raw_text = "Zeige [Get('culture_creation_tab')],"
+								raw_text = "Showing [Get('culture_creation_tab')],"
 							}
 
 							space = {}
@@ -136,6 +136,7 @@ window = {
 							button_text = {
 								visible = "[Hasnt('culture_creation_tab', 'pillars')]"
 								shortcut = speed_1
+								shortcut = _kp_1
 								onclick = "[GetVariableSystem.Set( 'culture_creation_tab', 'pillars' )]"
 
 								blockoverride "pre" {
@@ -149,7 +150,7 @@ window = {
 								# blockoverride "extra" {
 								# 	text_single = {
 								# 		visible = "[Has( 'culture_creation_tab', 'pillars' )]"
-								# 		raw_text = "Ausgewählt"
+								# 		raw_text = "Selected"
 								# 	}
 								# }
 								blockoverride "dot" {}
@@ -159,6 +160,7 @@ window = {
 								onclick = "[GetVariableSystem.Set( 'culture_creation_tab', 'traditions' )]"
 								visible = "[Hasnt('culture_creation_tab', 'traditions')]"
 								shortcut = speed_2
+								shortcut = _kp_2
 								blockoverride "pre" {
 									text_single = {
 										raw_text = "2,"
@@ -171,7 +173,7 @@ window = {
 								#
 								# 	text_single = {
 								# 		visible = "[Has( 'culture_creation_tab', 'traditions' )]"
-								# 		raw_text = "Ausgewählt"
+								# 		raw_text = "Selected"
 								# 	}
 								# }
 								blockoverride "dot" {}
@@ -190,7 +192,7 @@ window = {
 						# 	blockoverride "extra" {
 						# 		comma = {}
 						# 		text_single = {
-						# 			raw_text = "[CollapseIf(Hasnt('culture_creation_tab', 'pillars'))] Taste 1."
+						# 			raw_text = "[CollapseIf(Hasnt('culture_creation_tab', 'pillars'))] hotkey 1."
 						# 		}
 						# 	}
 						# }
@@ -219,7 +221,7 @@ window = {
 										comma = {}
 
 										text_single = {
-											raw_text = "[GetDataModelSize(DivergenceWindow.GetPossibleEthos)] Optionen:"
+											raw_text = "[GetDataModelSize(DivergenceWindow.GetPossibleEthos)] options:"
 										}
 
 										expand = { }
@@ -247,11 +249,11 @@ window = {
 															visible = "[Not( DivergenceWindow.CanPickPillar( CulturePillar.Self ) )]"
 															alwaystransparent = yes
 															tooltip = "[DivergenceWindow.GetPickPillarBlockers( CulturePillar.Self )]"
-															raw_text = "Nicht wählbar"
+															raw_text = "Can't pick"
 														}
 														text_single = {
 															visible = "[DivergenceWindow.HasPillar( CulturePillar.Self )]"
-															raw_text = "Ausgewählt,"
+															raw_text = "Selected,"
 														}
 
 														text_single = {
@@ -275,7 +277,7 @@ window = {
 									comma = {}
 
 									text_single = {
-										raw_text = "[GetDataModelSize(DivergenceWindow.GetPossibleLanguage)] Optionen:"
+										raw_text = "[GetDataModelSize(DivergenceWindow.GetPossibleLanguage)] options:"
 									}
 
 									expand = { }
@@ -301,7 +303,7 @@ window = {
 									comma = {}
 
 									text_single = {
-										raw_text = "[GetDataModelSize(DivergenceWindow.GetPossibleHeritage)] Optionen:"
+										raw_text = "[GetDataModelSize(DivergenceWindow.GetPossibleHeritage)] options:"
 									}
 
 									expand = {}
@@ -327,7 +329,7 @@ window = {
 									comma = {}
 
 									text_single = {
-										raw_text = "[GetDataModelSize(DivergenceWindow.GetPossibleMartial)] Optionen:"
+										raw_text = "[GetDataModelSize(DivergenceWindow.GetPossibleMartial)] options:"
 									}
 
 									expand = { }
@@ -352,7 +354,7 @@ window = {
 									comma = {}
 
 									text_single = {
-										raw_text = "[GetDataModelSize(DivergenceWindow.GetPossibleAesthetics)] Optionen:"
+										raw_text = "[GetDataModelSize(DivergenceWindow.GetPossibleAesthetics)] options:"
 									}
 
 									expand = { }
@@ -369,7 +371,7 @@ window = {
 											blockoverride "pre" {
 												text_single = {
 													visible = "[DivergenceWindow.HasAesthetic( CultureAesthetics.Self )]"
-													raw_text = "Ausgewählt,"
+													raw_text = "Selected,"
 												}
 												text_single = {
 													raw_text = "CULTURE_AESTHETICS_DIVERGE_CULTURE"
@@ -817,13 +819,13 @@ types OCR
 
 		blockoverride "pre" {
 			text_single = {
-				raw_text = "Nicht wählbar"
+				raw_text = "Can't pick"
 				visible = "[Not(StringIsEmpty(DivergenceWindow.GetPickPillarBlockers( CulturePillar.Self )))]"
 			}
 
 			text_single = {
 				visible = "[DivergenceWindow.HasPillar( CulturePillar.Self )]"
-				raw_text = "Ausgewählt,"
+				raw_text = "Selected,"
 			}
 
 			text_single = {
@@ -858,12 +860,12 @@ types OCR
 		blockoverride "pre" {
 			text_single = {
 				visible = "[ObjectsEqual( CultureTradition.Self, DivergenceWindow.GetSelectedTradition )]"
-				raw_text = "Ausgewählt,"
+				raw_text = "Selected,"
 			}
 			text_single = {
 				visible = "[Not( DivergenceWindow.CanPickTradition( CultureTradition.Self ) )]"
 				tooltip = "[DivergenceWindow.GetPickTraditionBlockers( CultureTradition.Self )]"
-				raw_text = "Nicht wählbar"
+				raw_text = "Can't pick"
 			}
 			text_single = {
 				raw_text = "[CultureTradition.GetNameNoTooltip],"
@@ -892,29 +894,34 @@ types OCR
 		# The parameter for GetTraditionGrouping should match the categories in the traditions script
 		button_tabs_replace_tradition_category_ocr = {
 			shortcut = speed_1
+			shortcut = _kp_1
 			blockoverride "pre" { text_single = {	raw_text = "1, " } }
 			datacontext = "[DivergenceWindow.GetTraditionGrouping( 'realm' )]"
 		}
 
 		button_tabs_replace_tradition_category_ocr = {
 			shortcut = speed_2
+			shortcut = _kp_2
 			blockoverride "pre" { text_single = {	raw_text = "2, " } }
 			datacontext = "[DivergenceWindow.GetTraditionGrouping( 'combat' )]"
 		}
 
 		button_tabs_replace_tradition_category_ocr = {
 			shortcut = speed_3
+			shortcut = _kp_3
 			blockoverride "pre" { text_single = {	raw_text = "3, " } }
 			datacontext = "[DivergenceWindow.GetTraditionGrouping( 'societal' )]"
 		}
 		button_tabs_replace_tradition_category_ocr = {
 			shortcut = speed_4
+			shortcut = _kp_4
 			blockoverride "pre" { text_single = {	raw_text = "4, " } }
 			datacontext = "[DivergenceWindow.GetTraditionGrouping( 'ritual' )]"
 		}
 
 		button_tabs_replace_tradition_category_ocr = {
 			shortcut = speed_5
+			shortcut = _kp_5
 			blockoverride "pre" { text_single = {	raw_text = "5, " } }
 			datacontext = "[DivergenceWindow.GetTraditionGrouping( 'regional' )]"
 		}

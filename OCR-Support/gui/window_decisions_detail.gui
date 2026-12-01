@@ -154,7 +154,7 @@ types DecisionDetailViewTypes
 				layoutpolicy_horizontal = expanding
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "Beschreibung:"
+					raw_text = "Description:"
 				}
 
 				text_multi_wide = {

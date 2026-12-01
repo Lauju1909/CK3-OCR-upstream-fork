@@ -151,7 +151,7 @@ window = {
 					button_text = {
 						layoutpolicy_horizontal = expanding
 						blockoverride "text" {
-							raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('special_buildings'))] besonders [Select_CString(GetPlayer.MakeScope.Var('empty_sp_slots').IsSet, 'slots', 'buildings')] in der Welt, Liste aktualisieren, Umschalt E."
+							raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('special_buildings'))] special [Select_CString(GetPlayer.MakeScope.Var('empty_sp_slots').IsSet, 'slots', 'buildings')] in the world, refresh list, Shift E."
 						}
 						shortcut = map_mode_dejure_empires
 						onclick = "[GetScriptedGui('special_buildings_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -169,7 +169,7 @@ window = {
 							spacing = 3
 
 							text_single = {
-								raw_text = "Reich: [GetPlayer.GetPrimaryTitle.GetNameNoTooltip|U],"
+								raw_text = "Realm: [GetPlayer.GetPrimaryTitle.GetNameNoTooltip|U],"
 								tooltip = "[Character.GetDefaultRealmFlagTooltip]"
 							}
 
@@ -180,13 +180,13 @@ window = {
 
 
 							text_single = {
-								raw_text = "[GetPlayer.RealmSize] Grafschaften."
+								raw_text = "[GetPlayer.RealmSize] counties."
 								tooltip = "REALM_WINDOW_SIZE_TT"
 							}
 
 							text_single = {
 								visible = "[GreaterThan_CFixedPoint(Character.MakeScope.ScriptValue('num_of_tributaries'), '(CFixedPoint)0')]"
-								raw_text = "[GetPlayer.MakeScope.ScriptValue('sub_realm_with_tributaries_size')] mit Tributpflichtigen."
+								raw_text = "[GetPlayer.MakeScope.ScriptValue('sub_realm_with_tributaries_size')] with tributaries."
 							}
 						}
 
@@ -259,7 +259,7 @@ window = {
 									}
 
 									text_single = {
-										raw_text = "Bild auf."
+										raw_text = "Page Up."
 									}
 
 								    expand = { }
@@ -285,7 +285,7 @@ window = {
 							comma = {}
 						}
 						blockoverride "text" {
-							raw_text = "Einkommen [Collapse('realm_income')] Umschalt D."
+							raw_text = "Income [Collapse('realm_income')] Shift D."
 						}
 						onclick = "[GetVariableSystem.Toggle('realm_income')]"
 						shortcut = mapmode_house_secondary
@@ -319,7 +319,7 @@ window = {
 
 							text_single = {
 								datacontext = "[MyRealmWindow.GetDomainIncome]"
-								raw_text = "[ValueBreakdown.GetValue] Gold,"
+								raw_text = "[ValueBreakdown.GetValue] gold,"
 								# min_width = 100
 								# max_width = 100
 								# align = right
@@ -336,7 +336,7 @@ window = {
 
 							text_single = {
 								datacontext = "[MyRealmWindow.GetDomainLevy]"
-								raw_text = "[ValueBreakdown.GetValue] Aufgebote."
+								raw_text = "[ValueBreakdown.GetValue] levies."
 								# minimumsize = { 100 0 }
 								# align = right
 								tooltipwidget = {
@@ -352,7 +352,7 @@ window = {
 							text_single = {
 								visible = "[IsNomad( Character )]"
 								datacontext = "[MyRealmWindow.GetDomainHerd]"
-								raw_text = "[ValueBreakdown.GetValue] Herde."
+								raw_text = "[ValueBreakdown.GetValue] herd."
 
 								tooltipwidget = {
 									widget_gold_breakdown_tooltip = {
@@ -365,7 +365,7 @@ window = {
 							}
 
 							text_single = {
-								raw_text = "verringert wegen Überschreitung des Limits!"
+								raw_text = "reduced for being over the limit!"
 								visible = "[MyRealmWindow.IsOverDomainLimit]"
 								tooltip = "[Character.GetDomainLimitTooltip]"
 							}
@@ -389,7 +389,7 @@ window = {
 
 							text_single = {
 								datacontext = "[MyRealmWindow.GetVassalsIncome]"
-								raw_text = "[ValueBreakdown.GetValue] Gold,"
+								raw_text = "[ValueBreakdown.GetValue] gold,"
 
 								tooltipwidget = {
 									widget_gold_breakdown_tooltip = {
@@ -403,7 +403,7 @@ window = {
 
 							text_single = {
 								datacontext = "[MyRealmWindow.GetVassalsLevy]"
-								raw_text = "[ValueBreakdown.GetValue] Aufgebote."
+								raw_text = "[ValueBreakdown.GetValue] levies."
 
 								tooltipwidget = {
 									widget_gold_breakdown_tooltip = {
@@ -418,7 +418,7 @@ window = {
 							text_single = {
 								visible = "[IsNomad( Character )]"
 								datacontext = "[MyRealmWindow.GetVassalsHerd]"
-								raw_text = "[ValueBreakdown.GetValue] Herde."
+								raw_text = "[ValueBreakdown.GetValue] herd."
 
 								tooltipwidget = {
 									widget_gold_breakdown_tooltip = {
@@ -431,7 +431,7 @@ window = {
 							}
 
 							text_single = {
-								raw_text = "verringert wegen Überschreitung des Limits!"
+								raw_text = "reduced for being over the limit!"
 								visible = "[GreaterThan_int32( Character.GetNumVassalsTowardsLimit, Character.GetVassalLimit )]"
 								tooltip = "[Character.GetVassalLimitTooltip]"
 							}
@@ -451,7 +451,7 @@ window = {
 
 							text_single = {
 								datacontext = "[MyRealmWindow.GetTributariesIncome]"
-								raw_text = "[ValueBreakdown.GetValue] Gold,"
+								raw_text = "[ValueBreakdown.GetValue] gold,"
 
 								tooltipwidget = {
 									widget_gold_breakdown_tooltip = {
@@ -465,7 +465,7 @@ window = {
 
 							text_single = {
 								datacontext = "[MyRealmWindow.GetTributariesLevy]"
-								raw_text = "[ValueBreakdown.GetValue] Aufgebote."
+								raw_text = "[ValueBreakdown.GetValue] levies."
 
 								tooltipwidget = {
 									widget_gold_breakdown_tooltip = {
@@ -480,7 +480,7 @@ window = {
 							text_single = {
 								visible = "[IsNomad( Character )]"
 								datacontext = "[MyRealmWindow.GetTributariesHerd]"
-								raw_text = "[ValueBreakdown.GetValue] Herde."
+								raw_text = "[ValueBreakdown.GetValue] herd."
 
 								tooltipwidget = {
 									widget_gold_breakdown_tooltip = {
@@ -520,12 +520,12 @@ window = {
 
 							text_single = {
 								# layoutpolicy_horizontal = expanding
-								raw_text = "Du zahlst [SelectLocalization(Character.HasSuzerain, 'MY_REALM_WINDOW_FROM_TO_SUZERAIN', 'MY_REALM_WINDOW_FROM_TO_LIEGE')]"
+								raw_text = "You pay [SelectLocalization(Character.HasSuzerain, 'MY_REALM_WINDOW_FROM_TO_SUZERAIN', 'MY_REALM_WINDOW_FROM_TO_LIEGE')]"
 							}
 
 							text_single = {
 								datacontext = "[MyRealmWindow.GetIncomeTax]"
-								raw_text = "[ValueBreakdown.GetValue] Gold,"
+								raw_text = "[ValueBreakdown.GetValue] gold,"
 
 								tooltipwidget = {
 									my_realm_window_contribution_tooltip = {
@@ -541,7 +541,7 @@ window = {
 
 							text_single = {
 								datacontext = "[MyRealmWindow.GetLevyTax]"
-								raw_text = "[ValueBreakdown.GetValue] Aufgebote."
+								raw_text = "[ValueBreakdown.GetValue] levies."
 
 
 								tooltipwidget = {
@@ -558,7 +558,7 @@ window = {
 
 							text_single = {
 								datacontext = "[MyRealmWindow.GetHerdTax]"
-								raw_text = "[ValueBreakdown.GetValue] Herde."
+								raw_text = "[ValueBreakdown.GetValue] herd."
 
 
 								tooltipwidget = {
@@ -587,7 +587,7 @@ window = {
 							button_text = {
 								layoutpolicy_horizontal = expanding
 						    blockoverride "text" {
-						        raw_text = "Vertrag ändern."
+						        raw_text = "Change contract."
 						    }
 								onclick = "[Character.OpenPlayerInteraction('vassal_modify_vassal_contract_interaction')]"
 								tooltip = "[Character.GetPlayerInteractionTooltip('vassal_modify_vassal_contract_interaction')]"
@@ -631,11 +631,11 @@ window = {
 						layoutpolicy_horizontal = expanding
 						blockoverride "extra" {
 							text_single = {
-								raw_text = "[GetDataModelSize(GetPlayer.GetVassals)] Vasallen,"
+								raw_text = "[GetDataModelSize(GetPlayer.GetVassals)] vassals,"
 							}
 							text_single = {
 								visible = "[GetPlayer.UsesObedience]"
-								raw_text = "[GetPlayer.MakeScope.ScriptValue('disobedient_vassals')|0] ungehorsam,"
+								raw_text = "[GetPlayer.MakeScope.ScriptValue('disobedient_vassals')|0] disobedient,"
 							}
 							text_single = {
 								raw_text = "[GetPlayer.MakeScope.ScriptValue('num_of_tributaries')] tributaries,"
@@ -756,7 +756,7 @@ window = {
 													visible = "[Not(GuiLaw.IsEnacted)]"
 												}
 												text_single = {
-													raw_text = "Aktuell:"
+													raw_text = "Current:"
 													visible = "[GuiLaw.IsEnacted]"
 												}
 											}
@@ -833,7 +833,7 @@ window = {
 								raw_text = "1,"
 							}
 							text_single = {
-								raw_text = " zeige"
+								raw_text = " showing"
 								visible = no#"[Not(GetVariableSystem.Exists('realm_tabs'))]"
 							}
 						}
@@ -842,6 +842,7 @@ window = {
 				    }
 						blockoverride "dot" {}
 						shortcut = speed_1
+						shortcut = _kp_1
 					}
 
 					button_text = {
@@ -854,7 +855,7 @@ window = {
 								raw_text = "2, "
 							}
 							text_single = {
-								raw_text = " zeige"
+								raw_text = " showing"
 								visible = no#"[GetVariableSystem.HasValue('realm_tabs', 'vassals')]"
 							}
 						}
@@ -864,6 +865,7 @@ window = {
 						blockoverride "dot" {
 						}
 						shortcut = speed_2
+						shortcut = _kp_2
 					}
 
 					button_text = {
@@ -875,7 +877,7 @@ window = {
 								raw_text = "3,"
 							}
 							text_single = {
-								raw_text = " zeige"
+								raw_text = " showing"
 								visible = no#"[GetVariableSystem.HasValue('realm_tabs', 'succession')]"
 							}
 						}
@@ -886,6 +888,7 @@ window = {
 
 						}
 						shortcut = speed_3
+						shortcut = _kp_3
 					}
 
 					button_text = {
@@ -897,7 +900,7 @@ window = {
 								raw_text = "4,"
 							}
 							text_single = {
-								raw_text = " zeige"
+								raw_text = " showing"
 								visible = no#"[GetVariableSystem.HasValue('realm_tabs', 'holdings')]"
 							}
 						}
@@ -909,6 +912,7 @@ window = {
 
 						}
 						shortcut = speed_4
+						shortcut = _kp_4
 					}
 
 					button_text = {
@@ -919,7 +923,7 @@ window = {
 								raw_text = "5,"
 							}
 							text_single = {
-								raw_text = " zeige"
+								raw_text = " showing"
 								visible = no#"[GetVariableSystem.HasValue('realm_tabs', 'macrobuilder')]"
 							}
 						}
@@ -930,6 +934,7 @@ window = {
 
 						}
 						shortcut = speed_5
+						shortcut = _kp_5
 					}
 
 					button_tab_rulers = { } # AGOT
@@ -999,7 +1004,7 @@ window = {
 										    }
 											blockoverride "extra" {
 												text_single = {
-													raw_text = "[GetDataModelSize(DuchyGroup.GetCounties)] Grafschaften."
+													raw_text = "[GetDataModelSize(DuchyGroup.GetCounties)] counties."
 												}
 											}
 											datacontext = "[DuchyGroup.GetDuchy]"
@@ -1048,7 +1053,7 @@ window = {
 														}
 
 														text_single = {
-															raw_text = "Meinung [GuiScope.SetRoot( County.GetTitle.MakeScope ).ScriptValue('county_opinion_val')|0+],"
+															raw_text = "Opinion [GuiScope.SetRoot( County.GetTitle.MakeScope ).ScriptValue('county_opinion_val')|0+],"
 															# tooltip = "COUNTY_OPINION_TOOLTIP_REALM" #TODO
 														}
 
@@ -1117,12 +1122,12 @@ window = {
 																		layoutpolicy_horizontal = expanding
 																		spacing = 3
 																		text_single = {
-																			raw_text = "Steuern [Holding.GetIncome|1V], "
+																			raw_text = "Tax [Holding.GetIncome|1V], "
 																			tooltip = "[Holding.GetTaxTooltip]"
 																		}
 
 																		text_single = {
-																			raw_text = "Aufgebote [Holding.GetMaxLevySize|0]."
+																			raw_text = "Levies [Holding.GetMaxLevySize|0]."
 																			tooltip = "[Holding.GetLeviesTooltip]"
 																		}
 
@@ -1249,16 +1254,16 @@ window = {
 						datacontext = "[MyRealmWindow.GetTributaries]"
 						blockoverride "pre" {
 							text_single = {
-								raw_text = "Zeige"
+								raw_text = "Showing"
 							}
 							text_single = {
 								visible = "[Is('realm_tributaries')]"
-								raw_text = "[GetDataModelSize(CharacterSelectionList.GetList)] Tributpflichtige."
+								raw_text = "[GetDataModelSize(CharacterSelectionList.GetList)] tributaries."
 							}
 
 							text_single = {
 								visible = "[Isnt('realm_tributaries')]"
-								raw_text = "[GetDataModelSize(MyRealmWindow.GetVassals)] Vasallen."
+								raw_text = "[GetDataModelSize(MyRealmWindow.GetVassals)] vassals."
 							}
 						}
 						blockoverride "extra" {
@@ -1268,13 +1273,13 @@ window = {
 							}
 
 							text_single = {
-								raw_text = "only [GetDataModelSize(CharacterSelectionList.GetList)] Tributpflichtige."
+								raw_text = "only [GetDataModelSize(CharacterSelectionList.GetList)] tributaries."
 								visible = "[And(Isnt('realm_tributaries'), GreaterThan_CFixedPoint(Character.MakeScope.ScriptValue('num_of_tributaries'), '(CFixedPoint)0'))]"
 							}
 
 							text_single = {
 								visible = "[Is('realm_tributaries')]"
-								raw_text = "alle [GetDataModelSize(MyRealmWindow.GetVassals)] Vasallen."
+								raw_text = "all [GetDataModelSize(MyRealmWindow.GetVassals)] vassals."
 							}
 
 							text_single = {
@@ -1313,7 +1318,7 @@ window = {
 
 							blockoverride "dropdown_active_item_properties"
 							{
-								raw_text = "[SelectLocalization( GovernmentTypeFilter.IsAllFilter, 'MRW_GOVERNMENT_FILTER_ALL', 'MRW_GOVERNMENT_FILTER_ENTRY' )] Filter."
+								raw_text = "[SelectLocalization( GovernmentTypeFilter.IsAllFilter, 'MRW_GOVERNMENT_FILTER_ALL', 'MRW_GOVERNMENT_FILTER_ENTRY' )] filter."
 								# tooltip = "MRW_GOVERNMENT_FILTER_DROPDOWN_TT"
 							}
 
@@ -1340,7 +1345,7 @@ window = {
 
 							blockoverride "dropdown_active_item_properties"
 							{
-								raw_text = "[SelectLocalization( VassalStanceFilter.IsAllFilter, 'vassal_stance_filter', 'MRW_VASSAL_STANCE_FILTER_ENTRY' )] Filter."
+								raw_text = "[SelectLocalization( VassalStanceFilter.IsAllFilter, 'vassal_stance_filter', 'MRW_VASSAL_STANCE_FILTER_ENTRY' )] filter."
 								# tooltip = "MRW_VASSAL_STANCE_FILTER_DROPDOWN_TT"
 							}
 
@@ -2221,7 +2226,7 @@ window = {
 														visible = "[Not(GuiLaw.IsEnacted)]"
 													}
 													text_single = {
-														raw_text = "Aktuell:"
+														raw_text = "Current:"
 														visible = "[GuiLaw.IsEnacted]"
 													}
 												}
@@ -2265,7 +2270,7 @@ window = {
 					# button_text = {
 					# 	layoutpolicy_horizontal = expanding
 					# 	blockoverride "text" {
-					# 		raw_text = "Sortiert nach [GetPlayer.MakeScope.Var('sort_sp_buildings').GetFlagName]. Change, hotkey T."
+					# 		raw_text = "Sorted by [GetPlayer.MakeScope.Var('sort_sp_buildings').GetFlagName]. Change, hotkey T."
 					# 	}
 					# 	shortcut = map_mode_cultures
 					# 	onclick = "[GetVariableSystem.Set('sp_sorting', 'yes')]"
@@ -2280,7 +2285,7 @@ window = {
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "[Select_CString(ScriptedGui.IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'Sorted by tax, sort by distance', 'Sorted by distance, sort by tax')], Taste T."
+									raw_text = "[Select_CString(ScriptedGui.IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'Sorted by tax, sort by distance', 'Sorted by distance, sort by tax')], hotkey T."
 								}
 							}
 							onclick = "[GetScriptedGui('sort_sp_tax').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -2355,7 +2360,7 @@ window = {
 											}
 
 											text_single = {
-												raw_text = "Steuern [Province.GetHolding.GetIncome|1=],"
+												raw_text = "Tax [Province.GetHolding.GetIncome|1=],"
 												tooltip = "[Province.GetHolding.GetTaxTooltip]"
 
 											}
@@ -2467,7 +2472,7 @@ window = {
 							onclick = "[GetScriptedGui('integrate_titles').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "Integrate [GetDataModelSize(GetPlayer.MakeScope.GetList('integrate_titles'))] Grafschaften."
+								raw_text = "Integrate [GetDataModelSize(GetPlayer.MakeScope.GetList('integrate_titles'))] counties."
 							}
 						}
 
@@ -2476,7 +2481,7 @@ window = {
 							onclick = "[GetScriptedGui('low_control_counties').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "Increase control in [GetPlayer.MakeScope.ScriptValue('low_control_counties')] Grafschaften."
+								raw_text = "Increase control in [GetPlayer.MakeScope.ScriptValue('low_control_counties')] counties."
 							}
 						}
 					}
@@ -2521,7 +2526,7 @@ window = {
 									}
 								}
 								blockoverride "text" {
-									raw_text = "[GetVariableSystem.Get('macrobuilder')], zurück, B."
+									raw_text = "[GetVariableSystem.Get('macrobuilder')], go back, B."
 								}
 								shortcut = go_back
 								onclick = "[GetVariableSystem.Clear('macrobuilder')]"
@@ -2530,7 +2535,7 @@ window = {
 							button_text = {
 								onclick = "[GetScriptedGui('build_farms').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 								blockoverride "text" {
-									raw_text = "Neu laden mit Umschalt E."
+									raw_text = "Reload with Shift E."
 								}
 								shortcut = map_mode_dejure_empires
 							}
@@ -2573,7 +2578,7 @@ window = {
 									}
 								}
 								blockoverride "text" {
-									raw_text = "[GetVariableSystem.Get('macrobuilder')], zurück, B."
+									raw_text = "[GetVariableSystem.Get('macrobuilder')], go back, B."
 								}
 								shortcut = go_back
 								onclick = "[GetVariableSystem.Clear('macrobuilder')]"
@@ -2582,7 +2587,7 @@ window = {
 							button_text = {
 								onclick = "[GetScriptedGui('integrate_titles').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 								blockoverride "text" {
-									raw_text = "Neu laden mit Umschalt E."
+									raw_text = "Reload with Shift E."
 								}
 								shortcut = map_mode_dejure_empires
 							}
@@ -2607,7 +2612,7 @@ window = {
 									}
 								}
 								blockoverride "text" {
-									raw_text = "[GetVariableSystem.Get('macrobuilder')], zurück, B."
+									raw_text = "[GetVariableSystem.Get('macrobuilder')], go back, B."
 								}
 								shortcut = go_back
 								onclick = "[GetVariableSystem.Clear('macrobuilder')]"
@@ -2616,7 +2621,7 @@ window = {
 							button_text = {
 								onclick = "[GetScriptedGui('low_control_counties').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 								blockoverride "text" {
-									raw_text = "Neu laden mit Umschalt E."
+									raw_text = "Reload with Shift E."
 								}
 								shortcut = map_mode_dejure_empires
 							}
@@ -2784,7 +2789,7 @@ types OCR
 				raw_text = "G,"
 			}
 			text_single = {
-				raw_text = " zeige"
+				raw_text = " showing"
 				visible = "[GetVariableSystem.HasValue('realm_tabs', 'rulers')]"
 			}
 		}

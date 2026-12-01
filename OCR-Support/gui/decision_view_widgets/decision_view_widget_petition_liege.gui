@@ -158,7 +158,7 @@ types OCR {
 				raw_text = "Disabled,"
 			}
 			text_single = {
-				raw_text = "Ausgewählt,"
+				raw_text = "Selected,"
 				visible = "[Entry.IsSelected]"
 			}
 		}

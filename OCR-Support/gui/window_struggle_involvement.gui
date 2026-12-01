@@ -105,13 +105,14 @@ window = {
 								raw_text = "tab 1"
 							}
 							text_single = {
-								raw_text = "Ausgewählt"
+								raw_text = "Selected"
 								visible = "[StruggleInvolvementWindow.IsShowingParticipants]"
 							}
 						}
 						blockoverride "dot" {
 						}
 						shortcut = speed_1
+						shortcut = _kp_1
 					}
 
 					button_text = {
@@ -132,13 +133,14 @@ window = {
 								raw_text = "tab 2"
 							}
 							text_single = {
-								raw_text = "Ausgewählt"
+								raw_text = "Selected"
 								visible = "[StruggleInvolvementWindow.IsShowingFaiths]"
 							}
 						}
 						blockoverride "dot" {
 						}
 						shortcut = speed_2
+						shortcut = _kp_2
 					}
 
 					button_text = {
@@ -158,13 +160,14 @@ window = {
 								raw_text = "tab 3"
 							}
 							text_single = {
-								raw_text = "Ausgewählt"
+								raw_text = "Selected"
 								visible = "[StruggleInvolvementWindow.IsShowingCultures]"
 							}
 						}
 						blockoverride "dot" {
 						}
 						shortcut = speed_3
+						shortcut = _kp_3
 					}
 				}
 
@@ -196,7 +199,7 @@ window = {
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "Ausgewählt"
+									raw_text = "Selected"
 									visible = "[StruggleInvolvementWindow.IsShowingAllParticipants]"
 								}
 							}
@@ -212,7 +215,7 @@ window = {
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "Ausgewählt"
+									raw_text = "Selected"
 									visible = "[StruggleInvolvementWindow.IsShowingInvolvedParticipants]"
 								}
 							}
@@ -228,7 +231,7 @@ window = {
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "Ausgewählt"
+									raw_text = "Selected"
 									visible = "[StruggleInvolvementWindow.IsShowingInterloperParticipants]"
 								}
 							}

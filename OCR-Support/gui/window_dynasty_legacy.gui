@@ -136,7 +136,7 @@ window = {
 						space = { }
 
 						text_single = {
-							raw_text = "Du hast [GetPlayer.GetDynasty.GetPrestige|0]"
+							raw_text = "You have [GetPlayer.GetDynasty.GetPrestige|0]"
 						}
 						dot = { }
 						expand = { }
@@ -400,7 +400,7 @@ confirmation_popup = {
 					}
 					blockoverride "extra" {
 						text_single = {
-							raw_text = ", Ausgewählt"
+							raw_text = ", Selected"
 							visible = "[EqualTo_string( Trait.GetKey, DynastyPerkConfirmation.GetSelectedTrait.GetKey ) ]"
 						}
 					}

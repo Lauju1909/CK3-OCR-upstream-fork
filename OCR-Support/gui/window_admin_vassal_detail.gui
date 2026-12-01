@@ -234,7 +234,7 @@
 					button_text = {
 						using = title_click
 						blockoverride "text" {
-							raw_text = "[Character.GetTitleAsNameNoTooltip] holds [GuiScope.SetRoot( Title.MakeScope ).AddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title')] von [Title.MakeScope.ScriptValue('counties_in_title')] de-jure counties."
+							raw_text = "[Character.GetTitleAsNameNoTooltip] holds [GuiScope.SetRoot( Title.MakeScope ).AddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title')] out of [Title.MakeScope.ScriptValue('counties_in_title')] de-jure counties."
 						}
 					}
 
@@ -262,7 +262,7 @@
 								raw_text = "[Character.GetNameNoTooltip], [Character.GetAge],"
 							}
 							text_single = {
-								raw_text = "[Character.Custom('BaseRankName')] of [Character.RealmSize] Grafschaften."
+								raw_text = "[Character.Custom('BaseRankName')] of [Character.RealmSize] counties."
 							}
 							text_single = {
 								raw_text = "h hotkey."
@@ -481,7 +481,7 @@
 							}
 
 							text_single = {
-								raw_text = "Gold,"
+								raw_text = "gold,"
 							}
 
 							text_single = {
@@ -528,20 +528,20 @@
 
 						text_single = {
 							visible = "[Character.IsLocalPlayer]"
-							raw_text = "Du hast"
+							raw_text = "You have"
 						}
 						text_single = {
 							visible = "[Not(Character.IsLocalPlayer)]"
 							raw_text = "[Character.GetSheHe|U] has"
 						}
 						text_single = {
-							raw_text = "[Character.GetGold|0] Gold,"
+							raw_text = "[Character.GetGold|0] gold,"
 						}
 						text_single = {
 							raw_text = "[Character.GetBalance|1=] a month"
 						}
 						text_single = {
-							raw_text = "and [Character.GetMilitaryStrengthText] Soldaten."
+							raw_text = "and [Character.GetMilitaryStrengthText] soldiers."
 						}
 					}
 
@@ -582,7 +582,7 @@
 						}
 
 						text_single = {
-							raw_text = "von [Add_CFixedPoint(Character.MakeScope.ScriptValue('bav_maa_title_cap'), Select_CFixedPoint(EqualTo_string(Character.GetHouse.GetHousePowerBonus.GetName, GetHousePowerBonus('army_quartermasters').GetName), '(CFixedPoint)1', '(CFixedPoint)0'))],"
+							raw_text = "out of [Add_CFixedPoint(Character.MakeScope.ScriptValue('bav_maa_title_cap'), Select_CFixedPoint(EqualTo_string(Character.GetHouse.GetHousePowerBonus.GetName, GetHousePowerBonus('army_quartermasters').GetName), '(CFixedPoint)1', '(CFixedPoint)0'))],"
 						}
 
 						text_single = {

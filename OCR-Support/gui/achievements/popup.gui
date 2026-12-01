@@ -112,7 +112,7 @@ window = {
 							# button_primary_text = {
 							# 	layoutpolicy_horizontal = expanding
 							#     blockoverride "text" {
-							#         raw_text = "Schließen"
+							#         raw_text = "Dismiss"
 							#     }
 							# 	onclick = "[GUIAchievement.Remove]"
 							# }
@@ -132,7 +132,7 @@ window = {
 			layoutpolicy_horizontal = expanding
 			onclick = "[Set('clear_achievements', 'yes')]"
 			blockoverride "text" {
-				raw_text = "Schließen"
+				raw_text = "Dismiss"
 			}
 		}
 		expand = {}

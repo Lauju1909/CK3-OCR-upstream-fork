@@ -242,7 +242,7 @@ window = {
 									spacing = 3
 
 									text_single = {
-										raw_text = "Derzeit in [Character.GetFirstNamePossessiveOrMyNoTooltip] jurisdiction,"
+										raw_text = "Currently in [Character.GetFirstNamePossessiveOrMyNoTooltip] jurisdiction,"
 									}
 
 									text_single = {
@@ -258,7 +258,7 @@ window = {
 									layoutpolicy_horizontal = expanding
 									visible = "[Not(TaxSlotItem.HasTaxCollector)]"
 									blockoverride "text" {
-										raw_text = "Derzeit in [TaxSlot.GetName], click to appoint a collector."
+										raw_text = "Currently in [TaxSlot.GetName], click to appoint a collector."
 									}
 									onclick = "[ToggleGameViewData( 'tax_slot_appoint_tax_collector', TaxSlotItem.GetTaxSlot.GetID )]"
 								}
@@ -369,11 +369,11 @@ window = {
 									blockoverride "tax_select" {
 										text_single = {
 											visible = "[Not(TaxSlotAssignVassalWindow.CanSelectTaxSlot( TaxSlot.Self ))]"
-											raw_text = "Nicht wählbar"
+											raw_text = "Can't pick"
 										}
 										text_single = {
 											visible = "[TaxSlotAssignVassalWindow.IsTaxSlotSelected( TaxSlotItem.Self )]"
-											raw_text = "Ausgewählt"
+											raw_text = "Selected"
 										}
 									}
 									blockoverride "tax_click" {
@@ -389,7 +389,7 @@ window = {
 											spacing = 3
 
 											text_single = {
-												raw_text = "[TaxSlot.GetTaxedVassalsAmount] von [TaxSlot.GetVassalLimit] taxpayers,"
+												raw_text = "[TaxSlot.GetTaxedVassalsAmount] out of [TaxSlot.GetVassalLimit] taxpayers,"
 											}
 
 											text_single = {

@@ -1,4 +1,4 @@
-types OCR
+﻿types OCR
 {
 
 	type court_grandeur_expected_level_vbox_ocr = vbox {
@@ -111,6 +111,7 @@ types OCR
 
 		widget_court_amenity_ocr = {
 			shortcut = speed_1
+			shortcut = _kp_1
 			blockoverride "pre" {
 				text_single = {
 					raw_text = "1,"
@@ -121,6 +122,7 @@ types OCR
 		}
 		widget_court_amenity_ocr = {
 			shortcut = speed_2
+			shortcut = _kp_2
 			blockoverride "pre" {
 				text_single = {
 					raw_text = "2,"
@@ -131,6 +133,7 @@ types OCR
 		}
 		widget_court_amenity_ocr = {
 			shortcut = speed_3
+			shortcut = _kp_3
 			blockoverride "pre" {
 				text_single = {
 					raw_text = "3,"
@@ -141,6 +144,7 @@ types OCR
 		}
 		widget_court_amenity_ocr = {
 			shortcut = speed_4
+			shortcut = _kp_4
 			blockoverride "pre" {
 				text_single = {
 					raw_text = "4,"
@@ -295,7 +299,7 @@ types OCR
 	    }
 		blockoverride "extra" {
 			text_single = {
-				raw_text = "Stufe [Add_int32( CourtAmenitiesWindow.GetCurrentSettingLevel( CourtAmenitiesCategoryItem.Self ), '(int32)1' )]."
+				raw_text = "level [Add_int32( CourtAmenitiesWindow.GetCurrentSettingLevel( CourtAmenitiesCategoryItem.Self ), '(int32)1' )]."
 			}
 			text_single = {
 				visible = "[CourtAmenitiesWindow.IsCategoryOnCooldown( CourtAmenitiesCategoryItem.Self )]"
@@ -398,7 +402,7 @@ types OCR
 							}
 							text_single = {
 								visible = "[EqualTo_int32( CourtAmenitiesSettingItem.GetLevel, CourtAmenitiesWindow.GetCurrentSettingLevel( CourtAmenitiesCategoryItem.Self ) ) ]"
-								raw_text = "Aktuell:"
+								raw_text = "Current:"
 							}
 						}
 					    blockoverride "text" {

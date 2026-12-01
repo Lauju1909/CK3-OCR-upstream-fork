@@ -434,7 +434,7 @@
 									# 		visible = "[EqualTo_string(ActivityPlanner.GetActivityType.GetKey, 'activity_tour')]"
 									# 		layoutpolicy_horizontal = expanding
 									# 	    blockoverride "text" {
-									# 	        raw_text = "Auswählen [Select_CString(GreaterThan_int32(GetDataModelSize( GetPlayer.MakeScope.GetList('maa_origins')), '(int32)10'), 'top 10', Localize('all_tour_targets'))] Vasallen."
+									# 	        raw_text = "Select [Select_CString(GreaterThan_int32(GetDataModelSize( GetPlayer.MakeScope.GetList('maa_origins')), '(int32)10'), 'top 10', Localize('all_tour_targets'))] vassals."
 									# 	    }
 									# 		onclick = "[Set('select_all_tour', 'yes')]"
 									# 		onclick = "[PdxGuiWidget.TriggerAnimation('stop')]"
@@ -582,7 +582,7 @@
 									blockoverride "extra_extra" {
 										text_single = {
 											visible = "[EqualTo_string(ActivityPlanner.GetActivityType.GetKey, 'activity_feast')]"
-											raw_text = "[GuiScope.SetRoot(Province.GetCounty.GetTitle.MakeScope).ScriptValue('county_opinion_val')|0] Meinung,"
+											raw_text = "[GuiScope.SetRoot(Province.GetCounty.GetTitle.MakeScope).ScriptValue('county_opinion_val')|0] opinion,"
 											raw_tooltip = "Popular opinion of you in [Province.GetCounty.GetTitle.GetNameNoTooltip]. [AddLine('The feast would add a modifier increasing it.')]"
 										}
 									}
@@ -1006,7 +1006,7 @@ types OCR {
 					visible = "[Not(EqualTo_int32(ActivityPlanner.GetSelectedSpecialOption.GetIndexInCategory, '(int32)2'))]"
 
 					text_single = {
-						raw_text = "[Character.GetMilitaryStrengthText] Soldaten,"
+						raw_text = "[Character.GetMilitaryStrengthText] soldiers,"
 					}
 					text_single = {
 						visible = "[Character.ShouldShowDreadEffectIconFor( GetPlayer )]"
@@ -1105,7 +1105,7 @@ types OCR {
 							visible = "[ObjectsEqual(PlannedActivityPhase.GetPhase, ActivityPhase.Self)]"
 							blockoverride "pre" {
 								text_single = {
-									raw_text = "Aktivität:"
+									raw_text = "Activity:"
 								}
 							}
 							blockoverride "text" {
@@ -1115,7 +1115,7 @@ types OCR {
 								visible = "[Not(PlannerCanPickActivityPhase( ActivityPhase, PlannedActivityPhase.GetLocation ))]"
 							}
 							blockoverride "disabled text" {
-								raw_text = "Nicht wählbar"
+								raw_text = "Can't pick"
 							}
 							onclick = "[ActivityPlanner.SelectPhaseTypeFor(PlannedActivityPhase.AccessSelf, ActivityPhase.Self)]"
 							enabled = "[PlannerCanPickActivityPhase( ActivityPhase, PlannedActivityPhase.GetLocation )]"
@@ -1137,7 +1137,7 @@ types OCR {
 
 			text_single = {
 				layoutpolicy_horizontal = expanding
-				raw_text = "Aktivität:"
+				raw_text = "Activity:"
 			}
 
 			vbox = {
@@ -1158,7 +1158,7 @@ types OCR {
 								raw_text = "[IndexNumber],"
 							}
 							text_single = {
-								raw_text = "Ausgewählt,"
+								raw_text = "Selected,"
 								visible = "[ObjectsEqual(PlannedActivityPhase.GetPhase, ActivityPhase.Self)]"
 							}
 						}
@@ -1169,7 +1169,7 @@ types OCR {
 							visible = "[Not(PlannerCanPickActivityPhase( ActivityPhase, PlannedActivityPhase.GetLocation ))]"
 						}
 						blockoverride "disabled text" {
-							raw_text = "Nicht wählbar"
+							raw_text = "Can't pick"
 						}
 						onclick = "[ActivityPlanner.SelectPhaseTypeFor(PlannedActivityPhase.AccessSelf, ActivityPhase.Self)]"
 						enabled = "[PlannerCanPickActivityPhase( ActivityPhase, PlannedActivityPhase.GetLocation )]"
@@ -1460,7 +1460,7 @@ types OCR {
 							blockoverride "extra" {
 								text_single = {
 									visible = "[ObjectsEqual(ActivityPlanner.GetSelectedSpecialOption, ActivityOption.Self)]"
-									raw_text = "Ausgewählt"
+									raw_text = "Selected"
 								}
 							}
 						}
@@ -1609,7 +1609,7 @@ types OCR {
 							}
 							text_single = {
 								visible = "[ObjectsEqual( ActiveActivityOption.GetOption, ActivityOption.Self )]"
-								raw_text = "Ausgewählt,"
+								raw_text = "Selected,"
 							}
 						}
 
@@ -2770,7 +2770,7 @@ types ActivityPlannerTypes
 						onclick = "[OpenGameViewData( 'activity_guest_list', ActivityPlanner.AccessSelf )]"
 						blockoverride "pre" {
 							text_single = {
-								raw_text = "Ansehen"
+								raw_text = "View"
 							}
 						}
 						blockoverride "text" {

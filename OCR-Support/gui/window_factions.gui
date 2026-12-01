@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ##################### FACTIONS #######################
 ######################################################
 
@@ -61,6 +61,7 @@ window = {
 					layoutpolicy_horizontal = expanding
 					onclick = "[GetVariableSystem.Set( 'factions_view_tabs', 'against_you' )]"
 					shortcut = speed_1
+					shortcut = _kp_1
 					visible = "[Not(IsLandlessAdventurer(GetPlayer))]"
 					blockoverride "pre" {
 						text_single = {
@@ -72,7 +73,7 @@ window = {
 
 						text_single = {
 							visible = "[GetVariableSystem.HasValue( 'factions_view_tabs', 'against_you' )]"
-							raw_text = "Ausgewählt"
+							raw_text = "Selected"
 						}
 					}
 				}
@@ -82,6 +83,7 @@ window = {
 					onclick = "[GetVariableSystem.Set( 'factions_view_tabs', 'against_liege' )]"
 					visible = "[Or( Not(GetPlayer.IsIndependentRuler), FactionsWindow.IsInAnyFaction)]"
 					shortcut = speed_2
+					shortcut = _kp_2
 					blockoverride "pre" {
 						spacing = 3
 						text_single = {
@@ -93,7 +95,7 @@ window = {
 
 						text_single = {
 							visible = "[GetVariableSystem.HasValue( 'factions_view_tabs', 'against_liege' )]"
-							raw_text = "Ausgewählt"
+							raw_text = "Selected"
 						}
 					}
 				}
@@ -202,10 +204,10 @@ window = {
 													}
 													blockoverride "extra" {
 														text_single = {
-															raw_text = "[Character.GetMilitaryStrengthText] Mann,"
+															raw_text = "[Character.GetMilitaryStrengthText] men,"
 														}
 														text_single = {
-															raw_text = "Meinung [Character.GetOpinionOf(GetPlayer)]."
+															raw_text = "Opinion [Character.GetOpinionOf(GetPlayer)]."
 															tooltip = "[Character.GetOpinionBreakdownText( GetPlayer )]"
 														}
 														text_single = {
@@ -1117,10 +1119,10 @@ types  FactionWindow
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "[Character.GetMilitaryStrengthText] Mann, [FactionCharacterMember.CalcPower|%0]."
+									raw_text = "[Character.GetMilitaryStrengthText] men, [FactionCharacterMember.CalcPower|%0]."
 								}
 								text_single = {
-									raw_text = "Meinung [Character.GetOpinionOf(GetPlayer)]."
+									raw_text = "Opinion [Character.GetOpinionOf(GetPlayer)]."
 									tooltip = "[Character.GetOpinionBreakdownText( GetPlayer )]"
 								}
 								text_single = {
@@ -1173,7 +1175,7 @@ types  FactionWindow
 									raw_text = "[FactionCountyMember.CalcPower|%0]."
 								}
 								text_single = {
-									raw_text = "Meinung "
+									raw_text = "Opinion "
 								}
 								text_single = {
 									text = "FACTIONS_WINDOW_COUNTY_OPINION"

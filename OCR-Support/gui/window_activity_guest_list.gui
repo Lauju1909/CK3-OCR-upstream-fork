@@ -79,7 +79,7 @@ window = {
 						shortcut = character_finder
 						onclick = "[GetVariableSystem.Toggle('guest_filters')]"
 					    blockoverride "text" {
-					        # raw_text = "Schließen"
+					        # raw_text = "Close"
 					    }
 					}
 

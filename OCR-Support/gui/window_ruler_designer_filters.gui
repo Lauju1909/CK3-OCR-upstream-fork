@@ -1,4 +1,4 @@
-types DesignerOCR {
+﻿types DesignerOCR {
 	type designer_filters = window {
 		size = { 100% 100% }
 		using = Window_Background_No_Edge
@@ -68,9 +68,11 @@ types DesignerOCR {
 					onclick = "[RulerDesignerWindow.SetSexuality( 'heterosexual' )]"
 					blockoverride "dot" { }
 					shortcut = speed_1
+					shortcut = _kp_1
 				}
 				button_text = {
 					shortcut = speed_2
+					shortcut = _kp_2
 					blockoverride "pre" {
 						text_single = {
 							raw_text = "2,"
@@ -96,6 +98,7 @@ types DesignerOCR {
 						raw_text = "RULER_DESIGNER_SET_SEXUALITY_BISEXUAL"
 					}
 					shortcut = speed_3
+					shortcut = _kp_3
 					onclick = "[RulerDesignerWindow.SetSexuality( 'bisexual' )]"
 					blockoverride "dot" { }
 				}
@@ -111,6 +114,7 @@ types DesignerOCR {
 						raw_text = "RULER_DESIGNER_SET_SEXUALITY_ASEXUAL"
 					}
 					shortcut = speed_4
+					shortcut = _kp_4
 					onclick = "[RulerDesignerWindow.SetSexuality( 'asexual' )]"
 					blockoverride "dot" { }
 				}
@@ -121,6 +125,7 @@ types DesignerOCR {
 					}
 					onclick = "[RulerDesignerWindow.SetSexuality( 'none' )]"
 					shortcut = speed_5
+					shortcut = _kp_5
 					blockoverride "dot" { }
 				}
 			}

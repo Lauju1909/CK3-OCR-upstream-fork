@@ -212,51 +212,61 @@
 											button = {
 												visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)0' ), And( Not( TenetItem.IsPersonalTenet ), Character.CanPickAsPersonalTenet( TenetType.Self ) ) )]"
 												shortcut = menu_1
+												shortcut = _kp_1
 												onclick = "[PersonalBeliefsWindow.SelectNewPersonalTenet( TenetItem.GetTenet.Self )]"
 											}
 											button = {
 												visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)1' ), And( Not( TenetItem.IsPersonalTenet ), Character.CanPickAsPersonalTenet( TenetType.Self ) ) )]"
 												shortcut = menu_2
+												shortcut = _kp_2
 												onclick = "[PersonalBeliefsWindow.SelectNewPersonalTenet( TenetItem.GetTenet.Self )]"
 											}
 											button = {
 												visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)2' ), And( Not( TenetItem.IsPersonalTenet ), Character.CanPickAsPersonalTenet( TenetType.Self ) ) )]"
 												shortcut = menu_3
+												shortcut = _kp_3
 												onclick = "[PersonalBeliefsWindow.SelectNewPersonalTenet( TenetItem.GetTenet.Self )]"
 											}
 											button = {
 												visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)3' ), And( Not( TenetItem.IsPersonalTenet ), Character.CanPickAsPersonalTenet( TenetType.Self ) ) )]"
 												shortcut = menu_4
+												shortcut = _kp_4
 												onclick = "[PersonalBeliefsWindow.SelectNewPersonalTenet( TenetItem.GetTenet.Self )]"
 											}
 											button = {
 												visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)4' ), And( Not( TenetItem.IsPersonalTenet ), Character.CanPickAsPersonalTenet( TenetType.Self ) ) )]"
 												shortcut = menu_5
+												shortcut = _kp_5
 												onclick = "[PersonalBeliefsWindow.SelectNewPersonalTenet( TenetItem.GetTenet.Self )]"
 											}
 											button = {
 												visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)5' ), And( Not( TenetItem.IsPersonalTenet ), Character.CanPickAsPersonalTenet( TenetType.Self ) ) )]"
 												shortcut = menu_6
+												shortcut = _kp_6
 												onclick = "[PersonalBeliefsWindow.SelectNewPersonalTenet( TenetItem.GetTenet.Self )]"
 											}
 											button = {
 												visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)6' ), And( Not( TenetItem.IsPersonalTenet ), Character.CanPickAsPersonalTenet( TenetType.Self ) ) )]"
 												shortcut = menu_7
+												shortcut = _kp_7
 												onclick = "[PersonalBeliefsWindow.SelectNewPersonalTenet( TenetItem.GetTenet.Self )]"
 											}
 											button = {
 												visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)7' ), And( Not( TenetItem.IsPersonalTenet ), Character.CanPickAsPersonalTenet( TenetType.Self ) ) )]"
 												shortcut = menu_8
+												shortcut = _kp_8
 												onclick = "[PersonalBeliefsWindow.SelectNewPersonalTenet( TenetItem.GetTenet.Self )]"
 											}
 											button = {
 												visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)8' ), And( Not( TenetItem.IsPersonalTenet ), Character.CanPickAsPersonalTenet( TenetType.Self ) ) )]"
 												shortcut = menu_9
+												shortcut = _kp_9
 												onclick = "[PersonalBeliefsWindow.SelectNewPersonalTenet( TenetItem.GetTenet.Self )]"
 											}
 											button = {
 												visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)9' ), And( Not( TenetItem.IsPersonalTenet ), Character.CanPickAsPersonalTenet( TenetType.Self ) ) )]"
 												shortcut = menu_10
+												shortcut = _kp_0
 												onclick = "[PersonalBeliefsWindow.SelectNewPersonalTenet( TenetItem.GetTenet.Self )]"
 											}
 

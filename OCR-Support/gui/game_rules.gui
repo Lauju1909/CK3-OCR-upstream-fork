@@ -273,7 +273,7 @@
 											onclick = "[PdxGuiWidget.Hide]"
 											using = close_window_ocr
 											blockoverride "text" {
-												raw_text = "Zeige [Add_int32(Multiply_int32(PdxGuiWidget.GetIndexInDataModel, '(int32)40'), '(int32)1')] to [Min_int32(Multiply_int32(IndexNumber, '(int32)40'), GetDataModelSize(JominiGameRules.GetVisibleSettings))], return with Escape."
+												raw_text = "Showing [Add_int32(Multiply_int32(PdxGuiWidget.GetIndexInDataModel, '(int32)40'), '(int32)1')] to [Min_int32(Multiply_int32(IndexNumber, '(int32)40'), GetDataModelSize(JominiGameRules.GetVisibleSettings))], return with Escape."
 											}
 										}
 
@@ -424,6 +424,7 @@
 								}
 								shortcut = decrease_speed_2
 								shortcut = speed_1
+								shortcut = _kp_1
 								visible = "[And( IsHost, Not( HasGameStartedForTheFirstTime ) )]"
 								onclick = "[GuiGameRule.Prev]"
 								clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_decrement"
@@ -436,6 +437,7 @@
 								}
 								shortcut = increase_speed_2
 								shortcut = speed_2
+								shortcut = _kp_2
 								visible = "[And( IsHost, Not( HasGameStartedForTheFirstTime ) )]"
 								onclick = "[GuiGameRule.Next]"
 								clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_decrement"

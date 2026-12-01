@@ -115,7 +115,7 @@
 				blockoverride "pre" {
 					text_single = {
 						align = left
-						raw_text = "Öffnen"
+						raw_text = "Open"
 						margin_right = 3
 					}
 				}
