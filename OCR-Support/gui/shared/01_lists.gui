@@ -2265,10 +2265,10 @@ types Pages {
 }
 
 template paper_flip_forward_ocr {
-  clicksound = "event:/paper_flip_forward_ocr"
+  clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_tab"
 }
 template paper_flip_back_ocr {
-  clicksound = "event:/paper_flip_back_ocr"
+  clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_close"
 }
 template sgui_click {
   onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"

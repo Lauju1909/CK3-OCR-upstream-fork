@@ -1,6 +1,6 @@
-﻿NGameAudioEffects = {
+NGameAudioEffects = {
 	# MOVE_ARMY = "event:/SFX/UI/Unit/Army/sfx_ui_unit_army_move_order"
-	MOVE_ARMY = "event:/army_move_fix"
+	MOVE_ARMY = "event:/SFX/UI/Unit/Army/sfx_ui_unit_army_move_order"
 	# SELECT_ARMY = "event:/select_army_marine"
 	# SELECT_ARMY = "event:/SFX/UI/Unit/Army/sfx_ui_unit_army_select_army"
 }

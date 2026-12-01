@@ -1,4 +1,4 @@
-﻿######################################################
+######################################################
 #################### META INFO #######################
 ######################################################
 
@@ -107,7 +107,7 @@ widget = {
 			blockoverride "text" {
 				raw_text = "1"
 			}
-			clicksound = "event:/siege_started"
+			clicksound = "event:/SFX/UI/Siege/sfx_ui_siege_vfx_fire_01"
 		}
 
 
@@ -117,7 +117,7 @@ widget = {
 			blockoverride "text" {
 				raw_text = "2"
 			}
-			clicksound = "event:/breach_02"
+			clicksound = "event:/SFX/UI/War/Siege/Fortstate/sfx_ui_war_siege_fortstate_breach"
 		}
 
 		button_text = {
@@ -127,8 +127,8 @@ widget = {
 				raw_text = "3"
 			}
 
-			# clicksound = "event:/money_out_ocr"
-			clicksound = "event:/sfx_ui_message_theme_negative"
+			# clicksound = "event:/SFX/UI/Notifications/Toasts/sfx_ui_notifications_toast_negative"
+			clicksound = "event:/SFX/UI/Notifications/Messages/sfx_ui_message_theme_negative"
 		}
 		#
 		# spacer = {}
@@ -191,7 +191,7 @@ widget = {
 				state = {
 					name = daily_tick
 					start_sound = {
-						# soundeffect = "event:/daily_tick_ocr"
+						# soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_pointer_over"
 						soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_pointer_over"
 					}
 				}
@@ -202,7 +202,7 @@ widget = {
 				state = {
 					name = daily_tick
 					start_sound = {
-						soundeffect = "event:/daily_tick_ocr"
+						soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_pointer_over"
 						# soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_pointer_over"
 					}
 				}
@@ -232,7 +232,7 @@ widget = {
 						start_sound = {
 							# soundeffect = "event:/SFX/UI/Character/Lifestyle/sfx_ui_character_lifestyle_stewardship_lifestyle"
 							# soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_confirm"
-							soundeffect = "event:/money_in_ocr"
+							soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_select"
 						}
 					}
 				}
@@ -241,7 +241,7 @@ widget = {
 					state = {
 						name = monthly_tick
 						start_sound = {
-							soundeffect = "event:/money_out_ocr"
+							soundeffect = "event:/SFX/UI/Notifications/Toasts/sfx_ui_notifications_toast_negative"
 						}
 					}
 				}

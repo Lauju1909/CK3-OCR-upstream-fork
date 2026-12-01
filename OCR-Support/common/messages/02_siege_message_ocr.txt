@@ -1,4 +1,4 @@
-﻿msg_siege_won = {
+msg_siege_won = {
 	icon = "siege"
 	style = good
 	message_filter_type = siege_won
@@ -12,8 +12,8 @@ msg_siege_started = {
 	icon = "siege"
 	style = bad
 	message_filter_type = siege_started_enemy
-	# soundeffect = "event:/siege_started"
-	soundeffect = "event:/breach_02"
+	# soundeffect = "event:/SFX/UI/Siege/sfx_ui_siege_vfx_fire_01"
+	soundeffect = "event:/SFX/UI/War/Siege/Fortstate/sfx_ui_war_siege_fortstate_breach"
 }
 msg_siege_lost_with_text = {
 	icon = "siege"
@@ -21,5 +21,5 @@ msg_siege_lost_with_text = {
 	desc = event_message_text
 	style = bad
 	message_filter_type = siege_won_enemy
-	# soundeffect = "event:/breach_02"
+	# soundeffect = "event:/SFX/UI/War/Siege/Fortstate/sfx_ui_war_siege_fortstate_breach"
 }

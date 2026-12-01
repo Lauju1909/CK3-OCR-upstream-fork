@@ -1,4 +1,4 @@
-﻿window = {
+window = {
 	name = "ingame_pausemenu"
 	# parentanchor = center
 	movable = no
@@ -83,7 +83,7 @@
 					visible = "[And(Not(GetPlayer.MakeScope.Var('daily_sound_loud').IsSet), Not(GetPlayer.MakeScope.Var('daily_sound_medium').IsSet))]"
 				}
 				onclick = "[GetScriptedGui('daily_sound_quiet').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-				# clicksound = "event:/daily_tick_ocr"
+				# clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_pointer_over"
 				clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_pointer_over"
 			}
 
@@ -95,7 +95,7 @@
 					visible = "[GetPlayer.MakeScope.Var('daily_sound_medium').IsSet]"
 				}
 				onclick = "[GetScriptedGui('daily_sound_medium').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-				clicksound = "event:/daily_tick_ocr"
+				clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_pointer_over"
 				# clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_pointer_over"
 			}
 
@@ -136,7 +136,7 @@
 					visible = "[Not(GetPlayer.MakeScope.Var('monthly_sound_confirm').IsSet)]"
 				}
 				onclick = "[GetScriptedGui('monthly_sound_gold').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-				clicksound = "event:/money_in_ocr"
+				clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_select"
 			}
 
 			button_text = {
