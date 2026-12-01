@@ -1,4 +1,4 @@
-﻿
+
 window_ocr = {
 	# gfxtype = windowgfx
 	name = "character_interaction_menu_window"
@@ -307,7 +307,7 @@ window_ocr = {
 					blockoverride "pre" {
 						spacing = 3
 						text_single = {
-							raw_text = "[Select_CString( GetScriptedGui('close_interactions').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'Checked', 'Unchecked')],"
+							raw_text = "[SelectLocalization( GetScriptedGui('close_interactions').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'ocr_gui_checked', 'ocr_gui_unchecked')],"
 						}
 					}
 					onclick = "[GetScriptedGui('close_interactions').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"

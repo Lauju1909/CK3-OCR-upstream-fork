@@ -1,4 +1,4 @@
-﻿widget = {
+widget = {
 	name = "outliner_window"
 	parentanchor = top
 	size = { 100% 100% }
@@ -919,7 +919,7 @@
 					onclick = "[GetScriptedGui('limit_armies').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					onclick = "[GetScriptedGui('sort_armies').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'location', GetPlayer.GetCapitalLocation.MakeScope ).End )]"
 					blockoverride "text" {
-						raw_text = "[Select_CString( GetScriptedGui('limit_armies').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'Checked', 'Unchecked')][Localize('ocr_gui_0327')]"
+						raw_text = "[SelectLocalization( GetScriptedGui('limit_armies').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'ocr_gui_checked', 'ocr_gui_unchecked')][Localize('ocr_gui_0327')]"
 					}
 				}
 			}

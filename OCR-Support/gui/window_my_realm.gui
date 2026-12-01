@@ -1,4 +1,4 @@
-﻿######################################################
+######################################################
 ##################### MY REALM #######################
 ######################################################
 window = {
@@ -2495,7 +2495,7 @@ window = {
 							blockoverride "pre" {
 								spacing = 3
 								text_single = {
-									raw_text = "[Select_CString(GetPlayer.MakeScope.Var('build_in_vassals').IsSet, 'checked', 'unchecked')],"
+									raw_text = "[SelectLocalization(GetPlayer.MakeScope.Var('build_in_vassals').IsSet, 'ocr_gui_checked', 'ocr_gui_unchecked')],"
 								}
 							}
 							blockoverride "text" {
@@ -2553,7 +2553,7 @@ window = {
 							blockoverride "pre" {
 								spacing = 3
 								text_single = {
-									raw_text = "[Select_CString(GetPlayer.MakeScope.Var('replace_buildings').IsSet, 'checked', 'unchecked')],"
+									raw_text = "[SelectLocalization(GetPlayer.MakeScope.Var('replace_buildings').IsSet, 'ocr_gui_checked', 'ocr_gui_unchecked')],"
 								}
 							}
 						    blockoverride "text" {

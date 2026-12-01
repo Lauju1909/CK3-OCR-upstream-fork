@@ -1,4 +1,4 @@
-﻿######################################################
+######################################################
 ################### COUNTY VIEW ######################
 ######################################################
 
@@ -3018,7 +3018,7 @@ window = {
 									layoutpolicy_horizontal = expanding
 									onclick = "[GetScriptedGui('show_coordinates').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 									blockoverride "text" {
-										raw_text = "[Select_CString( GetPlayer.MakeScope.Var('show_coordinates').IsSet, 'Checked', 'Unchecked')][Localize('ocr_gui_1084')]"
+										raw_text = "[SelectLocalization( GetPlayer.MakeScope.Var('show_coordinates').IsSet, 'ocr_gui_checked', 'ocr_gui_unchecked')][Localize('ocr_gui_1084')]"
 									}
 								}
 							}

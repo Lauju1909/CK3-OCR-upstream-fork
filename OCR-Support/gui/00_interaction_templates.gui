@@ -1,4 +1,4 @@
-﻿types CharacterInteraction
+types CharacterInteraction
 {
 	type vbox_sender_portrait_message = vbox {
 		margin = { 10 5 }
@@ -1701,7 +1701,7 @@
 		text_single = {
 			visible = "[And(Not( StringIsEmpty(CharacterInteractionConfirmationWindow.GetOptionsHeading) ), Not(CharacterInteractionConfirmationWindow.HasExclusiveOptions ))]"
 			layoutpolicy_horizontal = expanding
-			raw_text = "[CountItems] [CharacterInteractionConfirmationWindow.GetOptionsHeading], [PdxGuiWidget.FindChild('enabled').CountVisibleChildren] valid, [PdxGuiWidget.FindChild('checked').CountVisibleChildren] checked."
+			raw_text = "[CountItems] [CharacterInteractionConfirmationWindow.GetOptionsHeading], [PdxGuiWidget.FindChild('enabled').CountVisibleChildren] [Localize('ocr_gui_valid')], [PdxGuiWidget.FindChild('checked').CountVisibleChildren] [Localize('ocr_gui_checked')]."
 
 			hbox = {
 				datamodel = "[CharacterInteractionConfirmationWindow.GetOptionItems]"
@@ -1756,7 +1756,7 @@
 								visible = "[Not(And(OptionItem.IsValid, OptionItem.CanBeChanged))]"
 							}
 							text_single = {
-								raw_text = "[Select_CString(OptionItem.HasOption, 'Checked', 'Unchecked')],"
+								raw_text = "[SelectLocalization(OptionItem.HasOption, 'ocr_gui_checked', 'ocr_gui_unchecked')],"
 								visible = "[And(OptionItem.IsValid, Or(OptionItem.CanBeChanged, OptionItem.HasOption))]"
 							}
 						}

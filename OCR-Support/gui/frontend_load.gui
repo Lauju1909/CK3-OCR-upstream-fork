@@ -1,4 +1,4 @@
-﻿
+
 widget = {
 	name = "mainmenu_load"
 	size = { 100% 100% }
@@ -127,7 +127,7 @@ types LoadGameTypes
 						shortcut = map_mode_dejure_kingdoms
 						blockoverride "text" {
 							margin_left = 5
-							raw_text = "[Select_CString( GetVariableSystem.Exists('save_names'), 'Checked', 'Unchecked' )][Localize('ocr_gui_0185')]"
+							raw_text = "[SelectLocalization( GetVariableSystem.Exists('save_names'), 'ocr_gui_checked', 'ocr_gui_unchecked' )][Localize('ocr_gui_0185')]"
 						}
 					}
 

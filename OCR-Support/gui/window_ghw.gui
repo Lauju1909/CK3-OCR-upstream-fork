@@ -1,4 +1,4 @@
-﻿window = {
+window = {
 	name = "great_holy_war_window"
 	# parentanchor = center
 	datacontext = "[GreatHolyWarWindow.GetGreatHolyWar]"
@@ -475,12 +475,12 @@
 
 											text_single = {
 												visible = "[GetScriptedGui('is_overriding_designated_winner').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-												raw_text = "Checked,"
+												raw_text = "[Localize('ocr_gui_checked')],"
 											}
 
 											text_single = {
 												visible = "[Not(GetScriptedGui('is_overriding_designated_winner').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ))]"
-												raw_text = "Unchecked,"
+												raw_text = "[Localize('ocr_gui_unchecked')],"
 											}
 										}
 

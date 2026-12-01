@@ -1,4 +1,4 @@
-﻿window = {
+window = {
 	name = "save_game_window"
 	size = { 100% 100% }
 	movable = no
@@ -130,12 +130,12 @@
 							}
 							text_single = {
 								visible = "[CloudSaveData.ShouldSaveToCloud]"
-								raw_text = "checked,"
+								raw_text = "[Localize('ocr_gui_checked')],"
 							}
 
 							text_single = {
 								visible = "[Not(CloudSaveData.ShouldSaveToCloud)]"
-								raw_text = "unchecked,"
+								raw_text = "[Localize('ocr_gui_unchecked')],"
 							}
 
 							text_single = {

@@ -1,4 +1,4 @@
-﻿types Notifications {
+types Notifications {
 
   ######################################################
   ###################### ALERTS ########################
@@ -1601,7 +1601,7 @@
               blockoverride "pre" {
                 spacing = 3
                 text_single = {
-                  raw_text = "[Select_CString(GetScriptedGui('show_suggestions').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'unchecked', 'checked')],"
+                  raw_text = "[SelectLocalization(GetScriptedGui('show_suggestions').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'ocr_gui_unchecked', 'ocr_gui_checked')],"
                 }
               }
               blockoverride "text" {
