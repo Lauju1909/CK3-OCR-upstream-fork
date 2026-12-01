@@ -1666,7 +1666,7 @@
 	# 			layoutpolicy_horizontal = expanding
 	# 			blockoverride "pre" {
 	# 				text_single = {
-	# 					raw_text = "Can't pick,"
+	# 					raw_text = "Nicht wählbar,"
 	# 					visible = "[Not(And( OptionItem.IsValid, And( OptionItem.CanBeChanged, OptionItem.CanSetLevel( int32.GetInt ) ) ))]"
 	# 				}
 	# 				text_single = {

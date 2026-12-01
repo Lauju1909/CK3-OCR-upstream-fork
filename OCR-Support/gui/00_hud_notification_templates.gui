@@ -3848,7 +3848,7 @@ types OCR {
         visible = "[InGameBottomBar.HasGlobalNotificationEpidemic]"
       }
       # text_single = {
-        #   raw_text = "A plague is near! Hotkey P."
+        #   raw_text = "Eine Seuche ist nahe! Taste P."
         #   # visible = "[Not( InGameBottomBar.HasGlobalNotificationEpidemic )]"
         # }
 

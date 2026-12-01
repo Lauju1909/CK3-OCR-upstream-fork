@@ -1544,7 +1544,7 @@ widget = {
 								flowcontainer = {
 									# direction = vertical
 									text_single = {
-										raw_text = "Gold: [GetPlayer.GetGold|0]. Income"
+										raw_text = "Gold: [GetPlayer.GetGold|0]. Einkommen"
 									}
 									widget = {
 										size = { 5 0 }
@@ -1843,7 +1843,7 @@ widget = {
 							blockoverride "header" {
 								text_single = {
 									layoutpolicy_horizontal = expanding
-									raw_text = "Renown gain:"
+									raw_text = "Bekanntheits-Zuwachs:"
 								}
 							}
 						}
@@ -2428,7 +2428,7 @@ widget = {
 					# 	datacontext = "[TravelPlanData.GetCurrentLocation]"
 					# 	layoutpolicy_horizontal = expanding
 					# 		blockoverride "text" {
-					# 				raw_text = "Pan camera to your character, Shift Q."
+					# 				raw_text = "Kamera auf deinen Charakter zentrieren, Umschalt Q."
 					# 		}
 					# }
 					#
@@ -2439,7 +2439,7 @@ widget = {
 					# 	datacontext = "[TravelPlanData.GetCurrentLocation]"
 					# 	layoutpolicy_horizontal = expanding
 					# 		blockoverride "text" {
-					# 				raw_text = "Pan camera to your character, Shift Q."
+					# 				raw_text = "Kamera auf deinen Charakter zentrieren, Umschalt Q."
 					# 		}
 					# }
 				}

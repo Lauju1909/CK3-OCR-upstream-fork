@@ -60,7 +60,7 @@ types LoadGameTypes
 
 						blockoverride "header_text"
 						{
-							# raw_text = "Select a save to load."
+							# raw_text = "Spielstand zum Laden auswählen."
 							raw_text = "[Select_CString(FrontEndLoadView.HasSelectedSavegame, 'Selected save:', 'Select a save to laod.')]"
 						}
 
@@ -110,7 +110,7 @@ types LoadGameTypes
 						}
 						button_text = {
 							blockoverride "text" {
-								# raw_text = "Go back button."
+								# raw_text = "Zurück."
 							}
 							using = close_window_ocr
 							shortcut = "go_back"
@@ -246,7 +246,7 @@ types LoadGameTypes
 					}
 
 					text_single = {
-						raw_text = "Cloud save."
+						raw_text = "Cloud-Spielstand."
 						visible = "[SaveGameItem.IsCloudSave]"
 					}
 
@@ -283,7 +283,7 @@ types LoadGameTypes
 
 					# text_single = {
 					# 	visible = "[SaveGameItem.HasMissingDLCs]"
-					# 	raw_text = "Warning, tooltip."
+					# 	raw_text = "Warnung, siehe Tooltip."
 					# 	tooltip = "[SaveGameItem.GetMissingDLCInfo]"
 					# }
 

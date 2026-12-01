@@ -715,7 +715,7 @@
 							raw_text = "[GetDataModelSize(CourtPositionsWindow.GetCourtPositions)] [Localize('ocr_gui_0077')]"
 						}
 						# text_single = {
-						# 	raw_text = "For effects, see tooltips or open position."
+						# 	raw_text = "Für Effekte siehe Tooltips oder Hofamt öffnen."
 						# }
 					}
 
