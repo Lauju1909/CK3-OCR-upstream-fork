@@ -3,7 +3,7 @@ tags={
 	"Utilities"
 	"Translation"
 }
-name="OCR Support Deutsch (CK3 1.21+)"
+name="OCR Support (1.21+ / EN & DE)"
 picture="thumbnail.png"
 supported_version="1.21.*"
 path="mod/OCR-Support"
