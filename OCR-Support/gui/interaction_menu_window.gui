@@ -1,4 +1,4 @@
-
+﻿
 window_ocr = {
 	# gfxtype = windowgfx
 	name = "character_interaction_menu_window"
@@ -65,7 +65,7 @@ window_ocr = {
 							blockoverride "extra" {
 								spacing = 3
 								text_single = {
-									raw_text = "Interact with"
+									raw_text = "Interact mit"
 								}
 								text_single = {
 									visible = "[And(Not(Character.IsLocalPlayer), Is('ocr'))]"
@@ -91,7 +91,7 @@ window_ocr = {
 
 						button_text = {
 							blockoverride "text" {
-								raw_text = "[AddTextIf(Character.IsPinned, 'Un')]pin [Select_CString(Character.IsPinned, 'from', 'to')] outliner, hotkey O."
+								raw_text = "[AddTextIf(Character.IsPinned, 'Un')]pin [Select_CString(Character.IsPinned, 'from', 'to')] Übersicht, Taste O."
 							}
 							shortcut = mapmode_empires_secondary
 							name = "button_pin"
@@ -118,7 +118,7 @@ window_ocr = {
 
 						button_text = {
 							blockoverride "text" {
-								raw_text = "Rename."
+								raw_text = "Umbenennen."
 							}
 							name = "button_rename"
 							datacontext = "[GetScriptedGui( 'rename_character_after_birth' )]"
@@ -164,7 +164,7 @@ window_ocr = {
 						onclick = "[GetVariableSystem.Set('action_category', 'yes')]"
 						shortcut = army_split_half
 						blockoverride "text" {
-							raw_text = "Filter by category, F."
+							raw_text = "Filter von Kategorie, F."
 						}
 					}
 
@@ -173,7 +173,7 @@ window_ocr = {
 						onclick = "[GetVariableSystem.Clear('action_category')]"
 						shortcut = go_back
 						blockoverride "text" {
-							raw_text = "Filtered, [GetVariableSystem.Get('action_category')]. Go back, B."
+							raw_text = "Filtered, [GetVariableSystem.Get('action_category')]. Zurück, B."
 						}
 					}
 				}
@@ -185,12 +185,12 @@ window_ocr = {
 
 					text_single = {
 						visible = "[Isnt('favorite_interaction')]"
-						raw_text = "See tooltips for more information."
+						raw_text = "See Tooltips für mehr information."
 					}
 
 					text_single = {
 						visible = "[Isnt('favorite_interaction')]"
-						raw_text = "Right-click to favorite an action, updates when reopened."
+						raw_text = "Right-klicken zum favorite an action, Meldungen when reopened."
 					}
 				}
 			}
@@ -199,7 +199,7 @@ window_ocr = {
 			text_single = {
 				margin_left = 3
 				layoutpolicy_horizontal = expanding
-				raw_text = "[PdxGuiWidget.FindChild('items').GetChildrenCount] [Get('more_category')] Extras, [CountItems] enabled:"
+				raw_text = "[PdxGuiWidget.FindChild('items').GetChildrenCount] [Get('more_category')] Extras, [CountItems] aktiviert:"
 				visible = "[And(CharacterInteractionMenuWindow.AreMoreInteractionsVisisble, Isnt('ocr'))]"
 
 				hbox = {
@@ -273,7 +273,7 @@ window_ocr = {
 
 				button_text = {
 					blockoverride "text" {
-						raw_text = "Open memories"
+						raw_text = "Öffne memories"
 						align = left
 					}
 					blockoverride "dot" { }
@@ -284,7 +284,7 @@ window_ocr = {
 				button_text = {
 					name = "customize_portrait"
 					blockoverride "text" {
-						raw_text = "Open barbershop."
+						raw_text = "Öffne barbershop."
 					}
 					# visible = "[Character.CanCustomizePortrait]"
 					onclick = "[Character.OnCustomizePortrait]"
@@ -302,12 +302,12 @@ window_ocr = {
 					visible = "[And(GetPlayer.IsValid, Isnt('ocr'))]"
 
 					blockoverride "text" {
-						raw_text = "Close character window when opening interactions."
+						raw_text = "Schließen Charakter Fenster when opening interactions."
 					}
 					blockoverride "pre" {
 						spacing = 3
 						text_single = {
-							raw_text = "[Select_CString( GetScriptedGui('close_interactions').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'Checked', 'Unchecked')],"
+							raw_text = "[Select_CString( GetScriptedGui('close_interactions').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'Aktiviert', 'Deaktiviert')],"
 						}
 					}
 					onclick = "[GetScriptedGui('close_interactions').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"

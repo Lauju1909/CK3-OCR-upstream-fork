@@ -21,12 +21,12 @@ window = {
 
 						text_single = {
 							visible = "[DiarchyWindow.IsYourDiarchyShown]"
-							raw_text = "Your"
+							raw_text = "Dein"
 						}
 
 						text_single = {
 							visible = "[DiarchyWindow.IsLiegeDiarchyShown]"
-							raw_text = "Liege's"
+							raw_text = "Lehnsherr's"
 						}
 						margin_right = 3
 
@@ -85,10 +85,10 @@ window = {
 							blockoverride "pre" {
 								text_single = {
 									visible = "[DiarchyWindow.IsYourDiarchyShown]"
-									raw_text = "Showing"
+									raw_text = "Zeige"
 								}
 								text_single = {
-									raw_text = "Switch to"
+									raw_text = "Wechseln zu"
 									visible = "[Not(DiarchyWindow.IsYourDiarchyShown)]"
 								}
 							}
@@ -116,19 +116,19 @@ window = {
 							blockoverride "pre" {
 								text_single = {
 									visible = "[DiarchyWindow.IsLiegeDiarchyShown]"
-									raw_text = "Showing"
+									raw_text = "Zeige"
 								}
 								text_single = {
-									raw_text = "Switch to"
+									raw_text = "Wechseln zu"
 									visible = "[Not(DiarchyWindow.IsLiegeDiarchyShown)]"
 								}
 							}
 							blockoverride "text" {
-								raw_text = "liege's"
+								raw_text = "Lehnsherr's"
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = ", Shift E"
+									raw_text = ", Umschalt E"
 									visible = "[Not(DiarchyWindow.IsLiegeDiarchyShown)]"
 								}
 							}
@@ -226,7 +226,7 @@ window = {
 							layoutpolicy_horizontal = expanding
 							shortcut = mapmode_house_secondary
 							blockoverride "text" {
-								raw_text = "Designate [GetPlayer.GetDiarchTitle], Shift D."
+								raw_text = "Designate [GetPlayer.GetDiarchTitle], Umschalt D."
 							}
 							name = "view_available_diarchs_tutorial_uses_this"
 							visible = "[And( DiarchyWindow.CanDesignateDiarch, Not( DiarchyWindow.IsAvailableDiarchsShown ) )]"
@@ -254,7 +254,7 @@ window = {
 									}
 									blockoverride "extra" {
 										text_single = {
-											raw_text = "[Collapse('diarch_section')] hotkey 1."
+											raw_text = "[Collapse('diarch_section')] Taste 1."
 										}
 									}
 									shortcut = speed_1
@@ -346,7 +346,7 @@ window = {
 											}
 
 											text_single = {
-												raw_text = "When [Character.GetDiarchTitle] is not indisposed,"
+												raw_text = "When [Character.GetDiarchTitle] ist nicht indisposed,"
 												visible = "[And( And( Diarchy.IsValid, Not( DiarchyWindow.GetDisplayedDiarch.IsDiarchAble ) ), Not( StringIsEmpty( DiarchyWindow.GetModifierDescription( Character.Self ) ) ) )]"
 												tooltip = "DIARCHY_WINDOW_BENEFITS_DIARCH_INDISPOSED"
 											}
@@ -395,7 +395,7 @@ window = {
 								    }
 									blockoverride "extra" {
 										text_single = {
-											raw_text = "[Collapse('mandates_section')] hotkey 2."
+											raw_text = "[Collapse('mandates_section')] Taste 2."
 										}
 									}
 									onclick = "[Toggle('mandates_section')]"
@@ -415,7 +415,7 @@ window = {
 											blockoverride "pre" {
 												text_single = {
 													visible = "[DiarchyWindow.IsMandateActive( Mandate.Self )]"
-													raw_text = "Selected,"
+													raw_text = "Ausgewählt,"
 												}
 											}
 											blockoverride "disabled" {
@@ -465,7 +465,7 @@ window = {
 															visible = "[InDebugMode]"
 															layoutpolicy_horizontal = expanding
 
-															raw_text = "Ai Score: [DiarchyWindow.GetMandateAiScore( Mandate.Self )]"
+															raw_text = "Ai Punktestand: [DiarchyWindow.GetMandateAiScore( Mandate.Self )]"
 															default_format = "#D"
 														}
 
@@ -493,7 +493,7 @@ window = {
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "[Collapse('scales_section')] hotkey 3."
+									raw_text = "[Collapse('scales_section')] Taste 3."
 								}
 							}
 							onclick = "[Toggle('scales_section')]"
@@ -544,7 +544,7 @@ window = {
 											visible = no
 										}
 										blockoverride "tiers" {
-											raw_text = "There are [GetDataModelSize(ComplexBar.GetItems)] levels, view tooltip."
+											raw_text = "Es gibt [GetDataModelSize(ComplexBar.GetItems)] Stufen, Ansicht Tooltip."
 										}
 
 										blockoverride "active_only" {
@@ -572,7 +572,7 @@ window = {
 												blockoverride "marker_text"
 												{
 													visible = no
-													raw_text = "level [DiarchyWindow.GetLevelForSwing( ComplexBarItem.GetValue )]."
+													raw_text = "Stufe [DiarchyWindow.GetLevelForSwing( ComplexBarItem.GetValue )]."
 												}
 
 												blockoverride "marker_tooltip"
@@ -601,7 +601,7 @@ window = {
 						blockoverride "extra" {
 							text_single = {
 								margin_left = -3
-								raw_text = ", [Collapse('diarch_succession_section')] hotkey 4."
+								raw_text = ", [Collapse('diarch_succession_section')] Taste 4."
 							}
 						}
 						onclick = "[Toggle('diarch_succession_section')]"
@@ -661,7 +661,7 @@ window = {
 											}
 
 											text_single = {
-												raw_text = "Opinion [Character.GetOpinionOf(GetPlayer)]."
+												raw_text = "Meinung [Character.GetOpinionOf(GetPlayer)]."
 												tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 											}
 
@@ -707,14 +707,14 @@ window = {
 										blockoverride "pre_name" {
 											text_single = {
 												visible = "[DiarchyWindow.IsDesignateDiarchOnCooldown]"
-												raw_text = "Can't select"
+												raw_text = "Auswahl nicht möglich"
 											}
 											hbox_diarch_succession_score_ocr = {
 												blockoverride "score_name" {
 												}
 												blockoverride "succession_score"
 												{
-													raw_text = "[CharacterListItem.GetFixedPoint( 'succession_score' )] score"
+													raw_text = "[CharacterListItem.GetFixedPoint( 'succession_score' )] Punktestand"
 												}
 											}
 										}
@@ -1596,7 +1596,7 @@ types OCR {
 
 		text_single = {
 			block "score_name" {
-				raw_text = "Succession score,"
+				raw_text = "Succession Punktestand,"
 			}
 		}
 
@@ -1883,7 +1883,7 @@ types DiarchyWindowTypes {
 							visible = "[InDebugMode]"
 							layoutpolicy_horizontal = expanding
 
-							raw_text = "Ai Score: [DiarchyWindow.GetMandateAiScore( Mandate.Self )]"
+							raw_text = "Ai Punktestand: [DiarchyWindow.GetMandateAiScore( Mandate.Self )]"
 							default_format = "#D"
 						}
 

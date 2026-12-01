@@ -1,4 +1,4 @@
-vbox = {
+﻿vbox = {
 	name = "event_window_widget_harrying"
 	layoutpolicy_horizontal = expanding
 
@@ -18,7 +18,7 @@ vbox = {
 
 	text_single = {
 		layoutpolicy_horizontal = expanding
-		raw_text = "See tooltip for explanation."
+		raw_text = "Siehe Tooltip für explanation."
 		tooltip = "event_window_widget_harrying_tooltip_widget"
 	}
 }

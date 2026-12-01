@@ -118,7 +118,7 @@
 				onclick = "[Set('message_search_entry', 'yes')]"
 				onclick = "[Clear('hide_search_results')]"
 				blockoverride "text" {
-					raw_text = "Search for a message, F."
+					raw_text = "Search für a message, F."
 				}
 			}
 
@@ -128,7 +128,7 @@
 				visible = "[And(Not(MessageSettingsWindow.IsTextFilterEmpty), Isnt('hide_search_results'))]"
 				onclick = "[Set('hide_search_results', 'yes')]"
 				blockoverride "text" {
-					raw_text = "Close search results, Escape."
+					raw_text = "Schließen search results, Escape."
 				}
 			}
 
@@ -868,7 +868,7 @@ types OCR {
 				blockoverride "extra" {
 					comma = {}
 					text_single = {
-						raw_text = "Control Q."
+						raw_text = "Steuerung Q."
 					}
 				}
 				onclick = "[CustomMessageWindow.Reset]"
@@ -893,7 +893,7 @@ types OCR {
 					shortcut = army_split_half
 					onclick = "[Clear('stop_message_entry')]"
 					blockoverride "text" {
-						raw_text = "Edit title and description, F."
+						raw_text = "Edit Titel und Beschreibung, F."
 					}
 				}
 

@@ -85,13 +85,13 @@
 
 								text_single = {
 									layoutpolicy_horizontal = expanding
-									raw_text = "You are participating."
+									raw_text = "Du sind participating."
 									visible = "[PlannedActivityPhase.IsCharacterInGuestSubset(GetPlayer, 'contestant')]"
 								}
 
 								text_single = {
 									layoutpolicy_horizontal = expanding
-									raw_text = "You are spectating."
+									raw_text = "Du sind spectating."
 									visible = "[PlannedActivityPhase.IsCharacterInGuestSubset(GetPlayer, 'spectator')]"
 								}
 
@@ -167,7 +167,7 @@
 							onclick = "[Set('activity_contest_info_tab', 'participants')]"
 							# [GetDataModelSize( ActivityLocaleWindow.GetGuestSublist(PlannedActivityPhase.Self, 'contestant') )]
 						    blockoverride "text" {
-						        raw_text = "View contestants, C."
+						        raw_text = "Anzeigen contestants, C."
 						    }
 						}
 
@@ -178,7 +178,7 @@
 							shortcut = character_finder
 							onclick = "[Set('activity_contest_info_tab', 'log')]"
 						    blockoverride "text" {
-						        raw_text = "View log, V."
+						        raw_text = "Anzeigen log, V."
 						    }
 							shortcut = find_title_shortcut
 						}
@@ -1750,7 +1750,7 @@ types OCR {
 							raw_text = "locale_window_contest_results_winner"
 						}
 						text_single = {
-							raw_text = "is"
+							raw_text = "ist"
 						}
 					}
 				}
@@ -1857,7 +1857,7 @@ types OCR {
 				blockoverride "extra3" {
 					text_single = {
 						block "qialified" {}
-						raw_text = "[Character.MakeScope.Var('progress_to_victory').GetValue|0] points."
+						raw_text = "[Character.MakeScope.Var('progress_to_victory').GetValue|0] Punkte."
 					}
 				}
 			}

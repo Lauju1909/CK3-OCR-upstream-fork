@@ -81,7 +81,7 @@ window = {
 			space = { }
 
 			text_single = {
-				raw_text = "by [Army.GetOwner.GetPrimaryTitle.GetNameNoTierNoTooltip]"
+				raw_text = "von [Army.GetOwner.GetPrimaryTitle.GetNameNoTierNoTooltip]"
 			}
 
 			dot = { }
@@ -134,12 +134,12 @@ window = {
 			margin_left = 5
 
 			text_single = {
-				raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope( 'province', Province.MakeScope ).ScriptValue('enemies_total_nearby_combat')] enemies nearby."
+				raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope( 'province', Province.MakeScope ).ScriptValue('enemies_total_nearby_combat')] Feinde in der Nähe."
 				visible = "[GreaterThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope( 'province', Province.MakeScope ).ScriptValue('enemies_total_nearby_combat'), '(CFixedPoint)0')]"
 			}
 
 			text_single = {
-				raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope( 'province', Province.MakeScope ).ScriptValue('allies_total_nearby_combat')] allies nearby."
+				raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope( 'province', Province.MakeScope ).ScriptValue('allies_total_nearby_combat')] Verbündete in der Nähe."
 				visible = "[GreaterThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope( 'province', Province.MakeScope ).ScriptValue('allies_total_nearby_combat'), '(CFixedPoint)0')]"
 			}
 
@@ -158,7 +158,7 @@ window = {
 
 			text_single = {
 				tooltip = "[Province.GetFortLevelTooltip]"
-				raw_text = "Fort level: [Province.GetFortLevel]."
+				raw_text = "Fort Stufe: [Province.GetFortLevel]."
 			}
 
 		    expand = { }
@@ -183,14 +183,14 @@ window = {
 			text_single = {
 				margin_left = 5
 				layoutpolicy_horizontal = expanding
-				raw_text = "Cannot leave until the raid is done."
+				raw_text = "Cannot leave until the raid ist done."
 			}
 			
 			text_single = {
 				margin_left = 5
 				layoutpolicy_horizontal = expanding
 				datacontext = "[Raid.GetProvince]"
-				raw_text = "No enemies nearby."
+				raw_text = "Keine Feinde in der Nähe."
 				visible = "[Not(GreaterThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope( 'province', Province.MakeScope ).ScriptValue('enemies_total_nearby_combat'), '(CFixedPoint)0'))]"
 			}
 
@@ -203,7 +203,7 @@ window = {
 				}
 				blockoverride "extra" {
 					text_single = {
-						raw_text = "View holding, hotkey V."
+						raw_text = "Anzeigen Besitztum, Taste V."
 					}
 				}
 				shortcut = find_title_shortcut
@@ -232,7 +232,7 @@ window = {
 			button_text = {
 				layoutpolicy_horizontal = expanding
 				blockoverride "text" {
-					raw_text = "Pan camera, Shift Q."
+					raw_text = "Kamera schwenken, Umschalt Q."
 					align = left
 				}
 				onclick = "[DefaultOnCoatOfArmsRightClick(Province.GetCounty.GetTitle.GetID)]"
@@ -258,7 +258,7 @@ window = {
 			}
 			blockoverride "extra" {
 				text_single = {
-					raw_text = "[Character.GetMilitaryStrengthText] men."
+					raw_text = "[Character.GetMilitaryStrengthText] Mann."
 				}
 			}
 		}
@@ -269,12 +269,12 @@ window = {
 			datacontext = "[Raid.GetProvince.GetTitle.GetHolder.GetTopLiege]"
 			blockoverride "pre" {
 				text_single = {
-					raw_text = "Top liege:"
+					raw_text = "Top Lehnsherr:"
 				}
 			}
 			blockoverride "extra" {
 				text_single = {
-					raw_text = "[Character.GetMilitaryStrengthText] men."
+					raw_text = "[Character.GetMilitaryStrengthText] Mann."
 				}
 			}
 		}

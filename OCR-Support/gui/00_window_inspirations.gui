@@ -1,4 +1,4 @@
-types OCR
+﻿types OCR
 {
 	type widget_inspiration_details_ocr = vbox
 	{
@@ -114,7 +114,7 @@ types OCR
 
 								text_single = {
 									layoutpolicy_horizontal = expanding
-									raw_text = "[Inspiration.GetProgress] out of [GetDefine( 'NInspiration', 'MAX_PROGRESS')] steps, [Inspiration.GetProgressChance]% chance to progress every month."
+									raw_text = "[Inspiration.GetProgress] von [GetDefine( 'NInspiration', 'MAX_PROGRESS')] steps, [Inspiration.GetProgressChance]% chance zu progress every month."
 								}
 
 						    expand = { }
@@ -136,7 +136,7 @@ types OCR
 						button_recruit_character = {}
 
 						text_single = {
-							raw_text = "[Character.GetSheHe|U] is [Character.GetRelationToString( RoyalCourtWindow.GetCharacter )]"
+							raw_text = "[Character.GetSheHe|U] ist [Character.GetRelationToString( RoyalCourtWindow.GetCharacter )]"
 							tooltip = "EXTENDED_RELATIONS_TOOLTIP"
 						}
 
@@ -148,7 +148,7 @@ types OCR
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						raw_text = "Warning, wants to leave."
+						raw_text = "Warnung, wants zu leave."
 						tooltip = "[Character.GetCourtierLeaveDescription]"
 						visible = "[And( Character.CourtierWantsToLeaveCourt, Not( Character.IsImprisoned))]"
 					}
@@ -181,7 +181,7 @@ types OCR
 						}
 
 						text_single = {
-							raw_text = "[Character.GetAge], [Character.Custom('character_health')] health."
+							raw_text = "[Character.GetAge], [Character.Custom('character_health')] Gesundheit."
 						}
 
 				    expand = { }
@@ -231,7 +231,7 @@ types OCR
 		blockoverride "pre" {
 			text_single = {
 				visible = "[InspirationsWindow.IsNewInspiration( Inspiration.Self ) ]"
-				raw_text = "New"
+				raw_text = "Neu"
 			}
 			text_single = {
 				visible = "[And( Inspiration.GetSponsor.IsValid, Not( Inspiration.IsComplete ) )]"
@@ -246,7 +246,7 @@ types OCR
 			}
 			text_single = {
 				visible = "[ObjectsEqual( InspirationsWindow.GetSelectedInspiration, Inspiration.Self )]"
-				raw_text = "Selected,"
+				raw_text = "Ausgewählt,"
 			}
 		}
 		blockoverride "extra" {
@@ -262,7 +262,7 @@ types OCR
 
 			text_single = {
 				visible = "[And( Not(Inspiration.GetSponsor.IsValid), Not( Inspiration.IsComplete ) )]"
-				raw_text = "[Inspiration.GetBaseGoldCost] base cost."
+				raw_text = "[Inspiration.GetBaseGoldCost] base Kosten."
 			}
 			text_single = {
 				visible = "[And(Inspiration.GetSponsor.IsValid, Inspiration.GetSponsor.IsLocalPlayer)]"
@@ -291,7 +291,7 @@ types OCR
 					shortcut = mapmode_kingdoms_secondary
 			    blockoverride "text" {
 						alwaystransparent = yes
-							raw_text = "[GetDataModelSize(InspirationsWindow.GetPotentialInspirations)] [inspirations|E] available,"
+							raw_text = "[GetDataModelSize(InspirationsWindow.GetPotentialInspirations)] [inspirations|E] verfügbar,"
 			    }
 					blockoverride "extra" {
 						text_single = {
@@ -320,7 +320,7 @@ types OCR
 					onclick = "[SetOrToggle('royal_details', 'inspirations')]"
 					blockoverride "extra" {
 						text_single = {
-							raw_text = "+ [Subtract_int32(GetDataModelSize(InspirationsWindow.GetPotentialInspirations), '(int32)3')] more."
+							raw_text = "+ [Subtract_int32(GetDataModelSize(InspirationsWindow.GetPotentialInspirations), '(int32)3')] mehr."
 						}
 					}
 				}

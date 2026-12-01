@@ -1,4 +1,4 @@
-
+﻿
 types POPS
 {
 	type pops_login_window = window {
@@ -106,7 +106,7 @@ types POPS
 
 								text_single = {
 									name = "email"
-									raw_text = "Enter e-mail here."
+									raw_text = "Enter e-mail hier."
 									visible = "[StringIsEmpty(POPSLoginView.GetEmail)]"
 									margin_left = 5
 								}
@@ -134,7 +134,7 @@ types POPS
 
 								text_single = {
 									name = "pass"
-									raw_text = "Enter password here."
+									raw_text = "Passwort hier eingeben."
 									visible = "[StringIsEmpty(POPSLoginView.GetPassword)]"
 									margin_left = 5
 								}
@@ -451,7 +451,7 @@ types POPS
 									layoutpolicy_horizontal = expanding
 									onclick = "[POPSLoginView.SetState( 'change_username' )]"
 									blockoverride "text" {
-										raw_text = "Change user name."
+										raw_text = "Ändern user name."
 									}
 								}
 
@@ -470,7 +470,7 @@ types POPS
 									visible = "[And( POPSStatusIsLoggedIn, POPSStatusIsSupportConnectedAccount )]"
 									blockoverride "pre" {
 										text_single = {
-											raw_text = "[Select_CString(POPSStatusIsAccountConnected, 'Enabled', 'Disabled')],"
+											raw_text = "[Select_CString(POPSStatusIsAccountConnected, 'Aktiviert', 'Deaktiviert')],"
 										}
 										space = { }
 									}
@@ -556,7 +556,7 @@ types POPS
 									layoutpolicy_horizontal = expanding
 									blockoverride "editbox_label"
 									{
-										raw_text = "You may start typing, press Enter to confirm."
+										raw_text = "Du kannst start typing, drücke Enter zu bestätigen."
 										layoutpolicy_horizontal = expanding
 									}
 									blockoverride "bg" {

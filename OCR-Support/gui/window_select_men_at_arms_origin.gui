@@ -151,7 +151,7 @@ types OCR {
 			button_text = {
 				layoutpolicy_horizontal = expanding
 				blockoverride "text" {
-					raw_text = "Order"
+					raw_text = "Reihenfolge"
 				}
 				block "order" {
 					onclick = "[GetScriptedGui('order_maa_origin_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -196,7 +196,7 @@ types OCR {
 			margin = { 0 10 }
 			layoutpolicy_horizontal = expanding
 			using = vanilla
-			raw_text = "Right click to pan camera, click to select."
+			raw_text = "Right klicken zum Kamera schwenken, klicken zum wählen."
 		}
 
 		hbox = {
@@ -307,7 +307,7 @@ types OCR {
 								block "maa" {
 									text_single = {
 										visible = "[ObjectsEqual(Regiment.GetOriginProvince, Scope.GetProvince)]"
-										raw_text = "Current station:"
+										raw_text = "Aktuell station:"
 									}
 								}
 							}
@@ -328,7 +328,7 @@ types OCR {
 									}
 									text_single = {
 										visible = "[ObjectsEqual(Scope.GetProvince, GetPlayer.GetCapitalLocation)]"
-										raw_text = "Your capital, hotkey Home."
+										raw_text = "Deine Hauptstadt, Taste Home."
 									}
 								}
 								block "extra_extra" {}
@@ -369,7 +369,7 @@ types OCR {
 								blockoverride "pre" {
 									text_single = {
 										visible = "[ObjectsEqual(Regiment.GetOriginProvince, Scope.GetProvince)]"
-										raw_text = "Current station:"
+										raw_text = "Aktuell station:"
 									}
 								}
 
@@ -380,7 +380,7 @@ types OCR {
 
 										text_single = {
 											visible = "[Province.GetMaaOriginHere.IsValid]"
-											raw_text = "Already used by [Province.GetMaaOriginHere.GetName]."
+											raw_text = "Already used von [Province.GetMaaOriginHere.GetName]."
 										}
 										text_single = {
 											visible = "[Not(ObjectsEqual(Scope.GetProvince, GetPlayer.GetCapitalLocation))]"
@@ -388,7 +388,7 @@ types OCR {
 										}
 										text_single = {
 											visible = "[ObjectsEqual(Scope.GetProvince, GetPlayer.GetCapitalLocation)]"
-											raw_text = "Your capital."
+											raw_text = "Deine Hauptstadt."
 										}
 									}
 								}
@@ -407,7 +407,7 @@ types OCR {
 		button_text = {
 			layoutpolicy_horizontal = expanding
 			blockoverride "text" {
-				raw_text = "Refresh, Shift E."
+				raw_text = "Aktualisieren, Umschalt E."
 			}
 			shortcut = map_mode_dejure_empires
 			block "refresh" {
@@ -418,7 +418,7 @@ types OCR {
 
 		text_single = {
 			layoutpolicy_horizontal = expanding
-			raw_text = "View tooltips for more information."
+			raw_text = "Anzeigen Tooltips für mehr information."
 		}
 
 		vbox = {
@@ -426,11 +426,11 @@ types OCR {
 			visible = "[IsDataModelEmpty(GetPlayer.MakeScope.GetList('outliner_provinces'))]"
 			text_single = {
 				layoutpolicy_horizontal = expanding
-				raw_text = "You can pin provinces to add them here."
+				raw_text = "Du kannst pin provinces zu hinzufügen them hier."
 			}
 			text_single = {
 				layoutpolicy_horizontal = expanding
-				raw_text = "Open county view, press T to open tasks, select pin to outliner."
+				raw_text = "Öffne Grafschaft Ansicht, drücke T zu öffnen Aufgaben, wählen pin zu Übersicht."
 			}
 		}
 
@@ -441,7 +441,7 @@ types OCR {
 
 			text_single = {
 				layoutpolicy_horizontal = expanding
-				raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('outliner_provinces'))] pinned province[AddTextIf(GreaterThan_int32(GetDataModelSize(GetPlayer.MakeScope.GetList('outliner_provinces')), '(int32)1'), 's')], will need to confirm it."
+				raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('outliner_provinces'))] pinned province[AddTextIf(GreaterThan_int32(GetDataModelSize(GetPlayer.MakeScope.GetList('outliner_provinces')), '(int32)1'), 's')], will benötigt zu bestätigen it."
 			}
 
 			item = {

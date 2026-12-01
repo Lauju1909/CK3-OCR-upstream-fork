@@ -1,4 +1,4 @@
-window = {
+﻿window = {
   name = "ruler_browser"
   layer = windows_layer
   size = { 800 100% }
@@ -25,7 +25,7 @@ window = {
     button_text = {
       layoutpolicy_horizontal = expanding
       blockoverride "text" {
-        raw_text = "Ruler browser."
+        raw_text = "Herrscher browser."
       }
       onclick = "[GetVariableSystem.Clear('ruler_browser')]"
       using = close_window_ocr
@@ -43,7 +43,7 @@ window = {
           blockoverride "exit" {
           }
           blockoverride "count" {
-            raw_text = "There are [EmptyScope.ScriptValue('all_landed_rulers')] landed rulers."
+            raw_text = "Es gibt [EmptyScope.ScriptValue('all_landed_rulers')] landed Herrscher."
           }
         }
       }

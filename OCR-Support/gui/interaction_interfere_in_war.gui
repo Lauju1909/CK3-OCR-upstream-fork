@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ################## STOP VASSAL WAR ###################
 ######################################################
 window = {
@@ -50,7 +50,7 @@ window = {
 				margin_left = 5
 
 			    text_single = {
-			    	raw_text = "[CharacterInteractionConfirmationWindow.GetSendName] to [CharacterInteractionConfirmationWindow.GetRecipient.GetFirstNameNoTooltip]."
+			    	raw_text = "[CharacterInteractionConfirmationWindow.GetSendName] zu [CharacterInteractionConfirmationWindow.GetRecipient.GetFirstNameNoTooltip]."
 			    }
 
 			    expand = { }
@@ -61,13 +61,13 @@ window = {
 		text_single = {
 			layoutpolicy_horizontal = expanding
 			datacontext = "[CharacterInteractionConfirmationWindow.GetRecipient]"
-			raw_text = "[Character.GetHerHis|U] opinion of you, [Character.GetOpinionOf( GetPlayer )]"
+			raw_text = "[Character.GetHerHis|U] Meinung von du, [Character.GetOpinionOf( GetPlayer )]"
 			tooltip = "[Character.GetOpinionBreakdownText( GetPlayer )]"
 		}
 
 		text_single = {
 			layoutpolicy_horizontal = expanding
-			raw_text = "[GetDataModelSize(InterfereInWarInteractionWindow.GetWarItems)] wars."
+			raw_text = "[GetDataModelSize(InterfereInWarInteractionWindow.GetWarItems)] Kriege."
 		}
 
 		### WAR LIST
@@ -96,7 +96,7 @@ window = {
 								spacing = 3
 								text_single = {
 									visible = "[InterfereInWarWarItem.IsSelected]"
-									raw_text = "Selected,"
+									raw_text = "Ausgewählt,"
 								}
 							}
 						    blockoverride "text" {

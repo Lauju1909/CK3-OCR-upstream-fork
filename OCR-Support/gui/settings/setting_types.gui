@@ -1,4 +1,4 @@
-types Settings
+﻿types Settings
 {
 	type jomini_settings_window = window {
 		name = "jomini_settings_window"
@@ -50,7 +50,7 @@ types Settings
 					layoutpolicy_horizontal = expanding
 
 					blockoverride "header_text" {
-						raw_text = "Settings window."
+						raw_text = "Settings Fenster."
 					}
 
 					blockoverride "button_close"
@@ -75,7 +75,7 @@ types Settings
 
 							button_primary_text = {
 								blockoverride "text" {
-									raw_text = "Save and close"
+									raw_text = "Save und schließen"
 								}
 								onclick = "[JominiSettingsWindow.SaveAndClose]"
 								onclick = "[GetVariableSystem.Clear('scaled_settings')]"
@@ -130,7 +130,7 @@ types Settings
 
 									button_text = {
 										blockoverride "text" {
-											raw_text = "[IndexNumber], [SettingsPage.GetName] tab[AddTextIf(SettingsPage.IsSelected, ', selected')]."
+											raw_text = "[IndexNumber], [SettingsPage.GetName] Reiter[AddTextIf(SettingsPage.IsSelected, ', ausgewählt')]."
 											margin_left = 10
 										}
 										onclick = "[SettingsPage.OnClick]"
@@ -331,7 +331,7 @@ types Settings
 						text_single = {
 							position = { 1 1 }
 							autoresize = yes
-							raw_text = " Decrease,"
+							raw_text = " Verringern,"
 						}
 					}
 				}
@@ -342,7 +342,7 @@ types Settings
 						text_single = {
 							position = { 1 1 }
 							autoresize = yes
-							raw_text = " Increase."
+							raw_text = " Erhöhen."
 						}
 					}
 				}
@@ -363,7 +363,7 @@ types Settings
 			}
 			blockoverride "extra" {
 				text_single = {
-					raw_text = " [Select_CString(GetIsChecked(PdxSetting.GetSetting), 'Enabled', 'Disabled')]."
+					raw_text = " [Select_CString(GetIsChecked(PdxSetting.GetSetting), 'Aktiviert', 'Deaktiviert')]."
 				}
 			}
 		}
@@ -447,7 +447,7 @@ types Settings
 
 			blockoverride "dropdown_item_properties"
 			{
-				raw_text = "[EnumSettingEntry.GetGUIName] option."
+				raw_text = "[EnumSettingEntry.GetGUIName] Option."
 				# tooltip = "[EnumSettingEntry.GetTooltip]"
 			}
 		}

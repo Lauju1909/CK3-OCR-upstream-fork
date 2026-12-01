@@ -83,7 +83,7 @@
 			tooltip = "[CourtAmenitiesWindow.GetMonthlyCostBreakdown]"
 
 			text_single = {
-				raw_text = "Cost:"
+				raw_text = "Kosten:"
 			}
 
 			text_single = {
@@ -299,7 +299,7 @@
 	    }
 		blockoverride "extra" {
 			text_single = {
-				raw_text = "level [Add_int32( CourtAmenitiesWindow.GetCurrentSettingLevel( CourtAmenitiesCategoryItem.Self ), '(int32)1' )]."
+				raw_text = "Stufe [Add_int32( CourtAmenitiesWindow.GetCurrentSettingLevel( CourtAmenitiesCategoryItem.Self ), '(int32)1' )]."
 			}
 			text_single = {
 				visible = "[CourtAmenitiesWindow.IsCategoryOnCooldown( CourtAmenitiesCategoryItem.Self )]"
@@ -333,7 +333,7 @@
 			layoutpolicy_horizontal = expanding
 			onclick = "[Toggle('amenity_desc')]"
 			blockoverride "text" {
-				raw_text = "Hide descriptions, Shift D."
+				raw_text = "Ausblenden Beschreibungen, Umschalt D."
 			}
 			blockoverride "visible" {
 				visible = "[Isnt('amenity_desc')]"
@@ -344,7 +344,7 @@
 		    layoutpolicy_horizontal = expanding
 
 			text_single = {
-				raw_text = "Change [CourtAmenitiesWindow.GetCurrentSettingName( CourtAmenitiesCategoryItem.Self )] to:"
+				raw_text = "Ändern [CourtAmenitiesWindow.GetCurrentSettingName( CourtAmenitiesCategoryItem.Self )] zu:"
 			}
 
 			# hbox = {
@@ -398,11 +398,11 @@
 							}
 							text_single = {
 								visible = "[And(Not(CourtAmenitiesWindow.CanApplyCourtAmenitySetting( CourtAmenitiesCategoryItem.Self, CourtAmenitiesSettingItem.Self )), Not(EqualTo_int32( CourtAmenitiesSettingItem.GetLevel, CourtAmenitiesWindow.GetCurrentSettingLevel( CourtAmenitiesCategoryItem.Self ) ) ))]"
-								raw_text = "Disabled,"
+								raw_text = "Deaktiviert,"
 							}
 							text_single = {
 								visible = "[EqualTo_int32( CourtAmenitiesSettingItem.GetLevel, CourtAmenitiesWindow.GetCurrentSettingLevel( CourtAmenitiesCategoryItem.Self ) ) ]"
-								raw_text = "Current:"
+								raw_text = "Aktuell:"
 							}
 						}
 					    blockoverride "text" {
@@ -692,7 +692,7 @@
 		{
 			text_single = {
 				margin = { 0 8 }
-				raw_text = "Grandeur tooltip."
+				raw_text = "Grandeur Tooltip."
 				align = nobaseline
 			}
 		}
@@ -786,7 +786,7 @@
 			text_single = {
 				alwaystransparent = yes
 				block "click to change" {
-					raw_text = "Click to change."
+					raw_text = "Klicken zum Ändern."
 				}
 				visible = "[Character.IsLocalPlayer]"
 			}

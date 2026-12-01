@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ################ APPOINT COUNCILLOR ##################
 ######################################################
 
@@ -77,7 +77,7 @@ window = {
 									}
 								}
 								text_single = {
-									raw_text = "Current councillor:"
+									raw_text = "Aktuell councillor:"
 									align = left
 								}
 
@@ -104,7 +104,7 @@ window = {
 								}
 								text_single = {
 									# layoutpolicy_horizontal = expanding
-									raw_text = "Opinion: [Character.GetOpinionOf(GetPlayer)]."
+									raw_text = "Meinung: [Character.GetOpinionOf(GetPlayer)]."
 									tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 									align = left
 								}

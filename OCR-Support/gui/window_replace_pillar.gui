@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ################## CULTURE REPLACE PILLAR #############
 ######################################################
 
@@ -39,11 +39,11 @@ window = {
 					}
 					text_single = {
 						visible = "[Not(CulturePillar.IsValid)]"
-						raw_text = "[GetDataModelSize(ReplacePillarWindow.GetPossiblePillars)] options"
+						raw_text = "[GetDataModelSize(ReplacePillarWindow.GetPossiblePillars)] Optionen"
 					}
 					text_single = {
 						visible = "[CulturePillar.IsValid]"
-						raw_text = "Replacing [ReplacePillarWindow.GetReplacedPillar.GetName] with [ReplacePillarWindow.GetSelectedPillar.GetName]"
+						raw_text = "Replacing [ReplacePillarWindow.GetReplacedPillar.GetName] mit [ReplacePillarWindow.GetSelectedPillar.GetName]"
 					}
 				}
 
@@ -166,11 +166,11 @@ types OCR
 					}
 					text_single = {
 						visible = "[ObjectsEqual( ReplacePillarWindow.GetSelectedPillar, CulturePillar.Self )]"
-						raw_text = "Selected,"
+						raw_text = "Ausgewählt,"
 					}
 					text_single = {
 						visible = "[Not(ReplacePillarWindow.CanPickPillar( CulturePillar.Self ))]"
-						raw_text = "Can't pick"
+						raw_text = "Auswahl nicht möglich"
 					}
 				}
 				blockoverride "text" {
@@ -182,7 +182,7 @@ types OCR
 					}
 					text_single = {
 						visible = "[Not( ReplacePillarWindow.CanAffordPillar( CulturePillar.Self ) )]"
-						raw_text = "not enough,"
+						raw_text = "nicht enough,"
 					}
 					text_single = {
 						margin_left = -3

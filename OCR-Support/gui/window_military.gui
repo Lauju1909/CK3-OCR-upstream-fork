@@ -93,19 +93,19 @@ window = {
 						}
 
 						text_single = {
-							raw_text = "[Localize(Get('military_view_tabs'))] tab,"
+							raw_text = "[Localize(Get('military_view_tabs'))] Reiter,"
 						}
 
 						text_single = {
 							visible = "[And(Is('insta_hire_title_troops'), Has('military_view_tabs', 'MV_ARMIES_SELECTION_IMPERIAL'))]"
-							raw_text = "one-click hire enabled."
+							raw_text = "one-klicke anheuern aktiviert."
 						}
 
 						hbox = {
 							spacing = 3
 							visible = "[And(Has('military_view_tabs', 'armies'), Isnt('men_at_arms'))]"
 							text_single = {
-								raw_text = "[ArmyComposition.GetSoldierCountString] soldiers,"
+								raw_text = "[ArmyComposition.GetSoldierCountString] Soldaten,"
 							}
 
 							text_single = {
@@ -118,7 +118,7 @@ window = {
 							}
 
 							text_single = {
-								raw_text = "knights."
+								raw_text = "Ritter."
 							}
 						}
 
@@ -140,7 +140,7 @@ window = {
 					enabled = "[Not(IsGameViewOpen('raid_intent_selection_window'))]"
 
 					text_single = {
-						raw_text = "Tabs:"
+						raw_text = "Reiter:"
 					}
 
 					button_text = {
@@ -153,7 +153,7 @@ window = {
 							}
 						}
 						blockoverride "text" {
-							raw_text = "Armies"
+							raw_text = "Armeen"
 						}
 						blockoverride "dot" {
 
@@ -225,7 +225,7 @@ window = {
 						layoutpolicy_horizontal = expanding
 
 						blockoverride "text" {
-							raw_text = "5, All ongoing wars."
+							raw_text = "5, Alle ongoing Kriege."
 						}
 
 						onclick = "[GetScriptedGui('ongoing_wars_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -247,11 +247,11 @@ window = {
 						comma = {}
 
 						text_single = {
-							raw_text = "[Val('realm_title_maa')] men,"
+							raw_text = "[Val('realm_title_maa')] Mann,"
 						}
 
 						text_single = {
-							raw_text = "you own [Val('personal_title_maa')] and command [Val('only_controlled_title_maa')]."
+							raw_text = "du own [Val('personal_title_maa')] und command [Val('only_controlled_title_maa')]."
 						}
 
 						# text_single = {
@@ -284,7 +284,7 @@ window = {
 							clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_checkbox"
 							shortcut = map_mode_dejure_kingdoms
 							blockoverride "text" {
-								raw_text = "Automation is enabled, Shift W. Can't raise or disband manually."
+								raw_text = "Automation ist aktiviert, Umschalt W. Nicht möglich raise oder disband manually."
 							}
 						}
 
@@ -309,17 +309,17 @@ window = {
 								comma = {}
 								text_single = {
 									visible = "[PlayerCanRaiseAnyRallyPoint]"
-									raw_text = "Control E,"
+									raw_text = "Steuerung E,"
 								}
 								text_single = {
-									raw_text = "tooltip"
+									raw_text = "Tooltip"
 								}
 							}
 						}
 
 						button_text = {
 					    blockoverride "text" {
-				        raw_text = "Click with Control Slash to raise without splitting."
+				        raw_text = "Klicke mit Steuerung Slash zu raise without splitting."
 					    }
 							datacontext = "[GetPlayer]"
 							onclick = "[PlayerRaiseAllRegiments]"
@@ -333,7 +333,7 @@ window = {
 							datacontext = "[MilitaryView.GetDefaultRaidIntent]"
 							visible = "[Character.CanRaid]"
 							blockoverride "text" {
-								raw_text = "Raid intent: [RaidIntent.GetName]. Shift F."
+								raw_text = "Raid intent: [RaidIntent.GetName]. Umschalt F."
 							}
 							shortcut = map_mode_diplomatic_relations
 
@@ -396,7 +396,7 @@ window = {
 							clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_confirm"
 							shortcut = map_mode_dejure_kingdoms
 							blockoverride "text" {
-								raw_text = "Enable automation, Shift W."
+								raw_text = "Enable automation, Umschalt W."
 							}
 						}
 
@@ -404,7 +404,7 @@ window = {
 							onclick = "[MilitaryView.ShowArmyAutomationOptions]"
 							shortcut = map_mode_court_languages
 							blockoverride "text" {
-								raw_text = "Automation settings, Control W."
+								raw_text = "Automation settings, Steuerung W."
 							}
 						}
 
@@ -415,7 +415,7 @@ window = {
 							datacontext = "[MilitaryItem.GetComposition]"
 
 							blockoverride "text" {
-								raw_text = "Manage knights, C."
+								raw_text = "Manage Ritter, C."
 							}
 						}
 					}
@@ -435,15 +435,15 @@ window = {
 						    blockoverride "extra" {
 								spacing = 3
 								text_single = {
-									raw_text = "Rally points,"
+									raw_text = "Rally Punkte,"
 								}
 								text_single = {
 									visible = "[Not(GetVariableSystem.Exists('rally_points'))]"
-									raw_text = "Click to hide."
+									raw_text = "Klicken zum ausblenden."
 								}
 								text_single = {
 									visible = "[GetVariableSystem.Exists('rally_points')]"
-									raw_text = "Click to show."
+									raw_text = "Klicken zum anzeigen."
 								}
 						    }
 						}
@@ -475,7 +475,7 @@ window = {
 											spacing = 3
 											text_single = {
 												visible = "[ObjectsEqual(Province.GetID, GetPlayer.GetCapitalLocation.GetID)]"
-												raw_text = "your capital"
+												raw_text = "deine Hauptstadt"
 											}
 											text_single = {
 												visible = "[Not(ObjectsEqual(Province.GetID, GetPlayer.GetCapitalLocation.GetID))]"
@@ -499,7 +499,7 @@ window = {
 
 							button_text = {
 								blockoverride "text" {
-									raw_text = "Add Rally Point."
+									raw_text = "Hinzufügen Rally Point."
 								}
 								layoutpolicy_horizontal = expanding
 								visible = "[MilitaryView.CanAddRallyPoint]" #TODO
@@ -591,7 +591,7 @@ window = {
 											onclick = "[MilitaryView.ShowLevies]"
 											datacontext = "[MilitaryItem.GetComposition]"
 											blockoverride "text" {
-												raw_text = "Levies [ArmyComposition.GetLeviesCountString]"
+												raw_text = "Aufgebote [ArmyComposition.GetLeviesCountString]"
 												align = left
 											}
 											blockoverride "extra" {
@@ -623,7 +623,7 @@ window = {
 													tooltip = "[MilitaryView.GetMAACountAndCapTooltip]"
 												}
 												text_single = {
-													raw_text = "Control A."
+													raw_text = "Steuerung A."
 												}
 											}
 										}
@@ -635,7 +635,7 @@ window = {
 												visible = "[Not(PlayerCanRaiseAnyMenAtArmsRallyPoint)]"
 											}
 									    blockoverride "text" {
-									        raw_text = "Raise all men-at-arms, Shift E."
+									        raw_text = "Raise alle Mann-at-arms, Umschalt E."
 									    }
 											visible = "[Not(IsDataModelEmpty(MilitaryItem.GetOwnedMaa))]"
 											using = Animation_ShowHide_Standard
@@ -664,7 +664,7 @@ window = {
 												visible = "[Not(Character.IsPlayerInteractionValid('refill_maa_interaction'))]"
 											}
 											blockoverride "text" {
-												raw_text = "[Character.GetPlayerInteractionName('refill_maa_interaction')], Control R."
+												raw_text = "[Character.GetPlayerInteractionName('refill_maa_interaction')], Steuerung R."
 											}
 											tooltip = "[Character.GetPlayerInteractionTooltip('refill_maa_interaction')]"
 											using = tooltip_se
@@ -685,7 +685,7 @@ window = {
 											}
 											onclick = "[Character.OpenPlayerInteraction('reinforce_soldiers_interaction')]"
 											blockoverride "text" {
-												raw_text = "[Character.GetPlayerInteractionName('reinforce_soldiers_interaction')], Control L."
+												raw_text = "[Character.GetPlayerInteractionName('reinforce_soldiers_interaction')], Steuerung L."
 											}
 											tooltip = "[Character.GetPlayerInteractionTooltip('reinforce_soldiers_interaction')]"
 											using = tooltip_se
@@ -805,7 +805,7 @@ window = {
 											}
 											blockoverride "extra" {
 												text_single = {
-													raw_text = ", click to [Select_CString(GetVariableSystem.Exists('special_troops'), 'Show', 'Hide')]."
+													raw_text = ", klicken zum [Select_CString(GetVariableSystem.Exists('special_troops'), 'Anzeigen', 'Ausblenden')]."
 												}
 											}
 									    blockoverride "text" {
@@ -915,7 +915,7 @@ window = {
 									blockoverride "pre" {
 										# tooltip = "[MilitaryView.GetMilitaryReinforcementCostTooltip]"
 										text_single = {
-											raw_text = "[Select_CString(MilitaryView.IsMilitaryReinforcementsEnabled, 'Disable', 'Enable')]"
+											raw_text = "[Select_CString(MilitaryView.IsMilitaryReinforcementsEnabled, 'Deaktivieren', 'Aktivieren')]"
 										}
 									}
 									blockoverride "dot" {
@@ -942,7 +942,7 @@ window = {
 								layoutpolicy_horizontal = expanding
 
 								text_single = {
-									raw_text = "Maintenance is increased due to embarked armies."
+									raw_text = "Maintenance ist increased due zu embarked Armeen."
 									visible = "[MilitaryView.HasEmbarkedArmies]"
 									layoutpolicy_horizontal = expanding
 								}
@@ -1074,7 +1074,7 @@ window = {
 					visible = "[GetVariableSystem.HasValue( 'military_view_tabs', 'mercenaries' )]"
 					layoutpolicy_horizontal = expanding
 					blockoverride "text" {
-						raw_text = "[GetDataModelSize(MilitaryView.GetAllMercenaries)] mercenaries, in [Select_CString(GetVariableSystem.Exists('merc_sorting'), 'descending', 'ascending')] cost order, Shift D."
+						raw_text = "[GetDataModelSize(MilitaryView.GetAllMercenaries)] mercenaries, in [Select_CString(GetVariableSystem.Exists('merc_sorting'), 'absteigend', 'aufsteigend')] Kosten Reihenfolge, Umschalt D."
 					}
 					shortcut = mapmode_house_secondary
 					onclick = "[GetVariableSystem.Toggle('merc_sorting')]"
@@ -1101,7 +1101,7 @@ window = {
 					blockoverride "scrollbox_content" {
 						text_single = {
 							visible = "[IsDataModelEmpty(MilitaryView.GetAllMercenaries)]"
-							raw_text = "No entries, try reloading in a second."
+							raw_text = "Keine entries, try reloading in a second."
 						}
 
 						vbox = {
@@ -1386,7 +1386,7 @@ window = {
 							button_text = {
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
-									raw_text = "Sorted by [GetPlayer.MakeScope.Var('sort_wars').GetFlagName]. Change, hotkey T."
+									raw_text = "Sortiert nach [GetPlayer.MakeScope.Var('sort_wars').GetFlagName]. Ändern, Taste T."
 								}
 								shortcut = map_mode_cultures
 								onclick = "[GetVariableSystem.Set('war_sorting', 'yes')]"
@@ -1398,7 +1398,7 @@ window = {
 
 							button_text = {
 							    blockoverride "text" {
-							        raw_text = "Showing [GetPlayer.MakeScope.Var('filter_wars').GetFlagName]. Filter, hotkey F."
+							        raw_text = "Zeige [GetPlayer.MakeScope.Var('filter_wars').GetFlagName]. Filter, Taste F."
 							    }
 								shortcut = army_split_half
 								onclick = "[GetVariableSystem.Set('war_filters', 'yes')]"
@@ -1409,7 +1409,7 @@ window = {
 						button_text = {
 							layoutpolicy_horizontal = expanding
 						    blockoverride "text" {
-						        raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('ongoing_wars'))] wars. Refresh the list, Shift E."
+						        raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('ongoing_wars'))] Kriege. Aktualisieren the Liste, Umschalt E."
 						    }
 							shortcut = map_mode_dejure_empires
 							onclick = "[GetScriptedGui('ongoing_wars_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -1450,7 +1450,7 @@ window = {
 													}
 
 													text_single = {
-														raw_text = ", started [GuiScope.SetRoot(War.MakeScope).ScriptValue('war_days_sval')] days ago."
+														raw_text = ", started [GuiScope.SetRoot(War.MakeScope).ScriptValue('war_days_sval')] Tage zuvor."
 													}
 													#
 													# text_single = {
@@ -1474,7 +1474,7 @@ window = {
 													}
 
 													text_single = {
-														raw_text = "versus"
+														raw_text = "gegen"
 													}
 
 													text_single = {
@@ -1482,7 +1482,7 @@ window = {
 													}
 
 													text_single = {
-														raw_text = "men."
+														raw_text = "Mann."
 													}
 
 													expand = { }
@@ -1560,7 +1560,7 @@ window = {
 
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "Sort by:"
+					raw_text = "Sortieren nach:"
 					margin_bottom = 5
 					background = { using = Background_Area_Border_Solid }
 				}
@@ -1568,7 +1568,7 @@ window = {
 				button_text = {
 					layoutpolicy_horizontal = expanding
 					blockoverride "text" {
-						raw_text = "Total soldiers."
+						raw_text = "Insgesamt Soldaten."
 					}
 					onclick = "[GetScriptedGui('sort_wars_total').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					onclick = "[GetScriptedGui('ongoing_wars_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -1578,7 +1578,7 @@ window = {
 				button_text = {
 					layoutpolicy_horizontal = expanding
 					blockoverride "text" {
-						raw_text = "Sort by date."
+						raw_text = "Sortieren nach date."
 					}
 					onclick = "[GetScriptedGui('sort_wars_time').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					onclick = "[GetScriptedGui('ongoing_wars_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -1588,7 +1588,7 @@ window = {
 				button_text = {
 					layoutpolicy_horizontal = expanding
 					blockoverride "text" {
-						raw_text = "Amount of attackers."
+						raw_text = "Amount von attackers."
 					}
 					onclick = "[GetScriptedGui('sort_wars_attackers').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					onclick = "[GetScriptedGui('ongoing_wars_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -1598,7 +1598,7 @@ window = {
 				button_text = {
 					layoutpolicy_horizontal = expanding
 					blockoverride "text" {
-						raw_text = "Amount of defenders."
+						raw_text = "Amount von defenders."
 					}
 					onclick = "[GetScriptedGui('sort_wars_defenders').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					onclick = "[GetScriptedGui('ongoing_wars_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -1630,7 +1630,7 @@ window = {
 
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "Filter by:"
+					raw_text = "Filter von:"
 					margin_bottom = 5
 					background = { using = Background_Area_Border_Solid }
 				}
@@ -1638,7 +1638,7 @@ window = {
 				button_text = {
 					layoutpolicy_horizontal = expanding
 					blockoverride "text" {
-						raw_text = "Show all."
+						raw_text = "Anzeigen alle."
 					}
 
 					onclick = "[GetScriptedGui('filter_wars_all').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -1649,7 +1649,7 @@ window = {
 				button_text = {
 					layoutpolicy_horizontal = expanding
 					blockoverride "text" {
-						raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vassal_wars')] Vassal wars."
+						raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vassal_wars')] Vasall Kriege."
 					}
 					onclick = "[GetScriptedGui('filter_wars_your_realm').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					onclick = "[GetScriptedGui('ongoing_wars_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -1660,7 +1660,7 @@ window = {
 					layoutpolicy_horizontal = expanding
 					visible = "[Not(GetPlayer.IsIndependentRuler)]"
 					blockoverride "text" {
-						raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('realm_wars')] wars in your realm."
+						raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('realm_wars')] Kriege in deinem Reich."
 					}
 					onclick = "[GetScriptedGui('filter_wars_top_liege_realm').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					onclick = "[GetScriptedGui('ongoing_wars_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -1670,7 +1670,7 @@ window = {
 				button_text = {
 					layoutpolicy_horizontal = expanding
 					blockoverride "text" {
-						raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('holy_wars')] Holy wars."
+						raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('holy_wars')] Holy Kriege."
 					}
 					onclick = "[GetScriptedGui('filter_wars_holy_wars').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					onclick = "[GetScriptedGui('ongoing_wars_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -1691,7 +1691,7 @@ window = {
 				button_text = {
 					layoutpolicy_horizontal = expanding
 					blockoverride "text" {
-						raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('civil_wars')] Civil wars."
+						raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('civil_wars')] Civil Kriege."
 					}
 					onclick = "[GetScriptedGui('filter_wars_civil_wars').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					onclick = "[GetScriptedGui('ongoing_wars_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -1756,7 +1756,7 @@ types OCR {
 				}
 
 				text_single = {
-					raw_text = "Levies."
+					raw_text = "Aufgebote."
 					visible = "[IsDataModelEmpty(MilitaryViewEventTroop.GetRegiments)]"
 				}
 
@@ -1887,7 +1887,7 @@ types OCR {
 
 						text_single = {
 							layoutpolicy_horizontal = expanding
-							raw_text = "Can't hire! It will put you into too much debt."
+							raw_text = "Nicht möglich anheuern! It will put du in too much debt."
 						}
 
 						expand = {}
@@ -1904,13 +1904,13 @@ types OCR {
 						block "your" {
 							text_single = {
 								# to avoid the tooltip
-								raw_text = "Hire"
+								raw_text = "Anheuern"
 								visible = "[And(Or(Not(MercenaryCompany.IsHired), MercenaryCompany.IsHiredByLocalPlayer), Not(MercenaryCompany.WillGoInBankruptcy(GetPlayer.Self)))]"
 							}
 
 							text_single = {
 								visible = "[MercenaryCompany.IsHiredByLocalPlayer]"
-								raw_text = "View"
+								raw_text = "Anzeigen"
 							}
 
 							text_single = {
@@ -1924,14 +1924,14 @@ types OCR {
 							datacontext = "[HiredTroopItem.GetComposition]"
 							tooltip = "[ArmyComposition.GetArmyCompositionTooltip]"
 							name = "strength"
-							raw_text = "[ArmyComposition.GetSoldierCountString] men."
+							raw_text = "[ArmyComposition.GetSoldierCountString] Mann."
 						}
 
 						char_name = {
 							datacontext = "[MercenaryCompany.GetTitle.GetHolder]"
 							blockoverride "text2" {
 								margin_left = -3
-								raw_text = "[Character.GetSkill('martial')] Martial."
+								raw_text = "[Character.GetSkill('martial')] Kriegsführung."
 							}
 						}
 
@@ -1956,7 +1956,7 @@ types OCR {
 					text_single = {
 						layoutpolicy_horizontal = expanding
 						visible = "[And(MercenaryCompany.WillGoInDebt(GetPlayer.Self), Not(MercenaryCompany.IsHired))]"
-						raw_text = "Hiring will put you into debt."
+						raw_text = "Hiring will put du in debt."
 					}
 
 					expand = { }
@@ -1970,7 +1970,7 @@ types OCR {
 				spacing = 3
 
 				text_single = {
-					raw_text = "Has"
+					raw_text = "Hat"
 				}
 
 				flowcontainer = {
@@ -2044,7 +2044,7 @@ types OCR {
 						}
 
 						text_single = {
-							raw_text = "pledged to a holy war,"
+							raw_text = "pledged zu a holy Krieg,"
 							visible = "[HolyOrder.IsPledgedToGreatHolyWar]"
 						}
 
@@ -2057,13 +2057,13 @@ types OCR {
 						block "your" {
 							text_single = {
 								# to avoid the tooltip
-								raw_text = "Hire"
+								raw_text = "Anheuern"
 								visible = "[Or(Not(HolyOrder.IsHired), Or(HolyOrder.IsHiredByLocalPlayer, HolyOrder.IsPlayerPatron))]"
 							}
 
 							text_single = {
 								visible = "[HolyOrder.IsHiredByLocalPlayer]"
-								raw_text = "View"
+								raw_text = "Anzeigen"
 							}
 
 							text_single = {
@@ -2075,18 +2075,18 @@ types OCR {
 
 						text_single = {
 							name = "strength"
-							raw_text = "[HolyOrder.GetCurrentSoldiers] men,"
+							raw_text = "[HolyOrder.GetCurrentSoldiers] Mann,"
 						}
 
 						text_single = {
-							raw_text = "[HolyOrder.GetNumberOfKnights] knights."
+							raw_text = "[HolyOrder.GetNumberOfKnights] Ritter."
 						}
 
 						char_name = {
 							datacontext = "[HolyOrder.GetTitle.GetHolder]"
 							blockoverride "text2" {
 								margin_left = -3
-								raw_text = "[Character.GetSkill('martial')] Martial."
+								raw_text = "[Character.GetSkill('martial')] Kriegsführung."
 							}
 						}
 
@@ -2119,7 +2119,7 @@ types OCR {
 				spacing = 3
 
 				text_single = {
-					raw_text = "Has"
+					raw_text = "Hat"
 				}
 
 				flowcontainer = {
@@ -2180,7 +2180,7 @@ types OCR {
 					text_single = {
 						layoutpolicy_horizontal = expanding
 						visible = "[And(HiredTroopItem.WillHireableRulerCauseBankrupcy, Not(HiredTroopItem.IsHired))]"
-						raw_text = "Can't hire! It will put you into too much debt."
+						raw_text = "Nicht möglich anheuern! It will put du in too much debt."
 					}
 
 					hbox = {
@@ -2189,13 +2189,13 @@ types OCR {
 						block "your" {
 							text_single = {
 								# to avoid the tooltip
-								raw_text = "Hire"
+								raw_text = "Anheuern"
 								visible = "[And(And( Character.IsHireableRuler, Character.IsPlayerInteractionValid( 'hire_laamp_mercenaries_interaction' ) ), HiredTroopItem.WillHireableRulerCauseBankrupcy)]"
 							}
 
 							text_single = {
 								visible = "[Character.IsHireableRulerEmployedByLocalPlayer]"
-								raw_text = "View"
+								raw_text = "Anzeigen"
 							}
 
 							text_single = {
@@ -2209,13 +2209,13 @@ types OCR {
 							datacontext = "[HiredTroopItem.GetComposition]"
 							tooltip = "[ArmyComposition.GetArmyCompositionTooltip]"
 							name = "strength"
-							raw_text = "[ArmyComposition.GetSoldierCountString] men."
+							raw_text = "[ArmyComposition.GetSoldierCountString] Mann."
 						}
 
 						char_name = {
 							blockoverride "pre" {
 								text_single = {
-									raw_text = "[Character.GetSkill('martial')] Martial,"
+									raw_text = "[Character.GetSkill('martial')] Kriegsführung,"
 								}
 							}
 						}
@@ -2240,7 +2240,7 @@ types OCR {
 					text_single = {
 						layoutpolicy_horizontal = expanding
 						visible = "[And(HiredTroopItem.WillHireableRulerCauseBankrupcy, Not(HiredTroopItem.IsHired))]"
-						raw_text = "Hiring will put you into debt."
+						raw_text = "Hiring will put du in debt."
 					}
 
 					expand = { }
@@ -2254,7 +2254,7 @@ types OCR {
 				spacing = 3
 
 				text_single = {
-					raw_text = "Has"
+					raw_text = "Hat"
 				}
 
 				flowcontainer = {
@@ -2329,7 +2329,7 @@ types OCR {
 					block "num_adjusted" {}
 					text_single = {
 						tooltip = "[Title.GetAdministrativeArmyStatus]"
-						raw_text = "[Select_CString(HiredTroopItem.IsHired, 'Employed', 'owner is')] in a war,"
+						raw_text = "[Select_CString(HiredTroopItem.IsHired, 'Employed', 'owner is')] in a Krieg,"
 						# hired by someone at war
 						# or not hired and the holder is at war
 						# and not hired by you and the holder isn't at war
@@ -2356,7 +2356,7 @@ types OCR {
 					}
 
 					text_single = {
-						raw_text = "of"
+						raw_text = "von"
 					}
 
 					text_single = {
@@ -2368,7 +2368,7 @@ types OCR {
 					text_single = {
 						block "reassigned" {
 							visible = "[HiredTroopItem.IsHired]"
-							raw_text = "assigned to [HiredTroopItem.GetHiredBy.GetPrimaryTitle.GetNameNoTierNoTooltip],"
+							raw_text = "assigned zu [HiredTroopItem.GetHiredBy.GetPrimaryTitle.GetNameNoTierNoTooltip],"
 						}
 					}
 
@@ -2402,7 +2402,7 @@ types OCR {
 					text_single = {
 						visible = "[Character.IsValid]"
 						datacontext = "[HiredTroopItem.GetAdministrativeTitle.GetHolder]"
-						raw_text = "[Character.MakeScope.ScriptValue( 'governor_efficiency_presented')|0]% efficiency,"
+						raw_text = "[Character.MakeScope.ScriptValue( 'governor_efficiency_presented')|0]% Effizienz,"
 						tooltip = ADMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY_TT
 					}
 
@@ -2496,7 +2496,7 @@ types OCR {
 			layoutpolicy_horizontal = expanding
 			onclick = "[Toggle('personal_title_armies')]"
 			blockoverride "text" {
-				raw_text = "[GetDataModelSize(MilitaryView.GetHeldTitleItems)] personal armies, [Val('personal_title_maa')] men, [Collapse('personal_title_armies')] E."
+				raw_text = "[GetDataModelSize(MilitaryView.GetHeldTitleItems)] personal Armeen, [Val('personal_title_maa')] Mann, [Collapse('personal_title_armies')] E."
 			}
 		}
 
@@ -2532,7 +2532,7 @@ types OCR {
 								}
 
 								text_single = {
-									raw_text = "[Title.MakeScope.ScriptValue('title_maa_size_owned_ocr')] men of"
+									raw_text = "[Title.MakeScope.ScriptValue('title_maa_size_owned_ocr')] Mann von"
 								}
 
 								# soldiers_and_quality_small_text = {
@@ -2691,10 +2691,10 @@ types OCR {
 					}
 					comma = {}
 					text_single = {
-						raw_text = "[Val('only_controlled_title_maa')] men,"
+						raw_text = "[Val('only_controlled_title_maa')] Mann,"
 					}
 					text_single = {
-						raw_text = "[CollapseIf(Isnt('armies_you_command'))] Shift E."
+						raw_text = "[CollapseIf(Isnt('armies_you_command'))] Umschalt E."
 					}
 				}
 			}
@@ -2727,7 +2727,7 @@ types OCR {
 
 			button_text = {
 				blockoverride "text" {
-					raw_text = "Get cost of MAAs"
+					raw_text = "Get Kosten von MAAs"
 				}
 				onclick = "[GetScriptedGui('reset_cost_title_maa').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 				onclick = "[Toggle('count_all_titles')]"
@@ -2745,7 +2745,7 @@ types OCR {
 
 			text_single = {
 				visible = "[GetPlayer.MakeScope.Var('total_title_maas').IsSet]"
-				raw_text = "[GetPlayer.MakeScope.Var('total_title_maas').GetValue|0] total"
+				raw_text = "[GetPlayer.MakeScope.Var('total_title_maas').GetValue|0] insgesamt"
 			}
 
 			expand = {}
@@ -2796,7 +2796,7 @@ types OCR {
 				comma = {}
 
 				text_single = {
-					raw_text = "[Val('realm_available_title_maa')] men."
+					raw_text = "[Val('realm_available_title_maa')] Mann."
 				}
 			}
 
@@ -2817,7 +2817,7 @@ types OCR {
 
 
 			text_single = {
-				raw_text = "You have [GetPlayer.GetInfluence] influence"
+				raw_text = "Du hast [GetPlayer.GetInfluence] Einfluss"
 			}
 
 			# text_single = {
@@ -2843,7 +2843,7 @@ types OCR {
 				visible = "[Isnt('insta_hire_title_troops')]"
 			}
 			blockoverride "text" {
-				raw_text = "Hire in one click, Control F. [Select_CString( Is('insta_hire_title_troops'), 'Hire', 'Select')] first army with F."
+				raw_text = "Anheuern in one klicke, Steuerung F. [Select_CString( Is('insta_hire_title_troops'), 'Hire', 'Auswählen')] first Armee mit F."
 			}
 		}
 
@@ -2884,7 +2884,7 @@ types OCR {
 			onclick = "[Toggle('reassigned_title_armies')]"
 			visible = "[GreaterThan_int32(PdxGuiWidget.AccessParent.AccessParent.AccessParent.FindChild('reassigned').CountVisibleChildren, '(int32)0')]"
 			blockoverride "text" {
-				raw_text = "[PdxGuiWidget.AccessParent.AccessParent.AccessParent.FindChild('reassigned').CountVisibleChildren] reassigned armies, [CollapseIf(Isnt('reassigned_title_armies'))] Control R."
+				raw_text = "[PdxGuiWidget.AccessParent.AccessParent.AccessParent.FindChild('reassigned').CountVisibleChildren] reassigned Armeen, [CollapseIf(Isnt('reassigned_title_armies'))] Steuerung R."
 			}
 		}
 
@@ -2925,7 +2925,7 @@ types OCR {
 			layoutpolicy_horizontal = expanding
 			visible = "[GreaterThan_int32(PdxGuiWidget.AccessParent.AccessParent.AccessParent.FindChild('reassigned').CountVisibleChildren, '(int32)0')]"
 			blockoverride "text" {
-				raw_text = "[PdxGuiWidget.AccessParent.AccessParent.AccessParent.FindChild('available').CountVisibleChildren] available armies."
+				raw_text = "[PdxGuiWidget.AccessParent.AccessParent.AccessParent.FindChild('available').CountVisibleChildren] verfügbar Armeen."
 			}
 		}
 
@@ -2957,11 +2957,11 @@ types OCR {
 							blockoverride "pre" {
 								text_single = {
 									visible = "[Not(Title.CanTransferTitleMaaOwnershipToLocalPlayer)]"
-									raw_text = "Disabled."
+									raw_text = "Deaktiviert."
 								}
 							}
 							blockoverride "text" {
-								raw_text = "For [GuiScope.SetRoot(Title.MakeScope).AddScope('actor', GetPlayer.MakeScope).ScriptValue('admin_title_troop_command_cost_value')][AddTextIf(IsIndexFirst, ' influence')] get"
+								raw_text = "Für [GuiScope.SetRoot(Title.MakeScope).AddScope('actor', GetPlayer.MakeScope).ScriptValue('admin_title_troop_command_cost_value')][AddTextIf(IsIndexFirst, ' influence')] get"
 							}
 
 							button = {
@@ -3164,7 +3164,7 @@ types OCR {
 			clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_checkbox"
 			shortcut = map_mode_dejure_kingdoms
 			blockoverride "text" {
-				raw_text = "Army automation is enabled, Shift W."
+				raw_text = "Armee automation ist aktiviert, Umschalt W."
 			}
 		}
 
@@ -3174,7 +3174,7 @@ types OCR {
 			clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_confirm"
 			shortcut = map_mode_dejure_kingdoms
 			blockoverride "text" {
-				raw_text = "Enable army automation, Shift W."
+				raw_text = "Enable Armee automation, Umschalt W."
 			}
 		}
 	}

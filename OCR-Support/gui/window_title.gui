@@ -89,7 +89,7 @@ window = {
 							}
 
 							text_single = {
-								raw_text = "tab."
+								raw_text = "Reiter."
 							}
 
 							button_text = {
@@ -98,7 +98,7 @@ window = {
 								onclick = "[Click('clear_county_title_filters')]"
 								onclick = "[ClickAdd('counties_in_title', Title, GetPlayer)]"
 								blockoverride "text" {
-									raw_text = "Filtered, reset with X."
+									raw_text = "Filtered, zurücksetzen mit X."
 								}
 							}
 
@@ -106,7 +106,7 @@ window = {
 								shortcut = map_mode_dejure_empires
 								onclick = "[ClickAdd('counties_in_title', Title, GetPlayer)]"
 								blockoverride "text" {
-									raw_text = "Reload Shift E."
+									raw_text = "Neu laden Umschalt E."
 								}
 							}
 
@@ -122,7 +122,7 @@ window = {
 						visible = "[TitleViewWindow.ShowAppointment]"
 						shortcut = map_mode_cultures
 						blockoverride "text" {
-							raw_text = "Open [theme|e] view, T."
+							raw_text = "Öffne [theme|e] Ansicht, T."
 						}
 					}
 
@@ -147,7 +147,7 @@ window = {
 							blockoverride "extra" {
 								text_single = {
 									visible = "[DataModelHasItems(TitleViewWindow.GetLiegeItems)]"
-									raw_text = "De jure in [Title.GetDeJureLiege.GetNameNoTooltip], Page Up."
+									raw_text = "De jure in [Title.GetDeJureLiege.GetNameNoTooltip], Bild-auf."
 								}
 							}
 							enabled = "[DataModelHasItems(TitleViewWindow.GetLiegeItems)]"
@@ -193,16 +193,16 @@ window = {
 								spacing = 3
 
 								text_single = {
-									raw_text = "[Character.GetSheHe|U] holds [GuiScope.SetRoot(Title.MakeScope).AddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title')] counties"
+									raw_text = "[Character.GetSheHe|U] holds [GuiScope.SetRoot(Title.MakeScope).AddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title')] Grafschaften"
 								}
 
 								text_single = {
-									raw_text = "out of [GuiScope.SetRoot(Title.MakeScope).ScriptValue('counties_in_title')]."
+									raw_text = "von [GuiScope.SetRoot(Title.MakeScope).ScriptValue('counties_in_title')]."
 								}
 
 								text_single = {
 									visible = "[GreaterThan_CFixedPoint(GuiScope.SetRoot(Title.MakeScope).AddScope('player', Character.MakeScope).ScriptValue('you_with_tributaries_in_title'), GuiScope.SetRoot(Title.MakeScope).AddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title'))]"
-									raw_text = "Or [GuiScope.SetRoot(Title.MakeScope).AddScope('player', Character.MakeScope).ScriptValue('you_with_tributaries_in_title')] counting tributaries."
+									raw_text = "Oder [GuiScope.SetRoot(Title.MakeScope).AddScope('player', Character.MakeScope).ScriptValue('you_with_tributaries_in_title')] counting Tributstaaten."
 								}
 
 								expand = { }
@@ -226,7 +226,7 @@ window = {
 							layoutpolicy_horizontal = expanding
 							text_single = {
 								layoutpolicy_horizontal = expanding
-								raw_text = "Drifting towards your primary title."
+								raw_text = "Drifting towards dein primary Titel."
 								visible = "[GetScriptedGui('is_drifting_to_player').IsShown( GuiScope.SetRoot( Title.MakeScope ).AddScope('player', GetPlayer.MakeScope).End )]"
 							}
 
@@ -338,21 +338,21 @@ window = {
 							onclick = "[ClickAdd('counties_in_title', Title, GetPlayer)]"
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "You hold [GuiScope.SetRoot(Title.MakeScope).AddScope('player', GetPlayer.MakeScope).ScriptValue('your_counties_in_title')] counties"
+									raw_text = "Du hold [GuiScope.SetRoot(Title.MakeScope).AddScope('player', GetPlayer.MakeScope).ScriptValue('your_counties_in_title')] Grafschaften"
 								}
 
 								text_single = {
-									raw_text = "out of [GuiScope.SetRoot(Title.MakeScope).ScriptValue('counties_in_title')]."
+									raw_text = "von [GuiScope.SetRoot(Title.MakeScope).ScriptValue('counties_in_title')]."
 								}
 
 								text_single = {
 									visible = "[GreaterThan_CFixedPoint(GuiScope.SetRoot(Title.MakeScope).AddScope('player', GetPlayer.MakeScope).ScriptValue('you_with_tributaries_in_title'), GuiScope.SetRoot(Title.MakeScope).AddScope('player', GetPlayer.MakeScope).ScriptValue('your_counties_in_title'))]"
-									raw_text = "Or [GuiScope.SetRoot(Title.MakeScope).AddScope('player', GetPlayer.MakeScope).ScriptValue('you_with_tributaries_in_title')] counting tributaries."
+									raw_text = "Oder [GuiScope.SetRoot(Title.MakeScope).AddScope('player', GetPlayer.MakeScope).ScriptValue('you_with_tributaries_in_title')] counting Tributstaaten."
 								}
 
 								text_single = {
 									visible = "[GetPlayer.MakeScope.Var('filter_counties_title_you').IsSet]"
-									raw_text = "Remove filter, E."
+									raw_text = "Entfernen Filter, E."
 								}
 								text_single = {
 									visible = "[Not(GetPlayer.MakeScope.Var('filter_counties_title_you').IsSet)]"
@@ -374,7 +374,7 @@ window = {
 						layoutpolicy_horizontal = expanding
 
 						text_single = {
-							raw_text = "Tabs:"
+							raw_text = "Reiter:"
 						}
 
 						button_text = {
@@ -420,7 +420,7 @@ window = {
 								}
 							}
 							blockoverride "text" {
-								raw_text = "All counties"
+								raw_text = "Alle Grafschaften"
 							}
 							blockoverride "dot" {
 							}
@@ -471,7 +471,7 @@ window = {
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "[GetDataModelSize(Title.MakeScope.GetList('adjacent_titles'))] adjacent titles. Reload with E."
+								raw_text = "[GetDataModelSize(Title.MakeScope.GetList('adjacent_titles'))] adjacent Titel. Neu laden mit E."
 							}
 							onclick = "[GetScriptedGui('adjacent_titles').Execute( GuiScope.SetRoot( Title.MakeScope ).End )]"
 							shortcut = map_mode_realms
@@ -495,11 +495,11 @@ window = {
 									blockoverride "extra" {
 										text_single = {
 											visible = "[GreaterThan_int32(Title.GetTierFrame, '(int32)3')]"
-											raw_text = "[GuiScope.SetRoot(Title.MakeScope).ScriptValue('counties_in_title')] counties."
+											raw_text = "[GuiScope.SetRoot(Title.MakeScope).ScriptValue('counties_in_title')] Grafschaften."
 										}
 										text_single = {
 											visible = "[Not(Title.HasHolder)]"
-											raw_text = "not created,"
+											raw_text = "nicht created,"
 										}
 										text_single = {
 											visible = "[Not(ObjectsEqual(MyCapital.GetID, Title.GetPreferredCapital.GetProvince.GetID))]"
@@ -525,7 +525,7 @@ window = {
 											}
 
 											text_single = {
-												raw_text = "held by"
+												raw_text = "gehalten von"
 											}
 
 											text_single = {
@@ -546,7 +546,7 @@ window = {
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "Rename title."
+								raw_text = "Umbenennen Titel."
 							}
 							visible = "[TitleViewWindow.GetTitle.CanPlayerCustomizeTitle]"
 							onclick = "[OpenTitleCustomizationWindow(TitleViewWindow.GetTitle)]"
@@ -584,7 +584,7 @@ window = {
 							onclick = "[ToggleGameViewData( 'domicile', Domicile.Self )]"
 							# tooltip = "[Domicile.GetMapPinTooltip( Character.Self )]"
 							blockoverride "text" {
-								raw_text = "Open [SelectLocalization(IsLandlessAdventurer( Character ), 'camp', 'estate')], Shift Q."
+								raw_text = "Öffne [SelectLocalization(IsLandlessAdventurer( Character ), 'camp', 'estate')], Umschalt Q."
 							}
 							shortcut = map_mode_dejure_duchies
 						}
@@ -597,7 +597,7 @@ window = {
 							visible = "[And( And( Title.IsValid, Not( TitleViewWindow.GetTitle.HasFaction ) ), Not(TitleViewWindow.GetTitle.GetHolder.GetGovernment.IsType('landless_adventurer_government') ) )]"
 							blockoverride "pre" {
 								text_single = {
-									raw_text = "De Jure Capital,"
+									raw_text = "De Jure Hauptstadt,"
 								}
 								space = { }
 							}
@@ -612,7 +612,7 @@ window = {
 									raw_text = "AnyProvinceDistanceDirection"
 								}
 								text_single = {
-									raw_text = "Shift Q."
+									raw_text = "Umschalt Q."
 								}
 							}
 							using = prov_click
@@ -624,7 +624,7 @@ window = {
 
 							shortcut = mapmode_empires_secondary
 							blockoverride "text" {
-								raw_text = "[Select_CString(ShowAdd('is_in_outliner', GetPlayer, Title), 'Unpin from', 'Pin to')] outliner, hotkey O."
+								raw_text = "[Select_CString(ShowAdd('is_in_outliner', GetPlayer, Title), 'Unpin from', 'Pin to')] Übersicht, Taste O."
 							}
 						}
 
@@ -714,7 +714,7 @@ window = {
 									visible = "[And( And( ObjectsEqual( Title.GetHolder, GetPlayer ), TitleViewWindow.GetTitle.CanUseFindVassal( GetPlayer ) ), Not( Title.IsLeasedOut))]"
 									shortcut = army_merge
 									blockoverride "text" {
-										raw_text = "[Localize('FIND_VASSAL_HEADER')], hotkey G."
+										raw_text = "[Localize('FIND_VASSAL_HEADER')], Taste G."
 									}
 
 									onclick = "[TitleViewWindow.ToggleFindVassalListWindow]"
@@ -779,7 +779,7 @@ window = {
 								shortcut = character_finder
 								blockoverride "pre" {
 									text_single = {
-										raw_text = "View"
+										raw_text = "Anzeigen"
 										margin_right = 3
 										visible = "[GreaterThan_int32( TitleViewWindow.GetNumberOfClaimants, '(int32)0' )]"
 									}
@@ -796,7 +796,7 @@ window = {
 							button_text = {
 								shortcut = army_create_new
 								blockoverride "text" {
-									raw_text = "View [Localize('TITLE_HISTORY')], H."
+									raw_text = "Anzeigen [Localize('TITLE_HISTORY')], H."
 								}
 								visible = "[And( Not( Title.IsBarony ), Not( Title.HasFaction ) )]"
 								onclick = "[TitleViewWindow.ToggleHistory]"
@@ -854,7 +854,7 @@ window = {
 								onclick = "[CreateCommandPopup( TitleViewWindow.GetCreateTitle )]"
 
 								blockoverride "text" {
-									raw_text = "Create title"
+									raw_text = "Create Titel"
 								}
 								blockoverride "disabled" {
 									visible = "[Not(IsValidCommand( TitleViewWindow.GetCreateTitle ))]"
@@ -1061,7 +1061,7 @@ window = {
 												blockoverride "extra" {
 													comma = {}
 													text_single = {
-														raw_text = "Shift S."
+														raw_text = "Umschalt S."
 													}
 												}
 											}
@@ -1150,7 +1150,7 @@ window = {
 
 						text_single = {
 							visible = "[DataModelHasItems(TitleViewWindow.GetLiegeItems)]"
-							raw_text = "De Jure Part of:"
+							raw_text = "De Jure Part von:"
 							layoutpolicy_horizontal = expanding
 						}
 
@@ -1177,12 +1177,12 @@ window = {
 										blockoverride "extra" {
 											text_single = {
 												visible = "[Not(Title.HasHolder)]"
-												raw_text = ", not created"
+												raw_text = ", nicht created"
 											}
 											text_single = {
 												visible = "[Title.HasHolder]"
 												datacontext = "[Title.GetHolder]"
-												raw_text = ", held by [Character.GetNameNoTooltip]"
+												raw_text = ", gehalten von [Character.GetNameNoTooltip]"
 											}
 										}
 										blockoverride "dot" { }
@@ -1253,7 +1253,7 @@ window = {
 																visible = "[Title.GetHolder.IsValid]"
 																datacontext = "[Title.GetHolder]"
 																blockoverride "text2" {
-																	raw_text = "held by [Title.GetHolder.GetFirstNameOrMeRegnal],"
+																	raw_text = "gehalten von [Title.GetHolder.GetFirstNameOrMeRegnal],"
 																	max_width = 300
 																}
 															}
@@ -1314,7 +1314,7 @@ window = {
 						visible = "[GetVariableSystem.HasValue('title_tabs', 'counties')]"
 
 						text_single = {
-							raw_text = "[GetDataModelSize(Title.MakeScope.GetList('counties_in_title'))] counties."
+							raw_text = "[GetDataModelSize(Title.MakeScope.GetList('counties_in_title'))] Grafschaften."
 							layoutpolicy_horizontal = expanding
 						}
 
@@ -1334,21 +1334,21 @@ window = {
 
 										text_single = {
 											visible = "[EqualTo_CFixedPoint(Title.MakeScope.ScriptValue('counties_of_this_title_faith'), GuiScope.SetRoot(Title.MakeScope).ScriptValue('counties_in_title'))]"
-											raw_text = "All"
+											raw_text = "Alle"
 										}
 										text_single = {
-											raw_text = "[Title.MakeScope.ScriptValue('counties_of_this_title_faith')] of"
+											raw_text = "[Title.MakeScope.ScriptValue('counties_of_this_title_faith')] von"
 										}
 										text_single = {
 											visible = "[Not(EqualTo_CFixedPoint(Title.MakeScope.ScriptValue('counties_of_this_title_faith'), GuiScope.SetRoot(Title.MakeScope).ScriptValue('counties_in_title')))]"
 											raw_text = "[GuiScope.SetRoot(Title.MakeScope).ScriptValue('counties_in_title')]"
 										}
 										text_single = {
-											raw_text = "counties are [Faith.GetAdjectiveNoTooltip],"
+											raw_text = "Grafschaften sind [Faith.GetAdjectiveNoTooltip],"
 										}
 										text_single = {
 											visible = "[GetPlayer.MakeScope.Var('filter_counties_title_faith').IsSet]"
-											raw_text = "Remove filter, F."
+											raw_text = "Entfernen Filter, F."
 										}
 										text_single = {
 											visible = "[Not(GetPlayer.MakeScope.Var('filter_counties_title_faith').IsSet)]"
@@ -1371,21 +1371,21 @@ window = {
 
 										text_single = {
 											visible = "[EqualTo_CFixedPoint(Title.MakeScope.ScriptValue('counties_of_this_title_culture'), GuiScope.SetRoot(Title.MakeScope).ScriptValue('counties_in_title'))]"
-											raw_text = "All"
+											raw_text = "Alle"
 										}
 										text_single = {
-											raw_text = "[Title.MakeScope.ScriptValue('counties_of_this_title_culture')] of"
+											raw_text = "[Title.MakeScope.ScriptValue('counties_of_this_title_culture')] von"
 										}
 										text_single = {
 											visible = "[Not(EqualTo_CFixedPoint(Title.MakeScope.ScriptValue('counties_of_this_title_culture'), GuiScope.SetRoot(Title.MakeScope).ScriptValue('counties_in_title')))]"
 											raw_text = "[GuiScope.SetRoot(Title.MakeScope).ScriptValue('counties_in_title')]"
 										}
 										text_single = {
-											raw_text = "counties are [Culture.GetNameNoTooltip],"
+											raw_text = "Grafschaften sind [Culture.GetNameNoTooltip],"
 										}
 										text_single = {
 											visible = "[GetPlayer.MakeScope.Var('filter_counties_title_culture').IsSet]"
-											raw_text = "Remove filter, C."
+											raw_text = "Entfernen Filter, C."
 										}
 										text_single = {
 											visible = "[Not(GetPlayer.MakeScope.Var('filter_counties_title_culture').IsSet)]"
@@ -1413,7 +1413,7 @@ window = {
 									}
 									blockoverride "extra" {
 										text_single = {
-											raw_text = "held by [Title.GetHolder.GetPrimaryTitle.GetNameNoTierNoTooltip]."
+											raw_text = "gehalten von [Title.GetHolder.GetPrimaryTitle.GetNameNoTierNoTooltip]."
 										}
 										text_single = {
 											raw_text = "[Title.GetCountyData.GetFaith.GetAdjectiveNoTooltip],"
@@ -1557,7 +1557,7 @@ types OCR
 				blockoverride "extra" {
 					, = {}
 					text_single = {
-						raw_text = "Shift F."
+						raw_text = "Umschalt F."
 					}
 				}
 				blockoverride "disabled" {
@@ -1604,7 +1604,7 @@ types OCR
 			blockoverride "extra" {
 				, = {}
 				text_single = {
-					raw_text = "Control Z."
+					raw_text = "Steuerung Z."
 				}
 			}
 			blockoverride "disabled" {

@@ -96,7 +96,7 @@ types Scrollbar
 					align = left
 					parentanchor = left
 					using = ocr
-					raw_text = "List can be scrolled."
+					raw_text = "Liste can be scrolled."
 					layoutpolicy_horizontal = expanding
 					alwaystransparent = yes
 				}
@@ -348,7 +348,7 @@ types OcrSharedTypes {
 
 			text_single = {
 				block "disabled text" {
-					raw_text = "Can't"
+					raw_text = "Nicht möglich"
 				}
 				# margin_right = 3
 				block "disabled" {
@@ -360,7 +360,7 @@ types OcrSharedTypes {
 				block "selected" {
 					visible = no
 				}
-				raw_text = "Selected,"
+				raw_text = "Ausgewählt,"
 			}
 
 			block "pre" { }
@@ -400,7 +400,7 @@ types OcrSharedTypes {
 			text_single = {
 				block "hotkey" { }
 				block "hotkey_text" {
-					raw_text = ", hotkey Enter"
+					raw_text = ", Taste Enter"
 				}
 				margin_left = -3
 			}
@@ -445,7 +445,7 @@ types OcrSharedTypes {
 
 				text_single = {
 					block "disabled text" {
-						raw_text = "Can't"
+						raw_text = "Nicht möglich"
 					}
 					# margin_right = 3
 					block "disabled" {
@@ -457,7 +457,7 @@ types OcrSharedTypes {
 					block "selected" {
 						visible = no
 					}
-					raw_text = "Selected,"
+					raw_text = "Ausgewählt,"
 				}
 
 				block "pre" { }
@@ -526,14 +526,14 @@ types OcrSharedTypes {
 				block "opinion" {
 					visible = no
 				}
-				raw_text = "Opinion [Character.GetOpinionOf(GetPlayer)]."
+				raw_text = "Meinung [Character.GetOpinionOf(GetPlayer)]."
 				tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 			}
 			text_single = {
 				block "opinion_me" {
 					visible = no
 				}
-				raw_text = "Yours of [Character.GetHerHim] [GetPlayer.GetOpinionOf( Character.Self )]."
+				raw_text = "Yours von [Character.GetHerHim] [GetPlayer.GetOpinionOf( Character.Self )]."
 				tooltip = "[GetPlayer.GetOpinionBreakdownText( Character.Self )]"
 			}
 		}
@@ -561,14 +561,14 @@ types OcrSharedTypes {
 				block "opinion" {
 					visible = no
 				}
-				raw_text = "[Character.GetOpinionOf(GetPlayer)|=] Opinion."
+				raw_text = "[Character.GetOpinionOf(GetPlayer)|=] Meinung."
 				tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 			}
 			text_single = {
 				block "opinion_me" {
 					visible = no
 				}
-				raw_text = "Yours of [Character.GetHerHim] [GetPlayer.GetOpinionOf( Character.Self )]."
+				raw_text = "Yours von [Character.GetHerHim] [GetPlayer.GetOpinionOf( Character.Self )]."
 				tooltip = "[GetPlayer.GetOpinionBreakdownText( Character.Self )]"
 			}
 			block "extra4" {}
@@ -605,7 +605,7 @@ types OcrSharedTypes {
 			}
 
 			text_single = {
-				raw_text = "Disabled, "
+				raw_text = "Deaktiviert, "
 				block "disabled" {
 					visible = no
 				}
@@ -669,80 +669,80 @@ types OcrSharedTypes {
 		background = { using = Background_Area_Dark }
 
 		text_single = {
-			raw_text = "Escape, close any window."
+			raw_text = "Escape, schließen any Fenster."
 		}
 		text_single = {
-			raw_text = "Ctrl D, dismiss tooltips, requires Autohotkey."
+			raw_text = "Ctrl D, dismiss Tooltips, requires Autohotkey."
 		}
 		text_single = {
-			raw_text = "O, outliner. Shows your holdings and armies during war."
+			raw_text = "O, Übersicht. Shows dein Besitztümer und Armeen during Krieg."
 		}
 		text_single = {
-			raw_text = "Space, pause or unpause."
+			raw_text = "Space, pause oder unpause."
 		}
 		text_single = {
-			raw_text = "Numpad minus and plus, or Z and X, increase and decrease speed."
+			raw_text = "Numpad minus und plus, oder Z und X, increase und decrease Geschwindigkeit."
 		}
 		text_single = {
-			raw_text = "one through five, set game speed, also used for tabs in many windows."
+			raw_text = "one through five, set game Geschwindigkeit, also used für Reiter in many windows."
 		}
 		text_single = {
-			raw_text = "Right-click a character name, open interactions. You can also left click it in the character window."
+			raw_text = "Rechtsklick a Charakter name, öffnen interactions. Du kannst also Linksklick it in the Charakter Fenster."
 		}
 		text_single = {
-			raw_text = "Shift S, your capital."
+			raw_text = "Umschalt S, deine Hauptstadt."
 		}
 
 		text_single = {
 			raw_text = "Autohotkey shortcuts:"
 		}
 		text_single = {
-			raw_text = "Shift one, click in the center of the screen. Use for council tasks."
+			raw_text = "Umschalt one, klicke in the center von the screen. Use für council Aufgaben."
 		}
 		text_single = {
-			raw_text = "Control 2, right-click the center. Use it for moving armies."
+			raw_text = "Steuerung 2, Rechtsklick the center. Use it für moving Armeen."
 		}
 		text_single = {
-			raw_text = "Shift 3, same, but adds the move order, so you can queue multiple."
+			raw_text = "Umschalt 3, same, but adds the move Reihenfolge, so du kannst queue multiple."
 		}
 		text_single = {
-			raw_text = "Control G, selects armies in the center of the screen. Press G to merge them."
+			raw_text = "Steuerung G, selects Armeen in the center von the screen. Drücke G zu merge them."
 		}
 		text_multi_wide = {
-			raw_text = "Slash is a quick OCR click. Moves the cursor to the object, clicks, moves away to avoid tooltips, scans the screen with Insert R."
+			raw_text = "Slash ist a quick OCR klicke. Moves the cursor zu the object, clicks, moves away zu avoid Tooltips, scans the screen mit Insert R."
 		}
 		text_single = {
-			raw_text = "Control slash does the same but a control click. Needed sometimes, to raise armies without splitting them."
+			raw_text = "Steuerung slash does the same but a Kontrolle klicke. Needed sometimes, zu raise Armeen without splitting them."
 		}
 		text_single = {
-			raw_text = "Shift slash does the same without clicking, used to open a tooltip."
+			raw_text = "Umschalt slash does the same without clicking, used zu öffnen a Tooltip."
 		}
 		text_single = {
-			raw_text = "Backslash does the same with a right click."
+			raw_text = "Backslash does the same mit a Rechtsklick."
 		}
 		text_single = {
-			raw_text = "Grav key hits escape and rescans OCR. Grav is below Escape."
+			raw_text = "Grav key hits escape und rescans OCR. Grav ist unten Escape."
 		}
 		text_multi_wide = {
-			raw_text = "If you've disabled Insert as an NVDA key, press Control Caps or Control Numpad Insert to set that key for OCR scanning."
+			raw_text = "If du've deaktiviert Insert as an NVDA key, drücke Steuerung Caps oder Steuerung Numpad Insert zu set that key für OCR scanning."
 		}
 		text_single = {
-			raw_text = "Control F, lifestyle window."
+			raw_text = "Steuerung F, lifestyle Fenster."
 		}
 		text_single = {
 			raw_text = "i, Inventory."
 		}
 		text_single = {
-			raw_text = "F eleven, open console."
+			raw_text = "F eleven, öffnen console."
 		}
 		text_single = {
-			raw_text = "Shift F eleven, toggle OCR mode. Also zooms out the camera, if you want to show the map to sighted friends."
+			raw_text = "Umschalt F eleven, umschalten OCR Modus. Also zooms out the camera, if du want zu anzeigen the map zu sighted friends."
 		}
 		text_single = {
-			raw_text = "Shift up and shift down: scroll up or down. Make sure to move the cursor to the list first."
+			raw_text = "Umschalt up und shift down: scroll up oder down. Make sure zu move the cursor zu the Liste first."
 		}
 		text_single = {
-			raw_text = "Shift F one and Shift F2: Page Up and Page Down."
+			raw_text = "Umschalt F one und Umschalt F2: Bild-auf und Bild-ab."
 		}
 	}
 
@@ -772,7 +772,7 @@ types OcrSharedTypes {
 
 			text_single = {
 				visible = "[GreaterThan_int32(NumberOrErrors, '(int32)0')]"
-				raw_text = "Errors: [NumberOrErrors],"
+				raw_text = "Fehler: [NumberOrErrors],"
 			}
 			text_single = {
 				raw_text = "FPS: [GetCurrentFps|0]"
@@ -1102,6 +1102,6 @@ template Background_Area_Border_Solid
 
 template opinion_of_me_text {
 	visible = "[Not(Character.IsLocalPlayer)]"
-	raw_text = "[Character.GetOpinionOf(GetPlayer)] opinion,"
+	raw_text = "[Character.GetOpinionOf(GetPlayer)] Meinung,"
 	tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 }

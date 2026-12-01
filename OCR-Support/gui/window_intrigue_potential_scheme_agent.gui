@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "potential_agent_window"
 	# position = { -630 0 }
 	movable = no
@@ -24,7 +24,7 @@ window = {
 					blockoverride "extra" {
 						comma = {}
 						text_single = {
-							raw_text = "Description [Collapse('agent_desc')] Shift D."
+							raw_text = "Beschreibung [Collapse('agent_desc')] Umschalt D."
 						}
 					}
 				}

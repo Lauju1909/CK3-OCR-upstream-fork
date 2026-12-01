@@ -65,7 +65,7 @@
 				visible = "[And(Character.IsValid, Not(Character.IsLocalPlayer))]"
 				blockoverride "pre" {
 					text_single = {
-						raw_text = "Requested by"
+						raw_text = "Requested von"
 					}
 				}
 			}
@@ -120,7 +120,7 @@
 						spacing = 3
 
 						text_single = {
-							raw_text = "Selected:"
+							raw_text = "Ausgewählt:"
 						}
 
 						text_single = {
@@ -138,7 +138,7 @@
 					char_name = {
 						blockoverride "pre" {
 							text_single = {
-								raw_text = "Held by"
+								raw_text = "Gehalten von"
 							}
 						}
 					}
@@ -147,7 +147,7 @@
 						shortcut = map_mode_realms
 						onclick = "[Toggle('council_position_effects')]"
 						blockoverride "text" {
-							raw_text = "Effects, [Collapse('council_position_effects')] E."
+							raw_text = "Effekte, [Collapse('council_position_effects')] E."
 						}
 					}
 
@@ -166,7 +166,7 @@
 					shortcut = mapmode_house_secondary
 					onclick = "[Toggle('council_position_effects_list')]"
 					blockoverride "text" {
-						raw_text = "[GetDataModelSize(CouncilTaskInteractionWindow.AccessPositions)] positions. Effects [CollapseIf(Isnt('council_position_effects_list'))] Shift D."
+						raw_text = "[GetDataModelSize(CouncilTaskInteractionWindow.AccessPositions)] positions. Effekte [CollapseIf(Isnt('council_position_effects_list'))] Umschalt D."
 					}
 				}
 
@@ -216,7 +216,7 @@
 									blockoverride "extra" {
 										text_single = {
 											visible = "[IsIndexFirst]"
-											raw_text = "you have"
+											raw_text = "du hast"
 										}
 										text_single = {
 											datacontext = "[CouncilTaskInteractionWindow.GetSkillItemForPosition( CouncilPositionType.Self )]"

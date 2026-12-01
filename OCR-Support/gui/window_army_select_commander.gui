@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ################# SELECT COMMANDER ###################
 ######################################################
 
@@ -29,7 +29,7 @@ window = {
 
 				blockoverride "header_text"
 				{
-					raw_text = "Select commander for [CSelectCommanderWindow.GetArmy.GetName]."
+					raw_text = "Wähle Befehlshaber für [CSelectCommanderWindow.GetArmy.GetName]."
 				}
 
 
@@ -276,7 +276,7 @@ types army_select_commander
 			# }
 
 			text_single = {
-				raw_text = "Disabled."
+				raw_text = "Deaktiviert."
 				visible = "[Not(CharacterListItem.IsSelectable)]"
 			}
 
@@ -304,7 +304,7 @@ types army_select_commander
 			    }
 				blockoverride "extra" {
 					text_single = {
-						raw_text = " Disabled."
+						raw_text = " Deaktiviert."
 						visible = "[Not(Character.IsPlayerInteractionValid('recruit_guest_interaction'))]"
 					}
 				}
@@ -327,7 +327,7 @@ types army_select_commander
 				tooltip = "[Character.GetCommanderLeadingOwnAdvantageDesc( GetPlayer )]"
 
 				text_single = {
-					raw_text = "Advantage:"
+					raw_text = "Vorteil:"
 				}
 
 				text_single = {
@@ -340,7 +340,7 @@ types army_select_commander
 				tooltip = "[Character.GetProwessBreakdown]"
 				spacing = 5
 				text_single = {
-					raw_text = "Prowess:"
+					raw_text = "Kampfgeschick:"
 				}
 
 				text_single = {

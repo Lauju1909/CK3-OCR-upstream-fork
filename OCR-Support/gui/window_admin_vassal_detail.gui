@@ -43,7 +43,7 @@
 						raw_text = "[DistanceTo(MyCapital, Province)|0] [DaysTo(MyCapital, Province)] [Direction(MyCapital, Province)],"
 					}
 					text_single = {
-						raw_text = "click to open title view."
+						raw_text = "klicken zum öffnen Titel Ansicht."
 					}
 				}
 			}
@@ -84,7 +84,7 @@
 								margin_left = 1
 								text_single = {
 									visible = "[Not(IsIndexFirst)]"
-									raw_text = "and"
+									raw_text = "und"
 								}
 							}
 							blockoverride "text" {
@@ -96,7 +96,7 @@
 
 				text_single = {
 					visible = "[GreaterThan_int32(GetDataModelSize(Title.MakeScope.GetList('bordering_realms')), '(int32)2')]"
-					raw_text = "and [Subtract_int32( GetDataModelSize(Title.MakeScope.GetList('bordering_realms')), '(int32)2')] more"
+					raw_text = "und [Subtract_int32( GetDataModelSize(Title.MakeScope.GetList('bordering_realms')), '(int32)2')] mehr"
 				}
 
 				dot = {}
@@ -224,7 +224,7 @@
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "Can't change."
+									raw_text = "Ändern nicht möglich."
 									visible = "[Not(Character.IsPlayerInteractionValid('give_vassal_directive_interaction'))]"
 								}
 							}
@@ -234,7 +234,7 @@
 					button_text = {
 						using = title_click
 						blockoverride "text" {
-							raw_text = "[Character.GetTitleAsNameNoTooltip] holds [GuiScope.SetRoot( Title.MakeScope ).AddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title')] out of [Title.MakeScope.ScriptValue('counties_in_title')] de-jure counties."
+							raw_text = "[Character.GetTitleAsNameNoTooltip] holds [GuiScope.SetRoot( Title.MakeScope ).AddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title')] von [Title.MakeScope.ScriptValue('counties_in_title')] de-jure Grafschaften."
 						}
 					}
 
@@ -256,23 +256,23 @@
 						shortcut = army_create_new
 						blockoverride "pre" {
 							text_single = {
-								raw_text = "Held by"
+								raw_text = "Gehalten von"
 							}
 							text_single = {
 								raw_text = "[Character.GetNameNoTooltip], [Character.GetAge],"
 							}
 							text_single = {
-								raw_text = "[Character.Custom('BaseRankName')] of [Character.RealmSize] counties."
+								raw_text = "[Character.Custom('BaseRankName')] von [Character.RealmSize] Grafschaften."
 							}
 							text_single = {
-								raw_text = "h hotkey."
+								raw_text = "h Taste."
 							}
 						}
 					}
 
 					text_single = {
 						visible = "[Not(Character.IsLocalPlayer)]"
-						raw_text = "[Character.GetSheHe|U] is [Character.GetRelationToString(GetPlayer)]."
+						raw_text = "[Character.GetSheHe|U] ist [Character.GetRelationToString(GetPlayer)]."
 					}
 
 					flowcontainer = {
@@ -296,7 +296,7 @@
 							blockoverride "extra" {
 								comma = {}
 								text_single = {
-									raw_text = "Control R."
+									raw_text = "Steuerung R."
 								}
 							}
 
@@ -426,7 +426,7 @@
 						spacing = 3
 
 						text_single = {
-							raw_text = "[Character.MakeScope.ScriptValue( 'governor_efficiency_presented')|0]% efficiency,"
+							raw_text = "[Character.MakeScope.ScriptValue( 'governor_efficiency_presented')|0]% Effizienz,"
 							tooltip = ADMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY_TT
 						}
 
@@ -436,13 +436,13 @@
 							visible = "[Character.HasTraitByKey('governor')]"
 
 							text_single = {
-								raw_text = "[GetTrait('governor').GetName(Character.Self)] trait level [Character.MakeScope.ScriptValue('governor_level')|0], [Character.MakeScope.ScriptValue('governor_xp')] experience."
+								raw_text = "[GetTrait('governor').GetName(Character.Self)] trait Stufe [Character.MakeScope.ScriptValue('governor_level')|0], [Character.MakeScope.ScriptValue('governor_xp')] Erfahrung."
 							}
 						}
 
 						text_single = {
 							visible = "[Not(Character.HasTraitByKey('governor'))]"
-							raw_text = "no [GetTrait('governor').GetName(Character.Self)] trait."
+							raw_text = "keine [GetTrait('governor').GetName(Character.Self)] trait."
 						}
 					}
 
@@ -458,12 +458,12 @@
 
 					text_single = {
 						visible = "[And(Not(Character.IsLocalPlayer), Not(Character.IsIndependentRuler))]"
-						raw_text = "[Character.GetFirstName] provides to [Character.GetLiege.GetNameOrMeNoTooltip], affected by [Character.GetHerHis] efficiency:"
+						raw_text = "[Character.GetFirstName] provides zu [Character.GetLiege.GetNameOrMeNoTooltip], affected von [Character.GetHerHis] Effizienz:"
 					}
 
 					text_single = {
 						visible = "[And(Character.IsLocalPlayer, Not(Character.IsIndependentRuler))]"
-						raw_text = "You provide to your liege, [Character.GetLiege.GetFirstName], affected by your efficiency:"
+						raw_text = "Du provide zu dein Lehnsherr, [Character.GetLiege.GetFirstName], affected von dein Effizienz:"
 					}
 
 					flowcontainer = {
@@ -481,7 +481,7 @@
 							}
 
 							text_single = {
-								raw_text = "gold,"
+								raw_text = "Gold,"
 							}
 
 							text_single = {
@@ -490,7 +490,7 @@
 
 							text_single = {
 								visible = "[GreaterThan_CFixedPoint(SubjectContract.GetTaxRatioForLiege, '(CFixedPoint)0')]"
-								raw_text = "of [Divide_CFixedPoint(AdminVassalDetailView.GetTaxContribution, SubjectContract.GetTaxRatioForLiege)|1] max"
+								raw_text = "von [Divide_CFixedPoint(AdminVassalDetailView.GetTaxContribution, SubjectContract.GetTaxRatioForLiege)|1] max"
 							}
 
 							dot_l = {}
@@ -505,7 +505,7 @@
 							}
 
 							text_single = {
-								raw_text = "levies,"
+								raw_text = "Aufgebote,"
 							}
 
 							text_single = {
@@ -514,7 +514,7 @@
 
 							text_single = {
 								visible = "[GreaterThan_CFixedPoint(SubjectContract.GetLevyRatioForLiege, '(CFixedPoint)0')]"
-								raw_text = "of [Divide_CFixedPoint(AdminVassalDetailView.GetLevyContribution, SubjectContract.GetLevyRatioForLiege)|0] max"
+								raw_text = "von [Divide_CFixedPoint(AdminVassalDetailView.GetLevyContribution, SubjectContract.GetLevyRatioForLiege)|0] max"
 							}
 
 							dot_l = {}
@@ -528,20 +528,20 @@
 
 						text_single = {
 							visible = "[Character.IsLocalPlayer]"
-							raw_text = "You have"
+							raw_text = "Du hast"
 						}
 						text_single = {
 							visible = "[Not(Character.IsLocalPlayer)]"
-							raw_text = "[Character.GetSheHe|U] has"
+							raw_text = "[Character.GetSheHe|U] hat"
 						}
 						text_single = {
-							raw_text = "[Character.GetGold|0] gold,"
+							raw_text = "[Character.GetGold|0] Gold,"
 						}
 						text_single = {
-							raw_text = "[Character.GetBalance|1=] a month"
+							raw_text = "[Character.GetBalance|1=] pro Monat"
 						}
 						text_single = {
-							raw_text = "and [Character.GetMilitaryStrengthText] soldiers."
+							raw_text = "und [Character.GetMilitaryStrengthText] Soldaten."
 						}
 					}
 
@@ -550,7 +550,7 @@
 						spacing = 3
 
 						text_single = {
-							raw_text = "[Character.MakeScope.ScriptValue('ruler_num_buildings')] total buildings, [Character.MakeScope.ScriptValue('ruler_num_free_building_slots')] empty slots, [Character.MakeScope.ScriptValue('ruler_num_empty_holdings')] empty holdings."
+							raw_text = "[Character.MakeScope.ScriptValue('ruler_num_buildings')] insgesamt Gebäude, [Character.MakeScope.ScriptValue('ruler_num_free_building_slots')] empty Plätze, [Character.MakeScope.ScriptValue('ruler_num_empty_holdings')] empty Besitztümer."
 						}
 					}
 
@@ -582,7 +582,7 @@
 						}
 
 						text_single = {
-							raw_text = "out of [Add_CFixedPoint(Character.MakeScope.ScriptValue('bav_maa_title_cap'), Select_CFixedPoint(EqualTo_string(Character.GetHouse.GetHousePowerBonus.GetName, GetHousePowerBonus('army_quartermasters').GetName), '(CFixedPoint)1', '(CFixedPoint)0'))],"
+							raw_text = "von [Add_CFixedPoint(Character.MakeScope.ScriptValue('bav_maa_title_cap'), Select_CFixedPoint(EqualTo_string(Character.GetHouse.GetHousePowerBonus.GetName, GetHousePowerBonus('army_quartermasters').GetName), '(CFixedPoint)1', '(CFixedPoint)0'))],"
 						}
 
 						text_single = {
@@ -607,7 +607,7 @@
 						blockoverride "extra" {
 							comma = {}
 							text_single = {
-								raw_text = "Cost [GuiScope.SetRoot(Title.MakeScope).AddScope('actor', GetPlayer.MakeScope).ScriptValue('admin_title_troop_command_cost_value')] influence,"
+								raw_text = "Kosten [GuiScope.SetRoot(Title.MakeScope).AddScope('actor', GetPlayer.MakeScope).ScriptValue('admin_title_troop_command_cost_value')] Einfluss,"
 							}
 							text_single = {
 								raw_text = "C."
@@ -691,7 +691,7 @@
 					}
 					blockoverride "extra" {
 						text_single = {
-							raw_text = "of [Character.GetNameNoTooltip], i."
+							raw_text = "von [Character.GetNameNoTooltip], i."
 						}
 					}
 					blockoverride "disabled" {
@@ -716,7 +716,7 @@
 					}
 					blockoverride "extra" {
 						text_single = {
-							raw_text = "of somebody,"
+							raw_text = "von somebody,"
 						}
 						text_single = {
 							raw_text = "i."
@@ -745,7 +745,7 @@
 					blockoverride "extra" {
 						comma = {}
 						text_single = {
-							raw_text = "Shift S."
+							raw_text = "Umschalt S."
 						}
 					}
 				}
@@ -1039,15 +1039,15 @@ types OCR
 				raw_text = "ADMIN_VASSAL_DETAILS_SUCCESSOR_SCORES"
 			}
 			text_single = {
-				raw_text = "score,"
+				raw_text = "Punktestand,"
 			}
 			text_single = {
 				visible = "[AdminVassalSuccessorCandidate.IsLocalPlayerInvested]"
-				raw_text = "you invested in"
+				raw_text = "du invested in"
 			}
 			text_single = {
 				visible = "[AdminVassalSuccessorCandidate.IsLocalPlayerCandidate]"
-				raw_text = "your candidate,"
+				raw_text = "dein candidate,"
 			}
 
 			###

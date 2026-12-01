@@ -1,4 +1,4 @@
-types LoadingScreen
+﻿types LoadingScreen
 {
 	type widget_loading_screen = widget {
 		size = { 100% 100% }
@@ -108,7 +108,7 @@ types LoadingScreen
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						raw_text = "Mod change notes:"
+						raw_text = "Mod ändern notes:"
 					}
 
 

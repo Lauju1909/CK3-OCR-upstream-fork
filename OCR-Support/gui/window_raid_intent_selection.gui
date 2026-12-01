@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "raid_intent_selection_window"
 	datacontext = "[GetVariableSystem]"
 	datacontext = "[RaidIntentSelectionWindow.GetSelectedIntent]"
@@ -118,7 +118,7 @@ window = {
 						blockoverride "pre" {
 							text_single = {
 								visible = "[Not(RaidIntentSelectionWindow.CanPickIntent( RaidIntent.Self ))]"
-								raw_text = "Disabled"
+								raw_text = "Deaktiviert"
 							}
 							text_single = {
 								raw_text = "[RaidIntent.GetName]."
@@ -133,7 +133,7 @@ window = {
 
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "Selected intent: [RaidIntent.GetName]"
+					raw_text = "Ausgewählt intent: [RaidIntent.GetName]"
 				}
 
 				hbox = {

@@ -68,12 +68,12 @@ window = {
 							raw_text = "[Localize('FACTIONS_WINDOW_TARGETING_FACTIONS')],"
 						}
 						text_single = {
-							raw_text = "tab 1."
+							raw_text = "Reiter 1."
 						}
 
 						text_single = {
 							visible = "[GetVariableSystem.HasValue( 'factions_view_tabs', 'against_you' )]"
-							raw_text = "Selected"
+							raw_text = "Ausgewählt"
 						}
 					}
 				}
@@ -90,12 +90,12 @@ window = {
 							raw_text = "[Localize('FACTIONS_WINDOW_MY_FACTIONS')],"
 						}
 						text_single = {
-							raw_text = "tab 2."
+							raw_text = "Reiter 2."
 						}
 
 						text_single = {
 							visible = "[GetVariableSystem.HasValue( 'factions_view_tabs', 'against_liege' )]"
-							raw_text = "Selected"
+							raw_text = "Ausgewählt"
 						}
 					}
 				}
@@ -204,10 +204,10 @@ window = {
 													}
 													blockoverride "extra" {
 														text_single = {
-															raw_text = "[Character.GetMilitaryStrengthText] men,"
+															raw_text = "[Character.GetMilitaryStrengthText] Mann,"
 														}
 														text_single = {
-															raw_text = "Opinion [Character.GetOpinionOf(GetPlayer)]."
+															raw_text = "Meinung [Character.GetOpinionOf(GetPlayer)]."
 															tooltip = "[Character.GetOpinionBreakdownText( GetPlayer )]"
 														}
 														text_single = {
@@ -224,7 +224,7 @@ window = {
 													margin_left = 5
 													spacing = 5
 													text_single = {
-														raw_text = "[Character.GetAge] years old."
+														raw_text = "[Character.GetAge] Jahre alt."
 														visible = "[Not(Character.IsAdult)]"
 													}
 													text_single = {
@@ -237,19 +237,19 @@ window = {
 													}
 
 													text_single = {
-														raw_text = "Your friend."
+														raw_text = "Dein friend."
 														datacontext = "[GetRelation( 'friend' )]"
 														visible = "[ScriptedRelation.HasRelationBetween( GetPlayer, Character.Self )]"
 													}
 
 													text_single = {
-														raw_text = "Your lover."
+														raw_text = "Dein lover."
 														datacontext = "[GetRelation( 'lover' )]"
 														visible = "[ScriptedRelation.HasRelationBetween( GetPlayer, Character.Self )]"
 													}
 
 													text_single = {
-														raw_text = "Your ally."
+														raw_text = "Dein ally."
 														visible = "[GetScriptedGui('is_allied_to_liege').IsShown( GuiScope.SetRoot( Character.MakeScope ).End )]"
 													}
 
@@ -1119,10 +1119,10 @@ types  FactionWindow
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "[Character.GetMilitaryStrengthText] men, [FactionCharacterMember.CalcPower|%0]."
+									raw_text = "[Character.GetMilitaryStrengthText] Mann, [FactionCharacterMember.CalcPower|%0]."
 								}
 								text_single = {
-									raw_text = "Opinion [Character.GetOpinionOf(GetPlayer)]."
+									raw_text = "Meinung [Character.GetOpinionOf(GetPlayer)]."
 									tooltip = "[Character.GetOpinionBreakdownText( GetPlayer )]"
 								}
 								text_single = {
@@ -1169,13 +1169,13 @@ types  FactionWindow
 								spacing = 4
 								text_single = {
 
-									raw_text = "[GuiScope.SetRoot(FactionCountyMember.GetMember.MakeScope).ScriptValue('total_levies')|0] levies,"
+									raw_text = "[GuiScope.SetRoot(FactionCountyMember.GetMember.MakeScope).ScriptValue('total_levies')|0] Aufgebote,"
 								}
 								text_single = {
 									raw_text = "[FactionCountyMember.CalcPower|%0]."
 								}
 								text_single = {
-									raw_text = "Opinion "
+									raw_text = "Meinung "
 								}
 								text_single = {
 									text = "FACTIONS_WINDOW_COUNTY_OPINION"

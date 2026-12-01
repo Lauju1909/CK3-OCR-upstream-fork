@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ############## BLACKMAIL INTERACTION ################
 ######################################################
 
@@ -41,7 +41,7 @@ window = {
 
 			text_single = {
 				margin_left = 5
-				raw_text = "[SelectLocalization( BlackmailInteractionWindow.IsBlackmail, 'blackmail_interaction', 'INTRIGUE_WINDOW_EXPOSE_TITLE' )] window."
+				raw_text = "[SelectLocalization( BlackmailInteractionWindow.IsBlackmail, 'blackmail_interaction', 'INTRIGUE_WINDOW_EXPOSE_TITLE' )] Fenster."
 			}
 		}
 
@@ -91,7 +91,7 @@ window = {
 								spacing = 3
 								text_single = {
 									visible = "[BlackmailSecretItem.IsSelected]"
-									raw_text = "Selected,"
+									raw_text = "Ausgewählt,"
 								}
 								text_single = {
 									raw_text = "[BlackmailSecretItem.GetSecret.GetName]."

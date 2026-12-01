@@ -465,7 +465,7 @@
           spacing = 5
 
           text_single = {
-            raw_text = "[Add_int32(GetDataModelSize(InGameTopbar.GetAlertItems), GetDataModelSize(InGameTopbar.GetDiplomaticItems))] alerts."
+            raw_text = "[Add_int32(GetDataModelSize(InGameTopbar.GetAlertItems), GetDataModelSize(InGameTopbar.GetDiplomaticItems))] Warnungen."
           }
         }
 
@@ -481,20 +481,20 @@
           button_text = {
             onclick = "[GetVariableSystem.Toggle('hide_alert_desc')]"
             blockoverride "text" {
-              raw_text = "[Select_CString( GetVariableSystem.Exists('hide_alert_desc'), 'Hide', 'Show' )] descriptions, Shift D."
+              raw_text = "[Select_CString( GetVariableSystem.Exists('hide_alert_desc'), 'Ausblenden', 'Anzeigen' )] Beschreibungen, Umschalt D."
             }
             shortcut = mapmode_house_secondary
           }
 
           text_single = {
-            raw_text = "Right click to dismiss."
+            raw_text = "Rechtsklick zum Schließen."
             margin_top = 2
           }
 
           button_text = {
             blockoverride "margins" { }
             blockoverride "text" {
-              raw_text = "Dismiss all, A."
+              raw_text = "Alle schließen, A."
             }
             shortcut = map_mode_dejure_counties
             shortcut = editor_autosave
@@ -506,7 +506,7 @@
             blockoverride "margins" { }
             onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
             blockoverride "text" {
-              raw_text = "Hide, Shift A or Escape."
+              raw_text = "Ausblenden, Umschalt A oder Escape."
             }
           }
         }
@@ -970,7 +970,7 @@
           spacing = 3
           button_text = {
             blockoverride "text" {
-              raw_text = "Select [PlayerMessageItem.GetLeftCharacter.GetFirstName]."
+              raw_text = "Wähle [PlayerMessageItem.GetLeftCharacter.GetFirstName]."
             }
             using = char_click
             datacontext = "[PlayerMessageItem.GetLeftCharacter]"
@@ -981,7 +981,7 @@
           button_text = {
             datacontext = "[PlayerMessageItem.GetLeftTitle]"
             blockoverride "text" {
-              raw_text = "Select [PlayerMessageItem.GetLeftTitle.GetNameNoTooltip]."
+              raw_text = "Wähle [PlayerMessageItem.GetLeftTitle.GetNameNoTooltip]."
             }
             using = title_click
             visible = "[And(Title.IsValid, GreaterThanOrEqualTo_int32(Title.GetTierFrame, '(int32)3'))]"
@@ -991,7 +991,7 @@
           button_text = {
             datacontext = "[PlayerMessageItem.GetLeftTitle]"
             blockoverride "text" {
-              raw_text = "Go to [PlayerMessageItem.GetLeftTitle.GetNameNoTooltip]."
+              raw_text = "Gehe zu [PlayerMessageItem.GetLeftTitle.GetNameNoTooltip]."
             }
             using = prov_click
             visible = "[And(Title.IsValid, LessThan_int32(Title.GetTierFrame, '(int32)3'))]"
@@ -1016,7 +1016,7 @@
           spacing = 3
           button_text = {
             blockoverride "text" {
-              raw_text = "Select [PlayerMessageItem.GetRightCharacter.GetFirstName]."
+              raw_text = "Wähle [PlayerMessageItem.GetRightCharacter.GetFirstName]."
             }
             using = char_click
             onclick = "[ToastMessageHandler.DismissMessage]"
@@ -1027,7 +1027,7 @@
           button_text = {
             datacontext = "[PlayerMessageItem.GetRightTitle]"
             blockoverride "text" {
-              raw_text = "Select [PlayerMessageItem.GetRightTitle.GetNameNoTooltip]."
+              raw_text = "Wähle [PlayerMessageItem.GetRightTitle.GetNameNoTooltip]."
             }
             using = title_click
             onclick = "[ToastMessageHandler.DismissMessage]"
@@ -1037,7 +1037,7 @@
           button_text = {
             datacontext = "[PlayerMessageItem.GetRightTitle]"
             blockoverride "text" {
-              raw_text = "Go to [PlayerMessageItem.GetRightTitle.GetNameNoTooltip]."
+              raw_text = "Gehe zu [PlayerMessageItem.GetRightTitle.GetNameNoTooltip]."
             }
             using = prov_click
             onclick = "[ToastMessageHandler.DismissMessage]"
@@ -1055,7 +1055,7 @@
         button_text = {
           # using = NoWindowsOpen
           blockoverride "text" {
-            raw_text = "Dismiss, T."
+            raw_text = "Schließen, T."
           }
           onclick = "[ToastMessageHandler.DismissMessage]"
           shortcut = map_mode_cultures
@@ -1064,7 +1064,7 @@
         button_text = {
           # visible = no #TODO!
           blockoverride "text" {
-            raw_text = "Open Message Settings, Shift S."
+            raw_text = "Nachrichteneinstellungen öffnen, Umschalt S."
           }
           onclick = "[ToggleGameViewData('message_settings', PlayerMessageItem.GetType)]"
           onclick = "[ToastMessageHandler.DismissMessage]"
@@ -1170,7 +1170,7 @@
             shortcut = "action_list"
             blockoverride "text" {
               margin_right = 5
-              raw_text = "[ActionItemHandler.GetNumberOfActions] suggestions, Tab."
+              raw_text = "[ActionItemHandler.GetNumberOfActions] Vorschläge, Tab."
             }
           }
         }
@@ -1195,7 +1195,7 @@
             shortcut = "action_list"
             blockoverride "text" {
               margin_right = 5
-              raw_text = "[ActionItemHandler.GetNumberOfActions] suggestions, Tab."
+              raw_text = "[ActionItemHandler.GetNumberOfActions] Vorschläge, Tab."
             }
           }
         }
@@ -1333,11 +1333,11 @@
               comma = {}
 
               text_single = {
-                raw_text = "[ActionItemHandler.GetNumberOfActions] suggestions."
+                raw_text = "[ActionItemHandler.GetNumberOfActions] Vorschläge."
               }
 
               text_single = {
-                raw_text = "See tooltips for details."
+                raw_text = "Siehe Tooltips für Details."
               }
 
               expand = { }
@@ -1583,13 +1583,13 @@
             text_single = {
               margin_left = 5
               layoutpolicy_horizontal = expanding
-              raw_text = "Right click to dismiss a suggestion."
+              raw_text = "Rechtsklick, um einen Vorschlag zu verwerfen."
             }
 
             button_text = {
               layoutpolicy_horizontal = expanding
               blockoverride "text" {
-                raw_text = "Reset dismissed."
+                raw_text = "Verworfene zurücksetzen."
               }
               onclick = "[ActionItemHandler.ResetAllDismissed]"
               tooltip = "RESET_DISMISSED_TOOLTIP"
@@ -1601,11 +1601,11 @@
               blockoverride "pre" {
                 spacing = 3
                 text_single = {
-                  raw_text = "[Select_CString(GetScriptedGui('show_suggestions').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'unchecked', 'checked')],"
+                  raw_text = "[Select_CString(GetScriptedGui('show_suggestions').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'deaktiviert', 'aktiviert')],"
                 }
               }
               blockoverride "text" {
-                raw_text = "show the number of suggestions on screen."
+                raw_text = "Anzahl der Vorschläge auf dem Bildschirm anzeigen."
               }
             }
           }
@@ -1886,15 +1886,15 @@
 
               text_single = {
                 visible = "[EqualTo_int32(GetDataModelSize(MessageFeedHandler.GetItems), '(int32)1')]"
-                raw_text = "Update."
+                raw_text = "Meldung."
               }
               text_single = {
                 visible = "[GreaterThan_int32(GetDataModelSize(MessageFeedHandler.GetItems), '(int32)1')]"
-                raw_text = "[GetDataModelSize(MessageFeedHandler.GetItems)] Updates."
+                raw_text = "[GetDataModelSize(MessageFeedHandler.GetItems)] Meldungen."
               }
 
               text_single = {
-                raw_text = "Click one to change its message settings."
+                raw_text = "Klicke auf eine, um ihre Nachrichteneinstellungen zu ändern."
               }
 
               expand = { }
@@ -1953,7 +1953,7 @@
                             layoutpolicy_horizontal = expanding
                             blockoverride "extra" {
                               text_multi_wide = {
-                                raw_text = "[PlayerMessageItem.GetTitle], [Subtract_int32(GetCurrentDate.GetDateAsTotalDays, PlayerMessageItem.GetDate.GetDateAsTotalDays)] days ago."
+                                raw_text = "[PlayerMessageItem.GetTitle], [Subtract_int32(GetCurrentDate.GetDateAsTotalDays, PlayerMessageItem.GetDate.GetDateAsTotalDays)] Tage zuvor."
                               }
                             }
                             onclick = "[ToggleGameViewData('message_settings', FeedMessageItem.GetPlayerMessageItem.GetType)]"
@@ -1988,7 +1988,7 @@
                               onclick = "[Toggle('show_feed')]"
                               visible = "[Artifact.IsValid]"
                               blockoverride "text" {
-                                raw_text = "Select [Artifact.GetNameNoTooltip]."
+                                raw_text = "Wähle [Artifact.GetNameNoTooltip]."
                               }
                               onclick = "[ToggleGameViewData('artifact_details', Artifact.Self)]"
                             }
@@ -1999,7 +1999,7 @@
                               onclick = "[Toggle('show_feed')]"
                               visible = "[Artifact.IsValid]"
                               blockoverride "text" {
-                                raw_text = "Select [Artifact.GetNameNoTooltip]."
+                                raw_text = "Wähle [Artifact.GetNameNoTooltip]."
                               }
                               onclick = "[ToggleGameViewData('artifact_details', Artifact.Self)]"
                             }
@@ -2007,7 +2007,7 @@
                             button_text = {
                               layoutpolicy_horizontal = expanding
                               blockoverride "text" {
-                                raw_text = "Select [PlayerMessageItem.GetLeftCharacter.GetFirstNameNoTooltip]."
+                                raw_text = "Wähle [PlayerMessageItem.GetLeftCharacter.GetFirstNameNoTooltip]."
                               }
                               using = char_click
                               onclick = "[GetVariableSystem.Toggle('show_feed')]"
@@ -2018,7 +2018,7 @@
                             button_text = {
                               layoutpolicy_horizontal = expanding
                               blockoverride "text" {
-                                raw_text = "Select [PlayerMessageItem.GetRightCharacter.GetFirstNameNoTooltip]."
+                                raw_text = "Wähle [PlayerMessageItem.GetRightCharacter.GetFirstNameNoTooltip]."
                               }
                               using = char_click
                               onclick = "[GetVariableSystem.Toggle('show_feed')]"
@@ -2031,7 +2031,7 @@
                               datacontext = "[PlayerMessageItem.GetLeftTitle]"
                               datacontext = "[PlayerMessageItem.GetLeftTitle.GetProvince]"
                               blockoverride "text" {
-                                raw_text = "Go to [PlayerMessageItem.GetLeftTitle.GetNameNoTierNoTooltip]."
+                                raw_text = "Gehe zu [PlayerMessageItem.GetLeftTitle.GetNameNoTierNoTooltip]."
                               }
                               using = prov_click
                               onclick = "[GetVariableSystem.Toggle('show_feed')]"
@@ -2042,7 +2042,7 @@
                               layoutpolicy_horizontal = expanding
                               datacontext = "[PlayerMessageItem.GetLeftTitle]"
                               blockoverride "text" {
-                                raw_text = "Select title of [PlayerMessageItem.GetLeftTitle.GetNameNoTierNoTooltip]."
+                                raw_text = "Wähle Titel von [PlayerMessageItem.GetLeftTitle.GetNameNoTierNoTooltip]."
                               }
                               using = title_click
                               onclick = "[GetVariableSystem.Toggle('show_feed')]"
@@ -2053,7 +2053,7 @@
                               layoutpolicy_horizontal = expanding
                               datacontext = "[PlayerMessageItem.GetRightTitle]"
                               blockoverride "text" {
-                                raw_text = "Select [PlayerMessageItem.GetRightTitle.GetNameNoTooltip]."
+                                raw_text = "Wähle [PlayerMessageItem.GetRightTitle.GetNameNoTooltip]."
                               }
                               using = title_click
                               onclick = "[GetVariableSystem.Toggle('show_feed')]"
@@ -2064,7 +2064,7 @@
                               layoutpolicy_horizontal = expanding
                               datacontext = "[PlayerMessageItem.GetRightTitle]"
                               blockoverride "text" {
-                                raw_text = "Go to [PlayerMessageItem.GetRightTitle.GetNameNoTooltip]."
+                                raw_text = "Gehe zu [PlayerMessageItem.GetRightTitle.GetNameNoTooltip]."
                               }
                               using = prov_click
                               onclick = "[GetVariableSystem.Toggle('show_feed')]"
@@ -2129,7 +2129,7 @@
               layoutpolicy_horizontal = expanding
               # visible = "[Not(IsDataModelEmpty(MessageFeedHandler.GetItems))]"
               blockoverride "text" {
-                raw_text = "Dismiss all, Shift D."
+                raw_text = "Alle schließen, Umschalt D."
                 align = left
               }
               onclick = "[MessageFeedHandler.MarkAllForDelete]"
@@ -2141,7 +2141,7 @@
               layoutpolicy_horizontal = expanding
               visible = "[And(Not(IsDataModelEmpty(MessageFeedHandler.GetItems)), Show('feed_auto_close'))]"
               blockoverride "text" {
-                raw_text = "Dismiss all, Shift D."
+                raw_text = "Alle schließen, Umschalt D."
                 align = left
               }
               onclick = "[MessageFeedHandler.MarkAllForDelete]"
@@ -2157,7 +2157,7 @@
                 visible = "[Not(Show('feed_auto_close'))]"
               }
               blockoverride "text" {
-                raw_text = "reopen full view after dismissing, X."
+                raw_text = "Vollansicht nach Schließen erneut öffnen, X."
               }
               onclick = "[Click('feed_auto_close')]"
             }
@@ -2176,7 +2176,7 @@
             # visible = "[Not(GetVariableSystem.Exists('show_feed'))]"
             onclick = "[GetVariableSystem.Toggle('show_feed')]"
             blockoverride "text" {
-              raw_text = "Hide, backspace Or Escape."
+              raw_text = "Ausblenden, backspace Oder Escape."
             }
           }
 
@@ -2207,11 +2207,11 @@
               }
 
               text_single = {
-                raw_text = "Update[AddTextIf( GreaterThan_int32(GetDataModelSize(MessageFeedHandler.GetItems), '(int32)1'), 's' )],"
+                raw_text = "Meldung[AddTextIf( GreaterThan_int32(GetDataModelSize(MessageFeedHandler.GetItems), '(int32)1'), 's' )],"
               }
 
               text_single = {
-                raw_text = "Backspace."
+                raw_text = "Rücktaste."
               }
             }
           }
@@ -2267,12 +2267,12 @@
             }
 
             text_single = {
-              raw_text = "Update[AddTextIf( GreaterThan_int32(GetDataModelSize(MessageFeedHandler.GetItems), '(int32)1'), 's' )],"
+              raw_text = "Meldung[AddTextIf( GreaterThan_int32(GetDataModelSize(MessageFeedHandler.GetItems), '(int32)1'), 's' )],"
             }
           }
 
           text_single = {
-            raw_text = "Backspace."
+            raw_text = "Rücktaste."
           }
         }
       }
@@ -2895,7 +2895,7 @@ types Suggestions
 
       text_single = {
         margin_right = 0
-        raw_text = "[AddTextIf(GuiActionItem.IsExpanded, 'Expanded,')]"
+        raw_text = "[AddTextIf(GuiActionItem.IsExpanded, 'Ausgeklappt,')]"
         align = nobaseline
       }
 
@@ -3844,7 +3844,7 @@ types OCR {
 
     blockoverride "extra" {
       text_single = {
-        raw_text = "Black Death has come!"
+        raw_text = "Black Death hat come!"
         visible = "[InGameBottomBar.HasGlobalNotificationEpidemic]"
       }
       # text_single = {
@@ -3854,7 +3854,7 @@ types OCR {
 
         text_single = {
           visible = "[DataModelHasItems( InGameBottomBar.GetEpidemicsInRealm )]"
-          raw_text = "[GetDataModelSize( InGameBottomBar.GetEpidemicsInRealm )] plagues in your realm!"
+          raw_text = "[GetDataModelSize( InGameBottomBar.GetEpidemicsInRealm )] plagues in deinem Reich!"
         }
 
         text_single = {
@@ -3864,7 +3864,7 @@ types OCR {
 
         text_single = {
           margin_left = 2
-          raw_text = "Hotkey P."
+          raw_text = "Taste P."
         }
       }
     }

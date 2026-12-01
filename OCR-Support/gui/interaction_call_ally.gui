@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ################## CALL ALLY TO WAR ##################
 ######################################################
 window = {
@@ -124,12 +124,12 @@ window = {
 							blockoverride "pre" {
 								spacing = 3
 								text_single = {
-									raw_text = "Can't select"
+									raw_text = "Auswahl nicht möglich"
 									visible = "[Not(CallAllyWarItem.IsEnabled)]"
 								}
 								text_single = {
 									visible = "[CallAllyWarItem.IsSelected]"
-									raw_text = "Selected,"
+									raw_text = "Ausgewählt,"
 								}
 							}
 					    blockoverride "text" {
@@ -172,7 +172,7 @@ window = {
 			datacontext = "[CharacterInteractionConfirmationWindow.GetRecipient]"
 			blockoverride "extra" {
 				text_single = {
-					raw_text = " opinion [Character.GetOpinionOf( GetPlayer )]."
+					raw_text = " Meinung [Character.GetOpinionOf( GetPlayer )]."
 				}
 			}
 		}

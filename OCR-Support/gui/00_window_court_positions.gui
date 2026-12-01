@@ -230,7 +230,7 @@
 		blockoverride "pre" {
 			text_single = {
 				visible = "[CourtPosition.IsActiveTask( CourtPositionTaskType.Self )]"
-				raw_text = "Active,"
+				raw_text = "Aktiv,"
 			}
 		}
 		blockoverride "text" {
@@ -369,7 +369,7 @@
 				}
 
 				text_single = {
-					raw_text = "No candidates."
+					raw_text = "Keine candidates."
 					visible = "[And(Not(CourtPositionItem.HasValidCourtiers), Not(CourtPositionItem.IsEmployed))]"
 				}
 
@@ -407,7 +407,7 @@
 					onclick = "[Clear('focus_court_position')]"
 
 					blockoverride "text" {
-						raw_text = "Hire [CourtPositionItem.GetNameNoTooltip], C or Enter"
+						raw_text = "Anheuern [CourtPositionItem.GetNameNoTooltip], C oder Enter"
 					}
 				}
 
@@ -419,7 +419,7 @@
 					using = c_enter
 
 					blockoverride "text" {
-						raw_text = "Hire [CourtPositionItem.GetNameNoTooltip], C or Enter"
+						raw_text = "Anheuern [CourtPositionItem.GetNameNoTooltip], C oder Enter"
 					}
 				}
 
@@ -449,18 +449,18 @@
 										datacontext = "[CourtPositionTaskItem.GetTask]"
 										datacontext = "[CourtPositionTaskItem.GetCourtPosition]"
 
-										raw_text = "ordered to [CourtPositionTaskType.GetName],"
+										raw_text = "ordered zu [CourtPositionTaskType.GetName],"
 									}
 								}
 							}
 
 							text_single = {
 								visible = "[IsDataModelEmpty( CourtPositionItem.GetTasks )]"
-								raw_text = "Has no tasks"
+								raw_text = "Hat keine Aufgaben"
 							}
 
 							text_single = {
-								raw_text = "No active task,"
+								raw_text = "Keine aktiv Aufgabe,"
 								visible = "[EqualTo_int32(PdxGuiWidget.AccessParent.FindChild('tasks').CountVisibleChildren, '(int32)0')]"
 							}
 						}
@@ -486,7 +486,7 @@
 					layoutpolicy_horizontal = expanding
 					onclick = "[SetOrToggle('cp_desc', 'tasks')]"
 					blockoverride "text" {
-						raw_text = "[PdxGuiWidget.AccessParent.AccessParent.AccessParent.FindChild('tasks2').CountVisibleChildren] tasks, see tooltips or Shift D for full descriptions."
+						raw_text = "[PdxGuiWidget.AccessParent.AccessParent.AccessParent.FindChild('tasks2').CountVisibleChildren] Aufgaben, see Tooltips oder Umschalt D für full Beschreibungen."
 					}
 				}
 
@@ -510,7 +510,7 @@
 					shortcut = map_mode_dejure_empires
 					onclick = "[SetOrToggle('cp_desc', 'effects')]"
 					blockoverride "text" {
-						raw_text = "Show effects and requirements, Shift E."
+						raw_text = "Anzeigen Effekte und requirements, Umschalt E."
 					}
 				}
 
@@ -547,7 +547,7 @@
 						blockoverride "extra" {
 							, = {}
 							text_single = {
-								raw_text = "Control R."
+								raw_text = "Steuerung R."
 							}
 						}
 
@@ -556,22 +556,22 @@
 
 					text_single = {
 						visible = "[CourtPositionType.HasAutomationNone( GetPlayer.Self )]"
-						raw_text = "No automation."
+						raw_text = "Keine automation."
 					}
 
 					text_single = {
 						visible = "[CourtPositionType.HasAutomationShowEvent( GetPlayer.Self )]"
-						raw_text = "Will suggest best candidates in event."
+						raw_text = "Will suggest best candidates in Ereignis."
 					}
 
 					text_single = {
 						visible = "[CourtPositionType.HasAutomationAssignBest( GetPlayer.Self )]"
-						raw_text = "Will auto-assign highest [aptitude|e] candidate, if available."
+						raw_text = "Will auto-assign highest [aptitude|e] candidate, if verfügbar."
 					}
 
 					text_single = {
 						visible = "[CourtPositionType.HasAutomationAssignBestOrEvent( GetPlayer.Self )]"
-						raw_text = "Auto-assign highest [aptitude|e] candidate, or notify with event"
+						raw_text = "Auto-assign highest [aptitude|e] candidate, oder notify mit Ereignis"
 					}
 
 					button_text = {
@@ -597,7 +597,7 @@
 						blockoverride "extra" {
 							text_single = {
 								visible = "[IsValidCommand( CourtPositionType.ToggleAutomationCmd )]"
-								raw_text = "T. This switches through 4 options below."
+								raw_text = "T. This switches through 4 Optionen unten."
 							}
 						}
 					}
@@ -648,7 +648,7 @@
 						layoutpolicy_horizontal = expanding
 						onclick = "[SetOrToggle('cp_desc', 'tasks')]"
 						blockoverride "text" {
-							raw_text = "Full task descriptions, Expanded."
+							raw_text = "Full Aufgabe Beschreibungen, Expanded."
 						}
 					}
 
@@ -712,7 +712,7 @@
 							raw_text = "[GetDataModelSize(GetPlayer.GetEmployedCourtPositions)] hired,"
 						}
 						text_single = {
-							raw_text = "[GetDataModelSize(CourtPositionsWindow.GetCourtPositions)] total."
+							raw_text = "[GetDataModelSize(CourtPositionsWindow.GetCourtPositions)] insgesamt."
 						}
 						# text_single = {
 						# 	raw_text = "For effects, see tooltips or open position."
@@ -784,7 +784,7 @@
 							visible = "[Not(Decision.IsPossibleForPlayer)]"
 						}
 						blockoverride "text" {
-							raw_text = "[Decision.GetName], Shift D."
+							raw_text = "[Decision.GetName], Umschalt D."
 						}
 					}
 
@@ -796,7 +796,7 @@
 							visible = "[Isnt('group_cps')]"
 						}
 						blockoverride "text" {
-							raw_text = "Group by hired, Shift Q."
+							raw_text = "Gruppieren nach hired, Umschalt Q."
 						}
 					}
 
@@ -909,7 +909,7 @@
 						onclick = "[Toggle('open_positions')]"
 						layoutpolicy_horizontal = expanding
 						blockoverride "text" {
-							raw_text = "[CountItems] open positions, [Collapse('open_positions')]"
+							raw_text = "[CountItems] öffnen positions, [Collapse('open_positions')]"
 							hbox = {
 								datamodel = "[CourtPositionsWindow.GetCourtPositions]"
 								name = "items"

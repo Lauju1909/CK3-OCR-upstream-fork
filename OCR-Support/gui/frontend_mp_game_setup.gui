@@ -72,7 +72,7 @@
 
 							text_single = {
 								layoutpolicy_horizontal = expanding
-								raw_text = "Selected save:"
+								raw_text = "Ausgewählt save:"
 							}
 
 							vbox_save_preview = {
@@ -97,13 +97,13 @@
 							text_single = {
 								layoutpolicy_horizontal = expanding
 								visible = "[GameMpSetup.IsSaveGameSelected]"
-								raw_text = "Or start a new game, by selecting a date:"
+								raw_text = "Oder start a neu game, von selecting a date:"
 							}
 
 							text_single = {
 								layoutpolicy_horizontal = expanding
 								visible = "[Not(GameMpSetup.IsSaveGameSelected)]"
-								raw_text = "Select starting date:"
+								raw_text = "Wähle starting date:"
 							}
 						}
 
@@ -133,7 +133,7 @@
 											}
 											blockoverride "extra" {
 												text_single = {
-													raw_text = ", selected"
+													raw_text = ", ausgewählt"
 													visible = "[MpBookmarkItem.IsSelected]"
 													align = left
 												}
@@ -162,7 +162,7 @@
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "Or click here to load a save game."
+								raw_text = "Oder klicke hier zu load a save game."
 							}
 							visible = "[And(Not(GetVariableSystem.Exists('load_game_mp')), Not(GameMpSetup.IsSaveGameSelected))]"
 							onclick = "[GetVariableSystem.Toggle('load_game_mp')]"
@@ -227,7 +227,7 @@
 							blockoverride "extra" {
 								text_single = {
 									visible = "[GameMpSetup.IsInvite]"
-									raw_text = ", Selected"
+									raw_text = ", Ausgewählt"
 								}
 								dot = { }
 							}
@@ -244,7 +244,7 @@
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = ", Selected"
+									raw_text = ", Ausgewählt"
 									visible = "[GameMpSetup.IsPublicNoCrossplay]"
 								}
 								dot = { }
@@ -261,7 +261,7 @@
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = ", Selected"
+									raw_text = ", Ausgewählt"
 									visible = "[GameMpSetup.IsPublicCrossplay]"
 								}
 								dot = { }
@@ -292,7 +292,7 @@
 
 								blockoverride "editbox_label"
 								{
-									raw_text = "[Localize('JOMINI_MULTIPLAYER_GUI_SERVER_NAME')], 64 characters max,"
+									raw_text = "[Localize('JOMINI_MULTIPLAYER_GUI_SERVER_NAME')], 64 Charaktere max,"
 									layoutpolicy_horizontal = expanding
 								}
 
@@ -323,7 +323,7 @@
 
 									text_single = {
 										margin_left = 5
-										raw_text = "Enter password here."
+										raw_text = "Passwort hier eingeben."
 										name = pass
 									}
 								}
@@ -334,7 +334,7 @@
 							layoutpolicy_horizontal = expanding
 							blockoverride "pre" {
 								text_single = {
-									raw_text = "Disabled"
+									raw_text = "Deaktiviert"
 									margin_right = 3
 									visible = "[Not(GameMpSetup.IsAutoAccept)]"
 								}
@@ -345,7 +345,7 @@
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = ", Enabled"
+									raw_text = ", Aktiviert"
 									visible = "[GameMpSetup.IsAutoAccept]"
 								}
 								dot = { }
@@ -497,7 +497,7 @@
 
 						text_single = {
 							visible = "[Not(GameMpSetup.IsSaveGameSelected)]"
-							raw_text = "Starting date description:"
+							raw_text = "Starting date Beschreibung:"
 							layoutpolicy_horizontal = expanding
 						}
 
@@ -521,7 +521,7 @@
 					button_text = {
 						layoutpolicy_horizontal = expanding
 					    blockoverride "text" {
-					        raw_text = "[Select_CString(GetVariableSystem.Exists('game_info'), 'Close', 'View')] game info, hotkey E."
+					        raw_text = "[Select_CString(GetVariableSystem.Exists('game_info'), 'Schließen', 'View')] game info, Taste E."
 					    }
 						onclick = "[GetVariableSystem.Toggle('game_info')]"
 						shortcut = map_mode_realms

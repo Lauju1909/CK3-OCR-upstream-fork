@@ -1,4 +1,4 @@
-widget = {
+﻿widget = {
 	name = "select_title_troop_assignment_window"
 	widgetid = "select_title_troop_assignment_window"
 	size = { 100% 100% }
@@ -79,7 +79,7 @@ widget = {
 							}
 						}
 						blockoverride "text" {
-							raw_text = "[Scope.Title.GetNameNoTierNoTooltip], [Scope.ScriptValue('title_maa_size_ocr')] men."
+							raw_text = "[Scope.Title.GetNameNoTierNoTooltip], [Scope.ScriptValue('title_maa_size_ocr')] Mann."
 						}
 						blockoverride "extra" {
 							datacontext = "[Scope.Title.GetPreferredCapital.GetProvince]"
@@ -89,7 +89,7 @@ widget = {
 							}
 							text_single = {
 								visible = "[ObjectsEqual(Province.Self, GetPlayer.GetCapitalLocation)]"
-								raw_text = "Your capital, hotkey Home."
+								raw_text = "Deine Hauptstadt, Taste Home."
 							}
 							text_single = {
 								raw_text = "F."
@@ -113,7 +113,7 @@ widget = {
 					onclick = "[GetScriptedGui('save_last_assigned_title').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('title', Scope.Title.MakeScope).End )]"
 				}
 				blockoverride "province_text" {
-					raw_text = "[Scope.Title.GetNameNoTierNoTooltip], [Scope.ScriptValue('title_maa_size_ocr')|0] men."
+					raw_text = "[Scope.Title.GetNameNoTierNoTooltip], [Scope.ScriptValue('title_maa_size_ocr')|0] Mann."
 				}
 				blockoverride "order" {
 					onclick = "[GetScriptedGui('order_title_armies').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -122,7 +122,7 @@ widget = {
 					raw_text = "[GetDataModelSize( GetPlayer.MakeScope.GetList('title_armies_temp'))] temp targets"
 				}
 				blockoverride "targets" {
-					raw_text = "[GetDataModelSize( GetPlayer.MakeScope.GetList('title_armies'))] titles, select where to assign."
+					raw_text = "[GetDataModelSize( GetPlayer.MakeScope.GetList('title_armies'))] Titel, wählen where zu assign."
 				}
 				blockoverride "model" {
 					datamodel = "[GetPlayer.MakeScope.GetList('title_armies')]"
@@ -137,7 +137,7 @@ widget = {
 					}
 					text_single = {
 						visible = "[ObjectsEqual(Province.Self, GetPlayer.GetCapitalLocation)]"
-						raw_text = "Your capital, hotkey Home."
+						raw_text = "Deine Hauptstadt, Taste Home."
 					}
 				}
 			}

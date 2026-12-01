@@ -783,7 +783,7 @@ types OCR
 
 					text_single = {
 						visible = "[ObjectsEqual( GetPlayer.MakeScope.Var('wager_target').Char, Character.Self )]"
-						raw_text = "your wager,"
+						raw_text = "dein Einsatz,"
 
 						tooltip = chariot_wager_tooltip
 						using = tooltip_se
@@ -791,7 +791,7 @@ types OCR
 
 					text_single = {
 						visible = "[Character.IsEmployedInPositionBy( GetPlayer, GetCourtPositionType( 'charioteer_court_position' ) )]"
-						raw_text = "your charioteer,"
+						raw_text = "dein charioteer,"
 
 						tooltip = YOUR_CHARIOTEER_TOOLTIP
 						using = tooltip_se
@@ -800,7 +800,7 @@ types OCR
 					# Icons only visible when the player has placed a wager on a TEAM and NOT a specific CHARACTER
 					text_single = {
 						visible = "[And( ObjectsEqual( GetPlayer.MakeScope.Var('wager_target').Char, GetPlayer.Self ), And( Character.HasTrait( GetTrait('charioteer_blue') ), ObjectsEqual( GetPlayer.MakeScope.Var('wager_team').GetFlagName, 'blues' ) ) )]"
-						raw_text = "your wager,"
+						raw_text = "dein Einsatz,"
 
 						raw_tooltip = "[GetPlayer.Custom('BuildChariotRaceWagerTooltip')]"
 						using = tooltip_se
@@ -808,7 +808,7 @@ types OCR
 
 					text_single = {
 						visible = "[And( ObjectsEqual( GetPlayer.MakeScope.Var('wager_target').Char, GetPlayer.Self ), And( Character.HasTrait( GetTrait('charioteer_green') ), ObjectsEqual( GetPlayer.MakeScope.Var('wager_team').GetFlagName, 'greens' ) ) )]"
-						raw_text = "your wager,"
+						raw_text = "dein Einsatz,"
 
 						raw_tooltip = "[GetPlayer.Custom('BuildChariotRaceWagerTooltip')]"
 						using = tooltip_se
@@ -816,7 +816,7 @@ types OCR
 
 					text_single = {
 						visible = "[And( ObjectsEqual( GetPlayer.MakeScope.Var('wager_target').Char, GetPlayer.Self ), And( Character.HasTrait( GetTrait('charioteer_white') ), ObjectsEqual( GetPlayer.MakeScope.Var('wager_team').GetFlagName, 'whites' ) ) )]"
-						raw_text = "your wager,"
+						raw_text = "dein Einsatz,"
 
 						raw_tooltip = "[GetPlayer.Custom('BuildChariotRaceWagerTooltip')]"
 						using = tooltip_se
@@ -824,7 +824,7 @@ types OCR
 
 					text_single = {
 						visible = "[And( ObjectsEqual( GetPlayer.MakeScope.Var('wager_target').Char, GetPlayer.Self ), And( Character.HasTrait( GetTrait('charioteer_red') ), ObjectsEqual( GetPlayer.MakeScope.Var('wager_team').GetFlagName, 'reds' ) ) )]"
-						raw_text = "your wager,"
+						raw_text = "dein Einsatz,"
 
 						raw_tooltip = "[GetPlayer.Custom('BuildChariotRaceWagerTooltip')]"
 						using = tooltip_se

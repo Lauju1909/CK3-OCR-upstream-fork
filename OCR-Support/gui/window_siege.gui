@@ -1,4 +1,4 @@
-### SIEGE WINDOW
+﻿### SIEGE WINDOW
 window = {
 	name = "siege_window"
 	using = base_ocr_window
@@ -218,12 +218,12 @@ window = {
 					spacing = 3
 
 					text_single = {
-						raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope( 'province', Province.MakeScope ).ScriptValue('enemies_total_nearby_combat')] enemies nearby."
+						raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope( 'province', Province.MakeScope ).ScriptValue('enemies_total_nearby_combat')] Feinde in der Nähe."
 						visible = "[GreaterThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope( 'province', Province.MakeScope ).ScriptValue('enemies_total_nearby_combat'), '(CFixedPoint)0')]"
 					}
 
 					text_single = {
-						raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope( 'province', Province.MakeScope ).ScriptValue('allies_total_nearby_combat')] allies nearby."
+						raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope( 'province', Province.MakeScope ).ScriptValue('allies_total_nearby_combat')] Verbündete in der Nähe."
 						visible = "[GreaterThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope( 'province', Province.MakeScope ).ScriptValue('allies_total_nearby_combat'), '(CFixedPoint)0')]"
 					}
 
@@ -254,7 +254,7 @@ window = {
 					spacing = 3
 
 					text_single = {
-						raw_text = "No breach,"
+						raw_text = "Keine breach,"
 						visible = "[EqualTo_int32(SiegeWindow.GetBreachStateFrame, '(int32)1')]"
 					}
 
@@ -274,7 +274,7 @@ window = {
 						}
 						blockoverride "extra" {
 							text_single = {
-								raw_text = ", see tooltip, hotkey F."
+								raw_text = ", siehe Tooltip, Taste F."
 								align = left
 								visible = "[Siege.EnableAssaultButton]"
 							}
@@ -296,7 +296,7 @@ window = {
 
 					text_single = {
 						tooltip = "[Province.GetFortLevelTooltip]"
-						raw_text = "Fort level [SiegeWindow.GetSiege.GetProvince.GetFortLevel]."
+						raw_text = "Fort Stufe [SiegeWindow.GetSiege.GetProvince.GetFortLevel]."
 					}
 
 					text_single = {
@@ -316,7 +316,7 @@ window = {
 						}
 
 						text_single = {
-							raw_text = " [Siege.GetProvince.GetRaidLoot|0] gold."
+							raw_text = " [Siege.GetProvince.GetRaidLoot|0] Gold."
 						}
 
 						expand = { }
@@ -330,7 +330,7 @@ window = {
 					layoutpolicy_horizontal = expanding
 					visible = "[And(SiegeWindow.GetSiege.FortLevelHasImpact, SiegeWindow.GetSiege.IsPlayerInAttackerSide)]"
 					tooltip = "[SiegeWindow.GetFortLevelImpactTooltip]"
-					raw_text = "Fort level is too high. See tooltip."
+					raw_text = "Fort Stufe ist too high. Siehe Tooltip."
 				}
 
 				hbox = {
@@ -338,12 +338,12 @@ window = {
 					spacing = 3
 
 					text_single = {
-						raw_text = "No disease,"
+						raw_text = "Keine disease,"
 						visible = "[EqualTo_int32(SiegeWindow.GetDiseaseStateFrame, '(int32)1')]"
 					}
 
 					text_single = {
-						raw_text = "No starvation."
+						raw_text = "Keine starvation."
 						visible = "[EqualTo_int32(SiegeWindow.GetStarvationStateFrame, '(int32)1')]"
 					}
 
@@ -370,7 +370,7 @@ window = {
 					}
 					blockoverride "extra" {
 						text_single = {
-							raw_text = "View holding, hotkey V."
+							raw_text = "Anzeigen Besitztum, Taste V."
 						}
 					}
 					shortcut = find_title_shortcut
@@ -490,12 +490,12 @@ window = {
 			text_single = {
 				datacontext = "[SiegeWindow.GetSiege]"
 				layoutpolicy_horizontal = expanding
-				raw_text = "Last event: [SiegeWindow.GetActionHistoryTooltip('0')]."
+				raw_text = "Last Ereignis: [SiegeWindow.GetActionHistoryTooltip('0')]."
 			}
 
 			text_single = {
 				layoutpolicy_horizontal = expanding
-				raw_text = "Next siege event: [SiegeWindow.GetSiegePhaseLength]."
+				raw_text = "Nächste siege Ereignis: [SiegeWindow.GetSiegePhaseLength]."
 				raw_tooltip = "[SiegeWindow.GetSiegePhaseTooltip]."
 			}
 
@@ -505,17 +505,17 @@ window = {
 				text_single = {
 					datacontext = "[SiegeWindow.GetSiege.GetProvince]"
 					visible = "[Province.HasWinterLevel( '(int32)1' )]"
-					raw_text = "Mild winter."
+					raw_text = "Milder Winter."
 					tooltip = "PROVINCE_VIEW_TOOLTIP_WINTER"
 				}
 				text_single = {
-					raw_text = "Normal winter."
+					raw_text = "Normaler Winter."
 					datacontext = "[SiegeWindow.GetSiege.GetProvince]"
 					visible = "[Province.HasWinterLevel( '(int32)2' )]"
 					tooltip = "PROVINCE_VIEW_TOOLTIP_WINTER"
 				}
 				text_single = {
-					raw_text = "Harsh winter."
+					raw_text = "Strenger Winter."
 					datacontext = "[SiegeWindow.GetSiege.GetProvince]"
 					visible = "[Province.HasWinterLevel( '(int32)3' )]"
 					tooltip = "PROVINCE_VIEW_TOOLTIP_WINTER"

@@ -1,4 +1,4 @@
-textbox = {
+﻿textbox = {
 	name = "console_output_item"
 	maximumsize = { 750 -1 }
 	align = left|top
@@ -190,7 +190,7 @@ window = {
 
 						text_single = {
 							layoutpolicy_horizontal = expanding
-							raw_text = "Console is open. You may start typing."
+							raw_text = "Console ist öffnen. Du kannst start typing."
 						}
 
 						text_single = {
@@ -201,7 +201,7 @@ window = {
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "Add 100 gold, right click to remove."
+								raw_text = "Hinzufügen 100 Gold, right klicken zum entfernen."
 							}
 							onclick = "[ExecuteConsoleCommand('gold 100')]"
 							onrightclick = "[ExecuteConsoleCommand('gold -100')]"
@@ -209,7 +209,7 @@ window = {
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "Add 100 piety, right click to remove."
+								raw_text = "Hinzufügen 100 Frömmigkeit, right klicken zum entfernen."
 							}
 							onclick = "[ExecuteConsoleCommand('piety 100')]"
 							onrightclick = "[ExecuteConsoleCommand('piety -100')]"
@@ -217,7 +217,7 @@ window = {
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "Add 100 prestige, right click to remove."
+								raw_text = "Hinzufügen 100 Prestige, right klicken zum entfernen."
 							}
 							onclick = "[ExecuteConsoleCommand('prestige 100')]"
 							onrightclick = "[ExecuteConsoleCommand('prestige -100')]"
@@ -233,7 +233,7 @@ window = {
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "Toggle Yesmen. ai will agree to all proposals."
+								raw_text = "Umschalten Yesmen. ai will agree zu alle proposals."
 							}
 							onclick = "[ExecuteConsoleCommand('yesmen')]"
 						}
@@ -254,21 +254,21 @@ window = {
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "Toggle instant movement."
+								raw_text = "Umschalten instant movement."
 							}
 							onclick = "[ExecuteConsoleCommand('instamove')]"
 						}
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "Toggle instant building."
+								raw_text = "Umschalten instant Gebäude."
 							}
 							onclick = "[ExecuteConsoleCommand('instabuild')]"
 						}
 						button_text = {
 							layoutpolicy_horizontal = expanding
 						    blockoverride "text" {
-						   		raw_text = "[Select_CString(InDebugMode, 'Disable', 'Enable')] Debug mode. Adds debug character interactions."
+						   		raw_text = "[Select_CString(InDebugMode, 'Deaktivieren', 'Aktivieren')] Debug Modus. Adds debug Charakter interactions."
 						    }
 							onclick = "[ExecuteConsoleCommand('debug_mode')]"
 						}
@@ -285,7 +285,7 @@ window = {
 		button_text = {
 			layoutpolicy_horizontal = expanding
 			blockoverride "text" {
-				raw_text = "[Select_CString(GetVariableSystem.Exists('console_tools'), 'Show', 'Hide')] menus"
+				raw_text = "[Select_CString(GetVariableSystem.Exists('console_tools'), 'Anzeigen', 'Ausblenden')] menus"
 				margin_left = 5
 			}
 			onclick = "[GetVariableSystem.Toggle('console_tools')]"

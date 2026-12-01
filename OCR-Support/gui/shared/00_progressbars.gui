@@ -1,4 +1,4 @@
-types ProgressBars
+﻿types ProgressBars
 {
 
 	type vassal_progressbars_ocr = hbox {
@@ -8,11 +8,11 @@ types ProgressBars
 		hbox = {
 			spacing = 3
 			text_single = {
-				raw_text = "Taxes:"
+				raw_text = "Steuern:"
 			}
 
 			text_single = {
-				raw_text = "gold"
+				raw_text = "Gold"
 			}
 
 			text_single = {
@@ -54,7 +54,7 @@ types ProgressBars
 			spacing = 3
 
 			text_single = {
-				raw_text = "levies"
+				raw_text = "Aufgebote"
 			}
 
 			text_single = {
@@ -236,7 +236,7 @@ types ProgressBars
 			text_single = {
 				layoutpolicy_horizontal = expanding
 				block "tiers" {
-					raw_text = "[Subtract_int32(GetDataModelSize(ComplexBar.GetItems), '(int32)1')] tiers, view tooltip."
+					raw_text = "[Subtract_int32(GetDataModelSize(ComplexBar.GetItems), '(int32)1')] tiers, Ansicht Tooltip."
 				}
 
 			}
@@ -255,7 +255,7 @@ types ProgressBars
 
 						text_single = {
 							block "modifiers" {}
-							raw_text = "See tooltips for each modifier."
+							raw_text = "See Tooltips für each modifier."
 						}
 
 						item = {
@@ -291,7 +291,7 @@ types ProgressBars
 
 			text_single = {
 				block "modifiers" {}
-				raw_text = "See tooltips for each modifier."
+				raw_text = "See Tooltips für each modifier."
 			}
 
 			item = {
@@ -321,7 +321,7 @@ types ProgressBars
 				}
 
 				text_single = {
-					raw_text = "Active"
+					raw_text = "Aktiv"
 
 					block "visible_active" {}
 				}

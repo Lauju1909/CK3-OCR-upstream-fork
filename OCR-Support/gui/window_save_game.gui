@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "save_game_window"
 	size = { 100% 100% }
 	movable = no
@@ -28,7 +28,7 @@ window = {
 
 				blockoverride "header_text"
 				{
-					raw_text = "[Localize('SAVE_GAME')]. You may start typing to change the name."
+					raw_text = "[Localize('SAVE_GAME')]. Du kannst start typing zu ändern the name."
 				}
 
 				blockoverride "button_close" {
@@ -126,7 +126,7 @@ window = {
 							spacing = 3
 							text_single = {
 								visible = "[Not(CloudSaveData.AreCloudSavesAvailable)]"
-								raw_text = "Disabled,"
+								raw_text = "Deaktiviert,"
 							}
 							text_single = {
 								visible = "[CloudSaveData.ShouldSaveToCloud]"
@@ -175,7 +175,7 @@ window = {
 
 						blockoverride "text"
 						{
-							raw_text = "Show invalid saves."
+							raw_text = "Anzeigen invalid saves."
 						}
 					}
 				}

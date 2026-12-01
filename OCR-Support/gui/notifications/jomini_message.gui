@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "jomini_message"
 	size = { 100% 100% }
 	parentanchor = center
@@ -26,7 +26,7 @@ window = {
 
 				blockoverride "header_text"
 				{
-					raw_text = "Confirm, [JominiNotification.GetTitle]."
+					raw_text = "Bestätigen, [JominiNotification.GetTitle]."
 
 				}
 				blockoverride "max_size" {

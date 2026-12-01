@@ -550,7 +550,7 @@ container = {
 
 		text_single = {
 			layoutpolicy_horizontal = expanding
-			raw_text = "[CombatPredictionMapIcon.GetPredictionText], See tooltip."
+			raw_text = "[CombatPredictionMapIcon.GetPredictionText], Siehe Tooltip."
 
 		}
 	}
@@ -569,7 +569,7 @@ flowcontainer = {
 	flowcontainer = {
 		parentanchor = vcenter
 		text_single = {
-			raw_text = "Embark cost:"
+			raw_text = "Embark Kosten:"
 		}
 		text_single = {
 			text = "MAP_ICON_EMBARK_COST"

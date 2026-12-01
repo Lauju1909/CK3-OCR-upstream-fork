@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ################# CLAIMANTS WINDOW ###################
 ######################################################
 
@@ -118,7 +118,7 @@ window = {
 										}
 
 										text_single = {
-											raw_text = "Can't press, see tooltip."
+											raw_text = "Nicht möglich drücke, siehe Tooltip."
 											tooltip = "CLAIMANT_NOT_A_THREAT"
 											visible = "[GuiClaimant.IsAlly]"
 										}

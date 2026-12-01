@@ -26,7 +26,7 @@ window = {
 					blockoverride "extra" {
 						text_single = {
 							visible = "[Not(FamilyAttributeWindow.CanEdit)]"
-							raw_text = "of house [DynastyHouse.GetNameNoTooltip]."
+							raw_text = "von house [DynastyHouse.GetNameNoTooltip]."
 						}
 						flowcontainer = {
 							ignoreinvisible = yes
@@ -35,11 +35,11 @@ window = {
 							comma = {}
 							text_single = {
 								visible = "[Isnt('change_fam_attribute')]"
-								raw_text = "Open list, hotkey Tab."
+								raw_text = "Öffne Liste, Taste Tab."
 							}
 							text_single = {
 								visible = "[Is('change_fam_attribute')]"
-								raw_text = "[GetDataModelSize(GetAllHousePowerBonuss)] options:"
+								raw_text = "[GetDataModelSize(GetAllHousePowerBonuss)] Optionen:"
 							}
 						}
 					}
@@ -87,7 +87,7 @@ window = {
 									button_text = {
 										shortcut = decrease_speed_2
 										blockoverride "text" {
-											raw_text = "Previous, Z."
+											raw_text = "Vorherige, Z."
 										}
 
 										onclick = "[FamilyAttributeWindow.SelectHousePowerBonus( HousePowerBonus.Self )]"
@@ -109,7 +109,7 @@ window = {
 									button_text = {
 										shortcut = increase_speed_2
 										blockoverride "text" {
-											raw_text = "Next, X."
+											raw_text = "Nächste, X."
 										}
 
 										onclick = "[FamilyAttributeWindow.SelectHousePowerBonus( HousePowerBonus.Self )]"
@@ -132,7 +132,7 @@ window = {
 					onclick = "[Toggle('fam_attribute_desc')]"
 					shortcut = mapmode_house_secondary
 					blockoverride "text" {
-						raw_text = "Effects [Collapse('fam_attribute_desc')] Shift D."
+						raw_text = "Effekte [Collapse('fam_attribute_desc')] Umschalt D."
 					}
 				}
 
@@ -220,7 +220,7 @@ window = {
 						blockoverride "pre" {
 							text_single = {
 								visible = "[ObjectsEqual( HousePowerBonus.Self, DynastyHouse.GetHousePowerBonus )]"
-								raw_text = "Current:"
+								raw_text = "Aktuell:"
 							}
 						}
 						blockoverride "num" {

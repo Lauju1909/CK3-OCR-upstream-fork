@@ -107,7 +107,7 @@ window = {
 
 									text_single = {
 										layoutpolicy_horizontal = expanding
-										raw_text = "Your primary title changed to [SuccessionEventWindow.GetPlayerHeir.GetPrimaryTitle.GetNameNoTooltip]."
+										raw_text = "Dein primary Titel changed zu [SuccessionEventWindow.GetPlayerHeir.GetPrimaryTitle.GetNameNoTooltip]."
 									}
 
 									expand = { }
@@ -166,7 +166,7 @@ window = {
 											blockoverride "extra" {
 												text_single = {
 													visible = "[SuccessionEventWindow.HasSelectDestinyCharacters]"
-													raw_text = "Shift D."
+													raw_text = "Umschalt D."
 												}
 											}
 
@@ -272,7 +272,7 @@ window = {
 
 								text_single = {
 									layoutpolicy_horizontal = expanding
-									raw_text = "Previous ruler,"
+									raw_text = "Vorherige Herrscher,"
 								}
 								datacontext = "[SuccessionEventWindow.GetDeadCharacter]"
 
@@ -293,7 +293,7 @@ window = {
 								text_single = {
 									layoutpolicy_horizontal = expanding
 									margin_left = 3
-									raw_text = "View legacy, tooltip."
+									raw_text = "Anzeigen legacy, Tooltip."
 
 									tooltipwidget = {
 										container = {
@@ -495,7 +495,7 @@ window = {
 									blockoverride "pre" {
 										spacing = 3
 										text_single = {
-											raw_text = "[GetDataModelSize(SuccessionEventWindowLostTitlesItem.GetTitles)] to"
+											raw_text = "[GetDataModelSize(SuccessionEventWindowLostTitlesItem.GetTitles)] zu"
 										}
 									}
 									datacontext = "[SuccessionEventWindowLostTitlesItem.GetHeir]"
@@ -529,7 +529,7 @@ window = {
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						raw_text = "Your lineage, [GetDataModelSize(SuccessionEventWindow.GetLegacy)] predecessors."
+						raw_text = "Dein lineage, [GetDataModelSize(SuccessionEventWindow.GetLegacy)] predecessors."
 					}
 
 					vbox = {
@@ -556,7 +556,7 @@ window = {
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						raw_text = "Tabs."
+						raw_text = "Reiter."
 					}
 
 					button_text = {
@@ -575,7 +575,7 @@ window = {
 						blockoverride "pre" {
 							spacing = 3
 							text_single = {
-								raw_text = "Selected,"
+								raw_text = "Ausgewählt,"
 								visible = "[SuccessionEventWindow.IsSuccessorTabOpen]"
 							}
 							text_single = {
@@ -604,7 +604,7 @@ window = {
 						blockoverride "pre" {
 							spacing = 3
 							text_single = {
-								raw_text = "Selected,"
+								raw_text = "Ausgewählt,"
 								visible = "[SuccessionEventWindow.IsTitlesTabOpen]"
 							}
 							text_single = {
@@ -632,7 +632,7 @@ window = {
 						blockoverride "pre" {
 							spacing = 3
 							text_single = {
-								raw_text = "Selected,"
+								raw_text = "Ausgewählt,"
 								visible = "[SuccessionEventWindow.IsLineageTabOpen]"
 							}
 							text_single = {
@@ -675,7 +675,7 @@ window = {
 					shortcut = character_finder
 					blockoverride "pre" {
 						text_single = {
-							raw_text = "Confirm,"
+							raw_text = "Bestätigen,"
 						}
 					}
 					blockoverride "text" {
@@ -696,7 +696,7 @@ window = {
 					shortcut = character_finder
 					blockoverride "pre" {
 						text_single = {
-							raw_text = "Confirm,"
+							raw_text = "Bestätigen,"
 						}
 					}
 					blockoverride "text" {
@@ -725,7 +725,7 @@ window = {
 					blockoverride "extra" {
 						comma = {}
 						text_single = {
-							raw_text = "[GetDataModelSize(SuccessionEventWindow.GetRandomDestinyCharacters)] options, Control R."
+							raw_text = "[GetDataModelSize(SuccessionEventWindow.GetRandomDestinyCharacters)] Optionen, Steuerung R."
 						}
 					}
 				}
@@ -741,7 +741,7 @@ window = {
 					comma = {}
 
 					text_single = {
-						raw_text = "[CountItems] options:"
+						raw_text = "[CountItems] Optionen:"
 
 						hbox = {
 							datamodel = "[SuccessionEventWindow.GetMainDestinyCharacters]"
@@ -772,7 +772,7 @@ window = {
 					datamodel = "[SuccessionEventWindow.GetMainDestinyCharacters]"
 
 					text_single = {
-						raw_text = "Click to select, right-click or use number key to view character."
+						raw_text = "Klicken zum wählen, Rechtsklick oder use number key zu Ansicht Charakter."
 					}
 
 					item = {
@@ -787,7 +787,7 @@ window = {
 
 				text_single = {
 					visible = "[Isnt('random_destiny_expanded')]"
-					raw_text = "Details below:"
+					raw_text = "Details unten:"
 				}
 
 				flowcontainer = {
@@ -841,7 +841,7 @@ window = {
 								blockoverride "pre" {
 									text_single = {
 										visible = "[Not(DestinyCharacter.GetCharacter.IsValid)]"
-										raw_text = "Disabled,"
+										raw_text = "Deaktiviert,"
 									}
 								}
 								blockoverride "text" {
@@ -1409,7 +1409,7 @@ types OCR {
 		text_single = {
 			layoutpolicy_horizontal = expanding
 			margin_left = 3
-			raw_text = "View legacy, tooltip."
+			raw_text = "Anzeigen legacy, Tooltip."
 			tooltipwidget = {
 				container = {
 					using = DefaultTooltipBackground
@@ -1514,7 +1514,7 @@ types OCR {
 		text_single = {
 			layoutpolicy_horizontal = expanding
 			margin_left = 3
-			raw_text = "View legacy, tooltip."
+			raw_text = "Anzeigen legacy, Tooltip."
 
 			tooltipwidget = {
 				container = {
@@ -1561,7 +1561,7 @@ types OCR {
 		text_single = {
 			layoutpolicy_horizontal = expanding
 			margin_left = 3
-			raw_text = "View legacy, tooltip."
+			raw_text = "Anzeigen legacy, Tooltip."
 
 			tooltipwidget = {
 				container = {
@@ -1613,12 +1613,12 @@ types OCR {
 				}
 				blockoverride "extra" {
 					text_single = {
-						raw_text = " [Character.GetAge] years,"
+						raw_text = " [Character.GetAge] Jahre,"
 						tooltip = "[Character.GetDeathOrBirthDateInfo]"
 					}
 
 					text_single = {
-						raw_text = "[Character.Custom('character_health')] health."
+						raw_text = "[Character.Custom('character_health')] Gesundheit."
 						visible = "[Not(Character.IsDeadAndValid)]"
 
 						tooltipwidget = {

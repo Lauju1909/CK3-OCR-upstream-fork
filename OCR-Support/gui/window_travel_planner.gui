@@ -1581,7 +1581,7 @@ types OCR {
 				}
 
 				text_single = {
-					raw_text = "and you have [GetPlayer.GetDomicile.GetProvisions]."
+					raw_text = "und du hast [GetPlayer.GetDomicile.GetProvisions]."
 				}
 
 				tooltip = "[TravelPlanner.GetProvisionsCostBreakdown]"
@@ -1792,12 +1792,12 @@ types OCR {
 				layoutpolicy_horizontal = expanding
 				shortcut = map_mode_cultures
 				blockoverride "text" {
-					raw_text = "Change option."
+					raw_text = "Ändern Option."
 				}
 				shortcut = mapmode_kingdoms_secondary
 				blockoverride "extra" {
 					text_single = {
-						raw_text = "hotkey T."
+						raw_text = "Taste T."
 					}
 				}
 				blockoverride "disabled" {
@@ -1812,12 +1812,12 @@ types OCR {
 				visible = "[Not(IsIndexFirst)]"
 				layoutpolicy_horizontal = expanding
 				blockoverride "text" {
-					raw_text = "Change option."
+					raw_text = "Ändern Option."
 				}
 				shortcut = map_mode_houses
 				blockoverride "extra" {
 					text_single = {
-						raw_text = "hotkey Y."
+						raw_text = "Taste Y."
 					}
 				}
 				blockoverride "disabled" {
@@ -1836,7 +1836,7 @@ types OCR {
 			onclick = "[TravelPlanData.RemoveTravelOption(TravelOption.Self)]"
 
 			blockoverride "text" {
-				raw_text = "Cancel [TravelOption.GetNameNoTooltip]"
+				raw_text = "Abbrechen [TravelOption.GetNameNoTooltip]"
 			}
 			blockoverride "dot" {
 			}
@@ -1859,7 +1859,7 @@ types OCR {
 				text_single = {
 					visible = "[Not( TravelPlanner.GetTravelPlan.IsValid )]"
 					block "hotkey name" {
-						raw_text = "hotkey Y"
+						raw_text = "Taste Y"
 					}
 				}
 			}
@@ -1937,7 +1937,7 @@ types OCR {
 						blockoverride "extra" {
 							text_single = {
 								block "expanded" { }
-								raw_text = "[Select_CString(GetVariableSystem.Exists('travel_planner'), 'Collapsed', 'Expanded')], Page Up."
+								raw_text = "[Select_CString(GetVariableSystem.Exists('travel_planner'), 'Eingeklappt', 'Ausgeklappt')], Bild-auf."
 							}
 						}
 						onclick = "[GetVariableSystem.Toggle('travel_planner')]"
@@ -1983,7 +1983,7 @@ types OCR {
 									text_single = {
 										margin_left = -3
 										visible = "[And(Not( TravelPlanner.GetTravelPlan.IsValid ), Not(TravelPlanner.IsLinked))]"
-										raw_text = ". Change, Tab"
+										raw_text = ". Ändern, Tab"
 									}
 								}
 								blockoverride "dot" {
@@ -1992,7 +1992,7 @@ types OCR {
 									visible = "[Not(And(Not( TravelPlanner.GetTravelPlan.IsValid ), Not(TravelPlanner.IsLinked)))]"
 								}
 								blockoverride "disabled text" {
-									raw_text = "Can't change"
+									raw_text = "Ändern nicht möglich"
 								}
 								enabled = "[And(Not( TravelPlanner.GetTravelPlan.IsValid ), Not(TravelPlanner.IsLinked))]"
 								onclick = "[ActivityPlanner.StartLocationPicking]"
@@ -2081,7 +2081,7 @@ types OCR {
 									button_text = {
 										using = prov_click
 										blockoverride "text" {
-											raw_text = "warning, you will run out of provisions past [Province.GetName], expect extreme privation events."
+											raw_text = "Warnung, du will run von provisions past [Province.GetName], expect extreme privation Ereignisse."
 										}
 									}
 
@@ -2094,7 +2094,7 @@ types OCR {
 											}
 											text_single = {
 												visible = "[GetScriptedGui('is_land_province').IsShown( GuiScope.SetRoot( Province.MakeScope ).End )]"
-												raw_text = "inside [Province.GetCounty.GetCount.GetTopLiege.GetPrimaryTitle.GetNameNoTier]."
+												raw_text = "in [Province.GetCounty.GetCount.GetTopLiege.GetPrimaryTitle.GetNameNoTier]."
 											}
 										}
 									}
@@ -2109,7 +2109,7 @@ types OCR {
 									button_text = {
 										using = prov_click
 										blockoverride "text" {
-											raw_text = "warning, provisions get low past [Province.GetName], expect privation events."
+											raw_text = "Warnung, provisions get low past [Province.GetName], expect privation Ereignisse."
 										}
 									}
 
@@ -2122,7 +2122,7 @@ types OCR {
 											}
 											text_single = {
 												visible = "[GetScriptedGui('is_land_province').IsShown( GuiScope.SetRoot( Province.MakeScope ).End )]"
-												raw_text = "inside [Province.GetCounty.GetCount.GetTopLiege.GetPrimaryTitle.GetNameNoTier]."
+												raw_text = "in [Province.GetCounty.GetCount.GetTopLiege.GetPrimaryTitle.GetNameNoTier]."
 											}
 										}
 									}
@@ -2184,7 +2184,7 @@ types OCR {
 								text_single = {
 									visible = "[And(Character.IsValid, TravelPlanData.HasNextDestination)]"
 
-									raw_text = "Cost: [Character.GetTravelLeaderCost|U]."
+									raw_text = "Kosten: [Character.GetTravelLeaderCost|U]."
 
 									tooltip = "[Character.GetTravelLeaderCostBreakdown]"
 								}
@@ -2211,7 +2211,7 @@ types OCR {
 							blockoverride "extra" {
 								text_single = {
 									margin_left = -3
-									raw_text = ". hotkey E."
+									raw_text = ". Taste E."
 								}
 							}
 							shortcut = map_mode_realms
@@ -2236,7 +2236,7 @@ types OCR {
 									spacing = 3
 
 									text_single = {
-										raw_text = "[GetDataModelSize(TravelPlanData.GetTravelOptions)] out of 2"
+										raw_text = "[GetDataModelSize(TravelPlanData.GetTravelOptions)] von 2"
 									}
 
 									text_single = {
@@ -2245,7 +2245,7 @@ types OCR {
 
 									text_single = {
 										visible = "[TravelPlanData.HasNextDestination]"
-										raw_text = "Total cost: [TravelPlanData.GetTravelOptionsTotalCost|U]."
+										raw_text = "Insgesamt Kosten: [TravelPlanData.GetTravelOptionsTotalCost|U]."
 									}
 
 									text_single = {
@@ -2303,7 +2303,7 @@ types OCR {
 										shortcut = map_mode_cultures
 									}
 									blockoverride "hotkey name" {
-										raw_text = "hotkey T"
+										raw_text = "Taste T"
 									}
 									visible = "[And( Not( TravelPlanner.GetTravelPlan.IsValid ), IsDataModelEmpty(TravelPlanData.GetTravelOptions))]"
 								}
@@ -2360,7 +2360,7 @@ types OCR {
 							# text = "TRAVEL_EDIT_ROUTE_HEADER"
 							shortcut = map_mode_epidemics
 							blockoverride "text" {
-								raw_text = "Edit your path, Control E."
+								raw_text = "Edit dein path, Steuerung E."
 							}
 						}
 					}
@@ -2403,18 +2403,18 @@ types OCR {
 
 						text_single = {
 							visible = "[ObjectsEqual(MyCapital, MyLocation)]"
-							raw_text = "your capital"
+							raw_text = "deine Hauptstadt"
 						}
 						text_single = {
 							visible = "[Not(ObjectsEqual(MyCapital, MyLocation))]"
-							raw_text = "your location."
+							raw_text = "dein location."
 						}
 					}
 
 					text_single = {
 						margin_left = -3
 						visible = "[And(Not( TravelPlanner.GetTravelPlan.IsValid ), Not(TravelPlanner.IsLinked))]"
-						raw_text = ", Change, Tab"
+						raw_text = ", Ändern, Tab"
 					}
 				}
 				blockoverride "dot" {
@@ -2423,7 +2423,7 @@ types OCR {
 					visible = "[Not(And(Not( TravelPlanner.GetTravelPlan.IsValid ), Not(TravelPlanner.IsLinked)))]"
 				}
 				blockoverride "disabled text" {
-					raw_text = "Can't change"
+					raw_text = "Ändern nicht möglich"
 				}
 				enabled = "[And(Not( TravelPlanner.GetTravelPlan.IsValid ), Not(TravelPlanner.IsLinked))]"
 				onclick = "[ActivityPlanner.StartLocationPicking]"
@@ -2453,7 +2453,7 @@ types OCR {
 			}
 
 			text_single = {
-				raw_text = "and [TravelPlanner.GetUnlikelyDangers] low risk locations."
+				raw_text = "und [TravelPlanner.GetUnlikelyDangers] low risk locations."
 			}
 
 			# [Max_int32(Subtract_int32(TravelPlanner.GetUnlikelyDangers, '(int32)1'), '(int32)0')]
@@ -2466,7 +2466,7 @@ types OCR {
 			layoutpolicy_horizontal = expanding
 			shortcut = mapmode_house_secondary
 		    blockoverride "text" {
-		        raw_text = "View all dangers, Shift D."
+		        raw_text = "Anzeigen alle dangers, Umschalt D."
 		    }
 			onclick = "[GetVariableSystem.Toggle('show_dangers')]"
 			onclick = "[GetVariableSystem.Set('dangers_done', 'no')]"
@@ -2512,7 +2512,7 @@ types OCR {
 				blockoverride "extra" {
 					text_single = {
 						visible = "[Not( TravelPlanner.GetTravelPlan.IsValid )]"
-						raw_text = "hotkey C"
+						raw_text = "Taste C"
 					}
 				}
 				blockoverride "disabled" {
@@ -2534,7 +2534,7 @@ types OCR {
 			blockoverride "extra" {
 				text_single = {
 					visible = "[Not( TravelPlanner.GetTravelPlan.IsValid )]"
-					raw_text = "hotkey C"
+					raw_text = "Taste C"
 				}
 			}
 			onclick = "[ShowCourtPositionAppointOrReplace( TravelPlanData.GetOwner.GetID, 'travel_leader_court_position' )]"
@@ -2614,7 +2614,7 @@ types OCR {
 				}
 
 				text_single = {
-					raw_text = "and [TravelPlanner.GetUnlikelyDangers] low risk locations."
+					raw_text = "und [TravelPlanner.GetUnlikelyDangers] low risk locations."
 				}
 
 				# [Max_int32(Subtract_int32(TravelPlanner.GetUnlikelyDangers, '(int32)1'), '(int32)0')]
@@ -2651,7 +2651,7 @@ types OCR {
 								button_text = {
 									using = prov_click
 									blockoverride "text" {
-										raw_text = "warning, you will run out of provisions past [Province.GetName], expect extreme privation events."
+										raw_text = "Warnung, du will run von provisions past [Province.GetName], expect extreme privation Ereignisse."
 									}
 								}
 
@@ -2664,7 +2664,7 @@ types OCR {
 										}
 										text_single = {
 											visible = "[GetScriptedGui('is_land_province').IsShown( GuiScope.SetRoot( Province.MakeScope ).End )]"
-											raw_text = "inside [Province.GetCounty.GetCount.GetTopLiege.GetPrimaryTitle.GetNameNoTier]."
+											raw_text = "in [Province.GetCounty.GetCount.GetTopLiege.GetPrimaryTitle.GetNameNoTier]."
 										}
 									}
 								}
@@ -2679,7 +2679,7 @@ types OCR {
 								button_text = {
 									using = prov_click
 									blockoverride "text" {
-										raw_text = "warning, provisions get low past [Province.GetName], expect privation events."
+										raw_text = "Warnung, provisions get low past [Province.GetName], expect privation Ereignisse."
 									}
 								}
 
@@ -2692,7 +2692,7 @@ types OCR {
 										}
 										text_single = {
 											visible = "[GetScriptedGui('is_land_province').IsShown( GuiScope.SetRoot( Province.MakeScope ).End )]"
-											raw_text = "inside [Province.GetCounty.GetCount.GetTopLiege.GetPrimaryTitle.GetNameNoTier]."
+											raw_text = "in [Province.GetCounty.GetCount.GetTopLiege.GetPrimaryTitle.GetNameNoTier]."
 										}
 									}
 								}
@@ -2702,7 +2702,7 @@ types OCR {
 						text_single = {
 							layoutpolicy_horizontal = expanding
 							visible = "[And(And( IsDataModelEmpty(GetPlayer.MakeScope.GetList('high_dangers')), IsDataModelEmpty(GetPlayer.MakeScope.GetList('medium_dangers'))), IsDataModelEmpty(GetPlayer.MakeScope.GetList('low_dangers') ))]"
-							raw_text = "No dangers detected."
+							raw_text = "Keine dangers detected."
 						}
 
 						vbox = {
@@ -2795,7 +2795,7 @@ types OCR {
 				blockoverride "extra" {
 					text_single = {
 						visible = "[Not(GetVariableSystem.Exists('dangers_done'))]"
-						raw_text = "Reload the list, Shift E."
+						raw_text = "Neu laden the Liste, Umschalt E."
 					}
 				}
 
@@ -2831,13 +2831,13 @@ types OCR {
 			text_single = {
 				visible = "[Not(GetVariableSystem.Exists('dangers_done'))]"
 				layoutpolicy_horizontal = expanding
-				raw_text = "Note: Tooltips may use a wrong safety value. The percentage in the list is correct"
+				raw_text = "Note: Tooltips may use a wrong safety value. The percentage in the Liste ist correct"
 			}
 
 			text_single = {
 				visible = "[Or(Or(GreaterThan_int32(TravelPlanner.GetUnlikelyDangers, GetDataModelSize(GetPlayer.MakeScope.GetList('low_dangers'))), GreaterThan_int32(TravelPlanner.GetLikelyDangers, GetDataModelSize(GetPlayer.MakeScope.GetList('medium_dangers')))), GreaterThan_int32(TravelPlanner.GetVeryLikelyDangers, GetDataModelSize(GetPlayer.MakeScope.GetList('high_dangers'))))]"
 				layoutpolicy_horizontal = expanding
-				raw_text = "Some dangers may not be caught by the mod. Trying to fix."
+				raw_text = "Some dangers may nicht be caught von the mod. Trying zu fix."
 			}
 		}
 	}

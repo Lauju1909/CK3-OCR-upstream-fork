@@ -86,7 +86,7 @@ window = {
 						spacing = 3
 						text_single = {
 							name = "warscore"
-							raw_text = "[WarOverviewWindow.GetWarScore] war score."
+							raw_text = "[WarOverviewWindow.GetWarScore] Krieg Punktestand."
 						}
 					}
 				}
@@ -96,11 +96,11 @@ window = {
 					agot_war_my_dragons = {}
 
 					text_single = {
-						raw_text = "[ArmyComposition.GetSoldierCountString] men"
+						raw_text = "[ArmyComposition.GetSoldierCountString] Mann"
 						datacontext = "[WarOverviewWindow.GetLeftSideComposition]"
 					}
 					text_single = {
-						raw_text = "versus"
+						raw_text = "gegen"
 					}
 
 					agot_war_their_dragons = {}
@@ -133,7 +133,7 @@ window = {
 
 						text_single = {
 							visible = "[DataModelHasItems(WarOverviewWindow.GetLeftSideParticipantItems)]"
-							raw_text = "and [GetDataModelSize(WarOverviewWindow.GetLeftSideParticipantItems)] all[Select_CString(GreaterThan_int32(WarOverviewWindow.GetLeftSideParticipantItems, '(int32)1'), 'ies', 'y')]"
+							raw_text = "und [GetDataModelSize(WarOverviewWindow.GetLeftSideParticipantItems)] alle[Select_CString(GreaterThan_int32(WarOverviewWindow.GetLeftSideParticipantItems, '(int32)1'), 'ies', 'y')]"
 
 							tooltipwidget = {
 								flowcontainer = {
@@ -159,7 +159,7 @@ window = {
 					}
 
 					text_single = {
-						raw_text = "versus"
+						raw_text = "gegen"
 					}
 
 					flowcontainer = {
@@ -177,7 +177,7 @@ window = {
 
 						text_single = {
 							visible = "[DataModelHasItems(WarOverviewWindow.GetRightSideParticipantItems)]"
-							raw_text = "and [GetDataModelSize(WarOverviewWindow.GetRightSideParticipantItems)] all[Select_CString(GreaterThan_int32(GetDataModelSize(WarOverviewWindow.GetRightSideParticipantItems), '(int32)1'), 'ies', 'y')]"
+							raw_text = "und [GetDataModelSize(WarOverviewWindow.GetRightSideParticipantItems)] alle[Select_CString(GreaterThan_int32(GetDataModelSize(WarOverviewWindow.GetRightSideParticipantItems), '(int32)1'), 'ies', 'y')]"
 
 							tooltipwidget = {
 								flowcontainer = {
@@ -208,12 +208,12 @@ window = {
 				}
 
 				text_single = {
-					raw_text = "[WarOverviewWindow.GetLeftSideLeaderItem.GetCharacter.GetPrimaryTitle.GetNameNoTierNoTooltip] has [WarOverviewWindow.GetWarStanceName( WarOverviewWindow.GetLeftSideLeaderItem.IsAttacker )]."
+					raw_text = "[WarOverviewWindow.GetLeftSideLeaderItem.GetCharacter.GetPrimaryTitle.GetNameNoTierNoTooltip] hat [WarOverviewWindow.GetWarStanceName( WarOverviewWindow.GetLeftSideLeaderItem.IsAttacker )]."
 					tooltip = "[WarOverviewWindow.GetWarStanceDesc( WarOverviewWindow.GetLeftSideLeaderItem.IsAttacker )]"
 				}
 
 				text_single = {
-					raw_text = "[WarOverviewWindow.GetRightSideLeaderItem.GetCharacter.GetPrimaryTitle.GetNameNoTierNoTooltip] has [WarOverviewWindow.GetWarStanceName( WarOverviewWindow.GetRightSideLeaderItem.IsAttacker )]"
+					raw_text = "[WarOverviewWindow.GetRightSideLeaderItem.GetCharacter.GetPrimaryTitle.GetNameNoTierNoTooltip] hat [WarOverviewWindow.GetWarStanceName( WarOverviewWindow.GetRightSideLeaderItem.IsAttacker )]"
 					tooltip = "[WarOverviewWindow.GetWarStanceDesc( WarOverviewWindow.GetRightSideLeaderItem.IsAttacker )]"
 				}
 			}
@@ -231,18 +231,18 @@ window = {
 					blockoverride "pre" {
 						spacing = 3
 						text_single = {
-							raw_text = "You can"
+							raw_text = "Du kannst"
 							visible = "[WarOverviewWindow.CanSendVictoryDemand]"
 						}
 						text_single = {
-							raw_text = "Can't"
+							raw_text = "Nicht möglich"
 							visible = "[Not(WarOverviewWindow.CanSendVictoryDemand)]"
 						}
 					}
 					blockoverride "extra" {
 						text_single = {
 							visible = "[Not(WarOverviewWindow.CanSendVictoryDemand)]"
-							raw_text = ", View details, 1"
+							raw_text = ", Anzeigen Details, 1"
 							margin_left = -3
 						}
 					}
@@ -312,26 +312,26 @@ window = {
 
 
 				text_single = {
-					raw_text = "War score breakdown:"
+					raw_text = "Krieg Punktestand breakdown:"
 				}
 
 				text_single = {
-					raw_text = "[WarOverviewWindow.GetTickingWarScore] from objectives."
+					raw_text = "[WarOverviewWindow.GetTickingWarScore] von objectives."
 					tooltip = "[WarOverviewWindow.GetTickingWarScoreTooltip]"
 				}
 
 				text_single = {
-					raw_text = "[WarOverviewWindow.GetBattlesWarScore] from battles.[AddTextIf(WarOverviewWindow.IsBattlesWarScoreCapped, ' Maximum reached.')]"
+					raw_text = "[WarOverviewWindow.GetBattlesWarScore] von battles.[AddTextIf(WarOverviewWindow.IsBattlesWarScoreCapped, ' Maximum erreicht.')]"
 					tooltip = "[WarOverviewWindow.GetBattlesWarScoreTooltip]"
 				}
 
 				text_single = {
-					raw_text = "[WarOverviewWindow.GetOccupationWarScore] from occupations."
+					raw_text = "[WarOverviewWindow.GetOccupationWarScore] von occupations."
 					tooltip = "[WarOverviewWindow.GetOccupationWarScoreTooltip]"
 				}
 
 				text_single = {
-					raw_text = "[WarOverviewWindow.GetImprisonmentWarScore] from prisoners."
+					raw_text = "[WarOverviewWindow.GetImprisonmentWarScore] von prisoners."
 					tooltip = "[WarOverviewWindow.GetImprisonmentWarScoreTooltip]"
 				}
 			}
@@ -369,13 +369,13 @@ window = {
 					}
 				}
 				text_single = {
-					raw_text = "No allies."
+					raw_text = "Keine Verbündete."
 					visible = "[IsDataModelEmpty(WarOverviewWindow.GetLeftSideParticipantItems)]"
 				}
 				button_text = {
 					visible = "[DataModelHasItems(WarOverviewWindow.GetLeftSideParticipantItems)]"
 					blockoverride "text" {
-						raw_text = "[GetDataModelSize(WarOverviewWindow.GetLeftSideParticipantItems)] allies, Click to [Select_CString(GetVariableSystem.Exists('left_allies'), 'hide', 'show')]."
+						raw_text = "[GetDataModelSize(WarOverviewWindow.GetLeftSideParticipantItems)] Verbündete, Klicken zum [Select_CString(GetVariableSystem.Exists('left_allies'), 'ausblenden', 'anzeigen')]."
 					}
 					onclick = "[GetVariableSystem.Toggle( 'left_allies' )]"
 				}
@@ -426,13 +426,13 @@ window = {
 					}
 				}
 				text_single = {
-					raw_text = "No allies."
+					raw_text = "Keine Verbündete."
 					visible = "[IsDataModelEmpty(WarOverviewWindow.GetRightSideParticipantItems)]"
 				}
 				button_text = {
 					visible = "[DataModelHasItems(WarOverviewWindow.GetRightSideParticipantItems)]"
 					blockoverride "text" {
-						raw_text = "[GetDataModelSize(WarOverviewWindow.GetRightSideParticipantItems)] allies, Click to [Select_CString(GetVariableSystem.Exists('right_allies'), 'hide', 'show')]."
+						raw_text = "[GetDataModelSize(WarOverviewWindow.GetRightSideParticipantItems)] Verbündete, Klicken zum [Select_CString(GetVariableSystem.Exists('right_allies'), 'ausblenden', 'anzeigen')]."
 					}
 					onclick = "[GetVariableSystem.Toggle( 'right_allies' )]"
 				}
@@ -487,7 +487,7 @@ window = {
 							}
 
 							text_single = {
-								raw_text = " rank."
+								raw_text = " Rang."
 							}
 
 						}
@@ -539,11 +539,11 @@ window = {
 				blockoverride "extra" {
 					text_single = {
 						visible = "[GetScriptedGui('hide_units_in_war').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('target', WarOverviewWindow.GetWar.MakeScope).End )]"
-						raw_text = "Units and forts in this war are hidden. Click to show."
+						raw_text = "Units und forts in this Krieg sind hidden. Klicken zum anzeigen."
 					}
 					text_single = {
 						visible = "[Not(GetScriptedGui('hide_units_in_war').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('target', WarOverviewWindow.GetWar.MakeScope).End ))]"
-						raw_text = "Click to hide units and forts in this war from lists."
+						raw_text = "Klicken zum ausblenden units und forts in this Krieg von lists."
 					}
 				}
 				onclick = "[GetScriptedGui('hide_units_in_war').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('target', WarOverviewWindow.GetWar.MakeScope).End )]"
@@ -663,7 +663,7 @@ window = {
 				text_single = {
 					layoutpolicy_horizontal = expanding
 					# visible = "[And(WarOverviewWindow.IsPlayerParticipant, WarOverviewWindow.NeedsAnswer)]"
-					raw_text = "[WarOverviewWindow.GetAnswerScore|0] reasons, [WarOverviewWindow.GetAnswer]. See tooltip."
+					raw_text = "[WarOverviewWindow.GetAnswerScore|0] reasons, [WarOverviewWindow.GetAnswer]. Siehe Tooltip."
 					tooltip = "[WarOverviewWindow.GetAnswerReason]"
 					visible = no
 				}
@@ -698,19 +698,19 @@ window = {
 
 							text_single = {
 								layoutpolicy_horizontal = expanding
-								raw_text = "If you win:"
+								raw_text = "If du win:"
 								visible = "[WarOverviewWindow.IsEffectsTabVictory]"
 							}
 
 							text_single = {
 								layoutpolicy_horizontal = expanding
-								raw_text = "If you lose:"
+								raw_text = "If du lose:"
 								visible = "[WarOverviewWindow.IsEffectsTabDefeat]"
 							}
 
 							text_single = {
 								layoutpolicy_horizontal = expanding
-								raw_text = "if you white peace:"
+								raw_text = "if du white peace:"
 								visible = "[WarOverviewWindow.IsEffectsTabWhitePeace]"
 							}
 
@@ -839,12 +839,12 @@ types OCR {
 						}
 						blockoverride "pre" {
 							text_single = {
-								raw_text = "1. Your offer,"
+								raw_text = "1. Dein offer,"
 							}
 						}
 						blockoverride "extra" {
 							text_single = {
-								raw_text = "Click to change."
+								raw_text = "Klicken zum Ändern."
 							}
 						}
 						shortcut = speed_1
@@ -887,12 +887,12 @@ types OCR {
 						}
 						blockoverride "pre" {
 							text_single = {
-								raw_text = "2. Your demand,"
+								raw_text = "2. Dein demand,"
 							}
 						}
 						blockoverride "extra" {
 							text_single = {
-								raw_text = "Click to change."
+								raw_text = "Klicken zum Ändern."
 							}
 						}
 						shortcut = speed_2
@@ -989,7 +989,7 @@ types OCR {
 
 				text_single = {
 					visible = "[Not(CharacterListItem.IsSelectable)]"
-					raw_text = "Can't pick,"
+					raw_text = "Auswahl nicht möglich,"
 				}
 				hbox = {
 					# visible = "[Not(CharacterInteractionConfirmationWindow.IsForcedToAccept)]"
@@ -997,7 +997,7 @@ types OCR {
 					### Will Not Accept ###
 					text_single = {
 						alwaystransparent = yes
-						raw_text = "[HostageExchangeWindow.GetHostageAcceptanceValue( CharacterListItem.Self )] total,"
+						raw_text = "[HostageExchangeWindow.GetHostageAcceptanceValue( CharacterListItem.Self )] insgesamt,"
 						tooltip = "[HostageExchangeWindow.GetAcceptanceTooltipBreakdown( CharacterListItem.Self )]"
 					}
 				}

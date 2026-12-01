@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "window_tax_slot_assign_vassal"
 	using = base_ocr_window
 	layer = middle
@@ -21,7 +21,7 @@ window = {
 				}
 				blockoverride "extra" {
 					text_single = {
-						raw_text = "for [Character.GetFirstNameNoTooltip]"
+						raw_text = "für [Character.GetFirstNameNoTooltip]"
 					}
 
 					dot_l = {}
@@ -56,11 +56,11 @@ window = {
 								spacing = 3
 
 								text_single = {
-									raw_text = "Effects: "
+									raw_text = "Effekte: "
 								}
 
 								text_single = {
-									raw_text = "[Character.GetFirstNameNoTooltip] will be assigned to"
+									raw_text = "[Character.GetFirstNameNoTooltip] will be assigned zu"
 								}
 
 								hbox = {
@@ -87,14 +87,14 @@ window = {
 
 								text_single = {
 									datacontext = "[TaxSlotAssignVassalWindow.GetVassal]"
-									raw_text = "[Character.GetHerHis|U] taxes will be:"
+									raw_text = "[Character.GetHerHis|U] Steuern will be:"
 								}
 
 								text_single = {
 
 									datacontext = "[TaxSlotAssignVassalWindow.GetVassalTaxBreakdown]"
 									datacontext = "[TaxSlotAssignVassalWindow.GetVassal]"
-									raw_text = "gold [ValueBreakdown.GetValue],"
+									raw_text = "Gold [ValueBreakdown.GetValue],"
 
 									tooltipwidget = {
 										tax_contribution_tooltip = {
@@ -112,7 +112,7 @@ window = {
 								text_single = {
 									datacontext = "[TaxSlotAssignVassalWindow.GetVassalLevyBreakdown]"
 									datacontext = "[TaxSlotAssignVassalWindow.GetVassal]"
-									raw_text = "levies [ValueBreakdown.GetValue]."
+									raw_text = "Aufgebote [ValueBreakdown.GetValue]."
 
 									tooltipwidget = {
 										tax_contribution_tooltip = {
@@ -149,7 +149,7 @@ window = {
 									datacontext = "[TaxSlotAssignVassalWindow.GetTotalTaxBreakdown]"
 									datacontext = "[TaxSlotAssignVassalWindow.GetLiege]"
 
-									raw_text = "gold [ValueBreakdown.GetValue],"
+									raw_text = "Gold [ValueBreakdown.GetValue],"
 
 									tooltipwidget = {
 										tax_contribution_tooltip = {
@@ -170,7 +170,7 @@ window = {
 									datacontext = "[TaxSlotAssignVassalWindow.GetTotalLevyBreakdown]"
 									datacontext = "[TaxSlotAssignVassalWindow.GetLiege]"
 
-									raw_text = "levies [ValueBreakdown.GetValue]."
+									raw_text = "Aufgebote [ValueBreakdown.GetValue]."
 
 									tooltipwidget = {
 										tax_contribution_tooltip = {
@@ -242,7 +242,7 @@ window = {
 									spacing = 3
 
 									text_single = {
-										raw_text = "Currently in [Character.GetFirstNamePossessiveOrMyNoTooltip] jurisdiction,"
+										raw_text = "Aktuell in [Character.GetFirstNamePossessiveOrMyNoTooltip] jurisdiction,"
 									}
 
 									text_single = {
@@ -258,7 +258,7 @@ window = {
 									layoutpolicy_horizontal = expanding
 									visible = "[Not(TaxSlotItem.HasTaxCollector)]"
 									blockoverride "text" {
-										raw_text = "Currently in [TaxSlot.GetName], click to appoint a collector."
+										raw_text = "Aktuell in [TaxSlot.GetName], klicken zum appoint a collector."
 									}
 									onclick = "[ToggleGameViewData( 'tax_slot_appoint_tax_collector', TaxSlotItem.GetTaxSlot.GetID )]"
 								}
@@ -268,7 +268,7 @@ window = {
 									layoutpolicy_horizontal = expanding
 									datacontext = "[TaxSlot.GetObligation]"
 									blockoverride "text" {
-										raw_text = "[TaxSlotObligation.GetNameNoTooltip], click to change."
+										raw_text = "[TaxSlotObligation.GetNameNoTooltip], klicken zum Ändern."
 									}
 
 									tooltipwidget = {
@@ -307,7 +307,7 @@ window = {
 										comma = {}
 
 										text_single = {
-											raw_text = "levies"
+											raw_text = "Aufgebote"
 										}
 										text_single = {
 											datacontext = "[TaxSlotItem.GetLevyBreakdown]"
@@ -357,7 +357,7 @@ window = {
 					blockoverride "scrollbox_content" {
 						text_single = {
 							layoutpolicy_horizontal = expanding
-							raw_text = "[GetDataModelSize(TaxSlotAssignVassalWindow.GetTaxSlots)] other jurisdictions:"
+							raw_text = "[GetDataModelSize(TaxSlotAssignVassalWindow.GetTaxSlots)] andere jurisdictions:"
 						}
 
 						vbox = {
@@ -369,11 +369,11 @@ window = {
 									blockoverride "tax_select" {
 										text_single = {
 											visible = "[Not(TaxSlotAssignVassalWindow.CanSelectTaxSlot( TaxSlot.Self ))]"
-											raw_text = "Can't pick"
+											raw_text = "Auswahl nicht möglich"
 										}
 										text_single = {
 											visible = "[TaxSlotAssignVassalWindow.IsTaxSlotSelected( TaxSlotItem.Self )]"
-											raw_text = "Selected"
+											raw_text = "Ausgewählt"
 										}
 									}
 									blockoverride "tax_click" {
@@ -389,7 +389,7 @@ window = {
 											spacing = 3
 
 											text_single = {
-												raw_text = "[TaxSlot.GetTaxedVassalsAmount] out of [TaxSlot.GetVassalLimit] taxpayers,"
+												raw_text = "[TaxSlot.GetTaxedVassalsAmount] von [TaxSlot.GetVassalLimit] taxpayers,"
 											}
 
 											text_single = {
@@ -441,7 +441,7 @@ types OCR
 					layoutpolicy_horizontal = expanding
 
 					text_label_left = {
-						raw_text = "#D Current tax_jurisdiction: [TaxSlot.GetName]#!"
+						raw_text = "#D Aktuell tax_jurisdiction: [TaxSlot.GetName]#!"
 
 					}
 
@@ -608,7 +608,7 @@ types TaxSlotAssignVassalWindowTypes
 					layoutpolicy_horizontal = expanding
 
 					text_label_left = {
-						raw_text = "#D Current tax_jurisdiction: [TaxSlot.GetName]#!"
+						raw_text = "#D Aktuell tax_jurisdiction: [TaxSlot.GetName]#!"
 						using = Font_Size_Medium
 					}
 

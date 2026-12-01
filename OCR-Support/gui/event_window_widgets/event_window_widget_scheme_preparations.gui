@@ -1,4 +1,4 @@
-hbox = {
+﻿hbox = {
 	name = "event_window_widget_scheme_preparations"
 	datacontext = "[EventWindowWidget.GetScope.sScheme('scheme')]"
 	visible = "[Scheme.GetSchemeType.IsValid]"
@@ -41,7 +41,7 @@ hbox = {
 			spacing = 3
 
 			text_single = {
-				raw_text = "Success chance is"
+				raw_text = "Success chance ist"
 			}
 
 			text_single = {

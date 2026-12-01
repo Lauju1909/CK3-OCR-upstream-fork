@@ -1,4 +1,4 @@
-types Miscelaneous
+﻿types Miscelaneous
 {
 	type skill_icon_label = flowcontainer {
 		margin_left = 10
@@ -70,14 +70,14 @@ types Miscelaneous
 		text_single = {
 			block "StrengthBalanceTotalStrength"
 			{
-				raw_text = "[GuiMilitaryStrength.GetTargetTotal|0] men,"
+				raw_text = "[GuiMilitaryStrength.GetTargetTotal|0] Mann,"
 			}
 		}
 
 		text_single = {
 			block "StrengthBalanceAllies"
 			{
-				raw_text = "[GuiMilitaryStrength.GetTargetAlliesCount] allies."
+				raw_text = "[GuiMilitaryStrength.GetTargetAlliesCount] Verbündete."
 			}
 		}
 
@@ -106,7 +106,7 @@ types Miscelaneous
 					blockoverride "pre" {
 						text_single = {
 							block "showing" {
-								raw_text = "Showing"
+								raw_text = "Zeige"
 							}
 						}
 					}
@@ -117,7 +117,7 @@ types Miscelaneous
 							raw_text = "[IndexNumber|O]"
 						}
 						text_single = {
-							raw_text = "tab."
+							raw_text = "Reiter."
 						}
 					}
 					blockoverride "text" {
@@ -138,7 +138,7 @@ types Miscelaneous
 			layoutpolicy_horizontal = expanding
 
 			text_single = {
-				raw_text = "Other tabs:"
+				raw_text = "Andere Reiter:"
 			}
 
 			hbox = {

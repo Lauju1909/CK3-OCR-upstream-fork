@@ -65,7 +65,7 @@ window = {
 							layoutpolicy_horizontal = expanding
 
 							text_single = {
-								raw_text = "New culture:"
+								raw_text = "Neu Kultur:"
 							}
 
 							text_single = {
@@ -80,7 +80,7 @@ window = {
 						button_primary_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "Finalize culture."
+								raw_text = "Finalize Kultur."
 							}
 							blockoverride "disabled" {
 								visible = "[Not(DivergenceWindow.CanDiverge)]"
@@ -88,7 +88,7 @@ window = {
 							blockoverride "extra" {
 								text_single = {
 									# visible = "[Not(FaithCreationWindow.CanCreateFaith)]"
-									raw_text = "See details"
+									raw_text = "See Details"
 								}
 							}
 							onclick = "[GetVariableSystem.Set('culture_creation_right_view', 'overview')]"
@@ -100,7 +100,7 @@ window = {
 							onclick = "[GetVariableSystem.Set( 'culture_creation_right_view', 'name_selection' )]"
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "Change names."
+									raw_text = "Ändern names."
 								}
 							}
 						}
@@ -123,14 +123,14 @@ window = {
 							layoutpolicy_horizontal = expanding
 
 							text_single = {
-								raw_text = "Showing [Get('culture_creation_tab')],"
+								raw_text = "Zeige [Get('culture_creation_tab')],"
 							}
 
 							space = {}
 
 							# visible = no
 							text_single = {
-								raw_text = "other tabs:"
+								raw_text = "andere Reiter:"
 							}
 
 							button_text = {
@@ -221,7 +221,7 @@ window = {
 										comma = {}
 
 										text_single = {
-											raw_text = "[GetDataModelSize(DivergenceWindow.GetPossibleEthos)] options:"
+											raw_text = "[GetDataModelSize(DivergenceWindow.GetPossibleEthos)] Optionen:"
 										}
 
 										expand = { }
@@ -249,11 +249,11 @@ window = {
 															visible = "[Not( DivergenceWindow.CanPickPillar( CulturePillar.Self ) )]"
 															alwaystransparent = yes
 															tooltip = "[DivergenceWindow.GetPickPillarBlockers( CulturePillar.Self )]"
-															raw_text = "Can't pick"
+															raw_text = "Auswahl nicht möglich"
 														}
 														text_single = {
 															visible = "[DivergenceWindow.HasPillar( CulturePillar.Self )]"
-															raw_text = "Selected,"
+															raw_text = "Ausgewählt,"
 														}
 
 														text_single = {
@@ -277,7 +277,7 @@ window = {
 									comma = {}
 
 									text_single = {
-										raw_text = "[GetDataModelSize(DivergenceWindow.GetPossibleLanguage)] options:"
+										raw_text = "[GetDataModelSize(DivergenceWindow.GetPossibleLanguage)] Optionen:"
 									}
 
 									expand = { }
@@ -303,7 +303,7 @@ window = {
 									comma = {}
 
 									text_single = {
-										raw_text = "[GetDataModelSize(DivergenceWindow.GetPossibleHeritage)] options:"
+										raw_text = "[GetDataModelSize(DivergenceWindow.GetPossibleHeritage)] Optionen:"
 									}
 
 									expand = {}
@@ -329,7 +329,7 @@ window = {
 									comma = {}
 
 									text_single = {
-										raw_text = "[GetDataModelSize(DivergenceWindow.GetPossibleMartial)] options:"
+										raw_text = "[GetDataModelSize(DivergenceWindow.GetPossibleMartial)] Optionen:"
 									}
 
 									expand = { }
@@ -354,7 +354,7 @@ window = {
 									comma = {}
 
 									text_single = {
-										raw_text = "[GetDataModelSize(DivergenceWindow.GetPossibleAesthetics)] options:"
+										raw_text = "[GetDataModelSize(DivergenceWindow.GetPossibleAesthetics)] Optionen:"
 									}
 
 									expand = { }
@@ -371,7 +371,7 @@ window = {
 											blockoverride "pre" {
 												text_single = {
 													visible = "[DivergenceWindow.HasAesthetic( CultureAesthetics.Self )]"
-													raw_text = "Selected,"
+													raw_text = "Ausgewählt,"
 												}
 												text_single = {
 													raw_text = "CULTURE_AESTHETICS_DIVERGE_CULTURE"
@@ -419,7 +419,7 @@ window = {
 
 									text_single = {
 										layoutpolicy_horizontal = expanding
-										raw_text = "Select a tradition to replace."
+										raw_text = "Wähle a tradition zu replace."
 									}
 
 									item = {
@@ -610,12 +610,12 @@ window = {
 							text_single = {
 								layoutpolicy_horizontal = expanding
 								visible = "[Isnt('renaming_culture')]"
-								raw_text = "You may start typing to change the name."
+								raw_text = "Du kannst start typing zu ändern the name."
 							}
 
 							text_single = {
 								layoutpolicy_horizontal = expanding
-								raw_text = "Use Control A to select all text, Tab to switch to the next name."
+								raw_text = "Use Steuerung A zu wählen alle text, Tab zu switch zu the next name."
 							}
 
 							vbox = {
@@ -748,7 +748,7 @@ window = {
 
 								hbox = {
 									text_single = {
-										raw_text = "Acive tab:"
+										raw_text = "Acive Reiter:"
 									}
 
 									hbox_diverge_traditions_categories = {
@@ -757,7 +757,7 @@ window = {
 										}
 										blockoverride "extra" {
 											text_single = {
-												raw_text = "[GetDataModelSize( TraditionGrouping.GetPossibleTraditions )] items."
+												raw_text = "[GetDataModelSize( TraditionGrouping.GetPossibleTraditions )] Einträge."
 											}
 										}
 									}
@@ -769,7 +769,7 @@ window = {
 								layoutpolicy_horizontal = expanding
 
 								text_single = {
-									raw_text = "All tabs:"
+									raw_text = "Alle Reiter:"
 								}
 
 								hbox_diverge_traditions_categories = {}
@@ -819,13 +819,13 @@ types OCR
 
 		blockoverride "pre" {
 			text_single = {
-				raw_text = "Can't pick"
+				raw_text = "Auswahl nicht möglich"
 				visible = "[Not(StringIsEmpty(DivergenceWindow.GetPickPillarBlockers( CulturePillar.Self )))]"
 			}
 
 			text_single = {
 				visible = "[DivergenceWindow.HasPillar( CulturePillar.Self )]"
-				raw_text = "Selected,"
+				raw_text = "Ausgewählt,"
 			}
 
 			text_single = {
@@ -860,12 +860,12 @@ types OCR
 		blockoverride "pre" {
 			text_single = {
 				visible = "[ObjectsEqual( CultureTradition.Self, DivergenceWindow.GetSelectedTradition )]"
-				raw_text = "Selected,"
+				raw_text = "Ausgewählt,"
 			}
 			text_single = {
 				visible = "[Not( DivergenceWindow.CanPickTradition( CultureTradition.Self ) )]"
 				tooltip = "[DivergenceWindow.GetPickTraditionBlockers( CultureTradition.Self )]"
-				raw_text = "Can't pick"
+				raw_text = "Auswahl nicht möglich"
 			}
 			text_single = {
 				raw_text = "[CultureTradition.GetNameNoTooltip],"

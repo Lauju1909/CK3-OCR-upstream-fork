@@ -44,7 +44,7 @@
 
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "Select up to [ActivityPlanner.GetActivityType.CalcNumPickablePhasesAllowed( GetPlayer )] contests for your tournament:"
+					raw_text = "Wähle up zu [ActivityPlanner.GetActivityType.CalcNumPickablePhasesAllowed( GetPlayer )] contests für dein tournament:"
 					visible = "[ActivityPlanner.IsEditingAnyPhase]"
 				}
 
@@ -67,7 +67,7 @@
 							}
 
 							text_single = {
-								raw_text = "[ActivityPlanner.GetActivityType.CalcNumPickablePhasesAllowed( GetPlayer )] slots unlocked out of 6."
+								raw_text = "[ActivityPlanner.GetActivityType.CalcNumPickablePhasesAllowed( GetPlayer )] Plätze unlocked von 6."
 							}
 
 						    expand = { }
@@ -80,7 +80,7 @@
 							text_single = {
 								visible = "[And(Isnt('selected_phase'), DataModelHasItems(ActivityPlanner.AccessPlayerPickedPhases))]"
 								layoutpolicy_horizontal = expanding
-								raw_text = "Select to view details."
+								raw_text = "Wähle zu Ansicht Details."
 							}
 
 
@@ -110,7 +110,7 @@
 									blockoverride "extra" {
 										text_single = {
 											margin_left = -3
-											raw_text = ", hotkey C."
+											raw_text = ", Taste C."
 										}
 									}
 								}
@@ -527,7 +527,7 @@ types OCR
 
 					# tooltip = contest_planner_remove_contest_tooltip
 					blockoverride "text" {
-						raw_text = "Remove [PlannedActivityPhase.GetPhase.GetName], X."
+						raw_text = "Entfernen [PlannedActivityPhase.GetPhase.GetName], X."
 					}
 				}
 
@@ -568,7 +568,7 @@ types OCR
 				blockoverride "extra" {
 					text_single = {
 						margin_left = -3
-						raw_text = ", hotkey C."
+						raw_text = ", Taste C."
 					}
 				}
 			}
@@ -678,7 +678,7 @@ types OCR
 			visible = "[Not(PlannerCanPickActivityPhase( ActivityPhase, ActivityPlanner.GetSingleLocationPhase.GetLocation ))]"
 		}
 		blockoverride "disabled text" {
-			raw_text = "Can't pick"
+			raw_text = "Auswahl nicht möglich"
 		}
 		tooltip_visible = "[Not(PlannerCanPickActivityPhase( ActivityPhase, ActivityPlanner.GetSingleLocationPhase.GetLocation ))]"
 
@@ -711,7 +711,7 @@ types OCR
 				visible = "[PlannerCanPickActivityPhase( ActivityPhase, ActivityPlanner.GetSingleLocationPhase.GetLocation )]"
 
 				text_single = {
-					raw_text = "Your"
+					raw_text = "Dein"
 				}
 				hbox_character_archery_contest_aptitude_ocr = {
 					visible = "[IsBowContest]"

@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "ingame_resign_confirmation"
 	layer = confirmation
 	size = { 100% 100% }
@@ -101,7 +101,7 @@ window = {
 		    }
 				blockoverride "extra" {
 					text_single = {
-						raw_text = ", hotkey Tab."
+						raw_text = ", Taste Tab."
 					}
 				}
 				onclick = "[ResignConfirmationWindow.OnMenu]"
@@ -141,11 +141,11 @@ window = {
 			}
 			text_single = {
 				layoutpolicy_horizontal = expanding
-				raw_text = "You'll want to clear out these crash logs on occasion."
+				raw_text = "Du'll want zu clear out these crash logs on occasion."
 			}
 			text_single = {
 				layoutpolicy_horizontal = expanding
-				raw_text = "Full path is: Documents/Paradox Interactive/Cursader Kings III/crashes"
+				raw_text = "Full path ist: Documents/Paradox Interactive/Cursader Kings III/crashes"
 			}
 		}
 	}

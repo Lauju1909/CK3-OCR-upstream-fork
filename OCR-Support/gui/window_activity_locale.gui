@@ -191,7 +191,7 @@
 				onclick = "[Clear('hide_event')]"
 				visible = "[Is('hide_event')]"
 			    blockoverride "text" {
-			        raw_text = "Open event, E."
+			        raw_text = "Öffne Ereignis, E."
 			    }
 			}
 
@@ -232,7 +232,7 @@
 								datamodel = "[GetAllActivityLocales]"
 
 								text_single = {
-									raw_text = "[Subtract_int32(PdxGuiWidget.AccessParent.CountVisibleChildren, '(int32)1')] open."
+									raw_text = "[Subtract_int32(PdxGuiWidget.AccessParent.CountVisibleChildren, '(int32)1')] öffnen."
 								}
 
 								item = {
@@ -250,11 +250,11 @@
 					spacing = 3
 
 					text_single = {
-						raw_text = "You have [GetPlayer.MakeScope.Var( 'progress_to_victory' ).GetValue|0] points,"
+						raw_text = "Du hast [GetPlayer.MakeScope.Var( 'progress_to_victory' ).GetValue|0] Punkte,"
 					}
 
 					text_single = {
-						raw_text = "need [Activity.MakeScope.Var( 'progress_to_victory_threshold' ).GetValue|0] to qualify."
+						raw_text = "benötigt [Activity.MakeScope.Var( 'progress_to_victory_threshold' ).GetValue|0] zu qualify."
 					}
 
 					expand = { }
@@ -284,7 +284,7 @@
 									visible = "[Not(ActivityLocaleWindow.IsOnEnterLocaleAvailable( ActivityLocale.Self ))]"
 								}
 								blockoverride "disabled text" {
-									raw_text = "Can't visit"
+									raw_text = "Nicht möglich visit"
 								}
 								blockoverride "pre" {
 									text_single = {
@@ -344,7 +344,7 @@
 					shortcut = mapmode_house_secondary
 					onclick = "[Toggle('locale_desc')]"
 					blockoverride "text" {
-						raw_text = "[Select_CString(Isnt('locale_desc'), 'Hide', 'Show')] descriptions, Shift D."
+						raw_text = "[Select_CString(Isnt('locale_desc'), 'Ausblenden', 'Anzeigen')] Beschreibungen, Umschalt D."
 					}
 				}
 
@@ -364,12 +364,12 @@
 
 				    text_single = {
 						layoutpolicy_horizontal = expanding
-				    	raw_text = "Control in [County.GetTitle.GetNameNoTierNoTooltip] is [County.GetControlLevel]."
+				    	raw_text = "Steuerung in [County.GetTitle.GetNameNoTierNoTooltip] ist [County.GetControlLevel]."
 				    }
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						raw_text = "Popular opinion is [County.GetTitle.MakeScope.ScriptValue('county_opinion_val')]."
+						raw_text = "Popular Meinung ist [County.GetTitle.MakeScope.ScriptValue('county_opinion_val')]."
 					}
 
 				    expand = { }
@@ -382,19 +382,19 @@
 					datacontext = "[GetPlayer]"
 
 					text_single = {
-						raw_text = "Your have [Character.GetStress] stress."
+						raw_text = "Dein haben [Character.GetStress] Anspannung."
 						tooltip = "[Character.GetHealthInfo]"
 					}
 
 					text_single = {
-						raw_text = "Level [Character.GetStressLevel],"
+						raw_text = "Stufe [Character.GetStressLevel],"
 						visible = "[GreaterThan_int32(Character.GetStress, '(int32)0')]"
 						tooltip = "[Character.GetHealthInfo]"
 					}
 
 					text_single = {
 						visible = "[GreaterThan_int32(Character.GetStress, '(int32)0')]"
-						raw_text = "[GetPlayer.GetStressProgress]% to next level."
+						raw_text = "[GetPlayer.GetStressProgress]% bis zur nächsten Stufe."
 					}
 
 				    expand = { }
@@ -538,13 +538,13 @@
 					text_single = {
 						layoutpolicy_horizontal = expanding
 						visible = "[Activity.IsComplete]"
-						raw_text = "warning, the background sound is bugged. Reload a save to stop it."
+						raw_text = "Warnung, the background sound ist bugged. Neu laden a save zu stop it."
 					}
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
 						visible = "[Activity.IsComplete]"
-						raw_text = "This window will close permanently."
+						raw_text = "This Fenster will schließen permanently."
 					}
 
 					hbox_activity_progress_ocr = {
@@ -578,7 +578,7 @@
 									datamodel = "[GetAllActivityLocales]"
 
 									text_single = {
-										raw_text = "[Subtract_int32(PdxGuiWidget.AccessParent.CountVisibleChildren, '(int32)1')] open."
+										raw_text = "[Subtract_int32(PdxGuiWidget.AccessParent.CountVisibleChildren, '(int32)1')] öffnen."
 									}
 
 									item = {
@@ -590,7 +590,7 @@
 							}
 
 							text_single = {
-								raw_text = "hotkey V."
+								raw_text = "Taste V."
 							}
 						}
 					}
@@ -613,11 +613,11 @@
 								spacing = 3
 
 								text_single = {
-									raw_text = "You have [GetPlayer.MakeScope.Var( 'progress_to_victory' ).GetValue|0] points,"
+									raw_text = "Du hast [GetPlayer.MakeScope.Var( 'progress_to_victory' ).GetValue|0] Punkte,"
 								}
 
 								text_single = {
-									raw_text = "need [Activity.MakeScope.Var( 'progress_to_victory_threshold' ).GetValue|0] to qualify."
+									raw_text = "benötigt [Activity.MakeScope.Var( 'progress_to_victory_threshold' ).GetValue|0] zu qualify."
 								}
 
 								expand = { }
@@ -644,7 +644,7 @@
 								onclick = "[GetVariableSystem.Toggle( 'expand_tournament_leaderboard' )]"
 								shortcut = character_finder
 								blockoverride "text" {
-									raw_text = "View [GetDataModelSize(ActivityLocaleWindow.GetCurrentPhaseGuestSubset( 'contestant' ))] contestants, C."
+									raw_text = "Anzeigen [GetDataModelSize(ActivityLocaleWindow.GetCurrentPhaseGuestSubset( 'contestant' ))] contestants, C."
 								}
 							}
 						}
@@ -659,7 +659,7 @@
 							layoutpolicy_horizontal = expanding
 							spacing = 3
 							text_single = {
-								raw_text = "Your aptitudes:"
+								raw_text = "Dein aptitudes:"
 							}
 							blockoverride "compact" {
 								righttoleft = yes
@@ -694,7 +694,7 @@
 						blockoverride "extra" {
 							text_single = {
 								margin_left = -3
-								raw_text = ", hotkey O."
+								raw_text = ", Taste O."
 							}
 						}
 						shortcut = mapmode_empires_secondary
@@ -770,7 +770,7 @@
 												name = "phase_progres_timeline_short"
 												blockoverride "phases" {
 													text_single = {
-														raw_text = "select to view details."
+														raw_text = "wählen zu Ansicht Details."
 													}
 												}
 												blockoverride "phase_click" {
@@ -843,7 +843,7 @@
 													blockoverride "extra" {
 														text_single = {
 															visible = "[Not( ActivityLocaleWindow.HasActiveEvent )]"
-															raw_text = "hotkey i."
+															raw_text = "Taste i."
 														}
 													}
 													# blockoverride "disabled" {
@@ -942,7 +942,7 @@
 												blockoverride "extra" {
 													text_single = {
 														margin_left = -3
-														raw_text = ", hotkey G."
+														raw_text = ", Taste G."
 													}
 												}
 												shortcut = army_merge
@@ -962,7 +962,7 @@
 												blockoverride "extra" {
 													text_single = {
 														margin_left = -3
-														raw_text = ", hotkey J."
+														raw_text = ", Taste J."
 													}
 												}
 												tooltip = locale_window_button_my_knights_tooltip
@@ -1016,7 +1016,7 @@
 					onclick = "[SetContestInfoTab( 'overview' )]"
 
 					blockoverride "text" {
-						raw_text = "View contest information, i."
+						raw_text = "Anzeigen contest information, i."
 					}
 					shortcut = mapmode_kingdoms_secondary
 				}
@@ -1028,12 +1028,12 @@
 						visible = "[Isnt('show_contest_score')]"
 					}
 					blockoverride "text" {
-						raw_text = "Show score, hotkey E."
+						raw_text = "Anzeigen Punktestand, Taste E."
 					}
 					blockoverride "extra" {
 						text_single = {
 							visible = "[Isnt('show_contest_score')]"
-							raw_text = " Base game doesn't show it."
+							raw_text = " Base game doesn't anzeigen it."
 						}
 					}
 					onclick = "[Toggle('show_contest_score')]"
@@ -1045,7 +1045,7 @@
 						visible = "[Isnt('hide_losers')]"
 					}
 					blockoverride "text" {
-						raw_text = " Hide unqualified, Shift E."
+						raw_text = " Ausblenden unqualified, Umschalt E."
 					}
 					onclick = "[Toggle('hide_losers')]"
 				}
@@ -1105,12 +1105,12 @@
 
 		text_single = {
 			margin_top = 1
-			raw_text = "Speed [GetCurrentGameSpeed],"
+			raw_text = "Geschwindigkeit [GetCurrentGameSpeed],"
 		}
 
 		text_single = {
 			margin_top = 1
-			raw_text = "Paused."
+			raw_text = "Pausiert."
 			visible = "[IsGamePaused]"
 		}
 
@@ -1382,7 +1382,7 @@ types OCR {
 							visible = "[And(Character.MakeScope.Var( 'progress_to_victory' ).IsSet, Is('show_contest_score'))]"
 							# datacontext = "[Activity.GetCurrentPhase]"
 							# visible = "[Not(IsContestType('tournament_phase_ceremony'))]"
-							raw_text = "[Character.MakeScope.Var( 'progress_to_victory' ).GetValue|0] points,"
+							raw_text = "[Character.MakeScope.Var( 'progress_to_victory' ).GetValue|0] Punkte,"
 						}
 					}
 				}

@@ -1,4 +1,4 @@
-types Achievements
+﻿types Achievements
 {
 	type vbox_achievement_group_ocr = vbox {
 		layoutpolicy_horizontal = expanding
@@ -55,7 +55,7 @@ types Achievements
 
 		    text_single = {
 				visible = "[Not(GUIAchievement.IsPossible)]"
-		    	raw_text = "Not possible,"
+		    	raw_text = "Nicht possible,"
 				tooltip = "ACHIEVEMENT_NOT_POSSIBLE"
 		    }
 			text_single = {

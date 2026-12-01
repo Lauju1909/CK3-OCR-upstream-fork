@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "activity_guest_list"
 	datacontext = "[ActivityGuestListWindow.AccessList]"
 	using = base_ocr_window
@@ -112,7 +112,7 @@ window = {
 											}
 											text_single = {
 												visible = "[Not(ActivityGuestListWindow.IsInviteRuleActive( OrderedActivityInviteRule.Self ))]"
-												raw_text = "Not invited"
+												raw_text = "Nicht invited"
 												margin_right = 2
 											}
 										}
@@ -260,7 +260,7 @@ window = {
 								text_single = {
 									visible = "[Not(ActivityGuestListWindow.IsSelectingSpecialGuest)]"
 									margin_left = -3
-									raw_text = ", hotkey C."
+									raw_text = ", Taste C."
 								}
 							}
 							onclick = "[GetVariableSystem.Toggle('guest_filters')]"
@@ -330,7 +330,7 @@ window = {
 															hbox = {
 																visible = "[GreaterThan_CFixedPoint( ActivityGuestListWindow.GetJoinChance( CharacterListItem.Self ), '(CFixedPoint)0' )]"
 																text_single = {
-																	raw_text = "Warning, might be late."
+																	raw_text = "Warnung, might be late."
 																	visible = "[ActivityGuestListWindow.MayNotArriveInTime( CharacterListItem.Self )]"
 																	tooltip = "ACTIVITY_GUEST_MAY_NOT_ARRIVE"
 																}

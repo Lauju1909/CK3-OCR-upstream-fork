@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ################## EDUCATION FOCUS ###################
 ######################################################
 
@@ -21,7 +21,7 @@ window = {
 
 			blockoverride "header_text"
 			{
-				raw_text = "[CharacterFocusWindow.GetWindowTitle] for [CharacterFocusWindow.GetCharacter.GetFirstNameOrMeNoTooltip]."
+				raw_text = "[CharacterFocusWindow.GetWindowTitle] für [CharacterFocusWindow.GetCharacter.GetFirstNameOrMeNoTooltip]."
 			}
 
 			blockoverride "button_close"
@@ -42,7 +42,7 @@ window = {
 			    }
 				blockoverride "extra" {
 					text_single = {
-						raw_text = ", Selected" align = left
+						raw_text = ", Ausgewählt" align = left
 						visible = "[CharacterFocusWindow.IsSelectedFocus('0')]"
 					}
 				}
@@ -58,7 +58,7 @@ window = {
 			    }
 				blockoverride "extra" {
 					text_single = {
-						raw_text = ", Selected" align = left
+						raw_text = ", Ausgewählt" align = left
 						visible = "[CharacterFocusWindow.IsSelectedFocus('1')]"
 					}
 				}
@@ -74,7 +74,7 @@ window = {
 			    }
 				blockoverride "extra" {
 					text_single = {
-						raw_text = ", Selected" align = left
+						raw_text = ", Ausgewählt" align = left
 						visible = "[CharacterFocusWindow.IsSelectedFocus('2')]"
 					}
 				}
@@ -90,7 +90,7 @@ window = {
 			    }
 				blockoverride "extra" {
 					text_single = {
-						raw_text = ", Selected" align = left
+						raw_text = ", Ausgewählt" align = left
 						visible = "[CharacterFocusWindow.IsSelectedFocus('3')]"
 					}
 				}
@@ -106,7 +106,7 @@ window = {
 			    }
 				blockoverride "extra" {
 					text_single = {
-						raw_text = ", Selected" align = left
+						raw_text = ", Ausgewählt" align = left
 						visible = "[CharacterFocusWindow.IsSelectedFocus('4')]"
 					}
 				}
@@ -191,7 +191,7 @@ window = {
 			}
 			blockoverride "extra" {
 				text_single = {
-					raw_text = ", hotkey Enter"
+					raw_text = ", Taste Enter"
 					align = left
 					visible = "[CharacterFocusWindow.CanChangeFocus]"
 				}

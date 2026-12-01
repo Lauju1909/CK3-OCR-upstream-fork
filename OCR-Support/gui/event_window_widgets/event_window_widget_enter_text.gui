@@ -1,4 +1,4 @@
-vbox = {
+﻿vbox = {
 	name = "event_window_widget_enter_text"
 	layoutpolicy_horizontal = expanding
 	margin = { 10 0 }
@@ -33,7 +33,7 @@ vbox = {
 				layoutpolicy_horizontal = expanding
 				blockoverride "pre" {
 					text_single = {
-						raw_text = "Selected,"
+						raw_text = "Ausgewählt,"
 						visible = "[EventWindowWidgetEnterTextDefaultEntry.IsSelected]"
 					}
 					text_single = {

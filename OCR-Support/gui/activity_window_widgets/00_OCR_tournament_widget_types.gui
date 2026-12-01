@@ -20,7 +20,7 @@ types OCR
 			text_single = {
 				# visible = "[Character.IsLocalPlayer]"
 				visible = "[Is('show_contest_score')]"
-				raw_text = "[Character.MakeScope.Var('progress_to_victory').GetValue|0] points,"
+				raw_text = "[Character.MakeScope.Var('progress_to_victory').GetValue|0] Punkte,"
 			}
 		}
 		blockoverride "relation" {
@@ -100,7 +100,7 @@ types OCR
 
 			text_single = {
 				layoutpolicy_horizontal = expanding
-				raw_text = "[PdxGuiWidget.AccessParent.FindChild('qualified').CountVisibleChildren] contestants will qualify for [ActivityPhase.GetName]:"
+				raw_text = "[PdxGuiWidget.AccessParent.FindChild('qualified').CountVisibleChildren] contestants will qualify für [ActivityPhase.GetName]:"
 			}
 
 			vbox = {
@@ -163,7 +163,7 @@ types OCR
 
 			text_single = {
 				layoutpolicy_horizontal = expanding
-				raw_text = "[Subtract_int32(PdxGuiWidget.AccessParent.CountVisibleChildren, '(int32)1')] contestants, ordered by score:"
+				raw_text = "[Subtract_int32(PdxGuiWidget.AccessParent.CountVisibleChildren, '(int32)1')] contestants, ordered von Punktestand:"
 			}
 
 			item = {
@@ -790,7 +790,7 @@ types OCR
 		}
 		block "compact" {
 			text_single = {
-				raw_text = "skill is"
+				raw_text = "skill ist"
 			}
 		}
 		text_single = {
@@ -810,7 +810,7 @@ types OCR
 		}
 		block "compact" {
 			text_single = {
-				raw_text = "skill is"
+				raw_text = "skill ist"
 			}
 		}
 		text_single = {
@@ -828,7 +828,7 @@ types OCR
 		}
 		block "compact" {
 			text_single = {
-				raw_text = "skill is"
+				raw_text = "skill ist"
 			}
 		}
 		text_single = {
@@ -846,7 +846,7 @@ types OCR
 		}
 		block "compact" {
 			text_single = {
-				raw_text = "is"
+				raw_text = "ist"
 			}
 		}
 		text_single = {

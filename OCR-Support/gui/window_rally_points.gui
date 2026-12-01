@@ -58,7 +58,7 @@
 		button_text = {
 			layoutpolicy_horizontal = expanding
 		    blockoverride "text" {
-				raw_text = "[RallyPointWindow.GetSelectedRallyPoint.GetName]. Shift Q to pan camera here."
+				raw_text = "[RallyPointWindow.GetSelectedRallyPoint.GetName]. Umschalt Q zu Kamera schwenken hier."
 		    }
 			using = title_pan
 			shortcut = map_mode_dejure_duchies
@@ -90,11 +90,11 @@
 							name = "local_levies"
 
 							text_single = {
-								raw_text = "[RallyPointWindow.GetUnraisedLocalLevies] unraised men"
+								raw_text = "[RallyPointWindow.GetUnraisedLocalLevies] unraised Mann"
 							}
 
 							text_single = {
-								raw_text = ", [RallyPointWindow.GetTotalLocalLevies] total"
+								raw_text = ", [RallyPointWindow.GetTotalLocalLevies] insgesamt"
 							}
 
 							text_single = {
@@ -122,7 +122,7 @@
 								}
 
 								blockoverride "text" {
-									raw_text = "1, Raise all your men here."
+									raw_text = "1, Raise alle dein Mann hier."
 								}
 							}
 
@@ -154,7 +154,7 @@
 									visible = "[Not(RallyPointWindow.CanRaiseMenAtArms)]"
 								}
 								blockoverride "text" {
-									raw_text = "3, Raise all [ArmyComposition.GetMaxNumberOfMAA|V] men at arms here."
+									raw_text = "3, Raise alle [ArmyComposition.GetMaxNumberOfMAA|V] Mann at arms hier."
 								}
 							}
 						}
@@ -179,7 +179,7 @@
 							layoutpolicy_horizontal = expanding
 
 							text_multi_wide = {
-								raw_text = "Click with control slash to raise all armies without splitting."
+								raw_text = "Klicke mit Kontrolle slash zu raise alle Armeen without splitting."
 							}
 							expand = {}
 						}
@@ -255,7 +255,7 @@
 				layoutpolicy_horizontal = expanding
 				shortcut = increase_speed_2
 		    blockoverride "text" {
-	        raw_text = "Delete rally point, hotkey X."
+	        raw_text = "Entfernen rally point, Taste X."
 		    }
 				onclick = "[RallyPointWindow.OnRemove]"
 				clicksound = "event:/SFX/UI/Unit/Army/sfx_ui_unit_army_disband"
@@ -294,17 +294,17 @@ widget = {
 
 			text_single = {
 				visible ="[PlaceRallyPoint.IsMovingRallyPoint]"
-				raw_text = "Click here to move the rally point to"
+				raw_text = "Klicke hier zu move the rally point zu"
 			}
 
 			text_single = {
 				visible ="[Not(PlaceRallyPoint.IsMovingRallyPoint)]"
-				raw_text = "Click here to create a rally point in"
+				raw_text = "Klicke hier zu create a rally point in"
 			}
 
 			text_single = {
 				visible = "[Not(GetVariableSystem.Exists('rally_selected'))]"
-				raw_text = "the last viewed county."
+				raw_text = "the last viewed Grafschaft."
 			}
 
 			text_single = {
@@ -315,14 +315,14 @@ widget = {
 
 
 		text_single = {
-			raw_text = "Or press Shift 1."
+			raw_text = "Oder drücke Umschalt 1."
 		}
 		text_single = {
-			raw_text = "Press Escape to cancel."
+			raw_text = "Drücke Escape zu abbrechen."
 		}
 
 		text_single = {
-			raw_text = "Your closest counties to enemy capital, click to move camera there."
+			raw_text = "Dein nächstgelegene Grafschaften zu enemy Hauptstadt, klicken zum move camera there."
 		}
 
 		datamodel = "[GetPlayer.MakeScope.GetList('rally_point_suggestions')]"
@@ -350,7 +350,7 @@ widget = {
 
 					text_single = {
 						visible = "[ObjectsEqual(Province.Self, MyCapital)]"
-						raw_text = "capital,"
+						raw_text = "Hauptstadt,"
 					}
 					text_single = {
 						raw_text = "in [Province.GetCounty.GetTitle.GetDeJureLiege.GetNameNoTierNoTooltip], [Province.GetCounty.GetTitle.GetDeJureLiege.GetDeJureLiege.GetNameNoTierNoTooltip]"

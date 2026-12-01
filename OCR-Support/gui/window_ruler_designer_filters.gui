@@ -132,12 +132,12 @@
 
 			text_single = {
 				margin_left = 5
-				raw_text = "You can select with number keys."
+				raw_text = "Du kannst wählen mit number keys."
 			}
 
 			button_text = {
 				blockoverride "text" {
-					raw_text = "Close, hotkey Escape or B,"
+					raw_text = "Schließen, Taste Escape oder B,"
 				}
 				using = close_window_ocr
 				shortcut = go_back

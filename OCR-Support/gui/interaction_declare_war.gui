@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 #################### DECLARE WAR "####################
 ######################################################
 
@@ -56,7 +56,7 @@ window = {
 				onclick = "[DeclareWarInteractionWindow.Close]"
 				datacontext = "[DeclareWarInteractionWindow.GetDefenderCharacter.GetCharacter]"
 				blockoverride "text" {
-					raw_text = "Declaring against [Character.GetPrimaryTitle.GetNameNoTierNoTooltip], [Character.GetTitledFirstNameNicknamedNoTooltipRegnal]."
+					raw_text = "Declaring gegen [Character.GetPrimaryTitle.GetNameNoTierNoTooltip], [Character.GetTitledFirstNameNicknamedNoTooltipRegnal]."
 				}
 			}
 
@@ -100,7 +100,7 @@ window = {
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						raw_text = "Warning, others might join."
+						raw_text = "Warnung, others might join."
 						datacontext = "[CharacterInteractionConfirmationWindow.GetRecipient]"
 						visible = "[DeclareWarInteractionWindow.GetCbType.GuiDefenderFaithMightJoin]"
 						tooltip = "WAR_DEFENDER_FAITH_MIGHT_JOIN"
@@ -111,7 +111,7 @@ window = {
 						layoutpolicy_horizontal = expanding
 
 						text_multi = {
-							raw_text = "Warning, [DeclareWarInteractionWindow.WriteAdditionalWarningMessage]"
+							raw_text = "Warnung, [DeclareWarInteractionWindow.WriteAdditionalWarningMessage]"
 							max_width = 400
 							autoresize = yes
 						}
@@ -135,7 +135,7 @@ window = {
 									direction = vertical
 
 									text_single = {
-										raw_text = "Joining rulers, see tooltips for acceptance:"
+										raw_text = "Joining Herrscher, see Tooltips für acceptance:"
 									}
 
 									datamodel = "[DeclareWarInteractionWindow.GetDefenders]"
@@ -151,7 +151,7 @@ window = {
 											}
 											blockoverride "extra" {
 												text_single = {
-													raw_text = "[Character.GetMilitaryStrengthText] men, [Character.GetGold|0] gold."
+													raw_text = "[Character.GetMilitaryStrengthText] Mann, [Character.GetGold|0] Gold."
 												}
 											}
 										}
@@ -174,7 +174,7 @@ window = {
 
 									tooltip = "WAR_DEFENDER_ALLY_TOOLTIP"
 									blockoverride "text" {
-										raw_text = "[Character.GetPrimaryTitle.GetNameNoTierNoTooltip], [Character.GetMilitaryStrengthText] men,"
+										raw_text = "[Character.GetPrimaryTitle.GetNameNoTierNoTooltip], [Character.GetMilitaryStrengthText] Mann,"
 									}
 								}
 							}
@@ -182,7 +182,7 @@ window = {
 
 						text_single = {
 							visible = "[GreaterThan_int32(GetDataModelSize(DeclareWarInteractionWindow.GetDefenders), '(int32)2')]"
-							raw_text = "see tooltip for more."
+							raw_text = "siehe Tooltip für mehr."
 						}
 
 						expand = {}
@@ -191,7 +191,7 @@ window = {
 					text_single = {
 						layoutpolicy_horizontal = expanding
 						visible = "[And(DeclareWarInteractionWindow.ShouldShowAdditionalWarning, IsDataModelEmpty(DeclareWarInteractionWindow.GetDefenders))]"
-						raw_text = "No one joined yet."
+						raw_text = "Keine one joined yet."
 					}
 				}
 
@@ -253,13 +253,13 @@ window = {
 
 									layoutpolicy_horizontal = expanding
 									blockoverride "text" {
-										raw_text = "Choose [CasusBelliItem.GetLabel],"
+										raw_text = "Wähle [CasusBelliItem.GetLabel],"
 										alwaystransparent = yes
 									}
 
 									blockoverride "extra" {
 										text_single = {
-											raw_text = " invalid, see tooltip."
+											raw_text = " invalid, siehe Tooltip."
 											visible = "[Not( CasusBelliItem.IsValid )]"
 											tooltip = "[CasusBelliItem.GetInvalidText]"
 										}
@@ -267,7 +267,7 @@ window = {
 
 									blockoverride "pre" {
 										text_single = {
-											raw_text = "Selected "
+											raw_text = "Ausgewählt "
 											visible = "[CasusBelliItem.IsSelected]"
 										}
 									}
@@ -304,17 +304,17 @@ window = {
 
 					blockoverride "extra" {
 						text_single = {
-							raw_text = " warning, see tooltip."
+							raw_text = " Warnung, siehe Tooltip."
 							visible = "[Not( CasusBelliItem.IsValid )]"
 						}
 						text_single = {
-							raw_text = "Change, G."
+							raw_text = "Ändern, G."
 						}
 					}
 
 					blockoverride "pre" {
 						text_single = {
-							raw_text = "Selected"
+							raw_text = "Ausgewählt"
 							visible = "[CasusBelliItem.IsSelected]"
 						}
 					}
@@ -332,7 +332,7 @@ window = {
 					# layoutpolicy_horizontal = expanding
 				}
 				text_single = {
-					raw_text = ", right-click to view the title."
+					raw_text = ", right-klicken zum Ansicht the Titel."
 				}
 				layoutpolicy_horizontal = expanding
 			}
@@ -394,18 +394,18 @@ window = {
 										}
 										blockoverride "pre" {
 											text_single = {
-												raw_text = "Selected"
+												raw_text = "Ausgewählt"
 												visible = "[CasusBelliTitleItem.IsSelected]"
 											}
 											text_single = {
-												raw_text = "Choose"
+												raw_text = "Wähle"
 												visible = "[Not(CasusBelliTitleItem.IsSelected)]"
 											}
 										}
 
 										blockoverride "extra" {
 											text_single = {
-												raw_text = "[GuiScope.SetRoot(GetPlayer.GetCapitalLocation.MakeScope).AddScope('second', Title.GetPreferredCapital.GetCountyData.GetCapital.MakeScope).ScriptValue('province_distance')|0] days"
+												raw_text = "[GuiScope.SetRoot(GetPlayer.GetCapitalLocation.MakeScope).AddScope('second', Title.GetPreferredCapital.GetCountyData.GetCapital.MakeScope).ScriptValue('province_distance')|0] Tage"
 											}
 
 											text_single = {
@@ -482,7 +482,7 @@ window = {
 									text_single = {
 										name = "other_end_war_effects"
 										layoutpolicy_horizontal = expanding
-										raw_text = "See this tooltip for details."
+										raw_text = "See this Tooltip für Details."
 										tooltip = "[DeclareWarInteractionWindow.GetCurrentTabEffectsDescription]"
 										#TODO should it be only in the victory tab for agot?
 									}
@@ -493,7 +493,7 @@ window = {
 										visible = "[Character.IsValid]"
 										blockoverride "pre" {
 											text_single = {
-												raw_text = "Select "
+												raw_text = "Wähle "
 											}
 										}
 
@@ -513,7 +513,7 @@ window = {
 
 						button_text = {
 						    blockoverride "text" {
-						        raw_text = "Show vctory effects."
+						        raw_text = "Anzeigen vctory Effekte."
 						    }
 							visible = "[Not(DeclareWarInteractionWindow.IsEffectsTabVictory)]"
 							onclick = "[DeclareWarInteractionWindow.SetEffectsTabVictory]"
@@ -521,7 +521,7 @@ window = {
 
 						button_text = {
 						    blockoverride "text" {
-						        raw_text = "Show white peace effects."
+						        raw_text = "Anzeigen white peace Effekte."
 						    }
 							visible = "[And(Not(DeclareWarInteractionWindow.IsEffectsTabWhitePeace), DeclareWarInteractionWindow.GetCbType.IsWhitePeacePossible)]"
 							onclick = "[DeclareWarInteractionWindow.SetEffectsTabWhitePeace]"
@@ -529,7 +529,7 @@ window = {
 
 						button_text = {
 						    blockoverride "text" {
-						        raw_text = "Show defeat effects."
+						        raw_text = "Anzeigen defeat Effekte."
 						    }
 							visible = "[Not(DeclareWarInteractionWindow.IsEffectsTabDefeat)]"
 							onclick = "[DeclareWarInteractionWindow.SetEffectsTabDefeat]"
@@ -567,14 +567,14 @@ window = {
 					datacontext = "[DeclareWarInteractionWindow.GetAttackerCharacter]"
 					datacontext = "[CharacterItem.GetComposition]"
 					blockoverride "side" {
-						raw_text = "Your side:"
+						raw_text = "Dein side:"
 					}
 				}
 
 				button_text = {
 					datacontext = "[DeclareWarInteractionWindow.GetAttackerCharacter]"
 					blockoverride "text" {
-						raw_text = "[CharacterItem.GetAllyCount] allies. Click to show."
+						raw_text = "[CharacterItem.GetAllyCount] Verbündete. Klicken zum anzeigen."
 					}
 					visible = "[GreaterThan_int32( CharacterItem.GetAllyCount, '(int32)0' )]"
 					onclick = "[DeclareWarInteractionWindow.ShowAlliesForCharacter( CharacterItem.Self )]"
@@ -591,7 +591,7 @@ window = {
 				button_text = {
 					datacontext = "[DeclareWarInteractionWindow.GetDefenderCharacter]"
 					blockoverride "text" {
-						raw_text = "[CharacterItem.GetAllyCount] enemies. Click to show."
+						raw_text = "[CharacterItem.GetAllyCount] Feinde. Klicken zum anzeigen."
 					}
 					visible = "[GreaterThan_int32( CharacterItem.GetAllyCount, '(int32)0' )]"
 					onclick = "[DeclareWarInteractionWindow.ShowAlliesForCharacter( CharacterItem.Self )]"
@@ -657,7 +657,7 @@ window = {
 							text_single = {
 								layoutpolicy_horizontal = expanding
 								datacontext = "[CharacterListItem.GetCharacter]"
-								raw_text = "[Character.GetMilitaryStrengthText] men, [Character.GetPrimaryTitle.GetNameNoTierNoTooltip], [Character.GetTitledFirstNameNicknamedNoTooltipRegnal]."
+								raw_text = "[Character.GetMilitaryStrengthText] Mann, [Character.GetPrimaryTitle.GetNameNoTierNoTooltip], [Character.GetTitledFirstNameNicknamedNoTooltipRegnal]."
 							}
 						}
 					}
@@ -795,7 +795,7 @@ types DeclareWarTypes
 					datacontext = "[DeclareWarInteractionWindow.GetCostBreakdown( 'piety' )]"
 					visible = "[NotEqualTo_CFixedPoint( DeclareWarInteractionWindow.GetSpecificCost( 'piety' ), '(CFixedPoint)0' )]"
 
-					raw_text = "[DeclareWarInteractionWindow.GetSpecificCost( 'piety' )|0] piety."
+					raw_text = "[DeclareWarInteractionWindow.GetSpecificCost( 'piety' )|0] Frömmigkeit."
 				}
 			}
 
@@ -804,7 +804,7 @@ types DeclareWarTypes
 				datacontext = "[DeclareWarInteractionWindow.GetCostBreakdown( 'prestige' )]"
 				visible = "[NotEqualTo_CFixedPoint( DeclareWarInteractionWindow.GetSpecificCost( 'prestige' ), '(CFixedPoint)0' )]"
 
-				raw_text = "[DeclareWarInteractionWindow.GetSpecificCost( 'prestige' )|0] prestige."
+				raw_text = "[DeclareWarInteractionWindow.GetSpecificCost( 'prestige' )|0] Prestige."
 
 				tooltipwidget = { widget_value_breakdown_tooltip = { } }
 			}
@@ -824,7 +824,7 @@ types DeclareWarTypes
 				datacontext = "[DeclareWarInteractionWindow.GetCostBreakdown( 'gold' )]"
 				visible = "[NotEqualTo_CFixedPoint( DeclareWarInteractionWindow.GetSpecificCost( 'gold' ), '(CFixedPoint)0' )]"
 
-				raw_text = "[DeclareWarInteractionWindow.GetSpecificCost( 'gold' )|0] gold"
+				raw_text = "[DeclareWarInteractionWindow.GetSpecificCost( 'gold' )|0] Gold"
 
 
 				tooltipwidget = { widget_value_breakdown_tooltip = { } }
@@ -835,13 +835,13 @@ types DeclareWarTypes
 				datacontext = "[DeclareWarInteractionWindow.GetCostBreakdown( 'influence' )]"
 				visible = "[NotEqualTo_CFixedPoint( DeclareWarInteractionWindow.GetSpecificCost( 'influence' ), '(CFixedPoint)0' )]"
 
-				raw_text = "[DeclareWarInteractionWindow.GetSpecificCost( 'influence' )|0] influence"
+				raw_text = "[DeclareWarInteractionWindow.GetSpecificCost( 'influence' )|0] Einfluss"
 
 				tooltipwidget = { widget_value_breakdown_tooltip = {} }
 			}
 
 			text_single = {
-				raw_text = "You do not have enough."
+				raw_text = "Du do nicht haben enough."
 				visible = "[Not( DeclareWarInteractionWindow.CanAffordCosts )]"
 			}
 			expand = { }
@@ -1051,7 +1051,7 @@ types CharacterInteractionDeclareWar
 		}
 
 		text_single = {
-			raw_text = "warning, see tooltip."
+			raw_text = "Warnung, siehe Tooltip."
 			visible = "[Not( CasusBelliItem.IsValid )]"
 			tooltip = "[CasusBelliItem.GetInvalidText]"
 		}
@@ -1114,7 +1114,7 @@ types CharacterGold
 
 		text_single = {
 			name = "strength"
-			raw_text = "[ArmyComposition.GetSoldierCountString] men"
+			raw_text = "[ArmyComposition.GetSoldierCountString] Mann"
 		}
 
 		dot_l = {
@@ -1136,12 +1136,12 @@ types CharacterGold
 		}
 
 		text_single = {
-			raw_text = "[CharacterItem.GetGold|0] gold."
+			raw_text = "[CharacterItem.GetGold|0] Gold."
 			block "gold" { }
 		}
 
 		text_single = {
-			raw_text = "Details in tooltip."
+			raw_text = "Details in Tooltip."
 			block "tooltip" {
 				visible = no
 			}
@@ -1190,7 +1190,7 @@ types AGOT_OCR {
 
 		blockoverride "extra" {
 			text_single = {
-				raw_text = ", warning, see tooltip"
+				raw_text = ", Warnung, siehe Tooltip"
 				visible = "[And(DeclareWarInteractionWindow.HasSelectedCasusBelli, Or( Or( Not( DeclareWarInteractionWindow.CanAffordCosts ), DeclareWarInteractionWindow.IsBreakingTruce), DeclareWarInteractionWindow.IsBreakingAlliance))]"
 			}
 		}

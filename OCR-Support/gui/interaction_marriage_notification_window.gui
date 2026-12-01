@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ############### MARRIAGE CONFIRMATION ################
 ######################################################
 window = {
@@ -44,7 +44,7 @@ window = {
 				datacontext = "[MarriageInteractionNotificationWindow.GetMarriageInfo]"
 				datacontext = "[MarriageInfo.GetBaseOffer]"
 				layoutpolicy_horizontal = expanding
-				raw_text = "[CharacterInteractionNotificationWindow.GetContextName] Proposal from [MatchOffer.GetSecondaryActor.GetNameNoTooltip]."
+				raw_text = "[CharacterInteractionNotificationWindow.GetContextName] Proposal von [MatchOffer.GetSecondaryActor.GetNameNoTooltip]."
 			}
 		}
 
@@ -177,7 +177,7 @@ window = {
 					visible = "[Not(CharacterInteractionNotificationWindow.CanReject)]"
 				}
 				blockoverride "text" {
-					raw_text = "[CharacterInteractionNotificationWindow.GetAnswerRejectText], hotkey X."
+					raw_text = "[CharacterInteractionNotificationWindow.GetAnswerRejectText], Taste X."
 				}
 				shortcut = increase_speed_2
 				onclick = "[CharacterInteractionNotificationWindow.Reject]"

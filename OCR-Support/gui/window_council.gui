@@ -76,7 +76,7 @@ window = {
 						visible = "[Not(GetVariableSystem.Exists('council_focus'))]"
 
 						text_single = {
-							raw_text = "Your council"
+							raw_text = "Dein council"
 							visible = "[CouncilWindow.IsPlayerCouncilShown]"
 						}
 
@@ -86,7 +86,7 @@ window = {
 						}
 
 						text_single = {
-							raw_text = ". Number keys select positions."
+							raw_text = ". Number keys wählen positions."
 						}
 
 						expand = { }
@@ -98,7 +98,7 @@ window = {
 
 						spacing = 3
 					    text_single = {
-					    	raw_text = "Current skills:"
+					    	raw_text = "Aktuell skills:"
 					    }
 
 						text_single = {
@@ -148,11 +148,11 @@ window = {
 						blockoverride "pre" {
 							spacing = 5
 							text_single = {
-								raw_text = "Switch to"
+								raw_text = "Wechseln zu"
 							}
 						}
 						blockoverride "text" {
-							raw_text = "Your council, Enter."
+							raw_text = "Dein council, Enter."
 							align = left
 						}
 						onclick = "[CouncilWindow.SetPlayerCouncil]"
@@ -166,17 +166,17 @@ window = {
 							spacing = 5
 
 							text_single = {
-								raw_text = "Switch to"
+								raw_text = "Wechseln zu"
 							}
 						}
 						blockoverride "text" {
-							raw_text = "Liege's Council, Enter."
+							raw_text = "Lehnsherr's Council, Enter."
 						}
 
 						blockoverride "extra" {
 							text_single = {
 								visible = "[Not(StringIsEmpty(CouncilWindow.GetPositionAtLiege))]"
-								raw_text = "You are [GetPlayer.GetLiege.GetHerHis] [CouncilWindow.GetPositionAtLiege]."
+								raw_text = "Du sind [GetPlayer.GetLiege.GetHerHis] [CouncilWindow.GetPositionAtLiege]."
 							}
 						}
 						onclick = "[CouncilWindow.SetLiegeCouncil]"
@@ -421,7 +421,7 @@ window = {
 				button_text = {
 					layoutpolicy_horizontal = expanding
 					blockoverride "text" {
-						raw_text = "Reset view with Escape."
+						raw_text = "Zurücksetzen Ansicht mit Escape."
 					}
 					visible = "[GetVariableSystem.Exists('council_focus')]"
 					onclick = "[GetVariableSystem.Clear('council_focus')]"
@@ -437,7 +437,7 @@ window = {
 				onclick = "[GetVariableSystem.Clear('council_tabs')]"
 				shortcut = army_merge
 			    blockoverride "text" {
-			        raw_text = "Close Kingsguard, G."
+			        raw_text = "Schließen Kingsguard, G."
 			    }
 			}
 
@@ -475,20 +475,20 @@ widget = {
 
 			text_single = {
 				background = { using = Background_Area_Border_Solid }
-				raw_text = "Click here to select the last viewed county."
+				raw_text = "Klicke hier zu wählen the last viewed Grafschaft."
 				autoresize = yes
 			}
 
 			text_single = {
-				raw_text = "Or press Shift 1 if you use Autohotkey."
+				raw_text = "Oder drücke Umschalt 1 if du use Autohotkey."
 			}
 
 			text_single = {
-				raw_text = "Task: [PotentialTaskLocationWindow.GetTaskType.GetName]."
+				raw_text = "Aufgabe: [PotentialTaskLocationWindow.GetTaskType.GetName]."
 			}
 
 			text_single = {
-				raw_text = "Cancel with Escape."
+				raw_text = "Abbrechen mit Escape."
 			}
 		}
 	}
@@ -523,7 +523,7 @@ types CouncilWindow
 
 			text_single = {
 				using = ocr
-				raw_text = "Active task,"
+				raw_text = "Aktiv Aufgabe,"
 			}
 
 			text_single = {
@@ -2346,7 +2346,7 @@ types OCR {
 												}
 
 												text_single = {
-													raw_text = "see tooltip."
+													raw_text = "siehe Tooltip."
 													visible = "[Not(CouncilTaskType.HasMainSkill)]"
 												}
 
@@ -2401,7 +2401,7 @@ types OCR {
 
 							text_single = {
 								visible = "[Not(Character.IsLocalPlayer)]"
-								raw_text = "[Character.GetOpinionOf(GetPlayer)|=] opinion."
+								raw_text = "[Character.GetOpinionOf(GetPlayer)|=] Meinung."
 								tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 							}
 							text_single = {
@@ -2412,7 +2412,7 @@ types OCR {
 							}
 							text_single = {
 								visible = "[And(Character.HasLandedTitles, Not(Character.IsPowerfulVassal))]"
-								raw_text = "Vassal,"
+								raw_text = "Vasall,"
 								align = left
 								# layoutpolicy_horizontal = expanding
 							}
@@ -2447,7 +2447,7 @@ types OCR {
 								# layoutpolicy_horizontal = expanding
 							}
 							text_single = {
-								raw_text = "Other "
+								raw_text = "Andere "
 								align = left
 							}
 							hbox_skills_grid = {
@@ -2489,7 +2489,7 @@ types OCR {
 							# position = { 10 0 }
 
 							text_single = {
-								raw_text = "Tasks:"
+								raw_text = "Aufgaben:"
 								background = { using = Background_Area_Dark }
 								visible = "[Character.IsValid]"
 
@@ -2505,7 +2505,7 @@ types OCR {
 										block "kingsguard" { }
 										blockoverride "pre" {
 											text_single = {
-												raw_text = "Active,"
+												raw_text = "Aktiv,"
 												margin_right = 3
 												visible = "[GuiPotentialCouncilTask.IsActive]"
 											}
@@ -2537,7 +2537,7 @@ types OCR {
 										visible = "[And(Not(GuiPotentialCouncilTask.CanSelect), Not(CouncilWindow.IsLiegeCouncilShown))]"
 										datacontext = "[GuiPotentialCouncilTask.GetCouncilTaskType]"
 
-										raw_text = "Can't [CouncilTaskType.GetName]."
+										raw_text = "Nicht möglich [CouncilTaskType.GetName]."
 
 										tooltipwidget = {
 											invalid_potential_council_task_icon_tooltip_widget = {
@@ -2598,7 +2598,7 @@ types OCR {
 							visible = "[GuiCouncilPosition.ArePotentialTasksVisible]"
 
 							blockoverride "text" {
-								raw_text = "Select new task. Close with T."
+								raw_text = "Wähle neu Aufgabe. Schließen mit T."
 							}
 						}
 
@@ -2610,7 +2610,7 @@ types OCR {
 							visible = "[Not(GuiCouncilPosition.ArePotentialTasksVisible)]"
 
 							blockoverride "text" {
-								raw_text = "Task, [CouncilTaskType.GetName], hotkey T."
+								raw_text = "Aufgabe, [CouncilTaskType.GetName], Taste T."
 							}
 						}
 					}
@@ -2682,7 +2682,7 @@ types OCR {
 							visible = "[GuiCouncilPosition.ArePotentialTasksVisible]"
 
 							blockoverride "text" {
-								raw_text = "Select new task. Close with T."
+								raw_text = "Wähle neu Aufgabe. Schließen mit T."
 							}
 						}
 
@@ -2694,7 +2694,7 @@ types OCR {
 							visible = "[Not(GuiCouncilPosition.ArePotentialTasksVisible)]"
 
 							blockoverride "text" {
-								raw_text = "Task, [CouncilTaskType.GetName], hotkey T."
+								raw_text = "Aufgabe, [CouncilTaskType.GetName], Taste T."
 							}
 						}
 					}
@@ -2831,7 +2831,7 @@ types OCR {
 						raw_text = "[GuiCouncilPosition.GetMainSkillItem.GetValue] skill."
 					}
 					text_single = {
-						raw_text = "Task,"
+						raw_text = "Aufgabe,"
 					}
 					text_single = {
 						visible = "[CouncilTaskType.IsProgressDefined]"
@@ -2863,17 +2863,17 @@ types OCR {
 				spacing = 3
 				text_single = {
 					visible = "[Character.IsMyPowerfulVassal]"
-					raw_text = "Powerful vassal,"
+					raw_text = "Powerful Vasall,"
 				}
 				text_single = {
 					raw_text = "[Character.GetTitledFirstNameOrMeNoTooltip]."
 				}
 				text_single = {
-					raw_text = "[Character.GetOpinionOf(GetPlayer)|=] opinion."
+					raw_text = "[Character.GetOpinionOf(GetPlayer)|=] Meinung."
 				}
 				text_single = {
 					visible = "[Character.IsMyPowerfulVassal]"
-					raw_text = "[Character.GetMilitaryStrengthText] soldiers."
+					raw_text = "[Character.GetMilitaryStrengthText] Soldaten."
 				}
 				text_single = {
 					visible = "[Character.IsTheocraticLesseeOf( GetPlayer )]"

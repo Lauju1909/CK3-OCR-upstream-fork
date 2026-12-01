@@ -115,7 +115,7 @@
 				blockoverride "pre" {
 					text_single = {
 						align = left
-						raw_text = "Open"
+						raw_text = "Öffne"
 						margin_right = 3
 					}
 				}
@@ -143,7 +143,7 @@
 				}
 				blockoverride "extra" {
 					text_single = {
-						raw_text = ": Enabled."
+						raw_text = ": Aktiviert."
 					}
 				}
 			}
@@ -158,7 +158,7 @@
 				}
 				blockoverride "extra" {
 					text_single = {
-						raw_text = ": Disabled."
+						raw_text = ": Deaktiviert."
 					}
 				}
 			}
@@ -379,7 +379,7 @@ types LobbyWindowTypes {
 
 
 					text_single = {
-						raw_text = "Filtered by:"
+						raw_text = "Filtered von:"
 					}
 
 					text_single = {
@@ -437,7 +437,7 @@ types OCR {
 		text_single = {
 			layoutpolicy_horizontal = expanding
 			visible = "[Not(CharacterListItem.IsSelectable)]"
-			raw_text = "Cannot select, see tooltip."
+			raw_text = "Cannot wählen, siehe Tooltip."
 		}
 
 		button_text = {

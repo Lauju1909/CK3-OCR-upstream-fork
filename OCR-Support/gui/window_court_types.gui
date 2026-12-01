@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "change_court_type_window"
 	visible = "[CourtTypeWindow.IsCourtTypeWindowVisible]"
 	using = base_ocr_window
@@ -68,7 +68,7 @@ window = {
 								blockoverride "extra" {
 									text_single = {
 										visible = "[ObjectsEqual(CourtTypeWindow.GetCurrentlySelectedCourtTypeItem, CourtTypeSettingItem.Self)]"
-										raw_text = "Selected."
+										raw_text = "Ausgewählt."
 									}
 								}
 							}
@@ -121,7 +121,7 @@ window = {
 										blockoverride "pre" {
 											text_single = {
 												visible = "[ObjectsEqual(CourtTypeSettingItem.Self, CourtTypeWindow.GetActiveCourtTypeItem)]"
-												raw_text = "Current:"
+												raw_text = "Aktuell:"
 											}
 										}
 
@@ -130,12 +130,12 @@ window = {
 									    }
 										blockoverride "extra" {
 											text_single = {
-												raw_text = "Selected."
+												raw_text = "Ausgewählt."
 												visible = "[ObjectsEqual(CourtTypeWindow.GetCurrentlySelectedCourtTypeItem, CourtTypeSettingItem.Self)]"
 											}
 											text_single = {
 												visible = "[Not( CourtTypeSettingItem.IsValid )]"
-												raw_text = "Not valid."
+												raw_text = "Nicht valid."
 											}
 										}
 									}
@@ -180,7 +180,7 @@ window = {
 
 								text_single = {
 									visible = "[Not(CourtTypeWindow.GetCurrentlySelectedCourtTypeItem.CanAfford)]"
-									raw_text = "You do not have enough."
+									raw_text = "Du do nicht haben enough."
 								}
 
 								expand = { }

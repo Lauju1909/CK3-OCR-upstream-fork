@@ -28,7 +28,7 @@
 				layoutpolicy_horizontal = expanding
 				blockoverride "pre" {
 					text_single = {
-						raw_text = "From"
+						raw_text = "Von"
 					}
 				}
 				datacontext = "[CharacterInteractionConfirmationWindow.GetActor]"
@@ -39,7 +39,7 @@
 				layoutpolicy_horizontal = expanding
 				blockoverride "pre" {
 					text_single = {
-						raw_text = "To"
+						raw_text = "Zu"
 					}
 				}
 				datacontext = "[CharacterInteractionConfirmationWindow.GetRecipient]"

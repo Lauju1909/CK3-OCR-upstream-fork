@@ -76,7 +76,7 @@ window = {
 
 					text_single = {
 						visible = "[Is('hide_foci')]"
-						raw_text = "Perks."
+						raw_text = "Vorzüge."
 					}
 
 					hbox = {
@@ -97,7 +97,7 @@ window = {
 					shortcut = army_merge
 					onclick = "[Toggle('change_lifestyle')]"
 					blockoverride "text" {
-						raw_text = "Change lifestyle, G."
+						raw_text = "Ändern lifestyle, G."
 					}
 				}
 
@@ -119,13 +119,13 @@ window = {
 							}
 						}
 						blockoverride "text" {
-							raw_text = "Show only unlockable perks, U."
+							raw_text = "Anzeigen nur unlockable Vorzüge, U."
 						}
 						blockoverride "extra" {
 
 							text_single = {
 								margin_left = 3
-								raw_text = "Warning, you need to select a focus before you can unlock perks."
+								raw_text = "Warnung, du benötigt zu wählen a focus before du kannst freischalten Vorzüge."
 								visible = "[Not( GetPlayer.GetLifestyle.IsValid )]"
 							}
 						}
@@ -136,7 +136,7 @@ window = {
 					button_text = {
 						shortcut = mapmode_duchies_secondary
 						blockoverride "text" {
-							raw_text = "Show all perks, U."
+							raw_text = "Anzeigen alle Vorzüge, U."
 						}
 						onclick = "[GetVariableSystem.Clear('focus_on_perks')]"
 						visible = "[GetVariableSystem.Exists('focus_on_perks')]"
@@ -154,7 +154,7 @@ window = {
 
 						button_text = {
 							blockoverride "text" {
-								raw_text = "Show all perks."
+								raw_text = "Anzeigen alle Vorzüge."
 							}
 							onclick = "[GetVariableSystem.Clear('focus_on_perks')]"
 							visible = "[GetVariableSystem.Exists('focus_on_perks')]"
@@ -174,7 +174,7 @@ window = {
 					shortcut = army_split_half
 
 					blockoverride "text" {
-						raw_text = "[Select_CString(GetVariableSystem.Exists('hide_foci'), 'Show', 'Hide')] focuses and [Select_CString(GetVariableSystem.Exists('hide_foci'), 'hide', 'show')] perks, F."
+						raw_text = "[Select_CString(GetVariableSystem.Exists('hide_foci'), 'Anzeigen', 'Ausblenden')] focuses und [Select_CString(GetVariableSystem.Exists('hide_foci'), 'ausblenden', 'anzeigen')] Vorzüge, F."
 					}
 					onclick = "[GetVariableSystem.Toggle('hide_foci')]"
 				}
@@ -241,7 +241,7 @@ window = {
 								visible = "[GreaterThan_int32( Character.GetPerkPointsUsed( Lifestyle.Self ), '(int32)0' )]"
 
 								text_single = {
-									raw_text = "[Character.GetPerkPointsUsed( Lifestyle.Self )] out of [Lifestyle.GetPerksInLifestyle] [perks|E]."
+									raw_text = "[Character.GetPerkPointsUsed( Lifestyle.Self )] von [Lifestyle.GetPerksInLifestyle] [perks|E]."
 								}
 								text_single = {
 									text = "LIFESTYLE_POINTS_TO_USE_TEXT"
@@ -376,7 +376,7 @@ window = {
 
 													text_single = {
 														margin_right = 5
-														raw_text = "Disabled."
+														raw_text = "Deaktiviert."
 														visible = "[Not(Or(CharacterLifestyleWindow.CanSelectFocus( FocusType.Self ), EqualTo_string( FocusType.GetKey, Character.GetFocus.GetKey )))]"
 													}
 
@@ -424,7 +424,7 @@ window = {
 									visible = "[Isnt('perk_connections')]"
 								}
 								blockoverride "text" {
-									raw_text = "show paths, T."
+									raw_text = "anzeigen paths, T."
 								}
 							}
 
@@ -435,7 +435,7 @@ window = {
 									visible = "[Isnt('lifestyle_perk_desc')]"
 								}
 								blockoverride "text" {
-									raw_text = "show effects, E."
+									raw_text = "anzeigen Effekte, E."
 								}
 							}
 
@@ -464,7 +464,7 @@ window = {
 										visible = "[Isnt('focused_perk_tree')]"
 									}
 									blockoverride "text" {
-										raw_text = "[PerkGuiTree.GetName], [GetDataModelSize(PerkGuiTree.GetItems)] perks, [CountItems] unlocked."
+										raw_text = "[PerkGuiTree.GetName], [GetDataModelSize(PerkGuiTree.GetItems)] Vorzüge, [CountItems] unlocked."
 										hbox = {
 											datamodel = "[PerkGuiTree.GetItems]"
 											name = "items"
@@ -487,7 +487,7 @@ window = {
 									layoutpolicy_horizontal = expanding
 
 									text_multi_wide = {
-										raw_text = "Note that perk trees are not linear, see the structure below."
+										raw_text = "Note that perk trees sind nicht linear, see the structure unten."
 										# visible = "[Isnt('showed_perk_tree_tip')]"
 									}
 
@@ -499,7 +499,7 @@ window = {
 											visible = "[Isnt('perk_connections')]"
 										}
 										blockoverride "text" {
-											raw_text = "show paths, T."
+											raw_text = "anzeigen paths, T."
 										}
 									}
 
@@ -510,7 +510,7 @@ window = {
 											visible = "[Isnt('lifestyle_perk_desc')]"
 										}
 										blockoverride "text" {
-											raw_text = "show effects, E."
+											raw_text = "anzeigen Effekte, E."
 										}
 									}
 								}
@@ -553,7 +553,7 @@ window = {
 													blockoverride "pre" {
 														spacing = 4
 														text_single = {
-															raw_text = "Unlock"
+															raw_text = "Freischalten"
 															visible = "[And(CharacterLifestyleWindow.CanSelectPerk( Perk.Self ), Character.GetLifestyle.IsValid)]"
 														}
 														text_single = {
@@ -582,7 +582,7 @@ window = {
 																visible = "[GreaterThan_int32(PdxGuiWidget.AccessParent.FindChild('items').CountVisibleChildren, '(int32)0')]"
 
 																text_single = {
-																	raw_text = "leads to"
+																	raw_text = "leads zu"
 																}
 
 																text_single = {
@@ -644,7 +644,7 @@ window = {
 													blockoverride "pre" {
 														spacing = 4
 														text_single = {
-															raw_text = "Unlock"
+															raw_text = "Freischalten"
 															visible = "[And(CharacterLifestyleWindow.CanSelectPerk( Perk.Self ), Character.GetLifestyle.IsValid)]"
 														}
 														text_single = {
@@ -673,7 +673,7 @@ window = {
 																visible = "[GreaterThan_int32(PdxGuiWidget.AccessParent.FindChild('items').CountVisibleChildren, '(int32)0')]"
 
 																text_single = {
-																	raw_text = "leads to"
+																	raw_text = "leads zu"
 																}
 
 																text_single = {
@@ -751,7 +751,7 @@ window = {
 
 												text_single = {
 													visible = "[EqualTo_int32(PdxGuiWidget.AccessParent.FindChild('items').CountVisibleChildren, '(int32)0')]"
-													raw_text = "Starts with [Perk.GetName( Character.Self )]."
+													raw_text = "Starts mit [Perk.GetName( Character.Self )]."
 												}
 
 												flowcontainer = {
@@ -791,7 +791,7 @@ window = {
 
 												text_single = {
 													visible = "[GreaterThan_int32(PdxGuiWidget.AccessParent.FindChild('items').CountVisibleChildren, '(int32)1')]"
-													raw_text = "Splits into [PdxGuiWidget.AccessParent.FindChild('items').CountVisibleChildren] paths after [Perk.GetName( Character.Self )]."
+													raw_text = "Splits in [PdxGuiWidget.AccessParent.FindChild('items').CountVisibleChildren] paths after [Perk.GetName( Character.Self )]."
 												}
 
 												flowcontainer = {
@@ -831,7 +831,7 @@ window = {
 
 												text_single = {
 													visible = "[GreaterThan_int32(PdxGuiWidget.AccessParent.FindChild('items').CountVisibleChildren, '(int32)1')]"
-													raw_text = "The [PdxGuiWidget.AccessParent.FindChild('items').CountVisibleChildren] paths merge into [Perk.GetName( Character.Self )]."
+													raw_text = "The [PdxGuiWidget.AccessParent.FindChild('items').CountVisibleChildren] paths merge in [Perk.GetName( Character.Self )]."
 												}
 
 												flowcontainer = {
@@ -871,7 +871,7 @@ window = {
 												datacontext = "[Character.GetFaith]"
 
 												text_single = {
-													raw_text = "Ends with [Perk.GetName( Character.Self )]."
+													raw_text = "Ends mit [Perk.GetName( Character.Self )]."
 												}
 											}
 										}

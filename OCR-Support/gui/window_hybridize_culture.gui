@@ -62,7 +62,7 @@ window = {
 			      layoutpolicy_horizontal = expanding
 
 			      text_single = {
-			        raw_text = "New culture:"
+			        raw_text = "Neu Kultur:"
 			      }
 
 			      text_single = {
@@ -77,7 +77,7 @@ window = {
 			    button_primary_text = {
 			      layoutpolicy_horizontal = expanding
 			      blockoverride "text" {
-			        raw_text = "Finalize culture."
+			        raw_text = "Finalize Kultur."
 			      }
 			      blockoverride "disabled" {
 			        visible = "[Not(HybridizationWindow.CanHybridize)]"
@@ -85,7 +85,7 @@ window = {
 			      blockoverride "extra" {
 			        text_single = {
 			          # visible = "[Not(FaithCreationWindow.CanCreateFaith)]"
-			          raw_text = "See details"
+			          raw_text = "See Details"
 			        }
 			      }
 			      onclick = "[GetVariableSystem.Set('culture_creation_right_view', 'overview')]"
@@ -97,7 +97,7 @@ window = {
 			      onclick = "[GetVariableSystem.Set( 'culture_creation_right_view', 'name_selection' )]"
 			      blockoverride "extra" {
 			        text_single = {
-			          raw_text = "Change names."
+			          raw_text = "Ändern names."
 			        }
 			      }
 			    }
@@ -106,13 +106,13 @@ window = {
 			      layoutpolicy_horizontal = expanding
 
 			      text_single = {
-			        raw_text = "Showing [Get('culture_creation_tab')],"
+			        raw_text = "Zeige [Get('culture_creation_tab')],"
 			      }
 
 			      space = {}
 
 			      text_single = {
-			        raw_text = "other tabs:"
+			        raw_text = "andere Reiter:"
 			      }
 
 			      button_text = {
@@ -380,7 +380,7 @@ window = {
 
 								text_single = {
 									layoutpolicy_horizontal = expanding
-									raw_text = "The following options are purely visual:"
+									raw_text = "The following Optionen sind purely visual:"
 								}
 
 								text_single = {
@@ -505,7 +505,7 @@ window = {
 									onclick = "[HybridizationWindow.SetLeftCoAs]"
 
 									blockoverride "text" {
-										raw_text = "[GetPlayer.GetCulture.GetCoAGfxName] coats of armes."
+										raw_text = "[GetPlayer.GetCulture.GetCoAGfxName] coats von armes."
 									}
 								}
 
@@ -539,7 +539,7 @@ window = {
 									}
 
 									blockoverride "text" {
-										raw_text = "[Culture.GetCoAGfxName] coats of armes."
+										raw_text = "[Culture.GetCoAGfxName] coats von armes."
 									}
 								}
 
@@ -744,12 +744,12 @@ window = {
 			      text_single = {
 			        layoutpolicy_horizontal = expanding
 			        visible = "[Isnt('renaming_culture')]"
-			        raw_text = "You may start typing to change the name."
+			        raw_text = "Du kannst start typing zu ändern the name."
 			      }
 
 			      text_single = {
 			        layoutpolicy_horizontal = expanding
-			        raw_text = "Use Control A to select all text, Tab to switch to the next name."
+			        raw_text = "Use Steuerung A zu wählen alle text, Tab zu switch zu the next name."
 			      }
 
 			      vbox = {

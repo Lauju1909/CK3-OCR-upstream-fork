@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ################ CREATE CLAIMANT FACTION #############
 ######################################################
 window = {
@@ -52,7 +52,7 @@ window = {
 					blockoverride "pre" {
 						spacing =3
 						text_single = {
-							raw_text = "Against"
+							raw_text = "Gegen"
 						}
 					}
 				}
@@ -116,7 +116,7 @@ window = {
 				visible = "[And(CharacterInteractionConfirmationWindow.GetRecipient.IsValid, CreateClaimantFactionAgainstWindow.IsTitleSelected)]"
 				datacontext = "[CreateClaimantFactionAgainstWindow.GetSelectedTitle.GetTitle]"
 			    blockoverride "text" {
-			        raw_text = "Title, [Title.GetNameNoTooltip]."
+			        raw_text = "Titel, [Title.GetNameNoTooltip]."
 			    }
 			}
 		}
@@ -130,7 +130,7 @@ window = {
 				layoutpolicy_horizontal = expanding
 				name = "select_title_label"
 				visible = "[CharacterInteractionConfirmationWindow.GetRecipient.IsValid]"
-				raw_text = "[Localize('FACTIONS_WINDOW_START_CLAIMANT_FACTION_PICK_TITLE')] out of [GetDataModelSize(CreateClaimantFactionAgainstWindow.GetTitles)]."
+				raw_text = "[Localize('FACTIONS_WINDOW_START_CLAIMANT_FACTION_PICK_TITLE')] von [GetDataModelSize(CreateClaimantFactionAgainstWindow.GetTitles)]."
 			}
 
 			text_single = {
@@ -138,7 +138,7 @@ window = {
 				name = "select_claimant_label"
 				visible = "[Not(CharacterInteractionConfirmationWindow.GetRecipient.IsValid)]"
 				datacontext = "[CreateClaimantFactionAgainstWindow.GetCharacterSelectionList]"
-				raw_text = "[Localize('FACTIONS_WINDOW_START_CLAIMANT_FACTION_PICK_CLAIMANT')] out of [GetDataModelSize(CharacterSelectionList.GetList)]."
+				raw_text = "[Localize('FACTIONS_WINDOW_START_CLAIMANT_FACTION_PICK_CLAIMANT')] von [GetDataModelSize(CharacterSelectionList.GetList)]."
 			}
 		}
 
@@ -174,7 +174,7 @@ window = {
 
 								text_single = {
 									visible = "[ClaimTitleItem.IsSelected]"
-									raw_text = "Selected,"
+									raw_text = "Ausgewählt,"
 								}
 
 								text_single = {
@@ -251,7 +251,7 @@ window = {
 
 										text_single = {
 											visible = "[Not( Character.IsPlayer )]"
-											raw_text = ", Opinion of you, [Character.GetOpinionOf( GetPlayer )]."
+											raw_text = ", Meinung von du, [Character.GetOpinionOf( GetPlayer )]."
 											tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 										}
 
@@ -291,7 +291,7 @@ window = {
 										}
 
 										text_single = {
-											raw_text = "[GetDataModelSize(CharacterListItem.GetTitleItems)] Titles."
+											raw_text = "[GetDataModelSize(CharacterListItem.GetTitleItems)] Titel."
 										}
 										dynamicgridbox = {
 											name = "titles_grid"

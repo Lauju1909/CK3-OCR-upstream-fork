@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "jomini_encyclopedia"
 	size = { 100% 100% }
 	movable = no
@@ -43,7 +43,7 @@ window = {
 					using = close_window_ocr
 
 					blockoverride "text" {
-						raw_text = "[GetDataModelSize(Encyclopedia.AccessPages)] Categories. Close, Escape."
+						raw_text = "[GetDataModelSize(Encyclopedia.AccessPages)] Kategorien. Schließen, Escape."
 					}
 					onclick = "[GetVariableSystem.Clear('select_page')]"
 				}
@@ -165,7 +165,7 @@ window = {
 								}
 								name = "text"
 								margin_left = 5
-								raw_text = "You may start typing. Press Enter to search."
+								raw_text = "Du kannst start typing. Drücke Enter zu search."
 							}
 						}
 					}
@@ -199,7 +199,7 @@ window = {
 						blockoverride "extra" {
 							text_single = {
 								margin_left = -3
-								raw_text = ", or Backspace"
+								raw_text = ", oder Rücktaste"
 							}
 						}
 						blockoverride "dot" { margin_top = 1 }
@@ -220,7 +220,7 @@ window = {
 					button_text = {
 						layoutpolicy_horizontal = expanding
 						blockoverride "text" {
-							raw_text = "Previous result."
+							raw_text = "Vorherige result."
 						}
 						blockoverride "extra" {
 							text_single = {
@@ -247,7 +247,7 @@ window = {
 					button_text = {
 						layoutpolicy_horizontal = expanding
 						blockoverride "text" {
-							raw_text = "Next result."
+							raw_text = "Nächste result."
 						}
 						blockoverride "extra" {
 							text_single = {
@@ -284,13 +284,13 @@ window = {
 					margin_top = 10
 
 					text_single = {
-						raw_text = "Selected category:"
+						raw_text = "Ausgewählt Kategorie:"
 						visible = "[Not(ObjectsEqual( Encyclopedia.GetCurrentPage, Encyclopedia.GetAllPage ))]"
 					}
 
 					text_single = {
 						visible = "[ObjectsEqual( Encyclopedia.GetCurrentPage, Encyclopedia.GetAllPage )]"
-						raw_text = "Searching in all entries."
+						raw_text = "Searching in alle entries."
 					}
 
 					vbox = {
@@ -316,7 +316,7 @@ window = {
 
 					button_text = {
 						blockoverride "text" {
-							raw_text = "Select a category."
+							raw_text = "Wähle a Kategorie."
 						}
 						onclick = "[GetVariableSystem.Toggle('select_page')]"
 					}
@@ -325,7 +325,7 @@ window = {
 						name = "select_page"
 						layoutpolicy_horizontal = expanding
 						size = { 175 35 }
-						raw_text = "Search in all entries."
+						raw_text = "Search in alle entries."
 						onclick = "[PdxGuiTriggerAllAnimations('hide_wiki')]"
 						onclick = "[PdxGuiTriggerAllAnimations('hide_wiki_entries')]"
 						onclick = "[PdxGuiTriggerAllAnimations('search_all')]"

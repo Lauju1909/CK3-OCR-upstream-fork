@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ################# MEN-AT-ARMS VIEW ###################
 ######################################################
 
@@ -386,12 +386,12 @@ types MenAtArmsTypes
 	type change_maa_origin_text = button_text {
 		layoutpolicy_horizontal = expanding
 	    blockoverride "text" {
-	        raw_text = "Change [stationed|e] holding,"
+	        raw_text = "Ändern [stationed|e] Besitztum,"
 	    }
 		blockoverride "extra" {
 			text_single = {
 				visible = "[MenAtArmsView.CanChangeOriginProvince]"
-				raw_text = "hotkey G."
+				raw_text = "Taste G."
 			}
 		}
 		shortcut = army_merge
@@ -406,7 +406,7 @@ types MenAtArmsTypes
 		layoutpolicy_horizontal = expanding
 	    blockoverride "text" {
 				alwaystransparent = yes
-        raw_text = "Remove [stationed|e] regiment."
+        raw_text = "Entfernen [stationed|e] regiment."
 	    }
 		blockoverride "disabled" {
 			visible = "[Not(MenAtArmsView.CanChangeOriginProvince)]"

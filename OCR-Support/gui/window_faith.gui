@@ -73,7 +73,7 @@ window = {
 
 						text_single = {
 							visible = "[ObjectsEqual( GetPlayer.GetFaith, Faith.Self )]"
-							raw_text = "Your"
+							raw_text = "Dein"
 						}
 
 						text_single = {
@@ -96,16 +96,16 @@ window = {
 
 						text_single = {
 							visible = "[EqualTo_int32(GetDataModelSize(Faith.GetReligion.GetFaiths), '(int32)1')]"
-							raw_text = "only one,"
+							raw_text = "nur one,"
 						}
 
 						text_single = {
 							visible = "[GreaterThan_int32(GetDataModelSize(Faith.GetReligion.GetFaiths), '(int32)1')]"
-							raw_text = "one of [GetDataModelSize(Faith.GetReligion.GetFaiths)],"
+							raw_text = "one von [GetDataModelSize(Faith.GetReligion.GetFaiths)],"
 						}
 
 						text_single = {
-							raw_text = "Shift F."
+							raw_text = "Umschalt F."
 						}
 					}
 
@@ -233,7 +233,7 @@ window = {
 						blockoverride "extra" {
 							, = {}
 							text_single = {
-								raw_text = "Control F."
+								raw_text = "Steuerung F."
 							}
 						}
 						visible = "[ObjectsEqual(Faith.Self, GetPlayer.GetFaith )]"
@@ -286,7 +286,7 @@ window = {
 					blockoverride "extra" {
 						text_distance_capital = {}
 						text_single = {
-							raw_text = "Closest county: [Title.GetNameNoTierNoTooltip],"
+							raw_text = "Nächstgelegene Grafschaft: [Title.GetNameNoTierNoTooltip],"
 						}
 						text_single = {
 							visible = "[Not(ObjectsEqual(Title.Self, Title.GetHolder.GetTopLiege.GetPrimaryTitle))]"
@@ -306,11 +306,11 @@ window = {
 
 						blockoverride "extra" {
 							text_single = {
-								raw_text = "[Faith.GetNumberOfCountiesOfFaith] counties, C."
+								raw_text = "[Faith.GetNumberOfCountiesOfFaith] Grafschaften, C."
 							}
 
 							text_single = {
-								raw_text = "[Faith.MakeScope.ScriptValue('faith_held_by_enemies')] held by non-believers."
+								raw_text = "[Faith.MakeScope.ScriptValue('faith_held_by_enemies')] gehalten von non-believers."
 							}
 						}
 					}
@@ -332,7 +332,7 @@ window = {
 
 					blockoverride "extra" {
 						text_single = {
-							raw_text = "[Faith.MakeScope.ScriptValue('num_faith_rulers')] rulers,"
+							raw_text = "[Faith.MakeScope.ScriptValue('num_faith_rulers')] Herrscher,"
 						}
 
 						flowcontainer = {
@@ -341,7 +341,7 @@ window = {
 							visible = "[GetScriptedGui('faith_has_rulers').IsShown( GuiScope.SetRoot( Faith.MakeScope ).End )]"
 
 							text_single = {
-								raw_text = "of them"
+								raw_text = "von them"
 							}
 
 							text_single = {
@@ -374,10 +374,10 @@ window = {
 
 					blockoverride "extra" {
 						text_single = {
-							raw_text = "[Faith.GetAdherentNamePluralNoTooltip] hold [Faith.MakeScope.ScriptValue('faith_holders_wrong_counties')] counties of other faiths"
+							raw_text = "[Faith.GetAdherentNamePluralNoTooltip] hold [Faith.MakeScope.ScriptValue('faith_holders_wrong_counties')] Grafschaften von andere faiths"
 						}
 						text_single = {
-							raw_text = "and converting [Faith.MakeScope.ScriptValue('faith_holders_convert_counties')]."
+							raw_text = "und converting [Faith.MakeScope.ScriptValue('faith_holders_convert_counties')]."
 						}
 						text_single = {
 							raw_text = "W."
@@ -396,10 +396,10 @@ window = {
 					blockoverride "extra" {
 						text_single = {
 							visible = "[GetScriptedGui('all_holy_sites_held_by_faith').IsShown( GuiScope.SetRoot( Faith.MakeScope ).End )]"
-							raw_text = "all"
+							raw_text = "alle"
 						}
 						text_single = {
-							raw_text = "[Faith.MakeScope.ScriptValue('faith_holy_sites_held')] held by [Faith.GetAdherentNamePlural]."
+							raw_text = "[Faith.MakeScope.ScriptValue('faith_holy_sites_held')] gehalten von [Faith.GetAdherentNamePlural]."
 						}
 					}
 				}
@@ -617,7 +617,7 @@ window = {
 				button_text = {
 					shortcut = mapmode_house_secondary
 					blockoverride "text" {
-						raw_text = "Show faith description, Shift D."
+						raw_text = "Anzeigen Glaube Beschreibung, Umschalt D."
 					}
 					layoutpolicy_horizontal = expanding
 					onclick = "[Set('faith_view_tabs', 'description')]"
@@ -720,7 +720,7 @@ window = {
 						button_text = {
 							shortcut = map_mode_cultures
 							blockoverride "text" {
-								raw_text = "Title: [Title.GetNameNoTooltip|U], T."
+								raw_text = "Titel: [Title.GetNameNoTooltip|U], T."
 							}
 							layoutpolicy_horizontal = expanding
 							using = title_click
@@ -1022,10 +1022,10 @@ window = {
 						}
 						text_single = {
 							visible = "[GetScriptedGui('all_holy_sites_held_by_faith').IsShown( GuiScope.SetRoot( Faith.MakeScope ).End )]"
-							raw_text = "all"
+							raw_text = "alle"
 						}
 						text_single = {
-							raw_text = "[Faith.MakeScope.ScriptValue('faith_holy_sites_held')] held by [Faith.GetAdherentNamePlural]."
+							raw_text = "[Faith.MakeScope.ScriptValue('faith_holy_sites_held')] gehalten von [Faith.GetAdherentNamePlural]."
 						}
 					}
 
@@ -1052,7 +1052,7 @@ window = {
 					button_text = {
 						shortcut = army_split_half
 						blockoverride "text" {
-							raw_text = "[Select_CString(GetVariableSystem.Exists('holy_site_effects'), 'Show', 'Hide')] effects, F."
+							raw_text = "[Select_CString(GetVariableSystem.Exists('holy_site_effects'), 'Anzeigen', 'Ausblenden')] Effekte, F."
 						}
 						layoutpolicy_horizontal = expanding
 						onclick = "[GetVariableSystem.Toggle('holy_site_effects')]"
@@ -1064,7 +1064,7 @@ window = {
 						layoutpolicy_horizontal = expanding
 						visible = "[GreaterThan_CFixedPoint(Faith.MakeScope.ScriptValue('faith_holy_sites_held'), '(CFixedPoint)0')]"
 						blockoverride "text" {
-							raw_text = "[Faith.MakeScope.ScriptValue('faith_holy_sites_held')] holy sites held by [Faith.GetAdherentNamePlural]:"
+							raw_text = "[Faith.MakeScope.ScriptValue('faith_holy_sites_held')] holy sites gehalten von [Faith.GetAdherentNamePlural]:"
 						}
 					}
 
@@ -1074,7 +1074,7 @@ window = {
 						visible = "[GreaterThan_CFixedPoint(Faith.MakeScope.ScriptValue('faith_holy_sites_not_held'), '(CFixedPoint)0')]"
 						layoutpolicy_horizontal = expanding
 						blockoverride "text" {
-							raw_text = "[Faith.MakeScope.ScriptValue('faith_holy_sites_not_held')] holy sites not held by [Faith.GetAdherentNamePlural]:"
+							raw_text = "[Faith.MakeScope.ScriptValue('faith_holy_sites_not_held')] holy sites nicht gehalten von [Faith.GetAdherentNamePlural]:"
 						}
 					}
 
@@ -1106,7 +1106,7 @@ window = {
 								}
 							}
 							blockoverride "text" {
-								raw_text = "show [Select_CString(GetPlayer.MakeScope.Var('faith_followers_filter').IsSet, 'rulers only', 'all followers')], F."
+								raw_text = "anzeigen [Select_CString(GetPlayer.MakeScope.Var('faith_followers_filter').IsSet, 'rulers only', 'all followers')], F."
 							}
 						}
 					}
@@ -1122,12 +1122,12 @@ window = {
 							shortcut = map_mode_cultures
 							onclick = "[Set('faith_followers_sort', 'yes')]"
 							blockoverride "text" {
-								raw_text = "Sorted by:"
+								raw_text = "Sortiert nach:"
 							}
 							blockoverride "extra" {
 								text_single = {
 									visible = "[Not(GetPlayer.MakeScope.Var('faith_followers_sort').IsSet)]"
-									raw_text = "realm size,"
+									raw_text = "Reich size,"
 								}
 								text_single = {
 									visible = "[GetPlayer.MakeScope.Var('faith_followers_sort').IsSet]"
@@ -1146,7 +1146,7 @@ window = {
 							onclick = "[GetScriptedGui('faith_followers').Execute( GuiScope.SetRoot( Faith.MakeScope ).AddScope('player', GetPlayer.MakeScope ).End )]"
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "Refresh, Control R."
+									raw_text = "Aktualisieren, Steuerung R."
 								}
 							}
 						}
@@ -1166,7 +1166,7 @@ window = {
 						}
 
 						text_single = {
-							raw_text = "Sort by:"
+							raw_text = "Sortieren nach:"
 						}
 
 						item = {
@@ -1208,7 +1208,7 @@ window = {
 									text_single = {
 										margin_right = -3
 										visible = "[Character.HasLandedTitles]"
-										raw_text = "of [Character.GetPrimaryTitle.GetNameNoTierNoTooltip]"
+										raw_text = "von [Character.GetPrimaryTitle.GetNameNoTierNoTooltip]"
 									}
 								}
 								blockoverride "extra" {
@@ -1220,7 +1220,7 @@ window = {
 
 										text_single = {
 											visible = "[EqualTo_string(GetPlayer.MakeScope.Var('faith_followers_sort').GetFlagName, 'piety')]"
-											raw_text = "[Character.GetPiety] piety."
+											raw_text = "[Character.GetPiety] Frömmigkeit."
 										}
 										text_single = {
 											visible = "[EqualTo_string(GetPlayer.MakeScope.Var('faith_followers_sort').GetFlagName, 'devotion')]"
@@ -1228,7 +1228,7 @@ window = {
 										}
 										text_single = {
 											visible = "[EqualTo_string(GetPlayer.MakeScope.Var('faith_followers_sort').GetFlagName, 'strength')]"
-											raw_text = "[Character.GetMilitaryStrengthText] men,"
+											raw_text = "[Character.GetMilitaryStrengthText] Mann,"
 										}
 										text_single = {
 											visible = "[EqualTo_string(GetPlayer.MakeScope.Var('faith_followers_sort').GetFlagName, 'sins')]"
@@ -1239,7 +1239,7 @@ window = {
 											raw_text = "[Character.MakeScope.ScriptValue('num_of_virtues')] virtues,"
 										}
 										text_single = {
-											raw_text = "[Character.RealmSize] counties,"
+											raw_text = "[Character.RealmSize] Grafschaften,"
 										}
 									}
 									# text_single = {
@@ -1274,10 +1274,10 @@ window = {
 							onclick = "[GetScriptedGui('faith_counties_ocr').Execute( GuiScope.SetRoot( Faith.MakeScope ).AddScope('player', GetPlayer.MakeScope ).End )]"
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "[GetDataModelSize(Faith.MakeScope.GetList('faith_counties'))] counties[AddTextIf(GetPlayer.MakeScope.Var('faith_counties_filter').IsSet, ' held by non-believers')]."
+									raw_text = "[GetDataModelSize(Faith.MakeScope.GetList('faith_counties'))] Grafschaften[AddTextIf(GetPlayer.MakeScope.Var('faith_counties_filter').IsSet, ' gehalten von Ungläubigen')]."
 								}
 								text_single = {
-									raw_text = "Show [Select_CString(GetPlayer.MakeScope.Var('faith_counties_filter').IsSet, 'all', 'held by non-believers')] F,"
+									raw_text = "Anzeigen [Select_CString(GetPlayer.MakeScope.Var('faith_counties_filter').IsSet, 'all', 'held by non-believers')] F,"
 								}
 							}
 						}
@@ -1286,7 +1286,7 @@ window = {
 							onclick = "[GetScriptedGui('faith_counties_ocr').Execute( GuiScope.SetRoot( Faith.MakeScope ).AddScope('player', GetPlayer.MakeScope ).End )]"
 							shortcut = map_mode_landless_rulers
 							blockoverride "text" {
-								raw_text = "Refresh, Control R."
+								raw_text = "Aktualisieren, Steuerung R."
 							}
 						}
 					}
@@ -1309,7 +1309,7 @@ window = {
 									text_single = {
 										# visible = "[GetPlayer.MakeScope.Var('faith_counties_filter').IsSet]"
 										visible = "[Not(ObjectsEqual(Faith.Self, Title.GetHolder.GetFaith))]"
-										raw_text = "Holder is [Title.GetHolder.GetFaith.GetAdjectiveNoTooltip]."
+										raw_text = "Holder ist [Title.GetHolder.GetFaith.GetAdjectiveNoTooltip]."
 									}
 								}
 							}
@@ -1326,7 +1326,7 @@ window = {
 						shortcut = map_mode_landless_rulers
 
 						blockoverride "text" {
-							raw_text = "[GetDataModelSize(Faith.MakeScope.GetList('wrong_counties'))] counties. refresh, Control R."
+							raw_text = "[GetDataModelSize(Faith.MakeScope.GetList('wrong_counties'))] Grafschaften. aktualisieren, Steuerung R."
 						}
 					}
 
@@ -1360,7 +1360,7 @@ window = {
 						shortcut = map_mode_landless_rulers
 						onclick = "[GetScriptedGui('adjacent_faiths_ocr').Execute( GuiScope.SetRoot( Faith.MakeScope ).AddScope('player', GetPlayer.MakeScope).End )]"
 						blockoverride "text" {
-							raw_text = "[GetDataModelSize(Faith.MakeScope.GetList('adjacent_faiths'))] faiths, Refresh Control R."
+							raw_text = "[GetDataModelSize(Faith.MakeScope.GetList('adjacent_faiths'))] faiths, Aktualisieren Steuerung R."
 						}
 					}
 
@@ -1388,7 +1388,7 @@ window = {
 										raw_text = "[Faith.GetReligion.GetNameNoTooltip],"
 									}
 									text_single = {
-										raw_text = "[Faith.GetNumberOfCountiesOfFaith] counties,"
+										raw_text = "[Faith.GetNumberOfCountiesOfFaith] Grafschaften,"
 									}
 									text_distance_capital = {}
 								}
@@ -1651,11 +1651,11 @@ window = {
 
 									text_single = {
 										name = "counties"
-										raw_text = " [Faith.GetNumberOfCountiesOfFaith] counties,"
+										raw_text = " [Faith.GetNumberOfCountiesOfFaith] Grafschaften,"
 									}
 
 									text_single = {
-										raw_text = "[GuiScope.SetRoot(Faith.MakeScope).ScriptValue('faith_followers')] total followers."
+										raw_text = "[GuiScope.SetRoot(Faith.MakeScope).ScriptValue('faith_followers')] insgesamt followers."
 									}
 
 									expand = { }
@@ -1671,16 +1671,16 @@ window = {
 
 								text_single = {
 									name = "counties"
-									raw_text = "[Faith.GetNumberOfCountiesOfFaith] counties,"
+									raw_text = "[Faith.GetNumberOfCountiesOfFaith] Grafschaften,"
 								}
 
 								text_single = {
-									raw_text = "[GuiScope.SetRoot(Faith.MakeScope).ScriptValue('faith_rulers')] rulers."
+									raw_text = "[GuiScope.SetRoot(Faith.MakeScope).ScriptValue('faith_rulers')] Herrscher."
 									visible = "[GreaterThan_CFixedPoint(GuiScope.SetRoot(Faith.MakeScope).ScriptValue('faith_rulers'), '(CFixedPoint)0')]"
 								}
 
 								text_single = {
-									raw_text = "[GuiScope.SetRoot(Faith.MakeScope).ScriptValue('faith_followers')] total followers."
+									raw_text = "[GuiScope.SetRoot(Faith.MakeScope).ScriptValue('faith_followers')] insgesamt followers."
 								}
 								expand = { }
 							}
@@ -1824,7 +1824,7 @@ types OCR {
 
 				text_single = {
 					visible = "[And(Is('doctrines'), Hasnt('doctrines', 'special'))]"
-					raw_text = "select for details."
+					raw_text = "wählen für Details."
 				}
 			}
 		}
@@ -1879,7 +1879,7 @@ types OCR {
 									raw_text = "[DistanceTo(MyCapital, Province)|0] [DaysTo(MyCapital, Province)] [Direction(MyCapital, Province)],"
 								}
 								text_single = {
-									raw_text = "inside"
+									raw_text = "in"
 								}
 								text_single = {
 									raw_text = "[HolySite.GetBarony.GetHolder.GetTopLiege.GetPrimaryTitle.GetNameNoTierNoTooltip],"
@@ -1936,7 +1936,7 @@ types OCR {
 					text_multi_wide = {
 						visible = "[Isnt('holy_site_effects')]"
 						layoutpolicy_horizontal = expanding
-						raw_text = "[AddTextIf(Not(GuiHolySiteItem.IsHeldByFaith), 'Inactive ')]Effects for [HolySite.GetEffectDesc( GuiHolySiteItem.GetFaith )]"
+						raw_text = "[AddTextIf(Not(GuiHolySiteItem.IsHeldByFaith), 'Inactive ')]Effekte für [HolySite.GetEffectDesc( GuiHolySiteItem.GetFaith )]"
 					}
 				}
 			}

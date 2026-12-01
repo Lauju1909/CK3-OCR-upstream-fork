@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ############# INTERACTION CONFIRMATION ###############
 ######################################################
 
@@ -63,15 +63,15 @@ window = {
 							spacing = 3
 							visible = "[And(And(CharacterInteractionConfirmationWindow.ShowThreeCharacters, Character.IsValid), CharacterInteractionConfirmationWindow.ShouldShowSecondaryRecipient)]"
 							text_single = {
-								raw_text = "for [Character.GetNameNoTooltip],"
+								raw_text = "für [Character.GetNameNoTooltip],"
 							}
 							text_single = {
 								visible = "[CharacterInteractionConfirmationWindow.CanChangeRecipientCharacter]"
-								raw_text = "Change, C."
+								raw_text = "Ändern, C."
 							}
 							text_single = {
 								visible = "[CharacterInteractionConfirmationWindow.CanRevertRecipientCharacter]"
-								raw_text = "Cancel, C."
+								raw_text = "Abbrechen, C."
 							}
 						}
 					}
@@ -133,7 +133,7 @@ window = {
 						}
 
 						blockoverride "text" {
-							raw_text = "Confirm [CharacterInteractionConfirmationWindow.GetSendName]"
+							raw_text = "Bestätigen [CharacterInteractionConfirmationWindow.GetSendName]"
 						}
 
 						blockoverride "disabled" {
@@ -185,11 +185,11 @@ window = {
 							datacontext = "[CharacterInteractionConfirmationWindow.GetSelectedTitle]"
 							blockoverride "pre" {
 								text_single = {
-									raw_text = "Selected: [Title.GetNameNoTooltip|U]."
+									raw_text = "Ausgewählt: [Title.GetNameNoTooltip|U]."
 								}
 							}
 							blockoverride "text" {
-								raw_text = "Click to change title, Tab."
+								raw_text = "Klicken zum Ändern Titel, Tab."
 							}
 							datacontext = "[GetVariableSystem]"
 							visible = "[CharacterInteractionConfirmationWindow.CanChangeTitle]"
@@ -248,7 +248,7 @@ window = {
 
 						text_single = {
 							layoutpolicy_horizontal = expanding
-							raw_text = "Selected, [Artifact.GetName], [Select_CString( StringIsEmpty(Artifact.GetRarity), 'common', Artifact.GetRarity)], level [Artifact.MakeScope.ScriptValue('artifact_rarity_UI_svalue')] rarity."
+							raw_text = "Ausgewählt, [Artifact.GetName], [Select_CString( StringIsEmpty(Artifact.GetRarity), 'common', Artifact.GetRarity)], Stufe [Artifact.MakeScope.ScriptValue('artifact_rarity_UI_svalue')] rarity."
 
 							tooltipwidget = {
 								artifact_tooltip = {}
@@ -315,7 +315,7 @@ window = {
 						name = "change"
 						datacontext = "[GetVariableSystem]"
 						blockoverride "text" {
-							raw_text = "Change MAA."
+							raw_text = "Ändern MAA."
 						}
 						onclick = "[VariableSystem.Toggle( 'character_interaction_change_maa' )]"
 

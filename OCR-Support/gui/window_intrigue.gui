@@ -83,7 +83,7 @@ window = {
 
 					blockoverride "extra" {
 						text_single = {
-							raw_text = "tab,"
+							raw_text = "Reiter,"
 						}
 
 						text_single = {
@@ -106,7 +106,7 @@ window = {
 					blockoverride "extra" {
 
 						text_single = {
-							raw_text = "tab,"
+							raw_text = "Reiter,"
 						}
 
 						text_single = {
@@ -153,7 +153,7 @@ window = {
 										raw_text = "[Select_CString( Hasnt('focused_scheme', 'yes'), 'Collapse', 'Expand')]"
 									}
 									text_single = {
-										raw_text = "all schemes, Shift E."
+										raw_text = "alle schemes, Umschalt E."
 									}
 								}
 							}
@@ -373,11 +373,11 @@ window = {
 								spacing = 5
 
 								text_single = {
-									raw_text = "You hold"
+									raw_text = "Du hold"
 								}
 
 								text_single = {
-									raw_text = "[IntrigueWindow.GetMyWeakHooksCount] weak and"
+									raw_text = "[IntrigueWindow.GetMyWeakHooksCount] weak und"
 									# tooltip = "INTRIGUE_WINDOW_WEAK_HOOKS_COUNT"
 								}
 
@@ -454,7 +454,7 @@ window = {
 							button_text = {
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
-									raw_text = "You know [GetDataModelSize(IntrigueWindow.GetSecretsKnownToMe)] secrets. [Select_CString(GetVariableSystem.Exists('secrets_show_all'), 'Expanded', 'Collapsed')]."
+									raw_text = "Du know [GetDataModelSize(IntrigueWindow.GetSecretsKnownToMe)] secrets. [Select_CString(GetVariableSystem.Exists('secrets_show_all'), 'Ausgeklappt', 'Eingeklappt')]."
 								}
 								onclick = "[GetVariableSystem.Toggle( 'secrets_show_all' )]"
 							}
@@ -489,7 +489,7 @@ window = {
 								}
 
 								text_single = {
-									raw_text = " [IntrigueWindow.GetWeakHooksOnMeCount] weak and "
+									raw_text = " [IntrigueWindow.GetWeakHooksOnMeCount] weak und "
 								}
 
 								text_single = {
@@ -538,7 +538,7 @@ window = {
 										text_single = {
 											# layoutpolicy_horizontal = expanding
 											visible = "[Hook.HasExpirationDate]"
-											raw_text = "for [Hook.GetExpirationDate.GetTimeDiffFromNow]."
+											raw_text = "für [Hook.GetExpirationDate.GetTimeDiffFromNow]."
 										}
 
 										expand = { }
@@ -807,7 +807,7 @@ types OCR
 					datacontext = "[Scheme.GetTargetCharacter]"
 					visible = "[And(And(Character.IsValid, Not(Scheme.GetSchemeType.IsHostile)), Scheme.GetSchemeType.IsPersonal)]"
 
-					raw_text = "[Character.GetOpinionOf(GetPlayer)|=] opinion,"
+					raw_text = "[Character.GetOpinionOf(GetPlayer)|=] Meinung,"
 					tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 				}
 
@@ -837,7 +837,7 @@ types OCR
 					}
 
 					text_single = {
-						raw_text = "chance, maximum is"
+						raw_text = "chance, maximum ist"
 					}
 
 					text_single = {
@@ -854,7 +854,7 @@ types OCR
 					text_single = {
 						visible = "[SchemeCountermeasureType.IsValid]"
 						datacontext = "[Scheme.GetSchemeCountermeasureProtectingTarget]"
-						raw_text = "countered by [SchemeCountermeasureType.GetName]."
+						raw_text = "gekontert von [SchemeCountermeasureType.GetName]."
 					}
 				}
 			}
@@ -909,7 +909,7 @@ types OCR
 			text_single = {
 				# visible = "[And(Scheme.IsUnfrozen, Not(SchemeItem.GetScheme.GetSchemeType.IsBasic))]"
 				visible = "[Scheme.IsUnfrozen]"
-				raw_text = "[Multiply_CFixedPoint(Divide_CFixedPoint(Subtract_CFixedPoint(Scheme.GetMaxSuccessChance, Scheme.GetSuccessChance), Scheme.GetSuccessChanceGrowth), IntToFixedPoint(Subtract_int32(Scheme.GetProgressGoal, Scheme.GetProgress)))|0] days to reach maximum chance."
+				raw_text = "[Multiply_CFixedPoint(Divide_CFixedPoint(Subtract_CFixedPoint(Scheme.GetMaxSuccessChance, Scheme.GetSuccessChance), Scheme.GetSuccessChanceGrowth), IntToFixedPoint(Subtract_int32(Scheme.GetProgressGoal, Scheme.GetProgress)))|0] Tage zu reach maximum chance."
 			}
 
 			# secrecy
@@ -942,12 +942,12 @@ types OCR
 
 			text_multi_wide = {
 				visible = "[And( Scheme.HasTaskContract, InDebugMode )]"
-				raw_text= "#D Contract: [Scheme.GetTaskContract.GetNameNoTooltip]#!"
+				raw_text= "#D Vertrag: [Scheme.GetTaskContract.GetNameNoTooltip]#!"
 			}
 
 			button_text = {
 				blockoverride "text" {
-					raw_text = "Cancel scheme."
+					raw_text = "Abbrechen scheme."
 				}
 				blockoverride "disabled" {
 					visible = "[Not(SchemeItem.CanCancelScheme)]"
@@ -966,7 +966,7 @@ types OCR
 				visible = no
 
 				text_single = {
-					raw_text = "Target:"
+					raw_text = "Ziel:"
 				}
 
 				# Character Target
@@ -1018,7 +1018,7 @@ types OCR
 
 				text_single = {
 					visible = "[Not(SchemeItem.HasAgents)]"
-					raw_text = "No possible agents!"
+					raw_text = "Keine possible agents!"
 				}
 
 				button_text = {
@@ -1036,7 +1036,7 @@ types OCR
 						# 	raw_text = "You can use number keys."
 						# }
 						text_single = {
-							raw_text = "Right-click to remove an agent."
+							raw_text = "Right-klicken zum entfernen an agent."
 						}
 					}
 					onclick = "[Toggle('own_scheme_expand')]"
@@ -1110,7 +1110,7 @@ types OCR
 				raw_text = "[IndexNumber],"
 			}
 			text_single = {
-				raw_text = "Add"
+				raw_text = "Hinzufügen"
 				visible = "[Not(SchemeAgentSlotItem.IsFilled)]"
 			}
 			text_single = {
@@ -1187,13 +1187,13 @@ types OCR
 
 			blockoverride "text" {
 				block "button_add_visible" { }
-				raw_text = "Add character,"
+				raw_text = "Hinzufügen Charakter,"
 			}
 			blockoverride "extra" {
 				text_single = {
 					block "button_add_visible" { }
 					block "hotkey_text" {
-						raw_text = "hotkey H."
+						raw_text = "Taste H."
 					}
 				}
 			}
@@ -1252,7 +1252,7 @@ types OCR
 			datacontext = "[Scheme.GetTargetCharacter]"
 			blockoverride "pre" {
 				text_single = {
-					raw_text = "Target:"
+					raw_text = "Ziel:"
 				}
 			}
 		}
@@ -1328,17 +1328,17 @@ types OCR
 				}
 
 				text_single = {
-					raw_text = "No"
+					raw_text = "Keine"
 					visible = "[Not(SchemeCountermeasureType.IsValid)]"
 				}
 
 				text_single = {
-					raw_text = "countermeasure is active."
+					raw_text = "countermeasure ist aktiv."
 				}
 
 				text_single = {
 					visible = "[Not(SchemeCountermeasureType.IsValid)]"
-					raw_text = "[CountItems] options,"
+					raw_text = "[CountItems] Optionen,"
 
 					hbox = {
 						datamodel = "[IntrigueWindow.GetCountermeasures]"
@@ -1353,7 +1353,7 @@ types OCR
 				}
 
 				text_single = {
-					raw_text = "Hotkey C."
+					raw_text = "Taste C."
 				}
 			}
 		}
@@ -1433,11 +1433,11 @@ types OCR
 						}
 						blockoverride "extra" {
 							text_single = {
-								raw_text = "Can't pick"
+								raw_text = "Auswahl nicht möglich"
 								visible = "[Not(IntrigueWindowCountermeasureItem.IsSelectable)]"
 							}
 							text_single = {
-								raw_text = "Active,"
+								raw_text = "Aktiv,"
 								visible = "[IntrigueWindowCountermeasureItem.IsActive]"
 							}
 
@@ -1447,7 +1447,7 @@ types OCR
 							}
 
 							text_single = {
-								raw_text = "No countermeasures,"
+								raw_text = "Keine countermeasures,"
 								visible = "[EqualTo_string(SchemeCountermeasureType.GetName, 'scheme_countermeasure_type_')]"
 								#TODO a hotkey to disable countermeasures
 							}
@@ -1929,7 +1929,7 @@ types IntrigueWindow
 							text_multi = {
 								visible = "[And( Scheme.HasTaskContract, InDebugMode )]"
 								layoutpolicy_horizontal = expanding
-								raw_text= "#D Contract: [Scheme.GetTaskContract.GetNameNoTooltip]#!"
+								raw_text= "#D Vertrag: [Scheme.GetTaskContract.GetNameNoTooltip]#!"
 							}
 
 							expand = {}

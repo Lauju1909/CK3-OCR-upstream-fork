@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "letter_event"
 	gfxtype = windowgfx
 	using = base_ocr_window
@@ -55,7 +55,7 @@ window = {
 						visible = "[And(Not(GetVariableSystem.Exists('event_desc')), Character.IsValid)]"
 						blockoverride "pre" {
 							text_single = {
-								raw_text = "Letter from"
+								raw_text = "Letter von"
 							}
 						}
 					}

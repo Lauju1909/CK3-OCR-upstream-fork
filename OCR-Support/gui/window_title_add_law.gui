@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ################## TITLE LAW WINDOW ####################
 ######################################################
 
@@ -40,7 +40,7 @@ window = {
 				layoutpolicy_horizontal = expanding
 
 				text_single = {
-					raw_text = "Cost: [TitleAddLawWindow.GetSelectedLaw.GetEnactCostForPlayer]."
+					raw_text = "Kosten: [TitleAddLawWindow.GetSelectedLaw.GetEnactCostForPlayer]."
 					tooltip = "[TitleAddLawWindow.GetSelectedLaw.GetEnactBreakdownForPlayer]"
 					layoutpolicy_horizontal = expanding
 				}
@@ -169,7 +169,7 @@ window = {
 										blockoverride "pre" {
 											text_single = {
 												visible = "[LawItem.IsSelected]"
-												raw_text = "Selected,"
+												raw_text = "Ausgewählt,"
 												margin_right = 3
 											}
 										}
@@ -179,7 +179,7 @@ window = {
 									    }
 										blockoverride "extra" {
 											text_single = {
-												raw_text = ", cost [Law.GetEnactCostForPlayer]."
+												raw_text = ", Kosten [Law.GetEnactCostForPlayer]."
 												tooltip = "[Law.GetEnactBreakdownForPlayer]"
 											}
 										}

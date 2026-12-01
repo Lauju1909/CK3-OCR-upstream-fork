@@ -1,4 +1,4 @@
-types ArtifactHelperTypes
+﻿types ArtifactHelperTypes
 {
 type artifact_test_helper_window = window {
 	size = { 800 800 }
@@ -21,7 +21,7 @@ type artifact_test_helper_window = window {
 					layoutpolicy_horizontal = expanding
 
 					text_single = {
-						raw_text = "Selected type:  "
+						raw_text = "Ausgewählt type:  "
 					}
 
 					text_single = {
@@ -37,7 +37,7 @@ type artifact_test_helper_window = window {
 					layoutpolicy_horizontal = expanding
 
 					text_single = {
-						raw_text = "Selected visual type:  "
+						raw_text = "Ausgewählt visual type:  "
 					}
 
 					text_single = {
@@ -53,7 +53,7 @@ type artifact_test_helper_window = window {
 					layoutpolicy_horizontal = expanding
 
 					text_single = {
-						raw_text = "Selected asset:  "
+						raw_text = "Ausgewählt asset:  "
 					}
 
 					text_single = {
@@ -88,7 +88,7 @@ type artifact_test_helper_window = window {
 				}
 
 				button_standard = {
-					raw_text = "Force Update"
+					raw_text = "Force Meldung"
 					onclick = "[ArtifactHelperWindow.UpdateEntities]"
 					raw_tooltip = "Refresh list of entities"
 				}
@@ -114,7 +114,7 @@ type artifact_test_helper_window = window {
 
 			button_tab = {
 				layoutpolicy_horizontal = expanding
-				raw_text = "All"
+				raw_text = "Alle"
 				raw_tooltip = "Show all entities in the game"
 				onclick = "[ArtifactHelperWindow.SetEntitiesCategory( 'all' )]"
 				down = "[ArtifactHelperWindow.IsEntitiesCategory( 'all' )]"
@@ -122,7 +122,7 @@ type artifact_test_helper_window = window {
 
 			button_tab = {
 				layoutpolicy_horizontal = expanding
-				raw_text = "Artifacts"
+				raw_text = "Artefakte"
 				raw_tooltip = "Show all entities in the artifacts folder"
 				onclick = "[ArtifactHelperWindow.SetEntitiesCategory( 'artifacts' )]"
 				down = "[ArtifactHelperWindow.IsEntitiesCategory( 'artifacts' )]"
@@ -147,7 +147,7 @@ type artifact_test_helper_window = window {
 				maximumsize = { 220 -1 }
 
 				text_single = {
-					raw_text = "Type and slot"
+					raw_text = "Type und slot"
 				}
 
 				scrollbox = {

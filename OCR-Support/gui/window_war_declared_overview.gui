@@ -1,4 +1,4 @@
-
+﻿
 ######################################################
 ############## DECLARED WAR OVERVIEW #################
 ######################################################
@@ -57,7 +57,7 @@ window = {
 				blockoverride "pre" {
 					text_single = {
 						margin_right = 3
-						raw_text = "From"
+						raw_text = "Von"
 					}
 				}
 				layoutpolicy_horizontal = expanding
@@ -108,7 +108,7 @@ window = {
 								realm_name = {
 									blockoverride "extra" {
 										text_single = {
-											raw_text = " [Character.GetMilitaryStrengthText] men."
+											raw_text = " [Character.GetMilitaryStrengthText] Mann."
 										}
 									}
 								}
@@ -126,7 +126,7 @@ window = {
 					}
 
 					text_single = {
-						raw_text = "See tooltip for the whole list."
+						raw_text = "Siehe Tooltip für the whole Liste."
 					}
 				    expand = { }
 				}

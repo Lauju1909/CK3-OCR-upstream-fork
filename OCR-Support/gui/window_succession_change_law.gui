@@ -78,7 +78,7 @@ window = {
 									comma = {}
 
 									text_single = {
-										raw_text = "[GetDataModelSize(SuccessionLawChangeWindow.GetPartitionLaws)] laws:"
+										raw_text = "[GetDataModelSize(SuccessionLawChangeWindow.GetPartitionLaws)] Gesetze:"
 									}
 								}
 							}
@@ -127,7 +127,7 @@ window = {
 									comma = {}
 
 									text_single = {
-										raw_text = "[GetDataModelSize(SuccessionLawChangeWindow.GetSingleHeirLaws)] laws:"
+										raw_text = "[GetDataModelSize(SuccessionLawChangeWindow.GetSingleHeirLaws)] Gesetze:"
 									}
 								}
 							}
@@ -172,12 +172,12 @@ window = {
 										raw_text = "3, "
 									}
 									text_single = {
-										raw_text = "Other"
+										raw_text = "Andere"
 									}
 									comma = {}
 
 									text_single = {
-										raw_text = "[GetDataModelSize(SuccessionLawChangeWindow.GetOtherLaws)] laws:"
+										raw_text = "[GetDataModelSize(SuccessionLawChangeWindow.GetOtherLaws)] Gesetze:"
 									}
 								}
 							}
@@ -226,7 +226,7 @@ window = {
 									comma = {}
 
 									text_single = {
-										raw_text = "[GetDataModelSize(SuccessionLawChangeWindow.GetAppointmentLaws)] laws:"
+										raw_text = "[GetDataModelSize(SuccessionLawChangeWindow.GetAppointmentLaws)] Gesetze:"
 									}
 								}
 							}
@@ -313,7 +313,7 @@ window = {
 									}
 									blockoverride "extra" {
 										text_single = {
-											raw_text = "[CountItems] powerful vassals approve,"
+											raw_text = "[CountItems] powerful Vasallen approve,"
 											hbox = {
 												name = "items"
 												datamodel = "[SuccessionLawChangeWindow.GetPowerfulVassals]"
@@ -398,7 +398,7 @@ window = {
 						hbox = {
 							layoutpolicy_horizontal = expanding
 							text_multi_wide = {
-								raw_text = "Can't change law. It's selected automatically based on house unity level, unless using a single realm succession."
+								raw_text = "Ändern nicht möglich law. It's ausgewählt automatically based on house unity Stufe, unless using a single Reich succession."
 							}
 
 							expand = {}
@@ -431,7 +431,7 @@ window = {
 				text_single = {
 					margin_top = 10
 					layoutpolicy_horizontal = expanding
-					raw_text = "Selected law preview:"
+					raw_text = "Ausgewählt law preview:"
 				}
 				## Right Side
 				vbox_law_desc_ocr = {
@@ -499,17 +499,17 @@ types OCR
 		}
 		blockoverride "pre" {
 			text_single = {
-				raw_text = "Change to"
+				raw_text = "Ändern zu"
 
 				visible = "[GuiLaw.CanEnact]"
 			}
 			text_single = {
-				raw_text = "Current,"
+				raw_text = "Aktuell,"
 
 				visible = "[GuiLaw.IsEnacted]"
 			}
 			text_single = {
-				raw_text = "Selected"
+				raw_text = "Ausgewählt"
 				visible = "[GuiLaw.IsSelected]"
 			}
 		}
@@ -519,7 +519,7 @@ types OCR
 		}
 		blockoverride "extra" {
 			text_single = {
-				raw_text = "not available."
+				raw_text = "nicht verfügbar."
 				visible = "[And( Not( GuiLaw.IsEnacted ), Not( GuiLaw.CanEnact ) )]"
 			}
 		}

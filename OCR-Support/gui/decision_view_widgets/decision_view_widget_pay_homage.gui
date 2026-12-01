@@ -1,4 +1,4 @@
-# Required controller: decision_option_list_controller
+﻿# Required controller: decision_option_list_controller
 
 vbox = {
 	name = "decision_view_widget_pay_homage"
@@ -49,7 +49,7 @@ vbox = {
 
 		text_single = {
 			layoutpolicy_horizontal = expanding
-			raw_text = "[GetDataModelSize(DecisionViewWidgetOptionList.GetEntries)] gift options:"
+			raw_text = "[GetDataModelSize(DecisionViewWidgetOptionList.GetEntries)] gift Optionen:"
 		}
 
 		scrollbox = {

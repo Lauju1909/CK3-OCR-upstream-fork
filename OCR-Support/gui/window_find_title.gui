@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "find_title_view"
 	size = { 700 100% }
 	parentanchor = top
@@ -15,7 +15,7 @@ window = {
 
 			blockoverride "header_text"
 			{
-				raw_text = "[Localize('FIND_TITLE')]. You may start typing."
+				raw_text = "[Localize('FIND_TITLE')]. Du kannst start typing."
 			}
 
 			blockoverride "button_close"
@@ -97,7 +97,7 @@ window = {
 									button_text = {
 										# layoutpolicy_horizontal = expanding
 										blockoverride "text" {
-											raw_text = "[AddTextIf(Not(Title.GetHolder.IsValid), 'Not created: ')][Title.GetNameNoTooltip]."
+											raw_text = "[AddTextIf(Not(Title.GetHolder.IsValid), 'Nicht erstellt: ')][Title.GetNameNoTooltip]."
 										}
 										onclick = "[FindTitleView.Close]"
 										onclick = "[ToggleOnCoatOfArmsClick(Title.GetID)]"
@@ -106,7 +106,7 @@ window = {
 									}
 									button_text = {
 										blockoverride "text" {
-											raw_text = "Select county."
+											raw_text = "Wähle Grafschaft."
 										}
 										visible = "[Or(Title.IsCounty, Title.IsBarony)]"
 										onclick = "[FindTitleView.Close]"
@@ -115,7 +115,7 @@ window = {
 									}
 									button_text = {
 										blockoverride "text" {
-											raw_text = "Select de-jure capital."
+											raw_text = "Wähle de-jure Hauptstadt."
 										}
 										visible = "[And(Not(Or(Title.IsCounty, Title.IsBarony)), Title.GetPreferredCapital.IsValid)]"
 										onclick = "[FindTitleView.Close]"
@@ -149,7 +149,7 @@ window = {
 									}
 									blockoverride "extra" {
 										text_single = {
-											raw_text = "[Title.GetHolder.GetMilitaryStrengthText] men."
+											raw_text = "[Title.GetHolder.GetMilitaryStrengthText] Mann."
 										}
 									}
 									onclick = "[DefaultOnCharacterClick(Character.GetID)]"

@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ################## HISTORY WINDOW ####################
 ######################################################
 
@@ -43,7 +43,7 @@ window = {
 				    }
 
 					text_single = {
-						raw_text = ", [GetDataModelSize(TitleHistoryWindow.GetHistory)] events."
+						raw_text = ", [GetDataModelSize(TitleHistoryWindow.GetHistory)] Ereignisse."
 					}
 
 				    expand = { }
@@ -110,7 +110,7 @@ window = {
 										button_text = {
 											visible = "[Character.HasDynasty]"
 											blockoverride "text" {
-												raw_text = "House: [Character.GetHouse.GetName]."
+												raw_text = "Haus: [Character.GetHouse.GetName]."
 												align = left
 											}
 											onclick = "[OpenGameViewData('dynasty_house_view', Character.GetHouse.GetID))]"

@@ -55,14 +55,14 @@
 							text_single = {
 								visible = "[Isnt('camp_build_view')]"
 								#TODO
-								raw_text = "[GetDataModelSize(DomicileWindow.GetOverviewBuildings)] buildings."
+								raw_text = "[GetDataModelSize(DomicileWindow.GetOverviewBuildings)] Gebäude."
 							}
 
 							text_single = {
 								visible = "[And(Is('camp_build_view'), And( Not(DomicileWindow.IsInspectLineTreeBuilding), And( DomicileBuildingSlot.IsFree, Not(DomicileBuildingSlot.IsUnderConstruction) ) ) )]"
 								datacontext = "[DomicileWindow.GetSelectedBuildingSlot]"
 
-								raw_text = "[CountItems] potential buildings."
+								raw_text = "[CountItems] potential Gebäude."
 
 								hbox = {
 									datamodel = "[DomicileWindow.GetPotentialBuildings]"
@@ -89,7 +89,7 @@
 
 						text_single = {
 							visible = "[And(And(DomicileWindow.IsEditMode, DomicileWindow.HasRenameWindow), Isnt('camp_tab'))]"
-							raw_text = "Click to edit the name."
+							raw_text = "Klicken zum edit the name."
 						}
 					}
 				}
@@ -111,7 +111,7 @@
 						onclick = "[DomicileWindow.Close]"
 						enabled = "[GetScriptedGui('is_land').IsShown( GuiScope.SetRoot( Province.MakeScope ).End )]"
 						blockoverride "text" {
-							raw_text = "In [Province.GetTerrain.GetName] of"
+							raw_text = "In [Province.GetTerrain.GetName] von"
 							alwaystransparent = yes
 						}
 						blockoverride "extra" {
@@ -132,7 +132,7 @@
 							}
 							text_single = {
 								visible = "[GetScriptedGui('is_land').IsShown( GuiScope.SetRoot( Province.MakeScope ).End )]"
-								raw_text = "open county view."
+								raw_text = "öffnen Grafschaft Ansicht."
 							}
 						}
 					}
@@ -229,10 +229,10 @@
 						onclick = "[Set('camp_tab', 'buildings')]"
 						blockoverride "extra" {
 							text_single = {
-								raw_text = "[GetDataModelSize(DomicileWindow.GetOverviewBuildings)] buildings,"
+								raw_text = "[GetDataModelSize(DomicileWindow.GetOverviewBuildings)] Gebäude,"
 							}
 							text_single = {
-								raw_text = "[CountItems] open slots,"
+								raw_text = "[CountItems] öffnen Plätze,"
 								hbox = {
 									name = "items"
 									datamodel = "[DomicileWindow.GetBuildingSlots]"
@@ -352,7 +352,7 @@
 
 									text_single = {
 										visible = "[And(And( DomicileBuildingSlot.IsFree, Not( DomicileBuildingSlot.IsUnderConstruction ) ), DomicileBuildingSlot.IsUnlocked)]"
-										raw_text = "Empty slot. Click to build."
+										raw_text = "Empty slot. Klicken zum build."
 									}
 
 									text_single = {
@@ -412,24 +412,24 @@
 								spacing = 3
 
 								text_single = {
-									raw_text = "Your resources:"
+									raw_text = "Dein resources:"
 								}
 
 								text_single = {
-									raw_text = "[GetPlayer.GetGold|0] gold,"
+									raw_text = "[GetPlayer.GetGold|0] Gold,"
 								}
 
 								text_single = {
-									raw_text = "[GetPlayer.GetPrestige|0] prestige,"
+									raw_text = "[GetPlayer.GetPrestige|0] Prestige,"
 								}
 
 								text_single = {
-									raw_text = "[GetPlayer.GetPiety|0] piety,"
+									raw_text = "[GetPlayer.GetPiety|0] Frömmigkeit,"
 								}
 
 								text_single = {
 									visible = "[IsAdministrativeRuler( GetPlayer )]"
-									raw_text = "[GetPlayer.GetInfluence|0] influence,"
+									raw_text = "[GetPlayer.GetInfluence|0] Einfluss,"
 								}
 
 								margin_bottom = 10
@@ -603,7 +603,7 @@
 												}
 												text_single = {
 													visible = "[IsIndexFirst]"
-													raw_text = "click to see all."
+													raw_text = "klicken zum see alle."
 												}
 											}
 										}
@@ -615,7 +615,7 @@
 													raw_text = "Leader:"
 												}
 												text_single = {
-													raw_text = "[Character.GetOpinionOf( GetPlayer )|=] opinion,"
+													raw_text = "[Character.GetOpinionOf( GetPlayer )|=] Meinung,"
 													raw_tooltip = "[Character.GetOpinionBreakdownText( GetPlayer )]"
 												}
 											}
@@ -658,7 +658,7 @@
 														}
 														text_single = {
 															visible = "[IsIndexFirst]"
-															raw_text = "opinion"
+															raw_text = "Meinung"
 														}
 														comma = {}
 													}
@@ -697,7 +697,7 @@ types OCR {
 
 				text_single = {
 					visible = "[IsIndexFirst]"
-					raw_text = "opinion"
+					raw_text = "Meinung"
 				}
 
 				comma = {}
@@ -708,7 +708,7 @@ types OCR {
 
 				text_single = {
 					visible = "[IsIndexFirst]"
-					raw_text = "gold"
+					raw_text = "Gold"
 				}
 
 				comma = {}
@@ -723,7 +723,7 @@ types OCR {
 				text_single = {
 					datacontext = "[Character.GetCurrentLocation]"
 					visible = "[ObjectsEqual( MyCapital, Province.Self )]"
-					raw_text = "here."
+					raw_text = "hier."
 				}
 			}
 		}
@@ -739,7 +739,7 @@ types OCR {
 			}
 
 			blockoverride "text" {
-				raw_text = "[Character.GetPlayerInteractionName( 'contact_list_request_interaction' )] of [Character.GetFirstName]."
+				raw_text = "[Character.GetPlayerInteractionName( 'contact_list_request_interaction' )] von [Character.GetFirstName]."
 			}
 		}
 
@@ -756,7 +756,7 @@ types OCR {
 			}
 
 			blockoverride "text" {
-				raw_text = "[Character.GetPlayerInteractionName( 'relocate_camp_to_interaction' )] to [Character.GetFirstName]."
+				raw_text = "[Character.GetPlayerInteractionName( 'relocate_camp_to_interaction' )] zu [Character.GetFirstName]."
 			}
 		}
 	}
@@ -989,7 +989,7 @@ types OCR {
 					}
 					blockoverride "extra" {
 						text_single = {
-							raw_text = "to"
+							raw_text = "zu"
 						}
 					}
 				}
@@ -1000,12 +1000,12 @@ types OCR {
 
 				text_single = {
 					visible = "[And(And( DomicileWindow.IsEditMode, Or( DomicileWindow.IsInspectLineTreeBuilding, DomicileBuildingSlot.HasSelectedFreeInternalSlot ) ), IsValidCommand( Domicile.BuildBuilding( DomicileBuilding.Self, DomicileWindow.Self ) ))]"
-					raw_text = "Enter or C,"
+					raw_text = "Enter oder C,"
 				}
 
 				text_single = {
 					visible = "[And(And( And( DomicileWindow.IsEditMode, Not( DomicileWindow.IsInspectLineTreeBuilding ) ), Not( DomicileBuildingSlot.HasSelectedFreeInternalSlot ) ), IsValidCommand( Domicile.BuildBuilding( DomicileBuilding.Self, DomicileWindow.Self ) ))]"
-					raw_text = "Enter or U,"
+					raw_text = "Enter oder U,"
 				}
 			}
 
@@ -1108,12 +1108,12 @@ types OCR {
 					visible = "[And(Not( DomicileBuildingSlot.IsDirty ), Not(DomicileBuilding.IsInternal))]"
 
 					text_single = {
-						raw_text = "[GetDataModelSize(DomicileBuildingSlot.GetInternalSlots)] internal slots,"
+						raw_text = "[GetDataModelSize(DomicileBuildingSlot.GetInternalSlots)] internal Plätze,"
 					}
 
 					text_single = {
 						visible = "[DomicileBuildingSlot.CanScrollInternalUpgradesRight]"
-						raw_text = "list can be scrolled."
+						raw_text = "Liste can be scrolled."
 					}
 				}
 
@@ -1171,7 +1171,7 @@ types OCR {
 									}
 									blockoverride "num" {}
 									blockoverride "text" {
-										raw_text = "empty slot, click to build."
+										raw_text = "empty slot, klicken zum build."
 									}
 								}
 
@@ -1210,7 +1210,7 @@ types OCR {
 									blockoverride "extra" {
 										text_single = {
 											visible = "[DomicileBuildingSlot.IsInternalSlotUnderConstruction( DomicileInternalGuiSlot.GetSlotIndex )]"
-											raw_text = "under construction"
+											raw_text = "under Bau"
 										}
 										text_single = {
 											visible = "[DomicileInternalGuiSlot.CanUpgrade]"
@@ -1238,7 +1238,7 @@ types OCR {
 				onclick = "[Toggle('domicile_building_effects')]"
 				shortcut = map_mode_realms
 				blockoverride "text" {
-					raw_text = "Effects, [Collapse('domicile_building_effects')] E."
+					raw_text = "Effekte, [Collapse('domicile_building_effects')] E."
 				}
 			}
 
@@ -1296,7 +1296,7 @@ types OCR {
 			datamodel = "[DomicileLineTree.GetItems]"
 
 			text_single = {
-				raw_text = "Preview all [GetDataModelSize(DomicileLineTree.GetItems)] levels:"
+				raw_text = "Preview alle [GetDataModelSize(DomicileLineTree.GetItems)] Stufen:"
 			}
 
 			item = {
@@ -1334,7 +1334,7 @@ types OCR {
 
 		text_single = {
 			visible = "[LessThan_int32(GetDataModelSize(DomicileLineTree.GetItems), '(int32)2')]"
-			raw_text = "No upgrade levels."
+			raw_text = "Keine upgrade Stufen."
 		}
 	}
 
@@ -1381,7 +1381,7 @@ types OCR {
 		datamodel = "[DomicileBuildingSlot.GetPotentialInternalUpgrades]"
 
 		text_single = {
-			raw_text = "[PdxGuiWidget.AccessParent.CountVisibleChildren] internal buildings."
+			raw_text = "[PdxGuiWidget.AccessParent.CountVisibleChildren] internal Gebäude."
 		}
 
 		item = {
@@ -1404,7 +1404,7 @@ types OCR {
 			}
 
 			text_single = {
-				raw_text = "[Domicile.GetProvisions|0] out of"
+				raw_text = "[Domicile.GetProvisions|0] von"
 			}
 
 			text_single = {
@@ -1415,7 +1415,7 @@ types OCR {
 				visible = "[Character.IsLocalPlayer]"
 				text_single = {
 					visible = "[Decision.IsShownForPlayer]"
-					raw_text = "[Select_CString(Decision.IsPossibleForPlayer, 'click to', 'cant')] [Decision.GetName], G."
+					raw_text = "[Select_CString(Decision.IsPossibleForPlayer, 'klicken zum', 'cant')] [Decision.GetName], G."
 				}
 			}
 
@@ -3619,7 +3619,7 @@ types DomicileWindowTypes {
 		expand = {}
 
 		text_single = {
-			raw_text = "Level"
+			raw_text = "Stufe"
 			align = nobaseline|hcenter
 		}
 

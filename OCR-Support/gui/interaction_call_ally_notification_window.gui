@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ############## INTERACTION NOTIFICATION ##############
 ######################################################
 
@@ -61,17 +61,17 @@ window = {
 				datacontext = "[CallAllyInteractionNotificationWindow.GetPrimaryAlly]"
 				blockoverride "extra" {
 					text_single = {
-						raw_text = " [Character.GetMilitaryStrengthText] men,"
+						raw_text = " [Character.GetMilitaryStrengthText] Mann,"
 					}
 					text_single = {
-						raw_text = " Opinion [Character.GetOpinionOf( GetPlayer )]."
+						raw_text = " Meinung [Character.GetOpinionOf( GetPlayer )]."
 					}
 				}
 			}
 
 			text_single = {
 				layoutpolicy_horizontal = expanding
-				raw_text = "And [GetDataModelSize(CallAllyInteractionNotificationWindow.GetSecondaryAllies)] more. See tooltip."
+				raw_text = "Und [GetDataModelSize(CallAllyInteractionNotificationWindow.GetSecondaryAllies)] mehr. Siehe Tooltip."
 				visible = "[DataModelHasItems(CallAllyInteractionNotificationWindow.GetSecondaryAllies)]"
 
 				tooltipwidget = {
@@ -92,7 +92,7 @@ window = {
 									blockoverride "pre" {
 										spacing = 3
 										text_single = {
-											raw_text = "[Character.GetMilitaryStrengthText] men,"
+											raw_text = "[Character.GetMilitaryStrengthText] Mann,"
 										}
 									}
 								}
@@ -120,14 +120,14 @@ window = {
 				datacontext = "[CallAllyInteractionNotificationWindow.GetPrimaryEnemy]"
 				blockoverride "extra" {
 					text_single = {
-						raw_text = " [Character.GetMilitaryStrengthText] men."
+						raw_text = " [Character.GetMilitaryStrengthText] Mann."
 					}
 				}
 			}
 
 			text_single = {
 				layoutpolicy_horizontal = expanding
-				raw_text = "And [GetDataModelSize(CallAllyInteractionNotificationWindow.GetSecondaryEnemies)] more. See tooltip."
+				raw_text = "Und [GetDataModelSize(CallAllyInteractionNotificationWindow.GetSecondaryEnemies)] mehr. Siehe Tooltip."
 				visible = "[DataModelHasItems(CallAllyInteractionNotificationWindow.GetSecondaryEnemies)]"
 
 				tooltipwidget = {
@@ -148,7 +148,7 @@ window = {
 									blockoverride "pre" {
 										spacing = 3
 										text_single = {
-											raw_text = "[Character.GetMilitaryStrengthText] men,"
+											raw_text = "[Character.GetMilitaryStrengthText] Mann,"
 										}
 									}
 								}
@@ -202,7 +202,7 @@ window = {
 		button_text = {
 			layoutpolicy_horizontal = expanding
 			blockoverride "text" {
-				raw_text = "Miniminze window, Escape"
+				raw_text = "Miniminze Fenster, Escape"
 			}
 			using = close_window_ocr
 			onclick = "[CallAllyInteractionNotificationWindow.Close]"

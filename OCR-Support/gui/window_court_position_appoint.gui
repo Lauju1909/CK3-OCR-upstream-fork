@@ -1,4 +1,4 @@
-
+﻿
 #############################################################
 ################# APPOINT COURT POSITONS ####################
 #############################################################
@@ -218,7 +218,7 @@ window = {
 					margin_top = 15
 					margin_left = 20
 					layoutpolicy_horizontal = expanding
-					raw_text = "Confirm apoointment."
+					raw_text = "Bestätigen apoointment."
 					visible = "[GetVariableSystem.Exists('selected_position')]"
 				}
 
@@ -285,12 +285,12 @@ window = {
 											hbox = {
 												spacing = 3
 												text_single = {
-													raw_text = "Can't select."
+													raw_text = "Auswahl nicht möglich."
 													visible = "[Not(CharacterListItem.IsSelectable)]"
 													align = left
 												}
 												text_single = {
-													raw_text = "Selected."
+													raw_text = "Ausgewählt."
 													visible = "[AppointCourtPositionView.IsItemSelected(CharacterListItem.Self)]"
 												}
 												text_single = {
@@ -325,7 +325,7 @@ window = {
 												visible = "[InDebugMode]"
 												max_width = 100
 												align = left
-												raw_text = "AI Score: [AppointCourtPositionView.GetAICandidateScoreFor(Character.Self)|0]."
+												raw_text = "AI Punktestand: [AppointCourtPositionView.GetAICandidateScoreFor(Character.Self)|0]."
 											}
 										}
 									}
@@ -418,7 +418,7 @@ window = {
 					button_text = {
 						layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-									raw_text = "Choose another character, hotkey Escape"
+									raw_text = "Wähle another Charakter, Taste Escape"
 							}
 						using = close_window_ocr
 						onclick = "[GetVariableSystem.Clear('selected_position')]"
@@ -552,7 +552,7 @@ types OCR {
 			}
 
 			text_single = {
-				raw_text = "Effects:"
+				raw_text = "Effekte:"
 				layoutpolicy_horizontal = expanding
 			}
 
@@ -787,7 +787,7 @@ types AppointCourtPositionTypes
 						margin = { 3 0 }
 						using = tooltip_es
 						default_format = "#D"
-						raw_text = "AI Score: [AppointCourtPositionView.GetAICandidateScoreFor(Character.Self)|0]"
+						raw_text = "AI Punktestand: [AppointCourtPositionView.GetAICandidateScoreFor(Character.Self)|0]"
 					}
 				}
 			}
@@ -1016,7 +1016,7 @@ types CourtPosition
 
 			text_single = {
 				name = "value"
-				raw_text = "Speed [Max_CFixedPoint(Character.GetTravelSpeedAptitude, '(CFixedPoint)0' )|0],"
+				raw_text = "Geschwindigkeit [Max_CFixedPoint(Character.GetTravelSpeedAptitude, '(CFixedPoint)0' )|0],"
 			}
 		}
 

@@ -76,7 +76,7 @@ window = {
 					button_text = {
 						layoutpolicy_horizontal = expanding
 						blockoverride "text" {
-							raw_text = "[Select_CString(GetVariableSystem.Exists('involvement_desc'), 'Show', 'Hide')] your involvement, Hotkey E."
+							raw_text = "[Select_CString(GetVariableSystem.Exists('involvement_desc'), 'Anzeigen', 'Ausblenden')] dein involvement, Taste E."
 						}
 						onclick = "[GetVariableSystem.Toggle('involvement_desc')]"
 						shortcut = map_mode_realms
@@ -102,10 +102,10 @@ window = {
 						blockoverride "extra" {
 							comma = {}
 							text_single = {
-								raw_text = "tab 1"
+								raw_text = "Reiter 1"
 							}
 							text_single = {
-								raw_text = "Selected"
+								raw_text = "Ausgewählt"
 								visible = "[StruggleInvolvementWindow.IsShowingParticipants]"
 							}
 						}
@@ -130,10 +130,10 @@ window = {
 						blockoverride "extra" {
 							comma = {}
 							text_single = {
-								raw_text = "tab 2"
+								raw_text = "Reiter 2"
 							}
 							text_single = {
-								raw_text = "Selected"
+								raw_text = "Ausgewählt"
 								visible = "[StruggleInvolvementWindow.IsShowingFaiths]"
 							}
 						}
@@ -157,10 +157,10 @@ window = {
 						blockoverride "extra" {
 							comma = {}
 							text_single = {
-								raw_text = "tab 3"
+								raw_text = "Reiter 3"
 							}
 							text_single = {
-								raw_text = "Selected"
+								raw_text = "Ausgewählt"
 								visible = "[StruggleInvolvementWindow.IsShowingCultures]"
 							}
 						}
@@ -188,7 +188,7 @@ window = {
 						direction = vertical
 						layoutpolicy_horizontal = expanding
 						text_single = {
-							raw_text = "Filter by involvement:"
+							raw_text = "Filter von involvement:"
 						}
 						button_text = {
 							onclick = "[StruggleInvolvementWindow.SetShowAllParticipants]"
@@ -199,7 +199,7 @@ window = {
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "Selected"
+									raw_text = "Ausgewählt"
 									visible = "[StruggleInvolvementWindow.IsShowingAllParticipants]"
 								}
 							}
@@ -215,7 +215,7 @@ window = {
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "Selected"
+									raw_text = "Ausgewählt"
 									visible = "[StruggleInvolvementWindow.IsShowingInvolvedParticipants]"
 								}
 							}
@@ -231,7 +231,7 @@ window = {
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "Selected"
+									raw_text = "Ausgewählt"
 									visible = "[StruggleInvolvementWindow.IsShowingInterloperParticipants]"
 								}
 							}

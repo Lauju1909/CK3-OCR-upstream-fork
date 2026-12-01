@@ -126,7 +126,7 @@
 						text_single = {
 							layoutpolicy_horizontal = expanding
 							visible = "[Activity.IsComplete]"
-							raw_text = "warning, this window will close permanently."
+							raw_text = "Warnung, this Fenster will schließen permanently."
 						}
 
 						hbox_activity_progress_ocr = {
@@ -143,7 +143,7 @@
 							blockoverride "extra" {
 								text_single = {
 									margin_left = -3
-									raw_text = ", hotkey O."
+									raw_text = ", Taste O."
 								}
 							}
 							shortcut = mapmode_empires_secondary
@@ -217,7 +217,7 @@
 
 							text_single = {
 								layoutpolicy_horizontal = expanding
-								raw_text = "On journey to [Activity.GetCurrentPhase.GetLocation.GetHolding.GetSpecialBuildingType.GetNameNoTooltip],"
+								raw_text = "On journey zu [Activity.GetCurrentPhase.GetLocation.GetHolding.GetSpecialBuildingType.GetNameNoTooltip],"
 							}
 							text_single = {
 								layoutpolicy_horizontal = expanding
@@ -301,7 +301,7 @@
 							button_text = {
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
-									raw_text = "[GetDataModelSize(ActivityWindow.GetCharacters)] Notable Characters, [Select_CString(Is('hide_activity_chars'), 'Show', 'Hide')] with C."
+									raw_text = "[GetDataModelSize(ActivityWindow.GetCharacters)] Notable Charaktere, [Select_CString(Is('hide_activity_chars'), 'Anzeigen', 'Ausblenden')] mit C."
 								}
 								onclick = "[Toggle('hide_activity_chars')]"
 								shortcut = character_finder
@@ -405,7 +405,7 @@
 														blockoverride "extra" {
 															text_single = {
 																visible = "[Not( ActivityWindow.HasActiveEvent )]"
-																raw_text = "hotkey i."
+																raw_text = "Taste i."
 															}
 														}
 														# blockoverride "disabled" {
@@ -504,7 +504,7 @@
 													blockoverride "extra" {
 														text_single = {
 															margin_left = -3
-															raw_text = ", hotkey G."
+															raw_text = ", Taste G."
 														}
 													}
 													shortcut = army_merge
@@ -2657,7 +2657,7 @@ types OCR {
 				layoutpolicy_horizontal = expanding
 			    blockoverride "text" {
 					visible = "[GreaterThan_int32(GetDataModelSize(Activity.GetPlannedPhases), '(int32)1')]"
-					raw_text = "There are [GetDataModelSize(Activity.GetPlannedPhases)] phases,"
+					raw_text = "Es gibt [GetDataModelSize(Activity.GetPlannedPhases)] phases,"
 			    }
 				blockoverride "extra" {
 					block "phases" {}
@@ -2688,7 +2688,7 @@ types OCR {
 
 							text_single = {
 								visible = "[And(EqualTo_int32( Activity.GetPhaseIndexOf( PlannedActivityPhase.Self ), Activity.GetCurrentPhaseIndex ), GreaterThan_int32(GetDataModelSize(Activity.GetPlannedPhases), '(int32)1'))]"
-								raw_text = "Current:"
+								raw_text = "Aktuell:"
 								# tooltip = ""
 							}
 

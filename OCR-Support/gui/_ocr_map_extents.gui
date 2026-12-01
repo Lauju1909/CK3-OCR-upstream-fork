@@ -14,7 +14,7 @@
 
 			text_single = {
 				visible = "[ObjectsEqual(MyCapital, Province.Self)]"
-				raw_text = "your capital,"
+				raw_text = "deine Hauptstadt,"
 			}
 
 			text_single = {
@@ -25,12 +25,12 @@
 			block "realm" {
 				text_single = {
 					visible = "[Not(Title.GetHolder.GetTopLiege.IsLocalPlayer)]"
-					raw_text = "held by [Title.GetHolder.GetTopLiege.GetPrimaryTitle.GetNameNoTierNoTooltip]."
+					raw_text = "gehalten von [Title.GetHolder.GetTopLiege.GetPrimaryTitle.GetNameNoTierNoTooltip]."
 				}
 
 				text_single = {
 					visible = "[And(Title.GetHolder.GetTopLiege.IsLocalPlayer, Not(ObjectsEqual(MyCapital, Province.Self)))]"
-					raw_text = "in your realm."
+					raw_text = "in deinem Reich."
 				}
 			}
 		}
@@ -57,13 +57,13 @@
 			}
 			blockoverride "extra" {
 				text_single = {
-					raw_text = "stretches across [Scope.ScriptValue('total_counties_map_extent')] counties,"
+					raw_text = "stretches across [Scope.ScriptValue('total_counties_map_extent')] Grafschaften,"
 				}
 				text_single = {
 					block "tribs" {
 						visible = no
 					}
-					raw_text = "not counting tributaries,"
+					raw_text = "nicht counting Tributstaaten,"
 				}
 			}
 		}
@@ -104,7 +104,7 @@
 			}
 
 			text_single = {
-				raw_text = "development and"
+				raw_text = "development und"
 			}
 
 			text_single = {
@@ -112,7 +112,7 @@
 			}
 
 			text_single = {
-				raw_text = "control."
+				raw_text = "Kontrolle."
 			}
 		}
 
@@ -169,7 +169,7 @@
 			spacing = 3
 
 			text_single = {
-				raw_text = "[Scope.ScriptValue('coastal_counties_extent')] coastal counties,"
+				raw_text = "[Scope.ScriptValue('coastal_counties_extent')] coastal Grafschaften,"
 			}
 
 			text_single = {
@@ -183,7 +183,7 @@
 
 		text_single = {
 			layoutpolicy_horizontal = expanding
-			raw_text = "Furthest counties:"
+			raw_text = "Furthest Grafschaften:"
 		}
 
 		flowcontainer = {
@@ -251,7 +251,7 @@
 
         text_single = {
           datacontext = "[Scope.Var('eastest').Title.GetCountyData.GetCapital]"
-          raw_text = "[DistanceTo( Scope.Var('westest').Title.GetCountyData.GetCapital, Province)|0] [DaysTo( Scope.Var('westest').Title.GetCountyData.GetCapital, Province)] by"
+          raw_text = "[DistanceTo( Scope.Var('westest').Title.GetCountyData.GetCapital, Province)|0] [DaysTo( Scope.Var('westest').Title.GetCountyData.GetCapital, Province)] von"
         }
         text_single = {
           datacontext = "[Scope.Var('northest').Title.GetCountyData.GetCapital]"
@@ -277,7 +277,7 @@
       }
 
       text_single = {
-        raw_text = "is whole and there are no split areas."
+        raw_text = "ist whole und there sind keine split areas."
       }
     }
 
@@ -288,7 +288,7 @@
   		visible = "[GreaterThan_int32(GetDataModelSize(Scope.GetList('area_centers')), '(int32)1')]"
 
   		text_single = {
-  			raw_text = "There are [GetDataModelSize(Scope.GetList('area_centers'))] areas:"
+  			raw_text = "Es gibt [GetDataModelSize(Scope.GetList('area_centers'))] areas:"
   		}
 
   		flowcontainer = {
@@ -346,7 +346,7 @@
   								raw_text = "[GetDataModelSize(Scope.GetList('blob'))]"
   							}
   							text_single = {
-  								raw_text = "counties around"
+  								raw_text = "Grafschaften around"
                   margin_right = 3
   							}
   							text_single = {
@@ -381,7 +381,7 @@
 
                 text_single = {
                   visible = "[Not(ObjectsEqual(County.Self, Province.GetCounty))]"
-                  raw_text = "[DistanceTo(County.GetCapital, Province)|0] [DaysTo(County.GetCapital, Province)] [Direction(County.GetCapital, Province)] from center."
+                  raw_text = "[DistanceTo(County.GetCapital, Province)|0] [DaysTo(County.GetCapital, Province)] [Direction(County.GetCapital, Province)] von center."
                 }
 
                 text_single = {
@@ -392,7 +392,7 @@
                 text_single = {
                   visible = "[ObjectsEqual(County.Self, Province.GetCounty)]"
 
-                  raw_text = "[DistanceTo(MyCapital, Province)|0] [DaysTo(MyCapital, Province)] [Direction(MyCapital, Province)] from you."
+                  raw_text = "[DistanceTo(MyCapital, Province)|0] [DaysTo(MyCapital, Province)] [Direction(MyCapital, Province)] von du."
                 }
               }
 
@@ -408,7 +408,7 @@
 
 		text_single = {
 			visible = "[Isnt('map_extent_de_jure_tip')]"
-			raw_text = "Note, this list uses de jure kingdoms for points of reference."
+			raw_text = "Note, this Liste uses de jure kingdoms für Punkte von reference."
 		}
 
 
@@ -417,7 +417,7 @@
 			shortcut = map_mode_landless_rulers
 			block "refresh" {}
 			blockoverride "text" {
-				raw_text = "Refresh, Contol R."
+				raw_text = "Aktualisieren, Contol R."
 			}
 		}
 	}
@@ -432,11 +432,11 @@
       datacontext = "[Scope.Var('eastest').Title.GetCountyData.GetCapital]"
 
       text_single = {
-        raw_text = "[DistanceTo( Scope.Var('westest').Title.GetCountyData.GetCapital, Province)|0] [DaysTo( Scope.Var('westest').Title.GetCountyData.GetCapital, Province)] west to east,"
+        raw_text = "[DistanceTo( Scope.Var('westest').Title.GetCountyData.GetCapital, Province)|0] [DaysTo( Scope.Var('westest').Title.GetCountyData.GetCapital, Province)] west zu east,"
       }
 
       text_single = {
-        raw_text = "from"
+        raw_text = "von"
       }
 
       text_single = {
@@ -451,7 +451,7 @@
       }
 
       text_single = {
-        raw_text = "to"
+        raw_text = "zu"
       }
 
       text_single = {
@@ -475,7 +475,7 @@
           raw_text = "[FixedPointToInt(Divide_CFixedPoint(Scope.Var('westest').Title.GetCountyData.GetCapital.MakeScope.Var('pos_x').GetValue, '(CFixedPoint)100'))|O]"
         }
         text_single = {
-          raw_text = "to [FixedPointToInt(Divide_CFixedPoint(Scope.Var('eastest').Title.GetCountyData.GetCapital.MakeScope.Var('pos_x').GetValue, '(CFixedPoint)100'))|O]"
+          raw_text = "zu [FixedPointToInt(Divide_CFixedPoint(Scope.Var('eastest').Title.GetCountyData.GetCapital.MakeScope.Var('pos_x').GetValue, '(CFixedPoint)100'))|O]"
         }
 
         text_single = {
@@ -493,11 +493,11 @@
       datacontext = "[Scope.Var('northest').Title.GetCountyData.GetCapital]"
 
       text_single = {
-        raw_text = "[DistanceTo( Scope.Var('southest').Title.GetCountyData.GetCapital, Province)|0] [DaysTo( Scope.Var('southest').Title.GetCountyData.GetCapital, Province)] north to south,"
+        raw_text = "[DistanceTo( Scope.Var('southest').Title.GetCountyData.GetCapital, Province)|0] [DaysTo( Scope.Var('southest').Title.GetCountyData.GetCapital, Province)] north zu south,"
       }
 
       text_single = {
-        raw_text = "from"
+        raw_text = "von"
       }
 
       text_single = {
@@ -512,7 +512,7 @@
       }
 
       text_single = {
-        raw_text = "to"
+        raw_text = "zu"
       }
 
       text_single = {
@@ -537,7 +537,7 @@
           raw_text = "[FixedPointToInt(Divide_CFixedPoint(Scope.Var('northest').Title.GetCountyData.GetCapital.MakeScope.Var('pos_y').GetValue, '(CFixedPoint)100'))|O]"
         }
         text_single = {
-          raw_text = "to [FixedPointToInt(Divide_CFixedPoint(Scope.Var('southest').Title.GetCountyData.GetCapital.MakeScope.Var('pos_y').GetValue, '(CFixedPoint)100'))|O]"
+          raw_text = "zu [FixedPointToInt(Divide_CFixedPoint(Scope.Var('southest').Title.GetCountyData.GetCapital.MakeScope.Var('pos_y').GetValue, '(CFixedPoint)100'))|O]"
         }
 
         text_single = {

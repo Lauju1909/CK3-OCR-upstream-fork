@@ -301,7 +301,7 @@
 				    ignoreinvisible = yes
 
 						text_single = {
-							raw_text = "Start date is "
+							raw_text = "Start date ist "
 						}
 
 						flowcontainer = {
@@ -378,7 +378,7 @@
 
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "[Subtract_int32(GetDataModelSize(GameSetup.GetBookmarksInGroup(GameSetup.GetSelectedBookmarkGroup)), '(int32)1')] other bookmarks:"
+					raw_text = "[Subtract_int32(GetDataModelSize(GameSetup.GetBookmarksInGroup(GameSetup.GetSelectedBookmarkGroup)), '(int32)1')] andere bookmarks:"
 				}
 
 				vbox = {
@@ -394,7 +394,7 @@
 
 				text_single = {
 					margin_top = 5
-					raw_text = "Select one of [GetDataModelSize(GameSetup.GetSelectedBookmarkCharacters)] characters, you can use number keys from 1 to 5."
+					raw_text = "Wähle one von [GetDataModelSize(GameSetup.GetSelectedBookmarkCharacters)] Charaktere, du kannst use number keys von 1 zu 5."
 					layoutpolicy_horizontal = expanding
 				}
 
@@ -524,11 +524,11 @@
 					layoutpolicy_horizontal = expanding
 					onclick = "[Toggle('bookmark_desc')]"
 					blockoverride "text" {
-						raw_text = "Bookmark description:"
+						raw_text = "Bookmark Beschreibung:"
 					}
 					blockoverride "extra" {
 						text_single = {
-							raw_text = "[Collapse('bookmark_desc')] Shift D."
+							raw_text = "[Collapse('bookmark_desc')] Umschalt D."
 						}
 					}
 					shortcut = mapmode_house_secondary
@@ -585,7 +585,7 @@
 						blockoverride "extra" {
 							text_single = {
 								margin_left = -3
-								raw_text = ", hotkey R."
+								raw_text = ", Taste R."
 							}
 						}
 						shortcut = map_mode_religions
@@ -617,7 +617,7 @@
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = ": Enabled."
+									raw_text = ": Aktiviert."
 								}
 							}
 						}
@@ -631,7 +631,7 @@
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = ": Disabled."
+									raw_text = ": Deaktiviert."
 								}
 							}
 						}
@@ -639,7 +639,7 @@
 						space = { }
 
 						text_single = {
-							raw_text = "It only allows one save file."
+							raw_text = "It nur allows one save file."
 						}
 
 						expand = { }
@@ -831,7 +831,7 @@
 													text = "BOOKMARK_CHARACTER_TITLE_TYPE_NOMAD_CHIEFTAIN_OR_KHAN"
 												}
 												text_single = {
-													raw_text = ", [BookmarkCharacter.GetAge] years old."
+													raw_text = ", [BookmarkCharacter.GetAge] Jahre alt."
 												}
 											}
 
@@ -840,7 +840,7 @@
 
 												text_single = {
 													layoutpolicy_horizontal = expanding
-													raw_text = "House [BookmarkCharacter.GetDynastyTemplate.GetName]."
+													raw_text = "Haus [BookmarkCharacter.GetDynastyTemplate.GetName]."
 													align = left
 												}
 
@@ -885,7 +885,7 @@
 
 												text_single = {
 													layoutpolicy_horizontal = expanding
-													raw_text = "[GetDataModelSize(BookmarkCharacter.GetRelatedCharacters)] Related characters:"
+													raw_text = "[GetDataModelSize(BookmarkCharacter.GetRelatedCharacters)] Related Charaktere:"
 												}
 
 												flowcontainer = {
@@ -904,7 +904,7 @@
 											spacer = { size = { 0 10 }}
 
 											text_single = {
-												raw_text = "Description:"
+												raw_text = "Beschreibung:"
 												visible = "[GetVariableSystem.Exists( 'show_character_info' )]"
 												layoutpolicy_horizontal = expanding
 											}
@@ -927,7 +927,7 @@
 
 											text_single = {
 												layoutpolicy_horizontal = expanding
-												raw_text = "Escape to go back or use numbers to switch to another character."
+												raw_text = "Escape zu zurück oder use numbers zu switch zu another Charakter."
 											}
 
 										}
@@ -957,7 +957,7 @@
 									}
 									blockoverride "extra" {
 										text_single = {
-											raw_text = ": Enabled."
+											raw_text = ": Aktiviert."
 										}
 									}
 								}
@@ -971,7 +971,7 @@
 									}
 									blockoverride "extra" {
 										text_single = {
-											raw_text = ": Disabled."
+											raw_text = ": Deaktiviert."
 										}
 									}
 								}
@@ -979,7 +979,7 @@
 								space = { }
 
 								text_single = {
-									raw_text = "It only allows one save file."
+									raw_text = "It nur allows one save file."
 								}
 
 								expand = { }
@@ -3358,7 +3358,7 @@ types OCR {
 
 		blockoverride "extra" {
 			text_single = {
-				raw_text = ", Selected"
+				raw_text = ", Ausgewählt"
 				visible = "[GameSetup.IsBookmarkSelected( Bookmark.Self )]"
 				align = left
 			}
@@ -3460,7 +3460,7 @@ types OCR {
 		}
 		blockoverride "pre" {
 			text_single = {
-				raw_text = "Change to"
+				raw_text = "Ändern zu"
 				visible = "[Not(GameSetup.IsBookmarkGroupSelected( BookmarkGroup.Self ))]"
 			}
 		}

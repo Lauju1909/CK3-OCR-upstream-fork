@@ -282,7 +282,7 @@
 				layoutpolicy_horizontal = expanding
 				onclick = "[GetScriptedGui('find_languages').Execute( GuiScope.SetRoot( Character.MakeScope ).End )]"
 			    blockoverride "text" {
-			        raw_text = "Refresh languages, Shift E."
+			        raw_text = "Aktualisieren languages, Umschalt E."
 			    }
 			}
 			button_checked_text = {
@@ -292,7 +292,7 @@
 				onclick = "[GetScriptedGui('find_languages').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 				visible = "[Or(GetPlayer.HasRoyalCourt, GetPlayer.MakeScope.Var('all_languages').IsSet)]"
 				blockoverride "text" {
-					raw_text = "Show all languages, Shift A."
+					raw_text = "Anzeigen alle languages, Umschalt A."
 				}
 				blockoverride "visible" {
 					visible = "[Not(GetPlayer.MakeScope.Var('all_languages').IsSet)]"

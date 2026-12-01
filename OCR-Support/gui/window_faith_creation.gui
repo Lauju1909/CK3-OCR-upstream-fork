@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ################## FAITH CREATION ####################
 ######################################################
 
@@ -81,7 +81,7 @@ window = {
 				layoutpolicy_horizontal = expanding
 				shortcut = confirm
 			    blockoverride "text" {
-			        raw_text = "Finalize faith"
+			        raw_text = "Finalize Glaube"
 			    }
 			    blockoverride "disabled" {
 					visible = "[Not(FaithCreationWindow.CanCreateFaith)]"
@@ -89,11 +89,11 @@ window = {
 				blockoverride "extra" {
 					text_single = {
 						visible = "[Not(FaithCreationWindow.CanCreateFaith)]"
-						raw_text = ". Click to see details"
+						raw_text = ". Klicken zum see Details"
 						align = left
 					}
 					text_single = {
-						raw_text = ". Hotkey Enter"
+						raw_text = ". Taste Enter"
 						align = left
 					}
 				}
@@ -123,7 +123,7 @@ window = {
 						dot = { }
 
 						text_single = {
-							raw_text = " You have [GetPlayer.GetPiety]."
+							raw_text = " Du hast [GetPlayer.GetPiety]."
 							visible = "[GreaterThan_int32( FaithCreationWindow.CalcPietyMissing, '(int32)0' )]"
 						}
 					}
@@ -145,7 +145,7 @@ window = {
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						raw_text = "Click any tenet or doctrine to replace it."
+						raw_text = "Klicke any tenet oder doctrine zu replace it."
 					}
 
 					vbox = {
@@ -398,7 +398,7 @@ window = {
 					margin = { 10 0 }
 
 					text_single = {
-						raw_text = "Effects:"
+						raw_text = "Effekte:"
 						layoutpolicy_horizontal = expanding
 						visible = "[FaithCreationWindow.CanCreateFaith]"
 					}
@@ -438,7 +438,7 @@ window = {
 							dot = { }
 
 							text_single = {
-								raw_text = " You have [GetPlayer.GetPiety]."
+								raw_text = " Du hast [GetPlayer.GetPiety]."
 								visible = "[GreaterThan_int32( FaithCreationWindow.CalcPietyMissing, '(int32)0' )]"
 							}
 							expand = { }
@@ -694,13 +694,13 @@ window = {
 
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "After clicking on a text field, you can use Tab to switch to the next one."
+					raw_text = "After clicking on a text field, du kannst use Tab zu switch zu the next one."
 					visible = "[StringIsEmpty( FaithCreationWindow.GetNewFaithName )]"
 				}
 
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "Remember to exit OCR results before using space, so you don't misclick."
+					raw_text = "Remember zu exit OCR results before using space, so du don't misclick."
 					visible = "[StringIsEmpty( FaithCreationWindow.GetNewFaithName )]"
 				}
 
@@ -826,7 +826,7 @@ window = {
 							text_single = {
 								name = "text"
 								margin_left = 10
-								raw_text = "Enter description."
+								raw_text = "Enter Beschreibung."
 								align = left
 							}
 						}
@@ -921,14 +921,14 @@ window = {
 									    }
 										blockoverride "extra" {
 											text_single = {
-												raw_text = ", disabled"
+												raw_text = ", deaktiviert"
 												visible = "[Not(GuiFaithCreationDoctrineItem.CanPick)]"
 											}
 											text_single = {
 												raw_text = ", [piety_i][FaithDoctrine.CalcPietyCostWithFervorDiscount( GuiFaithDoctrineItem.GetFaith )]."
 											}
 											text_single = {
-												raw_text = " Selected."
+												raw_text = " Ausgewählt."
 												visible = "[GuiFaithCreationDoctrineItem.IsSelected]"
 											}
 										}
@@ -1243,7 +1243,7 @@ types "FaithCreation"
 
 						button_text = {
 						    blockoverride "text" {
-						        raw_text = "[Select_CString(CharacterSelectionList.GetSortOrder, 'In ascending', 'In descending')] order."
+						        raw_text = "[Select_CString(CharacterSelectionList.GetSortOrder, 'In aufsteigender', 'In absteigender')] Reihenfolge."
 						    }
 							onclick = "[CharacterSelectionList.RevertSortOrder]"
 						}

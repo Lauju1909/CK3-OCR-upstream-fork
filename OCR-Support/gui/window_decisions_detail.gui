@@ -154,7 +154,7 @@ types DecisionDetailViewTypes
 				layoutpolicy_horizontal = expanding
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "Description:"
+					raw_text = "Beschreibung:"
 				}
 
 				text_multi_wide = {
@@ -196,7 +196,7 @@ types DecisionDetailViewTypes
     tooltip = "[DecisionDetailView.GetConfirmTooltip]"
     onclick = "[DecisionDetailView.Confirm]"
 		blockoverride "text" {
-			raw_text = "Confirm [DecisionDetailView.GetConfirmText]"
+			raw_text = "Bestätigen [DecisionDetailView.GetConfirmText]"
 		}
 		blockoverride "hotkey" {
 			visible = "[DecisionDetailView.CanConfirm]"
@@ -235,7 +235,7 @@ types DecisionDetailViewTypes
 					onclick = "[DecisionDetailView.ToggleCustomWidgetState]"
 
 					blockoverride "text" {
-						raw_text = "Next step: [DecisionDetailView.GetNextStepButtonLabel]"
+						raw_text = "Nächste step: [DecisionDetailView.GetNextStepButtonLabel]"
 					}
 
 					clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_advance"

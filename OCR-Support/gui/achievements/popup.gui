@@ -1,4 +1,4 @@
-types Achievements
+﻿types Achievements
 {
 	type achievement_spacer_horizontal = widget {
 		size = { 5 0 }
@@ -132,7 +132,7 @@ window = {
 			layoutpolicy_horizontal = expanding
 			onclick = "[Set('clear_achievements', 'yes')]"
 			blockoverride "text" {
-				raw_text = "Dismiss"
+				raw_text = "Schließen"
 			}
 		}
 		expand = {}

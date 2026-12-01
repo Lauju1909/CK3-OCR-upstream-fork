@@ -1,4 +1,4 @@
-
+﻿
 ######################################################
 #################### WAR RESULTS #####################
 ######################################################
@@ -67,7 +67,7 @@ window = {
 			layoutpolicy_horizontal = expanding
 			onclick = "[WarResultsWindow.Close]"
 			blockoverride "text" {
-					raw_text = "Minimize to alerts, escape."
+					raw_text = "Minimize zu Warnungen, escape."
 			}
 		}
 

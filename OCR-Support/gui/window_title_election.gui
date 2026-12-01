@@ -87,7 +87,7 @@ window = {
 				shortcut = map_mode_dejure_empires
 				blockoverride "extra" {
 					text_single = {
-						raw_text = "Overview [Collapse('election_header')] Shift E."
+						raw_text = "Overview [Collapse('election_header')] Umschalt E."
 					}
 				}
 			}
@@ -271,7 +271,7 @@ window = {
 
 							text_single = {
 								tooltip = "SUCCESSION_ELECTION_WINDOW_CANDIDATE_SCORE"
-								raw_text = " Score: [SuccessionElectionWindowCandidate.GetScore|V]."
+								raw_text = " Punktestand: [SuccessionElectionWindowCandidate.GetScore|V]."
 								using = Font_Size_Medium
 							}
 							widget = {
@@ -320,7 +320,7 @@ window = {
 								raw_text = ", C"
 							}
 							text_single = {
-								raw_text = ", Selected"
+								raw_text = ", Ausgewählt"
 								visible = "[Not(GetVariableSystem.Exists('election_view_candidates'))]"
 							}
 							dot = { }
@@ -340,7 +340,7 @@ window = {
 								raw_text = ", E"
 							}
 							text_single = {
-								raw_text = ", Selected"
+								raw_text = ", Ausgewählt"
 								visible = "[GetVariableSystem.Exists('election_view_candidates')]"
 							}
 							dot = { }
@@ -418,7 +418,7 @@ window = {
 															}
 
 															text_single = {
-																raw_text = "Rank [SuccessionElectionWindowCandidate.GetElectionRank|V],"
+																raw_text = "Rang [SuccessionElectionWindowCandidate.GetElectionRank|V],"
 																visible = "[NotEqualTo_uint32( SuccessionElectionWindowCandidate.GetScore, '(uint32)0' )]"
 																align = left
 															}
@@ -426,7 +426,7 @@ window = {
 															text_single = {
 																visible = "[DataModelHasItems( SuccessionElectionWindowCandidate.GetElectors )]"
 																tooltip = "SUCCESSION_ELECTION_WINDOW_CANDIDATE_SCORE"
-																raw_text = "Score [SuccessionElectionWindowCandidate.GetScore|V]."
+																raw_text = "Punktestand [SuccessionElectionWindowCandidate.GetScore|V]."
 																align = left
 															}
 
@@ -472,7 +472,7 @@ window = {
 															}
 
 															text_single = {
-																raw_text = "Opinion of you: [Character.GetOpinionOf(GetPlayer)]."
+																raw_text = "Meinung von du: [Character.GetOpinionOf(GetPlayer)]."
 																tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 																visible = "[Not(Character.IsLocalPlayer)]"
 															}
@@ -502,13 +502,13 @@ window = {
 																	dot = { }
 																}
 																text_single = {
-																	raw_text = "[Character.Custom('character_health')] health,"
+																	raw_text = "[Character.Custom('character_health')] Gesundheit,"
 																	visible = "[Not(Character.IsDeadAndValid)]"
 																	tooltip = "[Character.GetHealthInfo]"
 																}
 																text_single = {
 																	# layoutpolicy_horizontal = expanding
-																	raw_text = " [GetDataModelSize(CharacterListItem.GetTraits)] traits."
+																	raw_text = " [GetDataModelSize(CharacterListItem.GetTraits)] Eigenschaften."
 																	using = tooltip_se
 
 																	tooltipwidget = {
@@ -532,7 +532,7 @@ window = {
 																						margin_left = 3
 																						visible = "[Trait.IsValid]"
 																						datacontext = "[Character.GetFaith]"
-																						raw_text = "[Trait.GetNameNoTooltip(Character.Self)][AddTextIf(Faith.IsTraitVirtue( Trait.Self ), ' (virtue)')][AddTextIf(Faith.IsTraitSin( Trait.Self ), ' (sin)')][AddTextIf(Trait.IsInheritable, ' (inheritable)')]."
+																						raw_text = "[Trait.GetNameNoTooltip(Character.Self)][AddTextIf(Faith.IsTraitVirtue( Trait.Self ), ' (Tugend)')][AddTextIf(Faith.IsTraitSin( Trait.Self ), ' (Sünde)')][AddTextIf(Trait.IsInheritable, ' (vererbbar)')]."
 																						tooltip = "trait_tooltip"
 																					}
 																				}
@@ -673,7 +673,7 @@ window = {
 														tooltipwidget = vote_reason_tooltip
 
 														text_single = {
-															raw_text = "Score difference:"
+															raw_text = "Punktestand difference:"
 														}
 
 														text_single = {
@@ -692,7 +692,7 @@ window = {
 
 												text_single = {
 													visible = "[Not(SuccessionElectionWindowElector.GetElectorCandidate.GetCandidate.IsValid)]"
-													raw_text = "No"
+													raw_text = "Keine"
 													margin_right = 3
 												}
 
@@ -730,7 +730,7 @@ window = {
 														tooltip = "SUCCESSION_ELECTION_WINDOW_CANDIDATE_SCORE"
 
 														text_single = {
-															raw_text = "Score:"
+															raw_text = "Punktestand:"
 														}
 
 														text_single = {

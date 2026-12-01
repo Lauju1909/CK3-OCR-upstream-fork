@@ -85,7 +85,7 @@
 								margin_left = 5
 
 								text_single = {
-									raw_text = "Enter name here."
+									raw_text = "Namen hier eingeben."
 									margin_left = 5
 									visible = "[StringIsEmpty(TitleCustomizationWindow.GetTitleNameText)]"
 								}
@@ -96,7 +96,7 @@
 							onclick = "[TitleCustomizationWindow.ToggleUsesDefiniteForm]"
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "[Select_CString(TitleCustomizationWindow.UsesDefiniteForm, 'Enabled short style', 'Short style disabled')]. Click to toggle."
+								raw_text = "[Select_CString(TitleCustomizationWindow.UsesDefiniteForm, 'Kurzstil aktiviert', 'Kurzstil deaktiviert')]. Klicken zum umschalten."
 							}
 						}
 
@@ -128,7 +128,7 @@
 								margin_left = 5
 
 								text_single = {
-									raw_text = "Enter name here."
+									raw_text = "Namen hier eingeben."
 									margin_left = 5
 									visible = "[StringIsEmpty(TitleCustomizationWindow.GetAdjectiveText)]"
 								}
@@ -203,7 +203,7 @@
 					}
 					blockoverride "extra" {
 						text_single = {
-							raw_text = ", hotkey Escape."
+							raw_text = ", Taste Escape."
 						}
 					}
 					blockoverride "disabled" {

@@ -59,7 +59,7 @@
 				visible = "[GetVariableSystem.HasValue( 'tax_slot_vassal_tab', 'assign_vassals' )]"
 				blockoverride "pre" {
 					text_single = {
-						raw_text = "Other"
+						raw_text = "Andere"
 					}
 					text_single = {
 						raw_text = "Tab 1,"
@@ -80,7 +80,7 @@
 				onclick = "[GetVariableSystem.Set( 'tax_slot_vassal_tab', 'assign_vassals' )]"
 				blockoverride "pre" {
 					text_single = {
-						raw_text = "Other"
+						raw_text = "Andere"
 					}
 					text_single = {
 						raw_text = "Tab 2,"
@@ -110,7 +110,7 @@
 						spacing = 3
 
 						text_single = {
-							raw_text = "Current taxpayers: [TaxSlot.GetTaxedVassalsAmount] out of [TaxSlot.GetVassalLimit],"
+							raw_text = "Aktuell taxpayers: [TaxSlot.GetTaxedVassalsAmount] von [TaxSlot.GetVassalLimit],"
 						}
 
 						text_single = {
@@ -140,7 +140,7 @@
 									spacing = 3
 
 									text_single = {
-										raw_text = "Effects:"
+										raw_text = "Effekte:"
 									}
 
 									text_single = {
@@ -157,12 +157,12 @@
 									datacontext = "[TaxSlotVassalWindow.GetRemoveChanges]"
 
 									text_single = {
-										raw_text = "Will result in:"
+										raw_text = "Führt zu:"
 									}
 									spacing = 3
 
 									text_single = {
-										raw_text = "Taxes:"
+										raw_text = "Steuern:"
 									}
 
 									text_single = {
@@ -184,7 +184,7 @@
 									comma = {}
 
 									text_single = {
-										raw_text = "Levies:"
+										raw_text = "Aufgebote:"
 									}
 
 									text_single = {
@@ -434,7 +434,7 @@
 									spacing = 3
 
 									text_single = {
-										raw_text = "Effects:"
+										raw_text = "Effekte:"
 									}
 
 									text_single = {
@@ -451,12 +451,12 @@
 									datacontext = "[TaxSlotVassalWindow.GetAssignChanges]"
 
 									text_single = {
-										raw_text = "Will result in:"
+										raw_text = "Führt zu:"
 									}
 									spacing = 3
 
 									text_single = {
-										raw_text = "Taxes:"
+										raw_text = "Steuern:"
 									}
 
 									text_single = {
@@ -478,7 +478,7 @@
 									comma = {}
 
 									text_single = {
-										raw_text = "Levies:"
+										raw_text = "Aufgebote:"
 									}
 
 									text_single = {
@@ -557,7 +557,7 @@
 									visible = "[Isnt('unassigned_vassals')]"
 								}
 								blockoverride "text" {
-									raw_text = "show only [CountItems] unassigned, shift D."
+									raw_text = "anzeigen nur [CountItems] unassigned, shift D."
 									hbox = {
 										name = "items"
 										datacontext = "[TaxSlotVassalWindow.AccessUnassignedVassalsBase]"
@@ -787,7 +787,7 @@ types OCR
 					spacing =3
 
 					text_single = {
-						raw_text = "Selected,"
+						raw_text = "Ausgewählt,"
 						alwaystransparent = yes
 						block "selected_icon" {}
 					}
@@ -827,11 +827,11 @@ types OCR
 				}
 				text_single = {
 					alwaystransparent = yes
-					raw_text = "gold [UnassignedVassalList.GetTaxableIncome( CharacterListItem.Self )|=2],"
+					raw_text = "Gold [UnassignedVassalList.GetTaxableIncome( CharacterListItem.Self )|=2],"
 				}
 
 				text_single = {
-					raw_text = "levies"
+					raw_text = "Aufgebote"
 				}
 
 				text_single = {
@@ -845,7 +845,7 @@ types OCR
 			block "taxes" {}
 
 			text_single = {
-				raw_text = "[Character.GetOpinionOf(GetPlayer)|=] opinion,"
+				raw_text = "[Character.GetOpinionOf(GetPlayer)|=] Meinung,"
 				tooltip = "[Character.GetOpinionBreakdownText(GetPlayer)]"
 			}
 

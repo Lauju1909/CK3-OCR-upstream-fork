@@ -44,14 +44,14 @@
 				}
 
 				text_single = {
-					raw_text = "[Situation.MakeScope.ScriptValue('steppe_size')] counties."
+					raw_text = "[Situation.MakeScope.ScriptValue('steppe_size')] Grafschaften."
 				}
 
 				text_single = {
 					visible = no
 					# visible = "[SteppeWindow.IsSubRegionSelected( SituationSubRegion.Self )]"
 					# visible = "[Or(Isnt('steppe_tab'), Has('steppe_tab', SituationSubRegion.GetNameNoTooltip))]"
-					raw_text = "[SituationSubRegion.GetCurrentPhase.GetType.GetName] for [SituationSubRegion.GetCurrentPhase.GetEndDate.GetTimeToDate] in [SituationSubRegion.GetName]."
+					raw_text = "[SituationSubRegion.GetCurrentPhase.GetType.GetName] für [SituationSubRegion.GetCurrentPhase.GetEndDate.GetTimeToDate] in [SituationSubRegion.GetName]."
 					# GetTimeDiffFromNow
 				}
 
@@ -65,7 +65,7 @@
 				visible = "[Isnt('steppe_tab')]"
 				onclick = "[Set('steppe_tab', 'current_season')]"
 				blockoverride "text" {
-					raw_text = "[SituationSubRegion.GetCurrentPhase.GetType.GetName] in [SituationSubRegion.GetNameNoTooltip], your region. Season details, E."
+					raw_text = "[SituationSubRegion.GetCurrentPhase.GetType.GetName] in [SituationSubRegion.GetNameNoTooltip], dein region. Season Details, E."
 				}
 			}
 		}
@@ -84,7 +84,7 @@
 					text_single = {
 						layoutpolicy_horizontal = expanding
 						visible = "[Isnt('gurkhan_tip')]"
-						raw_text = "Strongest nomad of the Steppe, or Gurkhan:"
+						raw_text = "Strongest nomad von the Steppe, oder Gurkhan:"
 					}
 
 					button_text = {
@@ -104,7 +104,7 @@
 						}
 						blockoverride "extra" {
 							text_single = {
-								raw_text = "[Character.GetHerdAndRaisedHorde|0*] herd,"
+								raw_text = "[Character.GetHerdAndRaisedHorde|0*] Herde,"
 
 								tooltipwidget = {
 									herd_breakdown_hud_toolip = {
@@ -140,7 +140,7 @@
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						raw_text = "There is no gurkhan, somehow. Something went wrong."
+						raw_text = "There ist keine gurkhan, somehow. Something went wrong."
 						datacontext = "[SteppeWindow.GetGurkhan]"
 						visible = "[Not(Character.IsValid)]"
 					}
@@ -153,7 +153,7 @@
 							}
 							, = {}
 							text_single = {
-								raw_text = "[Situation.MakeScope.ScriptValue('all_nomads')], Shift E."
+								raw_text = "[Situation.MakeScope.ScriptValue('all_nomads')], Umschalt E."
 							}
 							text_single = {
 								raw_text = "[Situation.MakeScope.ScriptValue('all_nomads_indy')] fully independent."
@@ -189,7 +189,7 @@
 								datacontext = "[Scope.GetCharacter]"
 								blockoverride "pre" {
 									text_single = {
-										raw_text = "Strongest: [Character.GetPrimaryTitle.GetNameNoTierNoTooltip], [Character.GetMilitaryStrengthText] soldiers."
+										raw_text = "Strongest: [Character.GetPrimaryTitle.GetNameNoTierNoTooltip], [Character.GetMilitaryStrengthText] Soldaten."
 									}
 								}
 							}
@@ -206,7 +206,7 @@
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						raw_text = "[GetDataModelSize(Situation.MakeScope.GetList('regions'))] Steppe regions, select for more details."
+						raw_text = "[GetDataModelSize(Situation.MakeScope.GetList('regions'))] Steppe regions, wählen für mehr Details."
 					}
 
 					vbox = {
@@ -238,11 +238,11 @@
 									}
 
 									text_single = {
-										raw_text = "[GetDataModelSize(SituationSubRegion.GetParticipatingCharacters)] rulers,"
+										raw_text = "[GetDataModelSize(SituationSubRegion.GetParticipatingCharacters)] Herrscher,"
 									}
 
 									text_single = {
-										raw_text = "[Scope.ScriptValue('situation_region_size')] counties,"
+										raw_text = "[Scope.ScriptValue('situation_region_size')] Grafschaften,"
 									}
 
 									text_single = {
@@ -283,7 +283,7 @@
 								}
 
 								text_single = {
-									raw_text = "based on [CourtPosition.GetAptitudeText] aptitude of your [CourtPosition.GetNameNoTooltip]."
+									raw_text = "based on [CourtPosition.GetAptitudeText] aptitude von dein [CourtPosition.GetNameNoTooltip]."
 									margin_top = 2
 								}
 							}
@@ -356,7 +356,7 @@
 							char_name = {
 								blockoverride "pre" {
 									text_single = {
-										raw_text = "Your [CourtPosition.GetName]:"
+										raw_text = "Dein [CourtPosition.GetName]:"
 									}
 								}
 								blockoverride "extra" {
@@ -383,7 +383,7 @@
 							}
 
 							text_single = {
-								raw_text = "[GetDataModelSize(CourtPositionType.GetTasks)] tasks available:"
+								raw_text = "[GetDataModelSize(CourtPositionType.GetTasks)] Aufgaben verfügbar:"
 							}
 
 							flowcontainer = {
@@ -472,7 +472,7 @@
 										}
 										text_single = {
 											visible = "[ObjectsEqual(SteppeWindow.GetPlayerSubRegion, SituationSubRegion.Self)]"
-											raw_text = "your region."
+											raw_text = "dein region."
 										}
 									}
 								}
@@ -486,10 +486,10 @@
 									}
 									blockoverride "extra" {
 										text_single = {
-											raw_text = "for [SituationPhase.GetEndDate.GetTimeToDate]."
+											raw_text = "für [SituationPhase.GetEndDate.GetTimeToDate]."
 										}
 										text_single = {
-											raw_text = "Season details, E."
+											raw_text = "Season Details, E."
 										}
 									}
 								}
@@ -498,7 +498,7 @@
 								button_text = {
 									shortcut = character_finder
 									blockoverride "text" {
-										raw_text = "[Scope.Title.MakeScope.ScriptValue('situation_region_size')] counties, C."
+										raw_text = "[Scope.Title.MakeScope.ScriptValue('situation_region_size')] Grafschaften, C."
 									}
 									blockoverride "extra" {
 										text_single = {
@@ -510,7 +510,7 @@
 								# rulers
 								button_text = {
 									blockoverride "text" {
-										raw_text = "[Scope.Title.MakeScope.ScriptValue('situation_region_participants')] rulers, G."
+										raw_text = "[Scope.Title.MakeScope.ScriptValue('situation_region_participants')] Herrscher, G."
 									}
 									blockoverride "extra" {
 										text_single = {
@@ -537,7 +537,7 @@
 								}
 
 								text_single = {
-									raw_text = "Next season predictions, select for details."
+									raw_text = "Nächste season predictions, wählen für Details."
 								}
 
 								flowcontainer = {
@@ -617,7 +617,7 @@
 									visible = "[Not(Scope.Title.GetHolder.GetTopLiege.IsLocalPlayer)]"
 									datacontext = "[Scope.Title.GetCountyData.GetCapital]"
 									blockoverride "text" {
-										raw_text = "Closest county:"
+										raw_text = "Nächstgelegene Grafschaft:"
 									}
 									blockoverride "extra" {
 										text_single = {

@@ -73,12 +73,12 @@
 							spacing = 3
 
 							text_single = {
-								raw_text = "Current"
+								raw_text = "Aktuell"
 							}
 
 							text_single = {
 								datacontext = "[TaxSlotObligationsWindow.GetCurrentTaxBreakdown]"
-								raw_text = "Taxes: [ValueBreakdown.GetValue],"
+								raw_text = "Steuern: [ValueBreakdown.GetValue],"
 
 								tooltipwidget = {
 									tax_contribution_tooltip = {}
@@ -88,7 +88,7 @@
 
 							text_single = {
 								datacontext = "[TaxSlotObligationsWindow.GetCurrentLevyBreakdown]"
-								raw_text = "levies: [ValueBreakdown.GetValue]."
+								raw_text = "Aufgebote: [ValueBreakdown.GetValue]."
 
 								tooltipwidget = {
 									tax_contribution_tooltip = {
@@ -119,7 +119,7 @@
 							text_single = {
 								layoutpolicy_horizontal = expanding
 								datacontext = "[TaxSlotObligationsWindow.GetPreviewTaxBreakdown]"
-								raw_text = "Taxes will change from [TaxSlotObligationsWindow.GetCurrentTaxBreakdown.GetValue] to [ValueBreakdown.GetValue],"
+								raw_text = "Steuern will ändern von [TaxSlotObligationsWindow.GetCurrentTaxBreakdown.GetValue] zu [ValueBreakdown.GetValue],"
 
 								tooltipwidget = {
 									tax_contribution_tooltip = {}
@@ -130,7 +130,7 @@
 							text_single = {
 								layoutpolicy_horizontal = expanding
 								datacontext = "[TaxSlotObligationsWindow.GetPreviewLevyBreakdown]"
-								raw_text = "Levies will change from [TaxSlotObligationsWindow.GetCurrentLevyBreakdown.GetValue] to [ValueBreakdown.GetValue]."
+								raw_text = "Aufgebote will ändern von [TaxSlotObligationsWindow.GetCurrentLevyBreakdown.GetValue] zu [ValueBreakdown.GetValue]."
 
 								tooltipwidget = {
 									tax_contribution_tooltip = {
@@ -198,7 +198,7 @@
 					text_single = {
 						visible = "[TaxSlotObligationsWindow.HasObligationChanges]"
 						layoutpolicy_horizontal = expanding
-						raw_text = "Won't be able to change the decree for [GetDefine('NTaxSlot', 'TAX_DECREE_COOLDOWN')|0] years."
+						raw_text = "Won't be able zu ändern the decree für [GetDefine('NTaxSlot', 'TAX_DECREE_COOLDOWN')|0] Jahre."
 					}
 
 					hbox = {
@@ -234,7 +234,7 @@
 								onclick = "[TaxSlotObligationsWindow.SelectObligation( TaxSlotObligation.Self )]"
 								visible = "[IsCurrentTaxObligation( TaxSlotObligation.Self )]"
 								blockoverride "text" {
-									raw_text = "Cancel, B."
+									raw_text = "Abbrechen, B."
 								}
 							}
 						}
@@ -250,7 +250,7 @@
 							layoutpolicy_horizontal = expanding
 							onclick = "[Toggle('current_decree_details')]"
 							blockoverride "text" {
-								raw_text = "All details, [CollapseIf(Isnt('current_decree_details'))] E."
+								raw_text = "Alle Details, [CollapseIf(Isnt('current_decree_details'))] E."
 							}
 						}
 
@@ -287,7 +287,7 @@
 									layoutpolicy_horizontal = expanding
 									onclick = "[Toggle('tax_warnings')]"
 									blockoverride "text" {
-										raw_text = "Warnings, [Collapse('tax_warnings')] Shift W."
+										raw_text = "Warnings, [Collapse('tax_warnings')] Umschalt W."
 									}
 								}
 
@@ -338,7 +338,7 @@
 
 							text_single = {
 								layoutpolicy_horizontal = expanding
-								raw_text = "[GetDataModelSize(TaxSlotObligationsWindow.GetObligations)] options:"
+								raw_text = "[GetDataModelSize(TaxSlotObligationsWindow.GetObligations)] Optionen:"
 							}
 
 							item = {
@@ -392,7 +392,7 @@ types TaxSlotObligationsTypes
 		}
 		blockoverride "pre" {
 			text_single = {
-				raw_text = "Can't use"
+				raw_text = "Nicht möglich use"
 				visible = "[And(Not(TaxSlotObligationsWindow.CanSelectObligation( TaxSlotObligation.Self )), And(Not(IsCurrentTaxObligation( TaxSlotObligation.Self )), Not(IsSelectedTaxObligation( TaxSlotObligation.Self ))))]"
 			}
 			text_single = {
@@ -407,7 +407,7 @@ types TaxSlotObligationsTypes
 		blockoverride "extra" {
 			text_single = {
 				visible = "[Not(StringIsEmpty(TaxSlotObligationsWindow.GetInvalidVassalsForObligationDesc( TaxSlotObligation.Self)))]"
-				raw_text = "Some vassals are invalid!"
+				raw_text = "Some Vasallen sind invalid!"
 			}
 		}
 		onclick = "[Clear('tax_warnings')]"

@@ -61,7 +61,7 @@ window = {
 							}
 
 							text_single = {
-								raw_text = "against [BattleSummaryWindow.GetRightSideMainParticipant.GetPrimaryTitle.GetNameNoTierNoTooltip]"
+								raw_text = "gegen [BattleSummaryWindow.GetRightSideMainParticipant.GetPrimaryTitle.GetNameNoTierNoTooltip]"
 							}
 
 							text_single = {
@@ -206,7 +206,7 @@ window = {
 							layoutpolicy_horizontal = expanding
 
 							text_single = {
-								raw_text = "You lost [Subtract_float('(float)100', BattleSummaryWindow.GetLeftSideResult.GetLossPercent)|0]% of troops and"
+								raw_text = "Du lost [Subtract_float('(float)100', BattleSummaryWindow.GetLeftSideResult.GetLossPercent)|0]% von troops und"
 								tooltip = "[BattleSummaryWindow.GetLeftTotalTooltip]"
 							}
 
@@ -224,7 +224,7 @@ window = {
 							layoutpolicy_horizontal = expanding
 
 							text_single = {
-								raw_text = "You started with"
+								raw_text = "Du started mit"
 							}
 
 							space = { }
@@ -234,7 +234,7 @@ window = {
 							}
 
 							text_single = {
-								raw_text = " and lost [BattleSummaryWindow.GetLeftSideResult.GetNumberOfLostSoldiers|0]."
+								raw_text = " und lost [BattleSummaryWindow.GetLeftSideResult.GetNumberOfLostSoldiers|0]."
 							}
 
 							text_single = {
@@ -248,7 +248,7 @@ window = {
 							layoutpolicy_horizontal = expanding
 
 							text_single = {
-								raw_text = "They started with"
+								raw_text = "They started mit"
 							}
 
 							space = { }
@@ -258,7 +258,7 @@ window = {
 							}
 
 							text_single = {
-								raw_text = " and lost [BattleSummaryWindow.GetRightSideResult.GetNumberOfLostSoldiers|0]."
+								raw_text = " und lost [BattleSummaryWindow.GetRightSideResult.GetNumberOfLostSoldiers|0]."
 							}
 
 							text_single = {
@@ -282,19 +282,19 @@ window = {
 								datacontext = "[BattleSummaryWindow.GetLeftSideResult.GetCommander]"
 								blockoverride "pre" {
 									text_single = {
-										raw_text = "Your commander,"
+										raw_text = "Dein Befehlshaber,"
 										margin_right = 3
 									}
 								}
 								blockoverride "extra" {
 									text_single = {
-										raw_text = "[Character.GetCommanderAdvantage] advantage."
+										raw_text = "[Character.GetCommanderAdvantage] Vorteil."
 									}
 								}
 							}
 
 							text_single = {
-								raw_text = "You had no commander."
+								raw_text = "Du had keine Befehlshaber."
 								datacontext = "[BattleSummaryWindow.GetLeftSideResult.GetCommander]"
 								visible = "[Not(Character.IsValid)]"
 							}
@@ -321,19 +321,19 @@ window = {
 								datacontext = "[BattleSummaryWindow.GetRightSideResult.GetCommander]"
 								blockoverride "pre" {
 									text_single = {
-										raw_text = "Their commander,"
+										raw_text = "Their Befehlshaber,"
 										margin_right = 3
 									}
 								}
 								blockoverride "extra" {
 									text_single = {
-										raw_text = "[Character.GetCommanderAdvantage] advantage."
+										raw_text = "[Character.GetCommanderAdvantage] Vorteil."
 									}
 								}
 							}
 
 							text_single = {
-								raw_text = "They had no commander."
+								raw_text = "They had keine Befehlshaber."
 								datacontext = "[BattleSummaryWindow.GetRightSideResult.GetCommander]"
 								visible = "[Not(Character.IsValid)]"
 							}
@@ -372,10 +372,10 @@ window = {
 								blockoverride "extra" {
 									comma = {}
 									text_single = {
-										raw_text = "tab 1,"
+										raw_text = "Reiter 1,"
 									}
 									text_single = {
-										raw_text = "Selected."
+										raw_text = "Ausgewählt."
 										visible = "[BattleSummaryWindow.IsSoldiersShown]"
 									}
 								}
@@ -393,10 +393,10 @@ window = {
 								blockoverride "extra" {
 									comma = {}
 									text_single = {
-										raw_text = "tab 2,"
+										raw_text = "Reiter 2,"
 									}
 									text_single = {
-										raw_text = "Selected."
+										raw_text = "Ausgewählt."
 										visible = "[BattleSummaryWindow.IsKnightsShown]"
 									}
 								}
@@ -432,7 +432,7 @@ window = {
 
 									blockoverride "dropdown_active_item_properties"
 									{
-										raw_text = "Sorted by [CString.GetString]."
+										raw_text = "Sortiert nach [CString.GetString]."
 									}
 
 									blockoverride "dropdown_item_properties"
@@ -448,7 +448,7 @@ window = {
 							button_text = {
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
-									raw_text = "In [Select_CString(BattleSummaryWindow.IsSortDescending, 'descending', 'ascending')] order."
+									raw_text = "In [Select_CString(BattleSummaryWindow.IsSortDescending, 'absteigend', 'aufsteigend')] Reihenfolge."
 								}
 								onclick = "[BattleSummaryWindow.ToggleSortOrder]"
 								onclick = "[BattleSummaryWindow.RestoreSort]"
@@ -469,7 +469,7 @@ window = {
 									}
 									blockoverride "extra" {
 										text_single = {
-											raw_text = ", Selected"
+											raw_text = ", Ausgewählt"
 											visible = "[GetVariableSystem.HasValue( 'regiment_tab', 'total' )]"
 										}
 										dot = { }
@@ -488,7 +488,7 @@ window = {
 									}
 									blockoverride "extra" {
 										text_single = {
-											raw_text = ", Selected"
+											raw_text = ", Ausgewählt"
 											visible = "[GetVariableSystem.HasValue( 'regiment_tab', 'main' )]"
 										}
 										dot = { }
@@ -507,7 +507,7 @@ window = {
 									}
 									blockoverride "extra" {
 										text_single = {
-											raw_text = ", Selected"
+											raw_text = ", Ausgewählt"
 											visible = "[GetVariableSystem.HasValue( 'regiment_tab', 'pursuit' )]"
 										}
 										dot = { }
@@ -536,7 +536,7 @@ window = {
 											layoutpolicy_horizontal = expanding
 											text_single = {
 												layoutpolicy_horizontal = expanding
-												raw_text = "Your soldiers:"
+												raw_text = "Dein Soldaten:"
 											}
 
 											vbox = {
@@ -552,7 +552,7 @@ window = {
 
 											text_single = {
 												layoutpolicy_horizontal = expanding
-												raw_text = "Enemy soldiers:"
+												raw_text = "Enemy Soldaten:"
 											}
 
 											vbox = {
@@ -581,7 +581,7 @@ window = {
 
 								button_text = {
 									blockoverride "text" {
-										raw_text = "Show [GetDataModelSize(BattleSummaryWindow.GetBattleEvents)] events, hotkey 3."
+										raw_text = "Anzeigen [GetDataModelSize(BattleSummaryWindow.GetBattleEvents)] Ereignisse, Taste 3."
 									}
 
 									onclick = "[GetVariableSystem.Set( 'knight_tab', 'events' )]"
@@ -595,7 +595,7 @@ window = {
 
 								button_text = {
 									blockoverride "text" {
-										raw_text = "Show stats, hotkey 3."
+										raw_text = "Anzeigen stats, Taste 3."
 									}
 									onclick = "[GetVariableSystem.Set( 'knight_tab', 'stats' )]"
 									onclick = "[BattleSummaryWindow.RestoreSort]"
@@ -627,19 +627,19 @@ window = {
 
 									blockoverride "dropdown_active_item_properties"
 									{
-										raw_text = "Sorted by [CString.GetString]."
+										raw_text = "Sortiert nach [CString.GetString]."
 									}
 
 									blockoverride "dropdown_item_properties"
 									{
-										raw_text = "Sort by [CString.GetString]."
+										raw_text = "Sortieren nach [CString.GetString]."
 									}
 								}
 
 								button_text = {
 									layoutpolicy_horizontal = expanding
 									blockoverride "text" {
-										raw_text = "In [Select_CString(BattleSummaryWindow.IsSortDescending, 'descending', 'ascending')] order."
+										raw_text = "In [Select_CString(BattleSummaryWindow.IsSortDescending, 'absteigend', 'aufsteigend')] Reihenfolge."
 									}
 									onclick = "[BattleSummaryWindow.ToggleSortOrder]"
 									onclick = "[BattleSummaryWindow.RestoreSort]"
@@ -662,7 +662,7 @@ window = {
 
 											text_single = {
 												layoutpolicy_horizontal = expanding
-												raw_text = "Your [GetDataModelSize( BattleSummaryWindow.GetLeftKnightsStats )] [BattleSummaryWindow.GetLeftSideMainParticipant.Custom('KnightCulturePlural')]."
+												raw_text = "Dein [GetDataModelSize( BattleSummaryWindow.GetLeftKnightsStats )] [BattleSummaryWindow.GetLeftSideMainParticipant.Custom('KnightCulturePlural')]."
 											}
 
 											vbox = {
@@ -792,7 +792,7 @@ window = {
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "[Select_CString(GetVariableSystem.Exists('battle_details'), 'Hide', 'See')] details, hotkey E."
+								raw_text = "[Select_CString(GetVariableSystem.Exists('battle_details'), 'Ausblenden', 'See')] Details, Taste E."
 							}
 							# visible = "[Not(Or(BattleSummaryWindow.IsSoldiersShown, BattleSummaryWindow.IsKnightsShown))]"
 							name = "show_more"
@@ -826,7 +826,7 @@ window = {
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "Pan to location, Shift Q."
+								raw_text = "Pan zu location, Umschalt Q."
 							}
 							onclick = "[BattleSummaryWindow.GoToProvince]"
 							shortcut = map_mode_dejure_duchies
@@ -856,7 +856,7 @@ types BattleSummary
 			}
 
 			text_single = {
-				raw_text = "[Character.GetProwess|0] prowess,"
+				raw_text = "[Character.GetProwess|0] Kampfgeschick,"
 				tooltip = "[Character.GetProwessBreakdown]"
 			}
 
@@ -1060,12 +1060,12 @@ types BattleSummary
 					space = { }
 
 					text_single = {
-						raw_text = "men"
+						raw_text = "Mann"
 					}
 				}
 
 				text_single = {
-					raw_text = "and lost"
+					raw_text = "und lost"
 				}
 
 				hbox = {
@@ -1107,7 +1107,7 @@ types BattleSummary
 
 
 					text_single = {
-						raw_text = "Had advantage."
+						raw_text = "Had Vorteil."
 						visible = "[EqualTo_int32( BattleSummaryWindow.GetBonusLeft( MenAtArmsType.Self ), '(int32)1' )]"
 					}
 

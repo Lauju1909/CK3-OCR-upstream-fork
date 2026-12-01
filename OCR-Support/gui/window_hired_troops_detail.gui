@@ -27,7 +27,7 @@
 				layoutpolicy_horizontal = expanding
 				blockoverride "header_text"
 				{
-					raw_text = "of [HiredTroop.GetName]"
+					raw_text = "von [HiredTroop.GetName]"
 				}
 				blockoverride "pre" {
 					text_single = {
@@ -163,7 +163,7 @@
 									visible = "[HiredTroop.CanBeHired]"
 								}
 								blockoverride "hotkey_text" {
-									raw_text = ", Enter or C"
+									raw_text = ", Enter oder C"
 								}
 
 								using = tooltip_ne
@@ -237,7 +237,7 @@
 										text = "HIRED_TROOPS_REQUEST_FROM_EMPEROR"
 									}
 									blockoverride "hotkey_text" {
-										raw_text = ", Enter or C"
+										raw_text = ", Enter oder C"
 									}
 								}
 
@@ -359,7 +359,7 @@
 								blockoverride "extra" {
 									comma = {}
 									text_single = {
-										raw_text = "Shift E."
+										raw_text = "Umschalt E."
 									}
 								}
 
@@ -402,7 +402,7 @@
 
 						text_single = {
 							layoutpolicy_horizontal = expanding
-							raw_text = "[GetDataModelSize(HiredTroop.GetRegiments)] men at arms."
+							raw_text = "[GetDataModelSize(HiredTroop.GetRegiments)] Mann at arms."
 						}
 
 						vbox = {
@@ -457,7 +457,7 @@
 							datacontext = "[HiredTroop.GetTitle.GetHolder]"
 							layoutpolicy_horizontal = expanding
 							text_single = {
-								raw_text = "[Character.MakeScope.ScriptValue( 'governor_efficiency_presented')|0]% efficiency,"
+								raw_text = "[Character.MakeScope.ScriptValue( 'governor_efficiency_presented')|0]% Effizienz,"
 								tooltip = ADMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY_TT
 							}
 							expand = {}
@@ -470,11 +470,11 @@
 
 							text_single = {
 								datacontext = "[HiredTroop.GetMartialSkillItem]"
-								raw_text = "[SkillItem.GetValue] Martial."
+								raw_text = "[SkillItem.GetValue] Kriegsführung."
 							}
 
 							text_single = {
-								raw_text = "[GetDataModelSize(HiredTroop.GetCommanderTraits)] Traits:"
+								raw_text = "[GetDataModelSize(HiredTroop.GetCommanderTraits)] Eigenschaften:"
 							}
 
 							expand =  { }
@@ -1385,7 +1385,7 @@ types OCR {
 			}
 
 			text_single = {
-				raw_text = "has [Title.MakeScope.ScriptValue('title_maa_size_ocr')|0] soldiers and is"
+				raw_text = "hat [Title.MakeScope.ScriptValue('title_maa_size_ocr')|0] Soldaten und ist"
 			}
 
 			text_single = {
@@ -1394,7 +1394,7 @@ types OCR {
 			}
 			text_single = {
 				visible = "[ObjectsEqual(Province.Self, GetPlayer.GetCapitalLocation)]"
-				raw_text = "Your capital, hotkey Home."
+				raw_text = "Deine Hauptstadt, Taste Home."
 			}
 
 			expand = {}
@@ -1415,11 +1415,11 @@ types OCR {
 				}
 				text_single = {
 					datacontext = "[HiredTroop.GetMartialSkillItem]"
-					raw_text = "[SkillItem.GetValue] Martial."
+					raw_text = "[SkillItem.GetValue] Kriegsführung."
 				}
 
 				text_single = {
-					raw_text = "[GetDataModelSize(HiredTroop.GetCommanderTraits)] Traits:"
+					raw_text = "[GetDataModelSize(HiredTroop.GetCommanderTraits)] Eigenschaften:"
 				}
 			}
 		}

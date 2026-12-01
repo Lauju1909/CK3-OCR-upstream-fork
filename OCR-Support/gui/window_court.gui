@@ -57,7 +57,7 @@
 
 				blockoverride "header_text"
 				{
-					raw_text = "Court. 3 Windows:"
+					raw_text = "Hof. 3 Windows:"
 				}
 
 				blockoverride "button_close"
@@ -187,7 +187,7 @@
 								comma = {}
 
 							  text_single = {
-							    raw_text = "from [PageStart('court_window_page')] to [PageEnd('court_window_page', GetPlayer.MakeScope.Var('court_window_page_size').GetValue, CharacterSelectionList.GetList)],"
+							    raw_text = "von [PageStart('court_window_page')] zu [PageEnd('court_window_page', GetPlayer.MakeScope.Var('court_window_page_size').GetValue, CharacterSelectionList.GetList)],"
 							  }
 
 							  button_text = {
@@ -195,7 +195,7 @@
 							    onclick = "[GetScriptedGui('resize_court_window_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							    blockoverride "text" {
 							      margin_left = -5
-							      raw_text = "Show [Select_CString(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('court_window_page_size').GetValue, '(CFixedPoint)10'), '5', '10')] per page, G."
+							      raw_text = "Anzeigen [Select_CString(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('court_window_page_size').GetValue, '(CFixedPoint)10'), '5', '10')] pro Seite, G."
 							    }
 							  }
 							}
@@ -256,7 +256,7 @@
 								}
 								blockoverride "toggle_text" {
 								  text_single = {
-								    raw_text = "Toggle: Shift D."
+								    raw_text = "Umschalten: Umschalt D."
 								  }
 								}
 								blockoverride "widget_index" {
@@ -334,7 +334,7 @@
 									    button_text = {
 												visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.Var('court_window_page').GetValue, '(CFixedPoint)0' )]"
 									      blockoverride "text" {
-									        raw_text = "Previous [GetPlayer.MakeScope.Var('court_window_page_size').GetValue|0], Z."
+									        raw_text = "Vorherige [GetPlayer.MakeScope.Var('court_window_page_size').GetValue|0], Z."
 									      }
 									      onclick = "[GetScriptedGui('prev_court_window_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 									      shortcut = decrease_speed_2
@@ -346,7 +346,7 @@
 									      shortcut = map_mode_landless_rulers
 									      using = paper_flip_back_ocr
 									      blockoverride "text" {
-									        raw_text = "Reset, Control R."
+									        raw_text = "Zurücksetzen, Steuerung R."
 									      }
 									    }
 
@@ -356,7 +356,7 @@
 									  button_text = {
 									    layoutpolicy_horizontal = expanding
 									    blockoverride "text" {
-									      raw_text = "Next [GetPlayer.MakeScope.Var('court_window_page_size').GetValue|0], X."
+									      raw_text = "Nächste [GetPlayer.MakeScope.Var('court_window_page_size').GetValue|0], X."
 									    }
 									    onclick = "[GetScriptedGui('next_court_window_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 									    visible = "[GreaterThan_int32( Subtract_int32( GetDataModelSize( CharacterSelectionList.GetList ), FixedPointToInt(GetPlayer.MakeScope.Var('court_window_page').GetValue )), FixedPointToInt(GetPlayer.MakeScope.Var('court_window_page_size').GetValue) )]"
@@ -517,7 +517,7 @@
 							button_text = {
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
-									raw_text = "Ransom all"
+									raw_text = "Ransom alle"
 								}
 								blockoverride "disabled" {
 									align = left
@@ -531,7 +531,7 @@
 							button_text = {
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
-									raw_text = "Release all"
+									raw_text = "Release alle"
 								}
 								blockoverride "disabled" {
 									visible = "[Not(CourtWindow.CanDoMassPrisonerAction('release'))]"
@@ -544,7 +544,7 @@
 							button_text = {
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
-									raw_text = "Execute all"
+									raw_text = "Execute alle"
 								}
 								blockoverride "disabled" {
 									visible = "[Not(CourtWindow.CanDoMassPrisonerAction('execute'))]"

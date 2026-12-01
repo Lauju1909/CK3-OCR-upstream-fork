@@ -60,7 +60,7 @@
 						}
 
 						text_single = {
-							raw_text = "[Inventory.GetNumOfArtifactInCategory( 'inventory' )] artifacts,"
+							raw_text = "[Inventory.GetNumOfArtifactInCategory( 'inventory' )] Artefakte,"
 							datacontext = "[InventoryView.GetArtifactClaimsList]"
 						}
 					}
@@ -81,12 +81,12 @@
 						}
 					}
 					blockoverride "text" {
-						raw_text = "Court Artifacts, tab 4."
+						raw_text = "Hof Artefakte, Reiter 4."
 					}
 					blockoverride "extra" {
 						text_single = {
 							visible = "[Is('court_artifacts')]"
-							raw_text = "selected."
+							raw_text = "ausgewählt."
 						}
 					}
 					shortcut = speed_4
@@ -107,7 +107,7 @@
 						}
 					}
 					blockoverride "text" {
-						raw_text = "Court Artifacts, control Q."
+						raw_text = "Hof Artefakte, Kontrolle Q."
 					}
 					shortcut = map_mode_government
 					# onclick = "[VariableSystem.Set( 'artifacts_tab', 'artifacts' )]"
@@ -122,7 +122,7 @@
 					datacontext = "[InventoryView.GetArtifactClaimsList]"
 					visible = "[DataModelHasItems(ArtifactClaimsList.GetClaims)]"
 					blockoverride "text" {
-						raw_text = "[GetDataModelSize(ArtifactClaimsList.GetClaims)] artifact claims, C."
+						raw_text = "[GetDataModelSize(ArtifactClaimsList.GetClaims)] artifact Ansprüche, C."
 					}
 					shortcut = character_finder
 					onclick = "[VariableSystem.Set( 'claims', 'yes' )]"
@@ -141,7 +141,7 @@
 					# visible = "[Isnt('artifact_filters')]"
 					datacontext = "[InventoryView.GetArtifactClaimsList]"
 					blockoverride "text" {
-						raw_text = "All existing artifacts, L."
+						raw_text = "Alle existing Artefakte, L."
 					}
 					shortcut = explore_legends
 					onclick = "[GetVariableSystem.Clear('claims')]"
@@ -184,7 +184,7 @@
 						}
 
 						text_single = {
-							raw_text = "artifacts."
+							raw_text = "Artefakte."
 							visible = "[GetScriptedGui('filter_artifacts_all').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						}
 					}
@@ -206,7 +206,7 @@
 					onclick = "[GetScriptedGui('filter_artifacts_all').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					onclick = "[GetScriptedGui('artifacts_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					blockoverride "text" {
-						raw_text = "Show All, Control F."
+						raw_text = "Anzeigen Alle, Steuerung F."
 					}
 					shortcut = map_mode_county_control
 					visible = "[Not(GetScriptedGui('filter_artifacts_all').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ))]"
@@ -224,7 +224,7 @@
 					using = sgui_click_reset
 
 					blockoverride "text" {
-						raw_text = "Refresh list, hotkey Shift E. Close with Escape."
+						raw_text = "Aktualisieren Liste, Taste Umschalt E. Schließen mit Escape."
 					}
 				}
 			}
@@ -274,7 +274,7 @@
 							visible = "[And( Not( VariableSystem.Exists( 'claims' ) ), Not( VariableSystem.Exists( 'court_artifacts' ) ) )]"
 							shortcut = army_split_half
 							blockoverride "text" {
-								raw_text = "Filters, hotkey F."
+								raw_text = "Filters, Taste F."
 							}
 							onclick = "[GetVariableSystem.Toggle('artifact_filters')]"
 						}
@@ -282,7 +282,7 @@
 						button_text = {
 							shortcut = map_mode_realms
 							blockoverride "text" {
-								raw_text = "[Select_CString(GetVariableSystem.Exists('artifact_effects'), 'Show', 'Hide')] effects, hotkey E."
+								raw_text = "[Select_CString(GetVariableSystem.Exists('artifact_effects'), 'Anzeigen', 'Ausblenden')] Effekte, Taste E."
 							}
 							onclick = "[GetVariableSystem.Toggle('artifact_effects')]"
 						}
@@ -290,13 +290,13 @@
 						button_text = {
 							shortcut = mapmode_house_secondary
 							blockoverride "text" {
-								raw_text = "[Select_CString(GetVariableSystem.Exists('artifact_desc'), 'Hide', 'Show')] descriptions, Shift D."
+								raw_text = "[Select_CString(GetVariableSystem.Exists('artifact_desc'), 'Ausblenden', 'Anzeigen')] Beschreibungen, Umschalt D."
 							}
 							onclick = "[GetVariableSystem.Toggle('artifact_desc')]"
 						}
 
 						text_single = {
-							raw_text = "Click an artifact to equip or unequip."
+							raw_text = "Klicke an artifact zu equip oder unequip."
 							align = left
 							visible = "[And(InventoryView.GetCharacter.IsLocalPlayer, Not(VariableSystem.Exists( 'claims' )))]"
 						}
@@ -315,11 +315,11 @@
 
 							button_text = {
 						    blockoverride "text" {
-					        raw_text = "All [Inventory.GetNumOfArtifactInCategory( 'inventory' )] artifacts"
+					        raw_text = "Alle [Inventory.GetNumOfArtifactInCategory( 'inventory' )] Artefakte"
 						    }
 								blockoverride "extra" {
 									text_single = {
-										raw_text = ", Selected"
+										raw_text = ", Ausgewählt"
 										visible = "[And(Not( InventoryView.HasSelectedSlot ), Isnt('court_artifacts'))]"
 										align = left
 									}
@@ -347,7 +347,7 @@
 											visible = "[And( InventoryView.GetCharacter.IsLocalPlayer, GreaterThan_int32( LocalPlayerNewArtifacts.GetNumNewArtifactsOfSlot( InventorySlotType.GetSlotTypeString ), '(int32)0' ) )]"
 										}
 										text_single = {
-											raw_text = ", Selected"
+											raw_text = ", Ausgewählt"
 											align = left
 											visible = "[InventoryView.SelectedSlotHasType( InventorySlotType.Self )]"
 										}
@@ -367,7 +367,7 @@
 						layoutpolicy_horizontal = expanding
 						shortcut = map_mode_dejure_empires
 					    blockoverride "text" {
-					        raw_text = "[AddTextIf(GetVariableSystem.Exists('equipped'), 'Do not ')]Show only equipped, Shift E."
+					        raw_text = "[AddTextIf(GetVariableSystem.Exists('equipped'), 'Do not ')]Anzeigen nur equipped, Umschalt E."
 					    }
 						visible = "[Not(GetVariableSystem.Exists('claims'))]"
 						onclick = "[GetVariableSystem.Toggle('equipped')]"
@@ -405,7 +405,7 @@
 						layoutpolicy_horizontal = expanding
 
 						text_single = {
-							raw_text = "Srot by"
+							raw_text = "Srot von"
 						}
 
 						dropdown_menu_standard = {
@@ -433,7 +433,7 @@
 
 						button_text = {
 							blockoverride "text" {
-								raw_text = "[Select_CString(InventoryView.IsArtifactSortOrderDescending, 'In descending', 'In ascending')] order."
+								raw_text = "[Select_CString(InventoryView.IsArtifactSortOrderDescending, 'In absteigender', 'In aufsteigender')] Reihenfolge."
 							}
 							onclick = "[InventoryView.ToggleArtifactSortOrder]"
 						}
@@ -461,7 +461,7 @@
 
 						blockoverride "dropdown_active_item_properties"
 						{
-							raw_text = "Sort by [Localize( CString.GetString )]."
+							raw_text = "Sortieren nach [Localize( CString.GetString )]."
 						}
 
 						blockoverride "dropdown_item_properties"
@@ -472,7 +472,7 @@
 
 					button_text = {
 						blockoverride "text" {
-							raw_text = "[Select_CString(ArtifactClaimsList.IsSortOrderDescending, 'In descending', 'In ascending')] order."
+							raw_text = "[Select_CString(ArtifactClaimsList.IsSortOrderDescending, 'In absteigender', 'In aufsteigender')] Reihenfolge."
 						}
 						onclick = "[ArtifactClaimsList.ToggleSortOrder]"
 					}
@@ -566,7 +566,7 @@
 							text_single = {
 								visible = "[GreaterThan_int32(PdxGuiWidget.CountVisibleChildren, '(int32)1')]"
 								layoutpolicy_horizontal = expanding
-								raw_text = "[Subtract_int32(PdxGuiWidget.AccessParent.CountVisibleChildren, '(int32)1')] new artifacts:"
+								raw_text = "[Subtract_int32(PdxGuiWidget.AccessParent.CountVisibleChildren, '(int32)1')] neu Artefakte:"
 							}
 
 							item = {
@@ -686,7 +686,7 @@
 					button_text = {
 						layoutpolicy_horizontal = expanding
 						blockoverride "text" {
-							raw_text = "Sorted by [Select_CString(GetScriptedGui('sort_rarity').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'rarity', 'distance')]. Sort by [Select_CString(GetScriptedGui('sort_rarity').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'distance', 'rarity')]."
+							raw_text = "Sortiert nach [Select_CString(GetScriptedGui('sort_rarity').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'Seltenheit', 'Entfernung')]. Sortieren nach [Select_CString(GetScriptedGui('sort_rarity').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'Entfernung', 'Seltenheit')]."
 						}
 						onclick = "[GetScriptedGui('sort_rarity').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						onclick = "[GetScriptedGui('artifacts_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -702,7 +702,7 @@
 						spacing = 1
 
 						text_single = {
-							raw_text = "Filter by type, use number keys:"
+							raw_text = "Filter von type, use number keys:"
 						}
 
 						button_text = {
@@ -717,7 +717,7 @@
 							blockoverride "extra" {
 								text_single = {
 									visible = "[GetScriptedGui('filter_artifacts_helmet').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-									raw_text = ", Selected"
+									raw_text = ", Ausgewählt"
 									align = left
 								}
 								dot = { }
@@ -736,7 +736,7 @@
 							blockoverride "extra" {
 								text_single = {
 									visible = "[GetScriptedGui('filter_artifacts_regalia').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-									raw_text = ", Selected"
+									raw_text = ", Ausgewählt"
 									align = left
 								}
 								dot = { }
@@ -755,7 +755,7 @@
 							blockoverride "extra" {
 								text_single = {
 									visible = "[GetScriptedGui('filter_artifacts_primary_armament').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-									raw_text = ", Selected"
+									raw_text = ", Ausgewählt"
 									align = left
 								}
 								dot = { }
@@ -774,7 +774,7 @@
 							blockoverride "extra" {
 								text_single = {
 									visible = "[GetScriptedGui('filter_artifacts_armor').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-									raw_text = ", Selected"
+									raw_text = ", Ausgewählt"
 									align = left
 								}
 								dot = { }
@@ -793,7 +793,7 @@
 							blockoverride "extra" {
 								text_single = {
 									visible = "[GetScriptedGui('filter_artifacts_miscellaneous').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-									raw_text = ", Selected"
+									raw_text = ", Ausgewählt"
 									align = left
 								}
 								dot = { }
@@ -1652,7 +1652,7 @@ types InventoryViewTypes
 						blockoverride "extra" {
 							text_single = {
 								margin_left = -2
-								raw_text = "[AddTextIf(StringIsEmpty(Artifact.GetNameNoTooltip),'Unnamed')][Artifact.GetNameNoTooltip],"
+								raw_text = "[AddTextIf(StringIsEmpty(Artifact.GetNameNoTooltip),'Unbenannt')][Artifact.GetNameNoTooltip],"
 							}
 							text_single = {
 								raw_text = "[Artifact.GetRarityAndSlotType]."
@@ -1708,7 +1708,7 @@ types InventoryViewTypes
 
 						button_text = {
 							blockoverride "text" {
-								raw_text = "View details."
+								raw_text = "Anzeigen Details."
 							}
 							onclick = "[ToggleGameViewData( 'artifact_details', Artifact.GetID )]"
 							onclick = "[LocalPlayerNewArtifacts.RemoveNewArtifact( Artifact.Self )]"
@@ -1719,7 +1719,7 @@ types InventoryViewTypes
 							visible = "[Artifact.IsValid]"
 							tooltip = "[Artifact.GetDurabilityTooltip]"
 							text_single = {
-								raw_text = "Does not decay."
+								raw_text = "Verfällt nicht."
 								visible = "[Not(Artifact.ShouldDecay)]"
 							}
 
@@ -1733,7 +1733,7 @@ types InventoryViewTypes
 
 							text_single = {
 								visible = "[And( Artifact.ShouldDecay, GreaterThanOrEqualTo_int32( Artifact.GetYearsUntilDecay, '(int32)0' ) )]"
-								raw_text = "of durability left."
+								raw_text = "von Haltbarkeit übrig."
 							}
 
 							text_single = {
@@ -1742,12 +1742,12 @@ types InventoryViewTypes
 
 							# in case a unique gets damaged
 							text_single = {
-								raw_text = ", durability [Artifact.GetDurability]"
+								raw_text = ", Haltbarkeit [Artifact.GetDurability]"
 								visible = "[And(GreaterThan_CFixedPoint(Artifact.GetMaxDurability, Artifact.GetDurability), Not(Artifact.ShouldDecay))]"
 							}
 
 							text_single = {
-								raw_text = " Maximum is [Artifact.GetMaxDurability]."
+								raw_text = " Maximum ist [Artifact.GetMaxDurability]."
 								visible = "[GreaterThan_CFixedPoint(Artifact.GetMaxDurability, Artifact.GetDurability)]"
 							}
 
@@ -1821,7 +1821,7 @@ types InventoryViewTypes
 
 				block "claim" {
 					text_single = {
-						raw_text = "You have a claim."
+						raw_text = "Du hast a Anspruch."
 						align = left
 					}
 				}
@@ -1844,7 +1844,7 @@ types InventoryViewTypes
 						visible = "[Not(Artifact.GetOwner.IsPlayerInteractionValid('declare_war_interaction'))]"
 					}
 					blockoverride "text" {
-						raw_text = "Declare war."
+						raw_text = "Declare Krieg."
 					}
 					enabled = "[Artifact.GetOwner.IsPlayerInteractionValid('declare_war_interaction')]"
 					onclick = "[Artifact.GetOwner.OpenDeclareWarViewWithArtifactCB]"
@@ -2117,7 +2117,7 @@ types InventoryViewTypes
 					}
 					blockoverride "extra" {
 						text_single = {
-							raw_text = "[Character.GetMilitaryStrengthText] soldiers."
+							raw_text = "[Character.GetMilitaryStrengthText] Soldaten."
 						}
 					}
 				}

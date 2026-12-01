@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "epidemics_window"
 	widgetid = "epidemics_window"
 	layer = windows_layer
@@ -43,11 +43,11 @@ window = {
 							visible = "[EpidemicsWindow.HasFocusedEpidemic]"
 							datacontext = "[EpidemicsWindow.GetFocusedEpidemic]"
 							text_single = {
-								raw_text = "Showing"
+								raw_text = "Zeige"
 							}
 							text_single = {
 								visible = "[Is('infected_realm')]"
-								raw_text = "baronies of"
+								raw_text = "baronies von"
 							}
 							text_single = {
 								name = "epidemic_in_focus_heading"
@@ -283,7 +283,7 @@ window = {
 							visible = "[IsDataModelEmpty(EpidemicsWindow.GetOwnRealmEpidemics)]"
 
 							text_single = {
-								raw_text = "No"
+								raw_text = "Keine"
 							}
 
 							text_single = {
@@ -339,7 +339,7 @@ window = {
 							visible = "[IsDataModelEmpty(EpidemicsWindow.GetNearbyEpidemics)]"
 
 							text_single = {
-								raw_text = "No"
+								raw_text = "Keine"
 							}
 
 							text_single = {
@@ -395,7 +395,7 @@ window = {
 							visible = "[IsDataModelEmpty(EpidemicsWindow.GetOtherEpidemics)]"
 
 							text_single = {
-								raw_text = "No"
+								raw_text = "Keine"
 							}
 
 							text_single = {
@@ -528,12 +528,12 @@ types OCR
 			datacontext = "[EpidemicType.GetTrait]"
 			datacontext = "[GetNullCharacter]"
 			# tooltip = "[Trait.GetFullDescription( Character.Self, Character.GetFaith )]"
-			raw_text = "[Trait.GetName( Character.Self)] effects, see tooltip."
+			raw_text = "[Trait.GetName( Character.Self)] Effekte, siehe Tooltip."
 		}
 
 		text_single = {
 			layoutpolicy_horizontal = expanding
-			raw_text = "Realm effects, see tooltip."
+			raw_text = "Reich Effekte, siehe Tooltip."
 			visible = "[EpidemicType.HasRealmModifiers]"
 
 			tooltipwidget = {
@@ -557,7 +557,7 @@ types OCR
 
 		text_single = {
 			layoutpolicy_horizontal = expanding
-			raw_text = "Effect on provinces, see tooltip."
+			raw_text = "Effect on provinces, siehe Tooltip."
 			visible = "[Or( EpidemicType.HasProvinceModifiers, EpidemicType.HasCountyModifiers )]"
 
 			tooltipwidget = {
@@ -689,7 +689,7 @@ types OCR
 
 							text_single = {
 								visible = "[ObjectsEqual( MyCapital, Province.Self)]"
-								raw_text = "your capital"
+								raw_text = "deine Hauptstadt"
 							}
 						}
 
@@ -720,7 +720,7 @@ types OCR
 				}
 
 				text_single = {
-					raw_text = "Capital,"
+					raw_text = "Hauptstadt,"
 					visible = "[Province.IsRealmCapital]"
 				}
 
@@ -811,7 +811,7 @@ types OCR
 	type text_num_of_infections = text_single {
 		layoutpolicy_horizontal = expanding
 		visible = "[Isnt('infected_realm')]"
-		raw_text = "[PdxGuiWidget.AccessParent.FindChild('infections').CountVisibleChildren] realms infected. Select for details."
+		raw_text = "[PdxGuiWidget.AccessParent.FindChild('infections').CountVisibleChildren] realms infected. Wähle für Details."
 	}
 }
 

@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ################## DESIGNATE HEIR ####################
 ######################################################
 
@@ -62,7 +62,7 @@ window = {
 			blockoverride "pre_name" {
 				text_single = {
 					visible = "[CharacterListItem.GetBool( 'is_selected' )]"
-					raw_text = "Selected,"
+					raw_text = "Ausgewählt,"
 				}
 			}
 

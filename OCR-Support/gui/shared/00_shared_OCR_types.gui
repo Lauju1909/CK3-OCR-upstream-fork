@@ -1,4 +1,4 @@
-types OCR {
+﻿types OCR {
 
   type hbox_personality_traits = hbox {
     spacing = 3
@@ -16,7 +16,7 @@ types OCR {
   type hbox_other_traits = hbox {
 
     text_single = {
-      raw_text = "[CountItems] traits"
+      raw_text = "[CountItems] Eigenschaften"
 
       hbox = {
         name = "items"
@@ -52,7 +52,7 @@ types OCR {
   }
 
   type text_health = text_single {
-    raw_text = "[Character.Custom('character_health')] health."
+    raw_text = "[Character.Custom('character_health')] Gesundheit."
   	tooltip = "[Character.GetHealthInfo]"
   }
 
@@ -147,12 +147,12 @@ types OCR {
 				}
 
 				text_single = {
-					raw_text = "contract,"
+					raw_text = "Vertrag,"
 				}
 
 				text_single = {
 					visible = "[ObjectsEqual(MyCapital, TaskContract.GetLocation)]"
-					raw_text = "at your [GetPlayer.GetDomicile.GetType.GetName]"
+					raw_text = "at dein [GetPlayer.GetDomicile.GetType.GetName]"
 				}
 
 				text_single = {
@@ -173,13 +173,13 @@ types OCR {
 			}
 			blockoverride "extra" {
 				text_single = {
-					raw_text = "[Character.GetFirstNameNoTooltip] of"
+					raw_text = "[Character.GetFirstNameNoTooltip] von"
 				}
 				text_single = {
 					raw_text = "[Character.GetPrimaryTitle.GetNameNoTierNoTooltip],"
 				}
 				text_single = {
-					raw_text = "opinion [Character.GetOpinionOf( GetPlayer )|=],"
+					raw_text = "Meinung [Character.GetOpinionOf( GetPlayer )|=],"
 					tooltip = "[Character.GetOpinionBreakdownText( GetPlayer )]"
 				}
 				text_single = {
@@ -196,7 +196,7 @@ types OCR {
 			layoutpolicy_horizontal = expanding
 			datacontext = "[TaskContract.GetEmployer]"
 			visible = "[Not(Character.IsValid)]"
-			raw_text = "No contractor."
+			raw_text = "Keine contractor."
 		}
 
 		hbox = {
@@ -263,7 +263,7 @@ types OCR {
       }
       text_single = {
         visible = "[Scope.Title.GetHolder.GetTopLiege.IsLocalPlayer]"
-        raw_text = "your realm."
+        raw_text = "dein Reich."
       }
     }
   }

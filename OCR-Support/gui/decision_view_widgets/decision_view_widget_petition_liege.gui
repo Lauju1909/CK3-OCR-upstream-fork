@@ -1,4 +1,4 @@
-# Required controller: decision_option_list_controller
+﻿# Required controller: decision_option_list_controller
 
 vbox = {
 	name = "decision_view_widget_petition_liege"
@@ -78,7 +78,7 @@ vbox = {
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						raw_text = "[CountItems] enabled petitions:"
+						raw_text = "[CountItems] aktiviert petitions:"
 
 						hbox = {
 							name = "items"
@@ -107,7 +107,7 @@ vbox = {
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						raw_text = "[CountItems] disabled petitions:"
+						raw_text = "[CountItems] deaktiviert petitions:"
 
 						hbox = {
 							name = "items"
@@ -155,10 +155,10 @@ types OCR {
 				block "enabled" {
 					visible = no
 				}
-				raw_text = "Disabled,"
+				raw_text = "Deaktiviert,"
 			}
 			text_single = {
-				raw_text = "Selected,"
+				raw_text = "Ausgewählt,"
 				visible = "[Entry.IsSelected]"
 			}
 		}

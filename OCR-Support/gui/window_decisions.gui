@@ -48,7 +48,7 @@
 
 						text_single = {
 							visible = "[Has('decision_tab', 'decision')]"
-							raw_text = "window."
+							raw_text = "Fenster."
 						}
 
 						text_single = {
@@ -78,14 +78,14 @@
 				shortcut = action_list
 				blockoverride "extra" {
 					text_single = {
-						raw_text = "Switch to"
+						raw_text = "Wechseln zu"
 					}
 					text_single = {
 						raw_text = "DECISIONS_VIEW_DECISION_TAB_TITLE"
 					}
 					, = {}
 					text_single = {
-						raw_text = "hotkey tab."
+						raw_text = "Taste Reiter."
 					}
 				}
 				visible = "[Has('decision_tab', 'task_contract')]"
@@ -106,7 +106,7 @@
 					}
 					, = {}
 					text_single = {
-						raw_text = "hotkey tab."
+						raw_text = "Taste Reiter."
 					}
 				}
 			}
@@ -127,7 +127,7 @@
 					}
 					blockoverride "extra" {
 						text_single = {
-							raw_text = "Show only enabled decisions, Shift E."
+							raw_text = "Anzeigen nur aktiviert decisions, Umschalt E."
 						}
 					}
 				}
@@ -135,7 +135,7 @@
 				text_single = {
 					visible = "[Isnt('enabled_decisions')]"
 					layoutpolicy_horizontal = expanding
-					raw_text = "You may preview a decision even if it's disabled."
+					raw_text = "Du kannst preview a decision even if it's deaktiviert."
 				}
 			}
 		}
@@ -151,7 +151,7 @@
 					layoutpolicy_horizontal = expanding
 					shortcut = map_mode_dejure_empires
 					blockoverride "text" {
-						raw_text = "[GetDataModelSize(DecisionsView.GetDecisionGroupItems)] groups, collapse all with Shift E, expand with E, focus with numbers."
+						raw_text = "[GetDataModelSize(DecisionsView.GetDecisionGroupItems)] groups, collapse alle mit Umschalt E, expand mit E, focus mit numbers."
 					}
 					onclick = "[PdxGuiTriggerAllAnimations('collapse_decisions')]"
 					visible = "[Isnt('decision_focus')]"
@@ -255,7 +255,7 @@
 				text_single = {
 					visible = "[IsDataModelEmpty(GetPlayer.GetAcceptedTaskContracts)]"
 					layoutpolicy_horizontal = expanding
-					raw_text = "New issues will appear in suggestions."
+					raw_text = "Neu issues will appear in Vorschläge."
 				}
 
 				hbox = {

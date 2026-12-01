@@ -208,7 +208,7 @@
 
 				blockoverride "header_text"
 				{
-					raw_text = "[PdxGuiWidget.AccessParent.AccessParent.AccessParent.FindChild('attedning_characters_list').CountVisibleChildren] attending knights."
+					raw_text = "[PdxGuiWidget.AccessParent.AccessParent.AccessParent.FindChild('attedning_characters_list').CountVisibleChildren] attending Ritter."
 				}
 
 				blockoverride "button_close"
@@ -262,11 +262,11 @@
 										button_text = {
 											layoutpolicy_horizontal = expanding
 											blockoverride "text" {
-												raw_text = "Not participating,"
+												raw_text = "Nicht participating,"
 											}
 											blockoverride "extra" {
 												text_single = {
-													raw_text = "click to allow."
+													raw_text = "klicken zum allow."
 												}
 											}
 											onclick = "[Activity.RemoveCharacterFromSubset(Character.Self, 'spectator')]"
@@ -280,7 +280,7 @@
 											}
 											blockoverride "extra" {
 												text_single = {
-													raw_text = "click to forbid."
+													raw_text = "klicken zum forbid."
 												}
 											}
 											onclick = "[Activity.AddCharacterToSubset(Character.Self, 'spectator')]"
@@ -329,7 +329,7 @@
 					visible = "[Isnt('all_contest_skills')]"
 				}
 				blockoverride "text" {
-					raw_text = "show all aptitudes, E."
+					raw_text = "anzeigen alle aptitudes, E."
 				}
 			}
 		}

@@ -206,7 +206,7 @@ window = {
 							shortcut = map_mode_realms
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "Close decisions."
+								raw_text = "Schließen decisions."
 							}
 							visible = "[GetVariableSystem.Exists('showing_ending_decisions')]"
 							using = close_window_ocr
@@ -265,7 +265,7 @@ window = {
 
 												text_single = {
 													margin_left = 3
-													raw_text = "is [StruggleWindow.GetStruggle.GetCurrentPhase.GetNameNoTooltip]. See tooltip for the description."
+													raw_text = "ist [StruggleWindow.GetStruggle.GetCurrentPhase.GetNameNoTooltip]. Siehe Tooltip für the Beschreibung."
 												}
 
 												dot = { }
@@ -284,7 +284,7 @@ window = {
 												onclick = "[GetVariableSystem.SetOrToggle('struggle_effects', 'current')]"
 												blockoverride "pre" {
 													text_single = {
-														raw_text = "View"
+														raw_text = "Anzeigen"
 													}
 												}
 												blockoverride "text" {
@@ -457,7 +457,7 @@ window = {
 							}
 							comma = {}
 							text_single = {
-								raw_text = "sorted by points"
+								raw_text = "sorted von Punkte"
 							}
 
 							dot_l = { }
@@ -481,7 +481,7 @@ window = {
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "show only"
+									raw_text = "anzeigen nur"
 								}
 								text_single = {
 									raw_text = "[CountItems]"
@@ -499,7 +499,7 @@ window = {
 									}
 								}
 								text_single = {
-									raw_text = "completed catalysts, Shift E."
+									raw_text = "completed catalysts, Umschalt E."
 								}
 
 							}
@@ -582,7 +582,7 @@ window = {
 						layoutpolicy_horizontal = expanding
 						blockoverride "pre" {
 							text_single = {
-								raw_text = "Show"
+								raw_text = "Anzeigen"
 								visible = "[Not(GetVariableSystem.HasValue('struggle_effects', 'current'))]"
 							}
 						}
@@ -591,7 +591,7 @@ window = {
 						}
 						blockoverride "extra" {
 							text_single = {
-								raw_text = "Selected"
+								raw_text = "Ausgewählt"
 								visible = "[GetVariableSystem.HasValue('struggle_effects', 'current')]"
 							}
 						}
@@ -610,7 +610,7 @@ window = {
 								layoutpolicy_horizontal = expanding
 								blockoverride "pre" {
 									text_single = {
-										raw_text = "Show"
+										raw_text = "Anzeigen"
 										visible = "[Or(GetVariableSystem.HasValue('struggle_effects', 'current'), Not(ObjectsEqual(StruggleWindow.GetSelectedPhase, StrugglePhase.Self)))]"
 										align = left
 									}
@@ -621,7 +621,7 @@ window = {
 								blockoverride "extra" {
 									text_single = {
 										align = left
-										raw_text = "Selected"
+										raw_text = "Ausgewählt"
 										visible = "[And(ObjectsEqual(StruggleWindow.GetSelectedPhase, StrugglePhase.Self), Not(GetVariableSystem.HasValue('struggle_effects', 'current')))]"
 									}
 								}
@@ -679,7 +679,7 @@ window = {
 						shortcut = map_mode_realms
 						onclick = "[Toggle('decision_desc')]"
 						blockoverride "text" {
-							raw_text = "Description,"
+							raw_text = "Beschreibung,"
 						}
 						blockoverride "extra" {
 							text_single = {
@@ -781,18 +781,18 @@ types OCR {
 					}
 
 					text_single = {
-						raw_text = "is leading"
+						raw_text = "ist leading"
 						visible = "[ObjectsEqual(Struggle.GetCurrentLeadingPhase, StrugglePhase.Self)]"
 					}
 
 					comma = {}
 
 					text_single = {
-						raw_text = "[Struggle.GetPhaseValue(StrugglePhase.Self)] points out of [Struggle.GetPhaseDurationValue]."
+						raw_text = "[Struggle.GetPhaseValue(StrugglePhase.Self)] Punkte von [Struggle.GetPhaseDurationValue]."
 					}
 
 					text_single = {
-						raw_text = "Click to view its catalysts"
+						raw_text = "Klicken zum Ansicht its catalysts"
 						# visible = "[Not(ObjectsEqual(StruggleWindow.GetSelectedPhase, StrugglePhase.Self))]"
 					}
 
@@ -817,7 +817,7 @@ types OCR {
 				flowcontainer = {
 
 					text_single = {
-						raw_text = "See this tooltip for the description."
+						raw_text = "See this Tooltip für the Beschreibung."
 					}
 					tooltipwidget = {
 						struggle_phase_tooltip = {}
@@ -851,7 +851,7 @@ types OCR {
 						onclick = "[Set('culture_effects', 'yes')]"
 						onclick = "[Set('other_effects', 'yes')]"
 						blockoverride "text" {
-							raw_text = "Collapse all, E."
+							raw_text = "Collapse alle, E."
 						}
 					}
 
@@ -1028,7 +1028,7 @@ types OCR {
 				ignoreinvisible = yes
 
 			text_single = {
-				raw_text = "[SelectLocalization(GreaterThan_int32(GetDataModelSize(StruggleWindow.GetEndingDecisions), '(int32)1'), 'ENDING_DECISION_BUTTON_LABEL_MULTIPLE', 'ENDING_DECISION_BUTTON_LABEL_SINGLE')], hotkey E."
+				raw_text = "[SelectLocalization(GreaterThan_int32(GetDataModelSize(StruggleWindow.GetEndingDecisions), '(int32)1'), 'ENDING_DECISION_BUTTON_LABEL_MULTIPLE', 'ENDING_DECISION_BUTTON_LABEL_SINGLE')], Taste E."
 			}
 
 			space = { }

@@ -80,14 +80,14 @@ window = {
 				text_single = {
 					visible = "[Isnt('activity_tip')]"
 					layoutpolicy_horizontal = expanding
-					raw_text = "Costs are average and can be lowered. You may preview activities that you can't host."
+					raw_text = "Costs sind average und can be lowered. Du kannst preview activities that du kannst't host."
 				}
 
 				button_text = {
 					layoutpolicy_horizontal = expanding
 					shortcut = map_mode_dejure_empires
 					blockoverride "text" {
-						raw_text = "[PdxGuiWidget.AccessParent.AccessParent.AccessParent.AccessParent.FindChild('activities').CountVisibleChildren] groups, collapse all with Shift E, expand with E, focus with numbers."
+						raw_text = "[PdxGuiWidget.AccessParent.AccessParent.AccessParent.AccessParent.FindChild('activities').CountVisibleChildren] groups, collapse alle mit Umschalt E, expand mit E, focus mit numbers."
 					}
 					onclick = "[PdxGuiTriggerAllAnimations('collapse_activities')]"
 				}
@@ -368,7 +368,7 @@ window = {
 						}
 
 						text_single = {
-							raw_text = "Description:"
+							raw_text = "Beschreibung:"
 							layoutpolicy_horizontal = expanding
 						}
 
@@ -536,7 +536,7 @@ window = {
 							spacing = 3
 
 							text_single = {
-								raw_text = "[Character.GetOpinionOf( GetPlayer) ] opinion of you. Yours of [Character.GetHerHim] is [GetPlayer.GetOpinionOf( Character.Self)]."
+								raw_text = "[Character.GetOpinionOf( GetPlayer) ] Meinung von du. Yours von [Character.GetHerHim] ist [GetPlayer.GetOpinionOf( Character.Self)]."
 								tooltip = "[Character.GetOpinionBreakdownText( GetPlayer )]"
 							}
 
@@ -1002,7 +1002,7 @@ types OCR {
 				blockoverride "pre" {
 					text_single = {
 						margin_left = -3
-						raw_text = "of"
+						raw_text = "von"
 					}
 				}
 				blockoverride "relation" {

@@ -1,4 +1,4 @@
-types Filters {
+﻿types Filters {
 	type filter_item = hbox {
 		# spacing = -2
 		# margin_bottom = 10
@@ -17,7 +17,7 @@ types Filters {
 			}
 
 			blockoverride "text_button_drop" {
-				raw_text = "[AddTextIf(EqualTo_string(CharacterListFilterOption.GetName, 'All'), 'Show ')][CharacterListFilterOption.GetName][AddTextIf(Not(EqualTo_string(CharacterListFilterOption.GetName, 'All')), ' option')]."
+				raw_text = "[AddTextIf(EqualTo_string(CharacterListFilterOption.GetName, 'Alle'), 'Show ')][CharacterListFilterOption.GetName][AddTextIf(Not(EqualTo_string(CharacterListFilterOption.GetName, 'Alle')), ' option')]."
 				margin_left = 2
 				# tooltip = "[CharacterListFilterOption.GetDescription]"
 			}
@@ -86,7 +86,7 @@ types Filters {
 					layoutpolicy_horizontal = expanding
 
 					text_single = {
-						raw_text = "Filters[AddTextIf(Not(CharacterSelectionList.IsAllDefault), ', applied')]"
+						raw_text = "Filters[AddTextIf(Not(CharacterSelectionList.IsAllDefault), ', angewendet')]"
 						margin_left = 10
 					}
 
@@ -116,7 +116,7 @@ types Filters {
 					layoutpolicy_horizontal = expanding
 					shortcut = increase_speed_2
 					blockoverride "text" {
-						raw_text = "Reset to Defaults, X" #CHARACTER_RESET_FILTERS
+						raw_text = "Zurücksetzen zu Defaults, X" #CHARACTER_RESET_FILTERS
 					}
 					name = "drop_filters"
 					focuspolicy = click
@@ -159,7 +159,7 @@ types Filters {
 
 					blockoverride "dropdown_active_item_properties"
 					{
-						raw_text = "[AddTextIf(CharacterSelectionList.HasSelectedPreset, 'Preset: ')][SelectLocalization(CharacterSelectionList.HasSelectedPreset, CharacterSelectionList.GetSelectedPreset.GetName, 'CHARACTER_LIST_OPEN_FILTER_PRESET_BUTTON_SELECT')]."
+						raw_text = "[AddTextIf(CharacterSelectionList.HasSelectedPreset, 'Voreinstellung: ')][SelectLocalization(CharacterSelectionList.HasSelectedPreset, CharacterSelectionList.GetSelectedPreset.GetName, 'CHARACTER_LIST_OPEN_FILTER_PRESET_BUTTON_SELECT')]."
 					}
 
 					blockoverride "dropdown_item_properties"
@@ -231,7 +231,7 @@ types Filters {
 										background = { using = Background_Area_Border_Solid }
 										visible = "[Not(CharacterSelectionList.HasTextInEdit)]"
 										name = "text"
-										raw_text = " Enter text here to search."
+										raw_text = " Enter text hier zu search."
 										align = left
 
 									}
@@ -586,7 +586,7 @@ types Filters {
 						ontextedited = "[CharacterSelectionList.OnFilterPresetNameEdit]"
 
 						text_single = {
-							raw_text = "Enter name here."
+							raw_text = "Namen hier eingeben."
 							margin_left = 5
 							visible = "[StringIsEmpty(CharacterSelectionList.GetFilterPresetName)]"
 						}

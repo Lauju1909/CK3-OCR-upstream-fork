@@ -65,11 +65,11 @@
 
 							text_single = {
 								visible = "[Not(Or( IsFeudalAGOT, IsAdministrativeRuler( Character ) ))]"
-								raw_text = "Clan vassal contract"
+								raw_text = "Clan Vasall Vertrag"
 							}
 
 							text_single = {
-								raw_text = "with"
+								raw_text = "mit"
 							}
 						}
 						datacontext = "[SubjectContract.GetSubject]"
@@ -153,16 +153,16 @@
 										datacontext = "[SubjectContract.GetSubject]"
 
 										text_single = {
-											raw_text = "[ModifySubjectContractInteractionWindow.GetContractPreviewCachedTax|1] gold,"
+											raw_text = "[ModifySubjectContractInteractionWindow.GetContractPreviewCachedTax|1] Gold,"
 										}
 
 										text_single = {
-											raw_text = "[SubjectContract.GetTaxRatioForLiege|0%] of [CharacterInteractionConfirmationWindow.GetRecipient.GetHerHis] income of [Character.MakeScope.ScriptValue('monthly_character_income_sval')|1]."
+											raw_text = "[SubjectContract.GetTaxRatioForLiege|0%] von [CharacterInteractionConfirmationWindow.GetRecipient.GetHerHis] income von [Character.MakeScope.ScriptValue('monthly_character_income_sval')|1]."
 										}
 
 										text_single = {
 											visible = "[IsFeudalAGOT]"
-											raw_text = "[SubjectContract.GetShortObligationLevelNameWithHighlightFor( 'feudal_government_taxes' )] tax level."
+											raw_text = "[SubjectContract.GetShortObligationLevelNameWithHighlightFor( 'feudal_government_taxes' )] Steuer Stufe."
 										}
 
 										expand = { }
@@ -186,17 +186,17 @@
 										}
 
 										text_single = {
-											raw_text = "[ModifySubjectContractInteractionWindow.GetContractPreviewCachedLeviesFormatted|1] levies,"
+											raw_text = "[ModifySubjectContractInteractionWindow.GetContractPreviewCachedLeviesFormatted|1] Aufgebote,"
 										}
 
 										text_single = {
 											datacontext = "[SubjectContract.GetSubject]"
-											raw_text = "[SubjectContract.GetLevyRatioForLiege|0%]. Total strength: [Character.GetMilitaryStrengthText] men."
+											raw_text = "[SubjectContract.GetLevyRatioForLiege|0%]. Insgesamt strength: [Character.GetMilitaryStrengthText] Mann."
 										}
 
 										text_single = {
 											visible = "[IsFeudalAGOT]"
-											raw_text = "[SubjectContract.GetShortObligationLevelNameWithHighlightFor( 'feudal_government_levies' )] levies level."
+											raw_text = "[SubjectContract.GetShortObligationLevelNameWithHighlightFor( 'feudal_government_levies' )] Aufgebote Stufe."
 										}
 
 										expand = { }
@@ -204,14 +204,14 @@
 
 									text_single = {
 										layoutpolicy_horizontal = expanding
-										raw_text = "You are not [SubjectContract.GetSubject.GetHerHis] rightful liege, decreasing obligations by [Subtract_CFixedPoint( '(CFixedPoint)1',  GuiScope.SetRoot(SubjectContract.GetSubject.MakeScope).ScriptValue('de_jure_penalty'))|%0]."
+										raw_text = "Du sind nicht [SubjectContract.GetSubject.GetHerHis] rightful Lehnsherr, decreasing obligations von [Subtract_CFixedPoint( '(CFixedPoint)1',  GuiScope.SetRoot(SubjectContract.GetSubject.MakeScope).ScriptValue('de_jure_penalty'))|%0]."
 										visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(SubjectContract.GetSubject.MakeScope).ScriptValue('de_jure_penalty'), '(CFixedPoint)1')]"
 									}
 
 									text_single = {
 										layoutpolicy_horizontal = expanding
 										visible = "[ModifySubjectContractInteractionWindow.IsPreviewSameAsCurrent]"
-										raw_text = "[SubjectContract.GetSubject.GetOpinionOf( GetPlayer )] opinion. [SubjectContract.GetSubject.GetVassalStance.GetName]."
+										raw_text = "[SubjectContract.GetSubject.GetOpinionOf( GetPlayer )] Meinung. [SubjectContract.GetSubject.GetVassalStance.GetName]."
 										tooltip = "[SubjectContract.GetSubject.GetOpinionBreakdownText( GetPlayer)]"
 									}
 								}
@@ -232,11 +232,11 @@
 									}
 
 									text_single = {
-										raw_text = "Opinion will change by [SubjectContract.GetSubjectOpinionModification|+=]"
+										raw_text = "Meinung will ändern von [SubjectContract.GetSubjectOpinionModification|+=]"
 									}
 
 									text_single = {
-										raw_text = ". Current is [SubjectContract.GetSubject.GetOpinionOf( GetPlayer )|+=]."
+										raw_text = ". Aktuell ist [SubjectContract.GetSubject.GetOpinionOf( GetPlayer )|+=]."
 									}
 
 									expand = { }
@@ -254,7 +254,7 @@
 								name = "send_offer_button"
 
 								blockoverride "text" {
-									raw_text = "Confirm [CharacterInteractionConfirmationWindow.GetSendName]"
+									raw_text = "Bestätigen [CharacterInteractionConfirmationWindow.GetSendName]"
 								}
 
 								blockoverride "disabled" {
@@ -282,7 +282,7 @@
 								onclick = "[ModifySubjectContractInteractionWindow.ResetToCurrent]"
 								visible = "[Not( ModifySubjectContractInteractionWindow.IsPreviewSameAsCurrent )]"
 								blockoverride "text" {
-									raw_text = "Reset all changes, X"
+									raw_text = "Zurücksetzen alle changes, X"
 								}
 								blockoverride "dot" {
 								}
@@ -397,15 +397,15 @@
 														blockoverride "pre" {
 															text_single = {
 																visible = "[Not(ModifySubjectContractInteractionWindow.IsCurrentObligationLevel( ModifySubjectContractInteractionWindowObligationLevelOption.Self ))]"
-																raw_text = "Selected"
+																raw_text = "Ausgewählt"
 															}
 															text_single = {
 																visible = "[ModifySubjectContractInteractionWindow.IsCurrentObligationLevel( ModifySubjectContractInteractionWindowObligationLevelOption.Self )]"
-																raw_text = "Current is"
+																raw_text = "Aktuell ist"
 															}
 														}
 														blockoverride "text" {
-															raw_text = "[ModifySubjectContractInteractionWindowObligationLevelOption.GetName] type, details [Collapse('theme_type_details')] Shift E."
+															raw_text = "[ModifySubjectContractInteractionWindowObligationLevelOption.GetName] type, Details [Collapse('theme_type_details')] Umschalt E."
 														}
 													}
 
@@ -499,7 +499,7 @@ types OCR_Contract {
 									tooltip = "[ModifySubjectContractInteractionWindow.GetObligationLevelTooltipFor( ModifySubjectContractInteractionWindowObligationLevelOption.Self )]"
 									blockoverride "pre" {
 										text_single = {
-											raw_text = "Choose"
+											raw_text = "Wähle"
 											visible = "[Not( ModifySubjectContractInteractionWindow.IsObligationLevelSelected( ModifySubjectContractInteractionWindowObligationLevelOption.Self ) )]"
 										}
 									}
@@ -516,12 +516,12 @@ types OCR_Contract {
 
 
 										text_single = {
-											raw_text = "current level."
+											raw_text = "current Stufe."
 											visible = "[ModifySubjectContractInteractionWindow.IsCurrentObligationLevel( ModifySubjectContractInteractionWindowObligationLevelOption.Self )]"
 										}
 
 										text_single = {
-											raw_text = "Selected."
+											raw_text = "Ausgewählt."
 											visible = "[And(ModifySubjectContractInteractionWindow.IsObligationLevelSelected( ModifySubjectContractInteractionWindowObligationLevelOption.Self ), Not(ModifySubjectContractInteractionWindow.IsCurrentObligationLevel( ModifySubjectContractInteractionWindowObligationLevelOption.Self )))]"
 										}
 									}
@@ -569,11 +569,11 @@ types OCR_Contract {
 								visible = "[ModifySubjectContractInteractionWindow.IsObligationLevelVisible( ModifySubjectContractInteractionWindowObligationLevelOption.Self )]"
 								blockoverride "pre" {
 									text_single = {
-										raw_text = "Can't"
+										raw_text = "Nicht möglich"
 										visible = "[And(Not(ModifySubjectContractInteractionWindow.IsObligationLevelEnabled( ModifySubjectContractInteractionWindowObligationLevelOption.Self )), Not(ModifySubjectContractInteractionWindow.IsObligationLevelSelected( ModifySubjectContractInteractionWindowObligationLevelOption.Self )))]"
 									}
 									text_single = {
-										raw_text = "Choose"
+										raw_text = "Wähle"
 										visible = "[Not( ModifySubjectContractInteractionWindow.IsObligationLevelSelected( ModifySubjectContractInteractionWindowObligationLevelOption.Self ) )]"
 									}
 								}
@@ -582,7 +582,7 @@ types OCR_Contract {
 								}
 								blockoverride "extra" {
 									text_single = {
-										raw_text = "selected"
+										raw_text = "ausgewählt"
 										visible = "[ModifySubjectContractInteractionWindow.IsObligationLevelSelected( ModifySubjectContractInteractionWindowObligationLevelOption.Self )]"
 									}
 									dot_l = { }
@@ -596,7 +596,7 @@ types OCR_Contract {
 
 		text_single = {
 			layoutpolicy_horizontal = expanding
-			raw_text = "[GetDataModelSize(ModifySubjectContractInteractionWindow.AccessObligationLevelCheckboxes)] Priviliges and Restrictions:"
+			raw_text = "[GetDataModelSize(ModifySubjectContractInteractionWindow.AccessObligationLevelCheckboxes)] Priviliges und Restrictions:"
 		}
 
 		dynamicgridbox = {
@@ -620,11 +620,11 @@ types OCR_Contract {
 
 					blockoverride "pre" {
 						text_single = {
-							raw_text = "Can't"
+							raw_text = "Nicht möglich"
 							visible = "[And(Not(ModifySubjectContractInteractionWindow.IsObligationLevelEnabled( ModifySubjectContractInteractionWindowObligationLevelOption.Self )), Not(ModifySubjectContractInteractionWindow.IsObligationLevelSelected( ModifySubjectContractInteractionWindowObligationLevelOption.Self )))]"
 						}
 						text_single = {
-							raw_text = "Toggle"
+							raw_text = "Umschalten"
 							visible = "[Not( ModifySubjectContractInteractionWindow.IsObligationLevelSelected( ModifySubjectContractInteractionWindowObligationLevelOption.Self ) )]"
 						}
 					}
@@ -642,7 +642,7 @@ types OCR_Contract {
 						dot_l = { }
 
 						text_single = {
-							raw_text = "Can't"
+							raw_text = "Nicht möglich"
 							visible = "[And(ModifySubjectContractInteractionWindow.IsObligationLevelSelected( ModifySubjectContractInteractionWindowObligationLevelOption.Self ), Not(ModifySubjectContractInteractionWindow.IsObligationLevelEnabled( ModifySubjectContractInteractionWindowObligationLevelOption.Self )))]"
 						}
 						text_single = {
@@ -693,11 +693,11 @@ types OCR
 			}
 			text_single = {
 				visible = "[Not(ModifySubjectContractInteractionWindow.IsObligationLevelEnabled( ModifySubjectContractInteractionWindowObligationLevelOption.Self ))]"
-				raw_text = "Disabled,"
+				raw_text = "Deaktiviert,"
 			}
 			text_single = {
 				visible = "[ModifySubjectContractInteractionWindow.IsCurrentObligationLevel( ModifySubjectContractInteractionWindowObligationLevelOption.Self )]"
-				raw_text = "Current,"
+				raw_text = "Aktuell,"
 			}
 		}
 		blockoverride "selected" {

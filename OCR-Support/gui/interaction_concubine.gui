@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ############ FIND CONCUBINE INTERACTION ##############
 ######################################################
 
@@ -48,7 +48,7 @@ window = {
 
 				text_single = {
 					margin_left = 5
-					raw_text = "[CharacterInteractionConfirmationWindow.GetSendName] window."
+					raw_text = "[CharacterInteractionConfirmationWindow.GetSendName] Fenster."
 				}
 			}
 		}

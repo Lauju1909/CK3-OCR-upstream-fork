@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "window_appoint_tax_collector"
 	using = base_ocr_window
 	layer = middle
@@ -53,11 +53,11 @@ window = {
 					spacing = 3
 
 					text_single = {
-						raw_text = "Will result in:"
+						raw_text = "Führt zu:"
 					}
 
 					text_single = {
-						raw_text = "Taxes:"
+						raw_text = "Steuern:"
 					}
 
 					text_single = {
@@ -80,7 +80,7 @@ window = {
 					comma = {}
 
 					text_single = {
-						raw_text = "Levies:"
+						raw_text = "Aufgebote:"
 					}
 
 					text_single = {
@@ -160,7 +160,7 @@ window = {
 							onclick = "[CharacterListItem.OnClick('character')]"
 
 							blockoverride "text" {
-								raw_text = "Cancel, B."
+								raw_text = "Abbrechen, B."
 							}
 						}
 					}
@@ -308,11 +308,11 @@ window = {
 										blockoverride "pre_name" {
 											text_single = {
 												visible = "[Not(CharacterListItem.IsSelectable)]"
-												raw_text = "Can't pick,"
+												raw_text = "Auswahl nicht möglich,"
 											}
 											text_single = {
 												visible = "[AppointTaxCollectorWindow.IsCharacterSelected(CharacterListItem.Self)]"
-												raw_text = "Selected"
+												raw_text = "Ausgewählt"
 											}
 											tax_collector_aptitude_text = {
 												alwaystransparent = yes
@@ -320,7 +320,7 @@ window = {
 											}
 											comma = {}
 											text_single = {
-												raw_text = "[Character.GetOpinionOf(GetPlayer)|=] opinion,"
+												raw_text = "[Character.GetOpinionOf(GetPlayer)|=] Meinung,"
 												tooltip =  "[Character.GetOpinionBreakdownText(GetPlayer)|=]"
 											}
 										}

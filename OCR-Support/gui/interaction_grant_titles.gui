@@ -56,11 +56,11 @@ window = {
 
 						blockoverride "extra" {
 							text_single = {
-								raw_text = "[GetDataModelSize(CharacterInteractionConfirmationWindow.GetTitles)] titles,"
+								raw_text = "[GetDataModelSize(CharacterInteractionConfirmationWindow.GetTitles)] Titel,"
 							}
 
 							text_single = {
-								raw_text = "[CountItems] selected,"
+								raw_text = "[CountItems] ausgewählt,"
 								hbox = {
 									datamodel = "[CharacterInteractionConfirmationWindow.GetTitles]"
 									name = "items"
@@ -73,7 +73,7 @@ window = {
 							}
 
 							text_single = {
-								raw_text = "list [Collapse('grant_titles_list')] E."
+								raw_text = "Liste [Collapse('grant_titles_list')] E."
 							}
 						}
 					}
@@ -123,7 +123,7 @@ window = {
 
 						text_single = {
 							name = "domain_limit_result"
-							raw_text = "[GrantTitlesInteractionWindow.GetResultingDomainSize] out of [CharacterInteractionConfirmationWindow.GetActor.GetDomainLimit]."
+							raw_text = "[GrantTitlesInteractionWindow.GetResultingDomainSize] von [CharacterInteractionConfirmationWindow.GetActor.GetDomainLimit]."
 							tooltip = "[GrantTitlesInteractionWindow.GetDomainLimitTooltip]"
 						}
 					}
@@ -170,7 +170,7 @@ window = {
 					}
 
 					text_single = {
-						raw_text = "Click with control F to also select all lower titles. Right-click to open county view."
+						raw_text = "Klicke mit Kontrolle F zu also wählen alle lower Titel. Right-klicken zum öffnen Grafschaft Ansicht."
 						layoutpolicy_horizontal = expanding
 						margin_bottom = 5
 					}
