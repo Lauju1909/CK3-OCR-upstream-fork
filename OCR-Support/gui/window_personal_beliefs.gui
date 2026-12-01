@@ -261,7 +261,7 @@
 
 						datamodel = "[PersonalBeliefsWindow.GetDoctrines]"
 						item = {
-							vbox_expanded_doctrine_category = {
+							vbox_personal_doctrine_category_foldout = {
 								visible = "[DoctrineCategoryType.IsVisible]"
 							}
 						}
