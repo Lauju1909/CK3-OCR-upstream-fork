@@ -195,6 +195,43 @@
 
       item = {
         container = {
+          # Keyboard shortcuts 1-5 for alerts when alerts panel is open
+          button = {
+            visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)0' ) )]"
+            shortcut = speed_1
+            onclick = "[GUIAlertItem.OnClick]"
+            onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
+            onclick = "[Clear('hide_tutorial')]"
+          }
+          button = {
+            visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)1' ) )]"
+            shortcut = speed_2
+            onclick = "[GUIAlertItem.OnClick]"
+            onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
+            onclick = "[Clear('hide_tutorial')]"
+          }
+          button = {
+            visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)2' ) )]"
+            shortcut = speed_3
+            onclick = "[GUIAlertItem.OnClick]"
+            onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
+            onclick = "[Clear('hide_tutorial')]"
+          }
+          button = {
+            visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)3' ) )]"
+            shortcut = speed_4
+            onclick = "[GUIAlertItem.OnClick]"
+            onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
+            onclick = "[Clear('hide_tutorial')]"
+          }
+          button = {
+            visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)4' ) )]"
+            shortcut = speed_5
+            onclick = "[GUIAlertItem.OnClick]"
+            onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
+            onclick = "[Clear('hide_tutorial')]"
+          }
+
           button = {
             name = "action_icon"
             parentanchor = center
@@ -331,7 +368,7 @@
                 scissor = yes
 
                 text_single = {
-                  raw_text = "[GUIAlertItem.GetTooltip]"
+                  raw_text = "[Add_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)1' )], [GUIAlertItem.GetTooltip]"
                   alwaystransparent = yes
                 }
               }
@@ -888,7 +925,7 @@
           spacing = 3
           button_text = {
             blockoverride "text" {
-              raw_text = "Auswählen [PlayerMessageItem.GetLeftCharacter.GetFirstName]."
+              raw_text = "Select [PlayerMessageItem.GetLeftCharacter.GetFirstName]."
             }
             using = char_click
             datacontext = "[PlayerMessageItem.GetLeftCharacter]"
@@ -899,7 +936,7 @@
           button_text = {
             datacontext = "[PlayerMessageItem.GetLeftTitle]"
             blockoverride "text" {
-              raw_text = "Auswählen [PlayerMessageItem.GetLeftTitle.GetNameNoTooltip]."
+              raw_text = "Select [PlayerMessageItem.GetLeftTitle.GetNameNoTooltip]."
             }
             using = title_click
             visible = "[And(Title.IsValid, GreaterThanOrEqualTo_int32(Title.GetTierFrame, '(int32)3'))]"
@@ -909,7 +946,7 @@
           button_text = {
             datacontext = "[PlayerMessageItem.GetLeftTitle]"
             blockoverride "text" {
-              raw_text = "Gehe zu [PlayerMessageItem.GetLeftTitle.GetNameNoTooltip]."
+              raw_text = "Go to [PlayerMessageItem.GetLeftTitle.GetNameNoTooltip]."
             }
             using = prov_click
             visible = "[And(Title.IsValid, LessThan_int32(Title.GetTierFrame, '(int32)3'))]"
@@ -934,7 +971,7 @@
           spacing = 3
           button_text = {
             blockoverride "text" {
-              raw_text = "Auswählen [PlayerMessageItem.GetRightCharacter.GetFirstName]."
+              raw_text = "Select [PlayerMessageItem.GetRightCharacter.GetFirstName]."
             }
             using = char_click
             onclick = "[ToastMessageHandler.DismissMessage]"
@@ -945,7 +982,7 @@
           button_text = {
             datacontext = "[PlayerMessageItem.GetRightTitle]"
             blockoverride "text" {
-              raw_text = "Auswählen [PlayerMessageItem.GetRightTitle.GetNameNoTooltip]."
+              raw_text = "Select [PlayerMessageItem.GetRightTitle.GetNameNoTooltip]."
             }
             using = title_click
             onclick = "[ToastMessageHandler.DismissMessage]"
@@ -955,7 +992,7 @@
           button_text = {
             datacontext = "[PlayerMessageItem.GetRightTitle]"
             blockoverride "text" {
-              raw_text = "Gehe zu [PlayerMessageItem.GetRightTitle.GetNameNoTooltip]."
+              raw_text = "Go to [PlayerMessageItem.GetRightTitle.GetNameNoTooltip]."
             }
             using = prov_click
             onclick = "[ToastMessageHandler.DismissMessage]"
@@ -1334,10 +1371,73 @@
                       minimumsize = { @sug_width 0 }
                       direction = vertical
 
+                      # Keyboard shortcuts 1-5 for suggestions when Current Situation list is open
+                      button = {
+                        visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)0' ), And( GuiActionItem.IsVisible, Not( GuiActionItem.HasMultipleActions ) ) )]"
+                        shortcut = speed_1
+                        onclick = "[GuiActionItem.GetFirstVisibleActionItem.OnClick]"
+                        onclick = "[ActionItemHandler.ToggleList]"
+                      }
+                      button = {
+                        visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)0' ), And( GuiActionItem.IsVisible, GuiActionItem.HasMultipleActions ) )]"
+                        shortcut = speed_1
+                        onclick = "[GuiActionItem.OnClick]"
+                      }
+                      button = {
+                        visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)1' ), And( GuiActionItem.IsVisible, Not( GuiActionItem.HasMultipleActions ) ) )]"
+                        shortcut = speed_2
+                        onclick = "[GuiActionItem.GetFirstVisibleActionItem.OnClick]"
+                        onclick = "[ActionItemHandler.ToggleList]"
+                      }
+                      button = {
+                        visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)1' ), And( GuiActionItem.IsVisible, GuiActionItem.HasMultipleActions ) )]"
+                        shortcut = speed_2
+                        onclick = "[GuiActionItem.OnClick]"
+                      }
+                      button = {
+                        visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)2' ), And( GuiActionItem.IsVisible, Not( GuiActionItem.HasMultipleActions ) ) )]"
+                        shortcut = speed_3
+                        onclick = "[GuiActionItem.GetFirstVisibleActionItem.OnClick]"
+                        onclick = "[ActionItemHandler.ToggleList]"
+                      }
+                      button = {
+                        visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)2' ), And( GuiActionItem.IsVisible, GuiActionItem.HasMultipleActions ) )]"
+                        shortcut = speed_3
+                        onclick = "[GuiActionItem.OnClick]"
+                      }
+                      button = {
+                        visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)3' ), And( GuiActionItem.IsVisible, Not( GuiActionItem.HasMultipleActions ) ) )]"
+                        shortcut = speed_4
+                        onclick = "[GuiActionItem.GetFirstVisibleActionItem.OnClick]"
+                        onclick = "[ActionItemHandler.ToggleList]"
+                      }
+                      button = {
+                        visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)3' ), And( GuiActionItem.IsVisible, GuiActionItem.HasMultipleActions ) )]"
+                        shortcut = speed_4
+                        onclick = "[GuiActionItem.OnClick]"
+                      }
+                      button = {
+                        visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)4' ), And( GuiActionItem.IsVisible, Not( GuiActionItem.HasMultipleActions ) ) )]"
+                        shortcut = speed_5
+                        onclick = "[GuiActionItem.GetFirstVisibleActionItem.OnClick]"
+                        onclick = "[ActionItemHandler.ToggleList]"
+                      }
+                      button = {
+                        visible = "[And( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)4' ), And( GuiActionItem.IsVisible, GuiActionItem.HasMultipleActions ) )]"
+                        shortcut = speed_5
+                        onclick = "[GuiActionItem.OnClick]"
+                      }
+
                       flowcontainer = {
                         ignoreinvisible = yes
                         minimumsize = { @sug_width 0 }
-                        direction = vertical
+                        direction = horizontal
+
+                        text_single = {
+                          visible = "[And( GuiActionItem.IsVisible, Or( Not( GuiActionItem.HasMultipleActions ), Not( GuiActionItem.IsExpanded ) ) )]"
+                          raw_text = "[Add_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)1' )], "
+                          margin_right = 3
+                        }
 
                         button_current_situation_item_ocr = {
                           visible = "[And(GuiActionItem.IsVisible, Not(GuiActionItem.HasMultipleActions))]"
@@ -1733,7 +1833,7 @@
                             layoutpolicy_horizontal = expanding
                             blockoverride "extra" {
                               text_multi_wide = {
-                                raw_text = "[PlayerMessageItem.GetTitle], [Subtract_int32(GetCurrentDate.GetDateAsTotalDays, PlayerMessageItem.GetDate.GetDateAsTotalDays)] Tage her."
+                                raw_text = "[PlayerMessageItem.GetTitle], [Subtract_int32(GetCurrentDate.GetDateAsTotalDays, PlayerMessageItem.GetDate.GetDateAsTotalDays)] days ago."
                               }
                             }
                             onclick = "[ToggleGameViewData('message_settings', FeedMessageItem.GetPlayerMessageItem.GetType)]"
@@ -1744,7 +1844,7 @@
 
                           # text_multi = {
                           #   layoutpolicy_horizontal = expanding
-                          #   raw_text = "[PlayerMessageItem.GetTitle], [Subtract_int32(GetCurrentDate.GetDateAsTotalDays, PlayerMessageItem.GetDate.GetDateAsTotalDays)] Tage her."
+                          #   raw_text = "[PlayerMessageItem.GetTitle], [Subtract_int32(GetCurrentDate.GetDateAsTotalDays, PlayerMessageItem.GetDate.GetDateAsTotalDays)] days ago."
                           #   #GetArrivalDate TODO
                           #   using = wide
                           #   autoresize = yes
@@ -1768,7 +1868,7 @@
                               onclick = "[Toggle('show_feed')]"
                               visible = "[Artifact.IsValid]"
                               blockoverride "text" {
-                                raw_text = "Auswählen [Artifact.GetNameNoTooltip]."
+                                raw_text = "Select [Artifact.GetNameNoTooltip]."
                               }
                               onclick = "[ToggleGameViewData('artifact_details', Artifact.Self)]"
                             }
@@ -1779,7 +1879,7 @@
                               onclick = "[Toggle('show_feed')]"
                               visible = "[Artifact.IsValid]"
                               blockoverride "text" {
-                                raw_text = "Auswählen [Artifact.GetNameNoTooltip]."
+                                raw_text = "Select [Artifact.GetNameNoTooltip]."
                               }
                               onclick = "[ToggleGameViewData('artifact_details', Artifact.Self)]"
                             }
@@ -1787,7 +1887,7 @@
                             button_text = {
                               layoutpolicy_horizontal = expanding
                               blockoverride "text" {
-                                raw_text = "Auswählen [PlayerMessageItem.GetLeftCharacter.GetFirstNameNoTooltip]."
+                                raw_text = "Select [PlayerMessageItem.GetLeftCharacter.GetFirstNameNoTooltip]."
                               }
                               using = char_click
                               onclick = "[GetVariableSystem.Toggle('show_feed')]"
@@ -1798,7 +1898,7 @@
                             button_text = {
                               layoutpolicy_horizontal = expanding
                               blockoverride "text" {
-                                raw_text = "Auswählen [PlayerMessageItem.GetRightCharacter.GetFirstNameNoTooltip]."
+                                raw_text = "Select [PlayerMessageItem.GetRightCharacter.GetFirstNameNoTooltip]."
                               }
                               using = char_click
                               onclick = "[GetVariableSystem.Toggle('show_feed')]"
@@ -1811,7 +1911,7 @@
                               datacontext = "[PlayerMessageItem.GetLeftTitle]"
                               datacontext = "[PlayerMessageItem.GetLeftTitle.GetProvince]"
                               blockoverride "text" {
-                                raw_text = "Gehe zu [PlayerMessageItem.GetLeftTitle.GetNameNoTierNoTooltip]."
+                                raw_text = "Go to [PlayerMessageItem.GetLeftTitle.GetNameNoTierNoTooltip]."
                               }
                               using = prov_click
                               onclick = "[GetVariableSystem.Toggle('show_feed')]"
@@ -1833,7 +1933,7 @@
                               layoutpolicy_horizontal = expanding
                               datacontext = "[PlayerMessageItem.GetRightTitle]"
                               blockoverride "text" {
-                                raw_text = "Auswählen [PlayerMessageItem.GetRightTitle.GetNameNoTooltip]."
+                                raw_text = "Select [PlayerMessageItem.GetRightTitle.GetNameNoTooltip]."
                               }
                               using = title_click
                               onclick = "[GetVariableSystem.Toggle('show_feed')]"
@@ -1844,7 +1944,7 @@
                               layoutpolicy_horizontal = expanding
                               datacontext = "[PlayerMessageItem.GetRightTitle]"
                               blockoverride "text" {
-                                raw_text = "Gehe zu [PlayerMessageItem.GetRightTitle.GetNameNoTooltip]."
+                                raw_text = "Go to [PlayerMessageItem.GetRightTitle.GetNameNoTooltip]."
                               }
                               using = prov_click
                               onclick = "[GetVariableSystem.Toggle('show_feed')]"
