@@ -1,4 +1,4 @@
-﻿######################################################
+######################################################
 ################## FAITH CREATION ####################
 ######################################################
 
@@ -1243,7 +1243,7 @@ types "FaithCreation"
 
 						button_text = {
 						    blockoverride "text" {
-						        raw_text = "[Select_CString(CharacterSelectionList.GetSortOrder, 'In ascending', 'In descending')] [Localize('ocr_gui_0835')]"
+						        raw_text = "[SelectLocalization(CharacterSelectionList.GetSortOrder, 'ocr_gui_in_ascending', 'ocr_gui_in_descending')] [Localize('ocr_gui_0835')]"
 						    }
 							onclick = "[CharacterSelectionList.RevertSortOrder]"
 						}

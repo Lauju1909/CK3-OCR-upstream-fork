@@ -1,4 +1,4 @@
-﻿types Filters {
+types Filters {
 	type filter_item = hbox {
 		# spacing = -2
 		# margin_bottom = 10
@@ -86,7 +86,7 @@
 					layoutpolicy_horizontal = expanding
 
 					text_single = {
-						raw_text = "Filters[AddTextIf(Not(CharacterSelectionList.IsAllDefault), ', applied')]"
+						raw_text = "[Localize('ocr_gui_filters')][AddLocalizationIf(Not(CharacterSelectionList.IsAllDefault), 'ocr_gui_filter_applied')]"
 						margin_left = 10
 					}
 
@@ -709,7 +709,7 @@
 													layoutpolicy_horizontal = expanding
 													max_width = 450
 
-													raw_text = "Filters: [FilterPresetItem.GetPreset.GetDescription]."
+													raw_text = "[Localize('ocr_gui_filters')]: [FilterPresetItem.GetPreset.GetDescription]."
 													align = left
 													default_format = "#low"
 												}

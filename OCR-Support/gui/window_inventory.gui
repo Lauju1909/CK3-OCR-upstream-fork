@@ -1,4 +1,4 @@
-﻿window = {
+window = {
 	name = "inventory_view"
 	widgetid = "inventory_view"
 	size = { 100% 100% }
@@ -433,7 +433,7 @@
 
 						button_text = {
 							blockoverride "text" {
-								raw_text = "[Select_CString(InventoryView.IsArtifactSortOrderDescending, 'In descending', 'In ascending')] [Localize('ocr_gui_0835')]"
+								raw_text = "[SelectLocalization(InventoryView.IsArtifactSortOrderDescending, 'ocr_gui_in_descending', 'ocr_gui_in_ascending')] [Localize('ocr_gui_0835')]"
 							}
 							onclick = "[InventoryView.ToggleArtifactSortOrder]"
 						}
@@ -472,7 +472,7 @@
 
 					button_text = {
 						blockoverride "text" {
-							raw_text = "[Select_CString(ArtifactClaimsList.IsSortOrderDescending, 'In descending', 'In ascending')] [Localize('ocr_gui_0835')]"
+							raw_text = "[SelectLocalization(ArtifactClaimsList.IsSortOrderDescending, 'ocr_gui_in_descending', 'ocr_gui_in_ascending')] [Localize('ocr_gui_0835')]"
 						}
 						onclick = "[ArtifactClaimsList.ToggleSortOrder]"
 					}

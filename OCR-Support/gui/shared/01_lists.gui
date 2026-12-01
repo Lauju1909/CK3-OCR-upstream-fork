@@ -1,4 +1,4 @@
-﻿######################################################
+######################################################
 ############## LIST TYPES AND TEMPLATES ##############
 ######################################################
 
@@ -1594,7 +1594,7 @@ types Lists
 				block "reverse_order" {}
 
 				blockoverride "text" {
-					raw_text = "In [Select_CString(CharacterSelectionList.GetSortOrder, 'ascending', 'descending')] [Localize('ocr_gui_0835')]"
+					raw_text = "[SelectLocalization(CharacterSelectionList.GetSortOrder, 'ocr_gui_in_ascending', 'ocr_gui_in_descending')] [Localize('ocr_gui_0835')]"
 				}
 				blockoverride "extra" {
 					block "toggle_text" {}
@@ -1701,7 +1701,7 @@ types Lists
 				block "reverse_order" {}
 
 				blockoverride "text" {
-					raw_text = "In [Select_CString(CharacterSelectionList.GetSortOrder, 'ascending', 'descending')] [Localize('ocr_gui_0835')]"
+					raw_text = "[SelectLocalization(CharacterSelectionList.GetSortOrder, 'ocr_gui_in_ascending', 'ocr_gui_in_descending')] [Localize('ocr_gui_0835')]"
 				}
 				blockoverride "extra" {
 					block "toggle_text" {}
@@ -2026,7 +2026,7 @@ types Lists
 			block "filters_visible" { }
 
 			blockoverride "text" {
-				raw_text = "Filters[AddTextIf(CharacterSelectionList.FiltersShown, ', opened')][AddTextIf(Not(CharacterSelectionList.IsAllDefault), ', applied')] F."
+				raw_text = "[Localize('ocr_gui_filters')][AddLocalizationIf(CharacterSelectionList.FiltersShown, 'ocr_gui_filter_opened')][AddLocalizationIf(Not(CharacterSelectionList.IsAllDefault), 'ocr_gui_filter_applied')], F."
 			}
 		}
 

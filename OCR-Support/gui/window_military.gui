@@ -1,4 +1,4 @@
-﻿
+
 ######################################################
 ################### MILTARY VIEW #####################
 ######################################################
@@ -1074,7 +1074,7 @@ window = {
 					visible = "[GetVariableSystem.HasValue( 'military_view_tabs', 'mercenaries' )]"
 					layoutpolicy_horizontal = expanding
 					blockoverride "text" {
-						raw_text = "[GetDataModelSize(MilitaryView.GetAllMercenaries)] mercenaries, in [Select_CString(GetVariableSystem.Exists('merc_sorting'), 'descending', 'ascending')] [Localize('ocr_gui_1431')]"
+						raw_text = "[GetDataModelSize(MilitaryView.GetAllMercenaries)] mercenaries, in [SelectLocalization(GetVariableSystem.Exists('merc_sorting'), 'ocr_gui_descending', 'ocr_gui_ascending')] [Localize('ocr_gui_1431')]"
 					}
 					shortcut = mapmode_house_secondary
 					onclick = "[GetVariableSystem.Toggle('merc_sorting')]"

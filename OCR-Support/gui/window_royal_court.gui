@@ -1,4 +1,4 @@
-﻿window = {
+window = {
 	name = "royal_court_window"
 	size = { 100% 100% }
 	parentanchor = center|hcenter
@@ -1324,7 +1324,7 @@
 
 								blockoverride "text" {
 									margin_left = 10
-									raw_text = "[Select_CString(RoyalCourtWindow.IsArtifactSortOrderDescending, 'In descending order', 'In ascending order')]."
+									raw_text = "[SelectLocalization(RoyalCourtWindow.IsArtifactSortOrderDescending, 'ocr_gui_in_descending_order', 'ocr_gui_in_ascending_order')]."
 								}
 								blockoverride "extra" {
 									# text_single = {
@@ -1434,7 +1434,7 @@
 									onclick = "[ArtifactClaimsList.ToggleSortOrder]"
 									blockoverride "text" {
 										margin_left = 10
-										raw_text = "[Select_CString(ArtifactClaimsList.IsSortOrderDescending, 'In descending order', 'In ascending order')]."
+										raw_text = "[SelectLocalization(ArtifactClaimsList.IsSortOrderDescending, 'ocr_gui_in_descending_order', 'ocr_gui_in_ascending_order')]."
 									}
 								}
 

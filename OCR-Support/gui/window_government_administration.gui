@@ -1,4 +1,4 @@
-﻿window = {
+window = {
 	name = "government_administration_window"
 	widgetid = "government_administration_window"
 	visible = "[And( IsGameViewOpen('government_administration'), IsDefaultGUIMode )]"
@@ -145,7 +145,7 @@
 
 						blockoverride "dropdown_active_item_properties"
 						{
-							raw_text = "[Localize('ocr_gui_0834')] [ThemeOrderOption.GetName], in [Select_CString(Not(GovernmentAdministrationWindow.GetSortOrder), 'descending', 'ascending')] [Localize('ocr_gui_1305')]"
+							raw_text = "[Localize('ocr_gui_0834')] [ThemeOrderOption.GetName], in [SelectLocalization(Not(GovernmentAdministrationWindow.GetSortOrder), 'ocr_gui_descending', 'ocr_gui_ascending')] [Localize('ocr_gui_1305')]"
 						}
 
 						blockoverride "dropdown_item_properties"

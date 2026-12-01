@@ -1,4 +1,4 @@
-﻿
+
 ### BATTLE SUMMARY WINDOW
 window = {
 	name = "battle_summary"
@@ -448,7 +448,7 @@ window = {
 							button_text = {
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
-									raw_text = "In [Select_CString(BattleSummaryWindow.IsSortDescending, 'descending', 'ascending')] [Localize('ocr_gui_0835')]"
+									raw_text = "[SelectLocalization(BattleSummaryWindow.IsSortDescending, 'ocr_gui_in_descending', 'ocr_gui_in_ascending')] [Localize('ocr_gui_0835')]"
 								}
 								onclick = "[BattleSummaryWindow.ToggleSortOrder]"
 								onclick = "[BattleSummaryWindow.RestoreSort]"
@@ -459,7 +459,7 @@ window = {
 								margin_left = 5
 
 								text_single = {
-									raw_text = "Filters:"
+									raw_text = "[Localize('ocr_gui_filters')]:"
 								}
 
 								button_text = {
@@ -639,7 +639,7 @@ window = {
 								button_text = {
 									layoutpolicy_horizontal = expanding
 									blockoverride "text" {
-										raw_text = "In [Select_CString(BattleSummaryWindow.IsSortDescending, 'descending', 'ascending')] [Localize('ocr_gui_0835')]"
+										raw_text = "[SelectLocalization(BattleSummaryWindow.IsSortDescending, 'ocr_gui_in_descending', 'ocr_gui_in_ascending')] [Localize('ocr_gui_0835')]"
 									}
 									onclick = "[BattleSummaryWindow.ToggleSortOrder]"
 									onclick = "[BattleSummaryWindow.RestoreSort]"

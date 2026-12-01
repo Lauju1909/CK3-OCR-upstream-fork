@@ -1,4 +1,4 @@
-﻿######################################################
+######################################################
 ################# MEMORIES VIEW ######################
 ######################################################
 
@@ -92,7 +92,7 @@ window = {
 				button_text = {
 					# layoutpolicy_horizontal = expanding
 					blockoverride "text" {
-						raw_text = "[Localize('ocr_gui_0834')] [Select_CString( MemoriesWindow.IsListOrderDescending, 'newest', 'oldest')]."
+						raw_text = "[Localize('ocr_gui_0834')] [SelectLocalization( MemoriesWindow.IsListOrderDescending, 'ocr_gui_newest', 'ocr_gui_oldest')]."
 					}
 					onclick = "[MemoriesWindow.ToggleListOrder]"
 				}

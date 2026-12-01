@@ -431,6 +431,11 @@ window = {
 							{
 								text = "MARRIAGE_MATRILINEAL_TOGGLE"
 							}
+							blockoverride "extra_text"
+							{
+								visible = yes
+								raw_text = " [Localize('ocr_gui_matrilineal_hint')]"
+							}
 							blockoverride "dot" {
 
 							}
