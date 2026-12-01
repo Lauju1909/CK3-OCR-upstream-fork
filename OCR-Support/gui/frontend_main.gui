@@ -342,7 +342,8 @@ widget = {
 							datacontext = "[FrontEndLoadView.GetContinueSave]"
 							visible = "[FrontEndLoadView.CanDoContinue]"
 							enabled = "[Not( SaveGameItem.HasMissingDLCs )]"
-							onclick = "[PdxGuiTriggerAllAnimations('main_menu_continue')]"
+							onclick = "[FrontEndLoadView.OnContinue]"
+							onclick = "[FrontEndLoadView.PostContinueFade]"
 							clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_start_game"
 							shortcut = confirm
 
@@ -387,7 +388,7 @@ widget = {
 							state = {
 								name = "main_menu_continue"
 								# delay = 1.5
-								on_finish = "[FrontEndLoadView.OnContinue]"
+								on_finish = "[FrontEndLoadView.PostContinueFade]"
 							}
 
 							state = {
