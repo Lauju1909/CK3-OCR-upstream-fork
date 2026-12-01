@@ -1,9 +1,11 @@
-# CK3-OCR (Deutscher 1.18+ Kompatibilitäts-Fork)
+# CK3-OCR (CK3 1.21+ / English & Deutsch)
 
-Privater Fork von [Agamidae/CK3-OCR](https://github.com/Agamidae/CK3-OCR) (Basis: Version 4.2) mit Fokus auf:
-1. **Kompatibilität mit neueren CK3-Versionen (1.18–1.21)**
-2. **Vollständige deutsche Lokalisierung** der Mod-Texte und des Tutorials
-3. **Unterstützung für deutsche QWERTZ-Tastaturen** über ein eigenes AutoHotkey-Skript
+Weiterführung und zweisprachige (EN & DE) Übersetzung der Original-Mod [Agamidae/CK3-OCR](https://github.com/Agamidae/CK3-OCR) (Basis: Version 4.2):
+* **Steam Workshop:** [OCR Support (1.21+ / EN & DE)](https://steamcommunity.com/sharedfiles/filedetails/?id=3849216115)
+* **Fokus:**
+  1. **Kompatibilität mit neueren CK3-Versionen (1.18–1.21+)**
+  2. **Vollständige zweisprachige Lokalisierung (Deutsch & Englisch)**
+  3. **Unterstützung für deutsche QWERTZ-Tastaturen & Numpad 0–9**
 
 ---
 
