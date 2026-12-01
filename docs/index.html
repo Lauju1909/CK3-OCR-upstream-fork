@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OCR Support for Crusader Kings III (1.21+ / EN &amp; DE)</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #181c26;
+      --border: #2e3548;
+      --text: #f3f5fa;
+      --muted: #b8c0d4;
+      --accent: #6ab0ff;
+      --accent-hover: #9bcaff;
+      --btn-bg: #1f5fbf;
+      --btn-hover: #2d73db;
+      --focus: #ffd166;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 1.08rem;
+    }
+    a { color: var(--accent); text-decoration: underline; }
+    a:hover { color: var(--accent-hover); }
+    a:focus, button:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .skip-link {
+      position: absolute; left: -9999px; top: 0;
+      background: var(--focus); color: #000; padding: 0.75rem 1rem; font-weight: 700;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; z-index: 100; }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 2rem 1.25rem;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    h1 { margin: 0 0 0.5rem; font-size: 2rem; line-height: 1.25; }
+    h2 { margin-top: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; }
+    h3 { margin-top: 1.4rem; }
+    .subtitle { color: var(--muted); margin: 0 0 1.25rem; }
+    nav[aria-label="Quick navigation"] {
+      display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--btn-bg);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.7rem 1.15rem;
+      border-radius: 8px;
+      font-weight: 600;
+      min-height: 44px;
+    }
+    .btn:hover { background: var(--btn-hover); color: #fff; }
+    .btn-secondary {
+      background: transparent;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+    }
+    .btn-secondary:hover { background: rgba(106, 176, 255, 0.14); color: var(--accent-hover); }
+    main { padding: 1.5rem 1.25rem 3rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.25rem 0;
+    }
+    code, pre {
+      background: #0a0c12;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    code { padding: 0.15rem 0.4rem; font-size: 0.95em; }
+    pre { padding: 0.9rem 1rem; overflow-x: auto; }
+    ul, ol { padding-left: 1.4rem; }
+    li { margin-bottom: 0.45rem; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 1.25rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content / Zum Hauptinhalt springen</a>
+
+  <header>
+    <div class="container">
+      <h1>OCR Support for Crusader Kings III (1.21+ / EN &amp; DE)</h1>
+      <p class="subtitle">
+        Screen-reader accessibility mod for blind and visually impaired players — updated for CK3 1.21+ with full bilingual English &amp; German support.
+      </p>
+      <nav aria-label="Quick navigation">
+        <a class="btn" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3849216115">Steam Workshop</a>
+        <a class="btn" href="https://github.com/Lauju1909/CK3-OCR-upstream-fork/releases">GitHub Releases (AHK &amp; ZIP)</a>
+        <a class="btn btn-secondary" href="#english">English Guide</a>
+        <a class="btn btn-secondary" href="#deutsch">Deutsche Anleitung</a>
+        <a class="btn btn-secondary" href="https://github.com/Lauju1909/CK3-OCR-upstream-fork">GitHub Repository</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="card" aria-labelledby="credits-heading">
+      <h2 id="credits-heading" style="margin-top:0;">Credits &amp; Original Mod / Urheber</h2>
+      <p>
+        This mod is a community continuation and localization fork of the original
+        <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2848213069">OCR Support</a> mod created by <strong>Agamidae</strong>
+        (<a href="https://github.com/Agamidae/CK3-OCR">github.com/Agamidae/CK3-OCR</a>).
+        All credit and ownership of the original mod belong to <strong>Agamidae</strong>. If Agamidae updates the original mod for CK3 1.21+, please support and use the original!
+      </p>
+      <p lang="de">
+        Diese Mod ist eine aktualisierte Community-Weiterführung der Original-Mod
+        <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2848213069">OCR Support</a> von <strong>Agamidae</strong>
+        (<a href="https://github.com/Agamidae/CK3-OCR">github.com/Agamidae/CK3-OCR</a>). Alle Rechte und der Dank für das Original gehören <strong>Agamidae</strong>.
+      </p>
+    </section>
+
+    <section id="english" lang="en" aria-labelledby="en-heading">
+      <h2 id="en-heading">English — Overview &amp; Installation Guide</h2>
+
+      <h3>What's New in the 1.21+ Fork?</h3>
+      <ul>
+        <li><strong>CK3 1.18–1.21+ Compatibility:</strong> Removed outdated pre-1.18 map file causing startup crashes, guarded East Asia map coordinates (<em>All Under Heaven</em>), fixed the Continue button, fixed monthly gold balance display, added an OCR-friendly Personal Beliefs window (<em>By God Alone</em>), and updated Ruler Designer, Save Game screen, and 1.21 map-mode shortcuts.</li>
+        <li><strong>Bilingual English &amp; German:</strong> Over 3,000 strings localized cleanly in both English and German (menus, HUD, outliner, character, realm, military, army, county, checkboxes, filters, sorting, and tutorial). Playing in English keeps everything in English.</li>
+        <li><strong>Numpad 0–9 Shortcuts:</strong> All 0–9 menu, speed, filter, and sort hotkeys now also work on the Numpad.</li>
+        <li><strong>AutoHotkey Scripts:</strong> Includes both the standard QWERTY script and a German QWERTZ script with one-step army movement hotkeys.</li>
+      </ul>
+
+      <div class="card">
+        <strong>Note about newer DLCs:</strong> I do not own the newest DLCs (<em>All Under Heaven</em>, <em>By God Alone</em>, <em>Silk &amp; Silver</em>) myself, so I cannot test all DLC-specific windows directly. If you own them and encounter crashes or missing buttons, please share your <code>error.log</code>!
+      </div>
+
+      <h3>1. Requirements</h3>
+      <ul>
+        <li><strong>Crusader Kings III</strong> (Steam recommended, version <strong>1.21+</strong>)</li>
+        <li><strong>Windows 10 or 11</strong> (for built-in Windows OCR used by NVDA)</li>
+        <li><strong>NVDA</strong> screen reader (<a href="https://www.nvaccess.org/">nvaccess.org</a>)</li>
+        <li><strong>AutoHotkey v1.1</strong> (<a href="https://www.autohotkey.com/">autohotkey.com</a>) or the precompiled <code>.exe</code> from GitHub</li>
+      </ul>
+
+      <h3>2. Install the Mod</h3>
+      <ol>
+        <li><strong>Steam Workshop (recommended):</strong> Subscribe at <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3849216115">OCR Support (1.21+ / EN &amp; DE)</a>, open the Paradox Launcher, go to <strong>Playsets</strong>, and enable it. (Disable the older original OCR Support mod if subscribed, to avoid conflicts.)</li>
+        <li><strong>Manual Install (GitHub):</strong> Download the ZIP from <a href="https://github.com/Lauju1909/CK3-OCR-upstream-fork/releases">GitHub Releases</a> and copy the <code>OCR-Support</code> folder and <code>OCR-Support.mod</code> into <code>Documents\Paradox Interactive\Crusader Kings III\mod\</code>.</li>
+      </ol>
+
+      <h3>3. Recommended Settings (<code>pdx_settings.txt</code>)</h3>
+      <p>
+        Download <code>pdx_settings.txt</code> from <a href="https://github.com/Lauju1909/CK3-OCR-upstream-fork/releases">GitHub Releases</a> and place it in
+        <code>Documents\Paradox Interactive\Crusader Kings III\</code>. It sets UI scaling to 100% and lowers graphics for fast, reliable OCR.
+        <em>(Note: Change <code>value="l_german"</code> to <code>value="l_english"</code> at the top if you play in English, or switch language in the launcher.)</em>
+      </p>
+
+      <h3>4. AutoHotkey Setup &amp; Essential Hotkeys (QWERTY)</h3>
+      <p>
+        Download <code>AHK script.ahk</code> (or <code>AutoHotkey.exe</code>) from <a href="https://github.com/Lauju1909/CK3-OCR-upstream-fork/releases">GitHub Releases</a> and run it before starting CK3.
+        Default NVDA key is <code>Insert</code> (press <code>Ctrl + Caps Lock</code> or <code>Ctrl + Numpad Insert</code> in-game to change it).
+      </p>
+      <ul>
+        <li><code>`</code> (left of 1): Exit OCR result and rescan screen</li>
+        <li><code>/</code>: Left-click current OCR item + rescan</li>
+        <li><code>Ctrl + /</code>: Ctrl-click current OCR item + rescan (e.g. raise armies without splitting)</li>
+        <li><code>Shift + /</code>: Hover item to open tooltip + rescan</li>
+        <li><code>\</code>: Right-click current OCR item + rescan</li>
+        <li><code>Ctrl + D</code> / <code>Ctrl + Shift + D</code>: Dismiss tooltip / dismiss + rescan</li>
+        <li><code>Ctrl + 2</code> / <code>Shift + 3</code>: Right-click center (move army) / add waypoint</li>
+        <li><code>Shift + F11</code>: Toggle OCR text mode on/off</li>
+        <li><code>Shift + F12</code>: Toggle AutoHotkey confirmation sounds</li>
+        <li><code>Numpad 0–9</code>: Works alongside regular <code>0–9</code> keys</li>
+      </ul>
+    </section>
+
+    <hr style="border:0; border-top:1px solid var(--border); margin: 3rem 0;">
+
+    <section id="deutsch" lang="de" aria-labelledby="de-heading">
+      <h2 id="de-heading">Deutsch — Übersicht &amp; Installationsanleitung</h2>
+
+      <h3>Was ist neu in dieser 1.21+-Version?</h3>
+      <ul>
+        <li><strong>CK3 1.18–1.21+ Kompatibilität:</strong> Lade-Absturz behoben (veraltete Karten-Datei entfernt), Ostasien-Koordinaten (<em>All Under Heaven</em>) abgesichert, „Fortfahren“-Button repariert, monatliche Gold-Bilanz korrigiert, barrierefreies Fenster für Persönliche Überzeugungen (<em>By God Alone</em>) ergänzt sowie Herrscher-Designer, Speicherfenster und 1.21-Kartenmodi angepasst.</li>
+        <li><strong>Vollständige deutsche &amp; englische Lokalisierung:</strong> Über 3.000 zweisprachige Einträge inkl. Tutorial, Hauptmenü, Escape-Menü, HUD, Übersicht (Outliner), Charakter-, Reichs-, Militär-, Armee-, Grafschafts-, Filter-, Sortier- und Event-Fenstern.</li>
+        <li><strong>Ziffernblock-Unterstützung (Numpad 0–9):</strong> Alle Zahlen-Tastenkürzel funktionieren jetzt auch über den Ziffernblock.</li>
+        <li><strong>Deutsches QWERTZ-AutoHotkey-Skript:</strong> Inkl. <strong>1-Schritt-Armeebewegung</strong> (<code>Alt + -</code> und <code>Alt + #</code>).</li>
+      </ul>
+
+      <div class="card">
+        <strong>Hinweis zu neueren DLCs:</strong> Ich besitze die neuesten DLCs (<em>All Under Heaven</em>, <em>By God Alone</em>, <em>Silk &amp; Silver</em>) selbst nicht und kann DLC-spezifische Fenster daher nicht direkt testen. Feedback und <code>error.log</code>-Dateien von Spielern mit diesen DLCs sind jederzeit willkommen!
+      </div>
+
+      <h3>1. Voraussetzungen</h3>
+      <ul>
+        <li><strong>Crusader Kings III</strong> (Steam empfohlen, Version <strong>1.21+</strong>)</li>
+        <li><strong>Windows 10 oder 11</strong> (für die eingebaute Windows-OCR in NVDA)</li>
+        <li><strong>NVDA</strong>-Screenreader (<a href="https://www.nvaccess.org/">nvaccess.org</a>)</li>
+        <li><strong>AutoHotkey v1.1</strong> (<a href="https://www.autohotkey.com/">autohotkey.com</a>)</li>
+      </ul>
+
+      <h3>2. Mod installieren</h3>
+      <ol>
+        <li><strong>Steam Workshop (empfohlen):</strong> Abonniere <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3849216115">OCR Support (1.21+ / EN &amp; DE)</a>, öffne den Paradox-Launcher und aktiviere die Mod unter <strong>Playsets</strong>. (Falls du früher die alte Original-Mod abonniert hattest, deaktiviere diese bitte.)</li>
+        <li><strong>Manuell über GitHub:</strong> Lade das ZIP von <a href="https://github.com/Lauju1909/CK3-OCR-upstream-fork/releases">GitHub Releases</a> herunter und kopiere <code>OCR-Support</code> sowie <code>OCR-Support.mod</code> nach <code>Dokumente\Paradox Interactive\Crusader Kings III\mod\</code>.</li>
+      </ol>
+
+      <h3>3. Empfohlene Einstellungen (<code>pdx_settings.txt</code>)</h3>
+      <p>
+        Lade <code>pdx_settings.txt</code> von <a href="https://github.com/Lauju1909/CK3-OCR-upstream-fork/releases">GitHub Releases</a> herunter und kopiere sie nach
+        <code>Dokumente\Paradox Interactive\Crusader Kings III\</code>. Sie setzt die Sprache auf Deutsch (<code>l_german</code>), die UI-Skalierung auf 100 % und reduziert die Grafik für schnelles, zuverlässiges OCR.
+      </p>
+
+      <h3>4. Deutsches AutoHotkey-Skript &amp; Tastenkürzel (QWERTZ)</h3>
+      <p>
+        Lade <code>AHK Script German.ahk</code> von <a href="https://github.com/Lauju1909/CK3-OCR-upstream-fork/releases">GitHub Releases</a> herunter und starte es vor dem Spielen per Doppelklick.
+        Standard-NVDA-Taste ist <code>Einfg</code> (im Spiel mit <code>Strg + Feststelltaste</code> oder <code>Strg + Num-Einfg</code> umstellbar).
+      </p>
+      <ul>
+        <li><code>^</code> (Taste links neben 1): OCR-Ansicht schließen und Bildschirm neu scannen</li>
+        <li><code>-</code> (neben rechter Umschalttaste): Linksklick + neu scannen</li>
+        <li><code>Strg + -</code>: Strg-Klick + neu scannen (z. B. Armeen ohne Aufteilung ausheben)</li>
+        <li><code>Umschalt + -</code>: Maus auf Objekt bewegen (Tooltip öffnen) + neu scannen</li>
+        <li><code>#</code> (neben Enter): Rechtsklick + neu scannen</li>
+        <li><code>Alt + -</code>: <strong>Armee in einem Schritt</strong> an das gewählte Ziel im Armeefenster schicken</li>
+        <li><code>Alt + #</code>: <strong>Marsch-Wegpunkt in einem Schritt</strong> hinzufügen</li>
+        <li><code>Strg + D</code> / <code>Strg + Umschalt + D</code>: Tooltip schließen / schließen + neu scannen</li>
+        <li><code>Strg + 2</code>: Rechtsklick in die Bildschirmmitte (Armee bewegen)</li>
+        <li><code>Umschalt + F11</code>: OCR-Textmodus ein-/ausschalten</li>
+        <li><code>Umschalt + F12</code>: Bestätigungstöne ein-/ausschalten</li>
+        <li><code>Ziffernblock 0–9</code>: Funktioniert wie die normalen Zifferntasten <code>0–9</code></li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="links-heading">
+      <h2 id="links-heading" style="margin-top:0;">All Links / Alle wichtigen Links</h2>
+      <ul>
+        <li><strong>Steam Workshop:</strong> <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3849216115">https://steamcommunity.com/sharedfiles/filedetails/?id=3849216115</a></li>
+        <li><strong>GitHub Releases (ZIP, AutoHotkey, pdx_settings.txt):</strong> <a href="https://github.com/Lauju1909/CK3-OCR-upstream-fork/releases">https://github.com/Lauju1909/CK3-OCR-upstream-fork/releases</a></li>
+        <li><strong>GitHub Repository &amp; Bug Reports:</strong> <a href="https://github.com/Lauju1909/CK3-OCR-upstream-fork">https://github.com/Lauju1909/CK3-OCR-upstream-fork</a></li>
+        <li><strong>Original Mod by Agamidae (Steam Workshop):</strong> <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2848213069">https://steamcommunity.com/sharedfiles/filedetails/?id=2848213069</a></li>
+        <li><strong>Original Repository by Agamidae (GitHub):</strong> <a href="https://github.com/Agamidae/CK3-OCR">https://github.com/Agamidae/CK3-OCR</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      OCR Support (1.21+ / EN &amp; DE) — Community continuation fork by Lauju1909. Original mod by Agamidae.
+    </div>
+  </footer>
+</body>
+</html>
