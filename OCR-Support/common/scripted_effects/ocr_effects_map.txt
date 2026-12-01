@@ -218,57 +218,71 @@ find_faith_extents_ocr = {
 
 # requires a variable list of counties, $list$
 map_faith_center_ocr = {
-  # find central coordinate
-  set_local_variable = {
-    name = center_x
-    value = {
-      add = var:eastest.title_province.var:pos_x
-      subtract = var:westest.title_province.var:pos_x
-      divide = 2
-      add = var:westest.title_province.var:pos_x
+  if = {
+    limit = {
+      exists = var:eastest
+      exists = var:westest
+      exists = var:northest
+      exists = var:southest
     }
-  }
-
-  set_local_variable = {
-    name = center_y
-    value = {
-      add = var:northest.title_province.var:pos_y
-      subtract = var:southest.title_province.var:pos_y
-      divide = 2
-      add = var:southest.title_province.var:pos_y
+    # find central coordinate
+    set_local_variable = {
+      name = center_x
+      value = {
+        add = var:eastest.title_province.var:pos_x
+        subtract = var:westest.title_province.var:pos_x
+        divide = 2
+        add = var:westest.title_province.var:pos_x
+      }
     }
-  }
 
-  # find center, sets var center on root
-  ordered_in_list = {
-    variable = $list$
-    order_by = {
-      add = {
-        add = title_province.var:pos_x
-        subtract = local_var:center_x
-        save_temporary_value_as = temp
-        if = {
-          limit = { scope:temp < 0 }
-          multiply = -1
+    set_local_variable = {
+      name = center_y
+      value = {
+        add = var:northest.title_province.var:pos_y
+        subtract = var:southest.title_province.var:pos_y
+        divide = 2
+        add = var:southest.title_province.var:pos_y
+      }
+    }
+
+    # find center, sets var center on root
+    ordered_in_list = {
+      variable = $list$
+      limit = {
+        title_province = {
+          exists = var:pos_x
+          exists = var:pos_y
         }
       }
-      add = {
-        add = title_province.var:pos_y
-        subtract = local_var:center_y
-        save_temporary_value_as = temp
-        if = {
-          limit = { scope:temp < 0 }
-          multiply = -1
+      order_by = {
+        add = {
+          add = title_province.var:pos_x
+          subtract = local_var:center_x
+          save_temporary_value_as = temp
+          if = {
+            limit = { scope:temp < 0 }
+            multiply = -1
+          }
         }
+        add = {
+          add = title_province.var:pos_y
+          subtract = local_var:center_y
+          save_temporary_value_as = temp
+          if = {
+            limit = { scope:temp < 0 }
+            multiply = -1
+          }
+        }
+        multiply = -1
       }
-      multiply = -1
-    }
-    max = 1
+      max = 1
 
-    root = {
-      set_variable = {
-        name = center
-        value = prev
+      root = {
+        set_variable = {
+          name = center
+          value = prev
+        }
       }
     }
   }
@@ -277,56 +291,72 @@ map_faith_center_ocr = {
 # same, but can use ordered_ iterator isntead of a variable list
 # $order$
 map_center_ocr = {
-  # find central coordinate
-  set_local_variable = {
-    name = center_x
-    value = {
-      add = scope:map.var:eastest.title_province.var:pos_x
-      subtract = scope:map.var:westest.title_province.var:pos_x
-      divide = 2
-      add = scope:map.var:westest.title_province.var:pos_x
+  if = {
+    limit = {
+      scope:map = {
+        exists = var:eastest
+        exists = var:westest
+        exists = var:northest
+        exists = var:southest
+      }
     }
-  }
-
-  set_local_variable = {
-    name = center_y
-    value = {
-      add = scope:map.var:northest.title_province.var:pos_y
-      subtract = scope:map.var:southest.title_province.var:pos_y
-      divide = 2
-      add = scope:map.var:southest.title_province.var:pos_y
+    # find central coordinate
+    set_local_variable = {
+      name = center_x
+      value = {
+        add = scope:map.var:eastest.title_province.var:pos_x
+        subtract = scope:map.var:westest.title_province.var:pos_x
+        divide = 2
+        add = scope:map.var:westest.title_province.var:pos_x
+      }
     }
-  }
 
-  # find center, sets var center on root
-  $order$ = {
-    order_by = {
-      add = {
-        add = title_province.var:pos_x
-        subtract = local_var:center_x
-        save_temporary_value_as = temp
-        if = {
-          limit = { scope:temp < 0 }
-          multiply = -1
+    set_local_variable = {
+      name = center_y
+      value = {
+        add = scope:map.var:northest.title_province.var:pos_y
+        subtract = scope:map.var:southest.title_province.var:pos_y
+        divide = 2
+        add = scope:map.var:southest.title_province.var:pos_y
+      }
+    }
+
+    # find center, sets var center on root
+    $order$ = {
+      limit = {
+        title_province = {
+          exists = var:pos_x
+          exists = var:pos_y
         }
       }
-      add = {
-        add = title_province.var:pos_y
-        subtract = local_var:center_y
-        save_temporary_value_as = temp
-        if = {
-          limit = { scope:temp < 0 }
-          multiply = -1
+      order_by = {
+        add = {
+          add = title_province.var:pos_x
+          subtract = local_var:center_x
+          save_temporary_value_as = temp
+          if = {
+            limit = { scope:temp < 0 }
+            multiply = -1
+          }
         }
+        add = {
+          add = title_province.var:pos_y
+          subtract = local_var:center_y
+          save_temporary_value_as = temp
+          if = {
+            limit = { scope:temp < 0 }
+            multiply = -1
+          }
+        }
+        multiply = -1
       }
-      multiply = -1
-    }
-    max = 1
+      max = 1
 
-    scope:map = {
-      set_variable = {
-        name = center
-        value = prev
+      scope:map = {
+        set_variable = {
+          name = center
+          value = prev
+        }
       }
     }
   }

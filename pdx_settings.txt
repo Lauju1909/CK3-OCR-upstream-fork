@@ -1,7 +1,7 @@
 "System"={
 	"language"={
 		version=0
-		value="l_english"
+		value="l_german"
 	}
 }
 "Graphics"={

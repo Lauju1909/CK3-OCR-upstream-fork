@@ -57,7 +57,9 @@ jobs:
             OCR-Support.mod \
             "AHK Script German.ahk" \
             pdx_settings.txt \
-            README.md
+            dlc_load.json \
+            README.md \
+            -x "OCR-Support/backup sound/*" "OCR-Support/dev/*"
 
       - name: Create GitHub Release
         env:
