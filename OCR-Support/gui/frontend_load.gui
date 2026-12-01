@@ -307,7 +307,7 @@ types LoadGameTypes
 				hbox = {
 					layoutpolicy_horizontal = expanding
 					text_single = {
-						raw_text = "[SaveGameItem.GetDate.GetString], saved [SaveGameItem.GetLastPlayed]."
+						raw_text = "[SaveGameItem.GetDate.GetString], [Localize('ocr_gui_saved')] [SaveGameItem.GetLastPlayed]."
 					}
 					space = { }
 
@@ -406,7 +406,7 @@ types LoadGameTypes
 			}
 
 			text_single = {
-				raw_text = "[SaveGameItem.GetDate.GetString], saved [SaveGameItem.GetLastPlayed]."
+				raw_text = "[SaveGameItem.GetDate.GetString], [Localize('ocr_gui_saved')] [SaveGameItem.GetLastPlayed]."
 				layoutpolicy_horizontal = expanding
 			}
 
