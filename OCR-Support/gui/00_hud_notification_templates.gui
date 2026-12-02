@@ -25,6 +25,78 @@ types Notifications {
         container = {
           visible = "[DiplomaticItem.IsVisible]"
 
+          # Keyboard shortcuts 1-9 and 0 (10) continuing seamlessly after alert_items
+          button = {
+            visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( Add_int32( GetDataModelSize(InGameTopbar.GetAlertItems), PdxGuiWidget.GetIndexInDataModel ), '(int32)0' ) )]"
+            shortcut = menu_1
+            shortcut = _kp_1
+            onclick = "[DiplomaticItem.OnClick]"
+            onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
+          }
+          button = {
+            visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( Add_int32( GetDataModelSize(InGameTopbar.GetAlertItems), PdxGuiWidget.GetIndexInDataModel ), '(int32)1' ) )]"
+            shortcut = menu_2
+            shortcut = _kp_2
+            onclick = "[DiplomaticItem.OnClick]"
+            onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
+          }
+          button = {
+            visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( Add_int32( GetDataModelSize(InGameTopbar.GetAlertItems), PdxGuiWidget.GetIndexInDataModel ), '(int32)2' ) )]"
+            shortcut = menu_3
+            shortcut = _kp_3
+            onclick = "[DiplomaticItem.OnClick]"
+            onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
+          }
+          button = {
+            visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( Add_int32( GetDataModelSize(InGameTopbar.GetAlertItems), PdxGuiWidget.GetIndexInDataModel ), '(int32)3' ) )]"
+            shortcut = menu_4
+            shortcut = _kp_4
+            onclick = "[DiplomaticItem.OnClick]"
+            onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
+          }
+          button = {
+            visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( Add_int32( GetDataModelSize(InGameTopbar.GetAlertItems), PdxGuiWidget.GetIndexInDataModel ), '(int32)4' ) )]"
+            shortcut = menu_5
+            shortcut = _kp_5
+            onclick = "[DiplomaticItem.OnClick]"
+            onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
+          }
+          button = {
+            visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( Add_int32( GetDataModelSize(InGameTopbar.GetAlertItems), PdxGuiWidget.GetIndexInDataModel ), '(int32)5' ) )]"
+            shortcut = menu_6
+            shortcut = _kp_6
+            onclick = "[DiplomaticItem.OnClick]"
+            onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
+          }
+          button = {
+            visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( Add_int32( GetDataModelSize(InGameTopbar.GetAlertItems), PdxGuiWidget.GetIndexInDataModel ), '(int32)6' ) )]"
+            shortcut = menu_7
+            shortcut = _kp_7
+            onclick = "[DiplomaticItem.OnClick]"
+            onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
+          }
+          button = {
+            visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( Add_int32( GetDataModelSize(InGameTopbar.GetAlertItems), PdxGuiWidget.GetIndexInDataModel ), '(int32)7' ) )]"
+            shortcut = menu_8
+            shortcut = _kp_8
+            onclick = "[DiplomaticItem.OnClick]"
+            onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
+          }
+          button = {
+            visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( Add_int32( GetDataModelSize(InGameTopbar.GetAlertItems), PdxGuiWidget.GetIndexInDataModel ), '(int32)8' ) )]"
+            shortcut = menu_9
+            shortcut = _kp_9
+            onclick = "[DiplomaticItem.OnClick]"
+            onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
+          }
+          button = {
+            visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( Add_int32( GetDataModelSize(InGameTopbar.GetAlertItems), PdxGuiWidget.GetIndexInDataModel ), '(int32)9' ) )]"
+            shortcut = menu_10
+            shortcut = _kp_0
+            onclick = "[DiplomaticItem.OnClick]"
+            onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
+          }
+
           button = {
             name = "action_icon"
             parentanchor = center
@@ -59,7 +131,7 @@ types Notifications {
 
                 text_single = {
                   visible = "[Not(GetVariableSystem.Exists('hide_alert_desc'))]"
-                  raw_text = "DIPLOMATIC_ITEM_TOOLTIP"
+                  raw_text = "[Add_int32( GetDataModelSize(InGameTopbar.GetAlertItems), Add_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)1' ) )], [DiplomaticItem.GetTooltip]"
                   max_width = 700
                   alwaystransparent = yes
                 }
@@ -68,7 +140,7 @@ types Notifications {
               text_single = {
                 margin_bottom = 10
                 visible = "[GetVariableSystem.Exists('hide_alert_desc')]"
-                raw_text = "DIPLOMATIC_ITEM_TOOLTIP"
+                raw_text = "[Add_int32( GetDataModelSize(InGameTopbar.GetAlertItems), Add_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)1' ) )], [DiplomaticItem.GetTooltip]\n[DiplomaticItem.GetTimeoutDesc]\n[DiplomaticItem.GetInteractionDesc]"
                 max_width = 700
                 alwaystransparent = yes
               }
@@ -481,7 +553,7 @@ types Notifications {
           button_text = {
             onclick = "[GetVariableSystem.Toggle('hide_alert_desc')]"
             blockoverride "text" {
-              raw_text = "[Select_CString( GetVariableSystem.Exists('hide_alert_desc'), 'Hide', 'Show' )] [Localize('ocr_gui_0002')]"
+              raw_text = "[SelectLocalization( GetVariableSystem.Exists('hide_alert_desc'), 'ocr_gui_hide_desc', 'ocr_gui_show_desc' )]"
             }
             shortcut = mapmode_house_secondary
           }

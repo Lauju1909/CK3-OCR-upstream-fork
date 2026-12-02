@@ -1938,3 +1938,5 @@
  ocr_gui_skills:0 "Skills:"
  ocr_gui_scroll_up:0 "Scroll up."
  ocr_gui_scroll_down:0 "Scroll down."
+ ocr_gui_show_desc:0 "Show descriptions, Shift D."
+ ocr_gui_hide_desc:0 "Hide descriptions, Shift D."
