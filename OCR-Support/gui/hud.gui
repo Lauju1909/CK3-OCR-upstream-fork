@@ -3385,7 +3385,7 @@ widget = {
 
 						button_text = {
 							blockoverride "text" {
-								raw_text = "[Localize('COURT_BUTTON')], F five."
+								raw_text = "[Localize('COURT_BUTTON')], F6."
 							}
 							onclick = "[ToggleGameViewData( 'court_window', GetPlayer.GetID )]"
 							shortcut = "court_window"
@@ -3393,7 +3393,7 @@ widget = {
 						}
 						button_text = {
 							blockoverride "text" {
-								raw_text = "[Localize('INTRIGUE_BUTTON')], F6."
+								raw_text = "[Localize('INTRIGUE_BUTTON')], F7."
 							}
 							onclick = "[ToggleGameViewData('intrigue_window', GetPlayer.GetID)]"
 							shortcut = "intrigue_window"
@@ -3401,7 +3401,7 @@ widget = {
 						}
 						button_text = {
 							blockoverride "text" {
-								raw_text = "[Localize('FACTION_BUTTON')], F7."
+								raw_text = "[Localize('FACTION_BUTTON')], F8."
 							}
 							onclick = "[ToggleGameView('factions_window')]"
 							shortcut = "factions_window"
@@ -3410,7 +3410,7 @@ widget = {
 						}
 						button_text = {
 							blockoverride "text" {
-								raw_text = "[Localize('DECISIONS_BUTTON')], F8." #TODO change to contracts? GetPlayer.GetGovernment.IsType( 'landless_adventurer_government' )
+								raw_text = "[Localize('DECISIONS_BUTTON')], F9."
 							}
 							onclick = "[ToggleGameView('decisions')]"
 							shortcut = "decision_window"
@@ -3418,16 +3418,16 @@ widget = {
 						}
 						button_text = {
 							blockoverride "text" {
-								raw_text = "[Localize('ACTIVITY_LIST_BUTTON')], F9."
+								raw_text = "[Localize('ACTIVITY_LIST_BUTTON')], Shift F9."
 							}
 							onclick = "[ToggleGameView('activity_list_window')]"
-							shortcut = "activity_list_window"
+							shortcut = "_shift_f9"
 							onclick = "[Clear('extra_window')]"
 						}
 
 						button_text = {
 							blockoverride "text" {
-								raw_text = "Encyclopedia, F ten."
+								raw_text = "[Localize('ENCYCLOPEDIA_TITLE')], F10."
 							}
 							onclick = "[ToggleEncyclopedia]"
 							shortcut = "encyclopedia"
