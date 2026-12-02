@@ -1,0 +1,409 @@
+######################################################
+################# TRADE MARKET SELECT (OCR) ##########
+######################################################
+window = {
+	name = "trade_market_interaction_window"
+	datacontext = "[TradeMarketInteractionWindow.GetCharacterInteractionConfirmationWindow]"
+	size = { 100% 100% }
+	movable = no
+	layer = middle
+	alwaystransparent = no
+
+	state = {
+		name = _show
+		using = Sound_WindowShow_Standard
+		on_start = "[GetVariableSystem.Clear( 'character_interaction_change_trade_market' )]"
+		on_start = "[GetVariableSystem.Clear( 'character_interaction_change_trade_good' )]"
+		on_start = "[GetVariableSystem.Clear( 'character_interaction_change_trade_category' )]"
+	}
+
+	state = {
+		name = _hide
+		using = Sound_WindowHide_Standard
+	}
+
+	button = {
+		using = close_window_ocr
+		onclick = "[TradeMarketInteractionWindow.Close]"
+	}
+
+	widget = {
+		size = { 750 100% }
+		using = ocr
+
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			margin = { 10 10 }
+			spacing = 5
+			background = { using = Background_Area_Border_Solid }
+
+			# Header / Close
+			button_text = {
+				layoutpolicy_horizontal = expanding
+				onclick = "[TradeMarketInteractionWindow.Close]"
+				blockoverride "text" {
+					raw_text = "[CharacterInteractionConfirmationWindow.GetSendName][Localize('ocr_gui_1503')]"
+				}
+			}
+
+			# Trade Market Selection
+			text_single = {
+				layoutpolicy_horizontal = expanding
+				text = "CHARACTER_INTERACTION_SELECT_TRADE_MARKET_LABEL"
+			}
+
+			text_single = {
+				layoutpolicy_horizontal = expanding
+				visible = "[Not( TradeMarketInteractionWindow.HasTradeMarkets )]"
+				text = "CHARACTER_INTERACTION_NO_TRADE_MARKETS"
+			}
+
+			vbox = {
+				name = "trade_market_grid"
+				datamodel = "[TradeMarketInteractionWindow.GetAvailableTradeMarkets]"
+				layoutpolicy_horizontal = expanding
+				spacing = 3
+
+				item = {
+					button_text = {
+						layoutpolicy_horizontal = expanding
+						onclick = "[TradeMarketInteractionWindow.SelectTradeMarket( TradeMarket.Self )]"
+						down = "[TradeMarketInteractionWindow.IsTradeMarketSelected( TradeMarket.Self )]"
+						blockoverride "pre" {
+							text_single = {
+								visible = "[TradeMarketInteractionWindow.IsTradeMarketSelected( TradeMarket.Self )]"
+								raw_text = "[Localize('ocr_gui_0460')], "
+							}
+						}
+						blockoverride "text" {
+							raw_text = "[TradeMarket.GetNameNoTooltip]."
+						}
+					}
+				}
+			}
+
+			# Trade Good Selection (OCR text list with good names + market balance)
+			vbox = {
+				name = "interaction_window_trade_good_list_picker"
+				visible = "[CharacterInteractionConfirmationWindow.UsesTradeGoodTypeTarget]"
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				spacing = 4
+
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					visible = "[Not( CharacterInteractionConfirmationWindow.HasSelectedTradeGoodType )]"
+					text = "CHARACTER_INTERACTION_NO_TARGET_SELECTED"
+				}
+
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					visible = "[CharacterInteractionConfirmationWindow.HasSelectedTradeGoodType]"
+					datacontext = "[CharacterInteractionConfirmationWindow.GetSelectedTradeGoodType]"
+					raw_text = "[Localize('ocr_gui_0460')]: [TradeGoodType.GetNameNoTooltip]."
+				}
+
+				scrollbox = {
+					visible = "[TradeMarketInteractionWindow.HasSelectedTradeMarket]"
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = expanding
+					maximumsize = { 730 340 }
+
+					blockoverride "scrollbox_content" {
+						vbox = {
+							layoutpolicy_horizontal = expanding
+							spacing = 6
+							datacontext = "[TradeMarketInteractionWindow.GetSelectedTradeMarket]"
+
+							vbox = {
+								layoutpolicy_horizontal = expanding
+								spacing = 6
+								datamodel = "[GetBasicNeedTradeGoodCategories]"
+
+								item = {
+									vbox = {
+										layoutpolicy_horizontal = expanding
+										spacing = 2
+
+										text_single = {
+											layoutpolicy_horizontal = expanding
+											raw_text = "[TradeGoodCategory.GetName]:"
+										}
+
+										vbox = {
+											layoutpolicy_horizontal = expanding
+											margin_left = 10
+											spacing = 2
+											datamodel = "[TradeGoodCategory.GetTradeGoodTypes]"
+
+											item = {
+												button_text = {
+													layoutpolicy_horizontal = expanding
+													onclick = "[CharacterInteractionConfirmationWindow.SetSelectedTradeGoodType( TradeGoodType.Self )]"
+													enabled = "[TradeMarketInteractionWindow.CanPickTradeGoodType( TradeGoodType.Self )]"
+													down = "[ObjectsEqual( CharacterInteractionConfirmationWindow.GetSelectedTradeGoodType, TradeGoodType.Self )]"
+													tooltip = "[TradeMarketInteractionWindow.GetTradeGoodTypePickBlockers( TradeGoodType.Self )]"
+
+													blockoverride "disabled" {
+														visible = "[Not( TradeMarketInteractionWindow.CanPickTradeGoodType( TradeGoodType.Self ) )]"
+													}
+													blockoverride "pre" {
+														text_single = {
+															visible = "[ObjectsEqual( CharacterInteractionConfirmationWindow.GetSelectedTradeGoodType, TradeGoodType.Self )]"
+															raw_text = "[Localize('ocr_gui_0460')], "
+														}
+													}
+													blockoverride "text" {
+														raw_text = "[TradeGoodType.GetNameNoTooltip] ([TradeMarket.GetBalanceForGood( TradeGoodType.Self )|+=1^])."
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+
+							vbox = {
+								layoutpolicy_horizontal = expanding
+								spacing = 6
+								datamodel = "[GetNonBasicNeedTradeGoodCategories]"
+
+								item = {
+									vbox = {
+										layoutpolicy_horizontal = expanding
+										spacing = 2
+
+										text_single = {
+											layoutpolicy_horizontal = expanding
+											raw_text = "[TradeGoodCategory.GetName]:"
+										}
+
+										vbox = {
+											layoutpolicy_horizontal = expanding
+											margin_left = 10
+											spacing = 2
+											datamodel = "[TradeGoodCategory.GetTradeGoodTypes]"
+
+											item = {
+												button_text = {
+													layoutpolicy_horizontal = expanding
+													onclick = "[CharacterInteractionConfirmationWindow.SetSelectedTradeGoodType( TradeGoodType.Self )]"
+													enabled = "[TradeMarketInteractionWindow.CanPickTradeGoodType( TradeGoodType.Self )]"
+													down = "[ObjectsEqual( CharacterInteractionConfirmationWindow.GetSelectedTradeGoodType, TradeGoodType.Self )]"
+													tooltip = "[TradeMarketInteractionWindow.GetTradeGoodTypePickBlockers( TradeGoodType.Self )]"
+
+													blockoverride "disabled" {
+														visible = "[Not( TradeMarketInteractionWindow.CanPickTradeGoodType( TradeGoodType.Self ) )]"
+													}
+													blockoverride "pre" {
+														text_single = {
+															visible = "[ObjectsEqual( CharacterInteractionConfirmationWindow.GetSelectedTradeGoodType, TradeGoodType.Self )]"
+															raw_text = "[Localize('ocr_gui_0460')], "
+														}
+													}
+													blockoverride "text" {
+														raw_text = "[TradeGoodType.GetNameNoTooltip] ([TradeMarket.GetBalanceForGood( TradeGoodType.Self )|+=1^])."
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+
+			# Trade Category Selection (for monopolies)
+			vbox = {
+				name = "trade_category_area"
+				visible = "[CharacterInteractionConfirmationWindow.UsesTradeGoodCategoryTypeTarget]"
+				layoutpolicy_horizontal = expanding
+				spacing = 4
+
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					visible = "[TradeMarketInteractionWindow.IsCompleteMonopoly]"
+					text = "REQUEST_MONOPOLY_COMPLETE_MARKET_WIDE_INFO"
+				}
+
+				vbox = {
+					visible = "[Not( TradeMarketInteractionWindow.IsCompleteMonopoly )]"
+					layoutpolicy_horizontal = expanding
+					spacing = 2
+					datamodel = "[CharacterInteractionConfirmationWindow.GetTradeGoodCategoryTypes]"
+
+					item = {
+						button_text = {
+							layoutpolicy_horizontal = expanding
+							onclick = "[CharacterInteractionConfirmationWindow.SetSelectedTradeGoodCategoryType( TradeGoodCategory.Self )]"
+							down = "[ObjectsEqual( CharacterInteractionConfirmationWindow.GetSelectedTradeGoodCategoryType, TradeGoodCategory.Self )]"
+							blockoverride "pre" {
+								text_single = {
+									visible = "[ObjectsEqual( CharacterInteractionConfirmationWindow.GetSelectedTradeGoodCategoryType, TradeGoodCategory.Self )]"
+									raw_text = "[Localize('ocr_gui_0460')], "
+								}
+							}
+							blockoverride "text" {
+								raw_text = "[TradeGoodCategory.GetName]."
+							}
+						}
+					}
+				}
+			}
+
+			# Monopoly Toggles
+			vbox = {
+				name = "monopoly_toggles"
+				visible = "[TradeMarketInteractionWindow.IsMonopolyInteraction]"
+				layoutpolicy_horizontal = expanding
+				spacing = 3
+
+				button_checked_text = {
+					layoutpolicy_horizontal = expanding
+					onclick = "[TradeMarketInteractionWindow.ToggleCompleteMonopoly]"
+					tooltip = "REQUEST_MONOPOLY_COMPLETE_TOGGLE_TOOLTIP"
+					blockoverride "visible" {
+						visible = "[Not( TradeMarketInteractionWindow.IsCompleteMonopoly )]"
+					}
+					blockoverride "text" {
+						text = "REQUEST_MONOPOLY_COMPLETE_LABEL"
+					}
+				}
+
+				button_checked_text = {
+					layoutpolicy_horizontal = expanding
+					onclick = "[TradeMarketInteractionWindow.ToggleExploitativeMonopoly]"
+					tooltip = "REQUEST_MONOPOLY_EXPLOITATIVE_TOGGLE_TOOLTIP"
+					blockoverride "visible" {
+						visible = "[Not( TradeMarketInteractionWindow.IsExploitativeMonopoly )]"
+					}
+					blockoverride "text" {
+						text = "REQUEST_MONOPOLY_EXPLOITATIVE_LABEL"
+					}
+				}
+			}
+
+			# Toll Level Selection
+			hbox = {
+				name = "toll_level_selection"
+				visible = "[Or(TradeMarketInteractionWindow.IsRequestTollInteraction, TradeMarketInteractionWindow.IsGrantTollInteraction)]"
+				layoutpolicy_horizontal = expanding
+				spacing = 10
+
+				button_text = {
+					enabled = "[GreaterThan_int32( TradeMarketInteractionWindow.GetSelectedTollIndex, '(int32)0' )]"
+					onclick = "[TradeMarketInteractionWindow.SetSelectedTollIndex( Subtract_int32( TradeMarketInteractionWindow.GetSelectedTollIndex, '(int32)1' ) )]"
+					blockoverride "text" {
+						raw_text = "-"
+					}
+				}
+
+				hbox = {
+					ignoreinvisible = yes
+					datamodel = "[GetAllTollLevels]"
+					item = {
+						text_single = {
+							visible = "[EqualTo_int32( TollLevel.GetDatabaseIndex, TradeMarketInteractionWindow.GetSelectedTollIndex )]"
+							text = "[TollLevel.GetName]"
+						}
+					}
+				}
+
+				button_text = {
+					enabled = "[LessThan_int32( TradeMarketInteractionWindow.GetSelectedTollIndex, Subtract_int32( GetDataModelSize( GetAllTollLevels ), '(int32)1' ) )]"
+					onclick = "[TradeMarketInteractionWindow.SetSelectedTollIndex( Add_int32( TradeMarketInteractionWindow.GetSelectedTollIndex, '(int32)1' ) )]"
+					blockoverride "text" {
+						raw_text = "+"
+					}
+				}
+
+				expand = {}
+			}
+
+			# Interaction Options (e.g., use hook)
+			vbox_interaction_options = {
+				visible = "[CharacterInteractionConfirmationWindow.HasOptions]"
+				layoutpolicy_horizontal = expanding
+			}
+
+			# Effects Description
+			vbox_character_interaction_effects_simple = {
+				datacontext = "[CharacterInteractionConfirmationWindow.GetEffectsDescription]"
+				layoutpolicy_horizontal = expanding
+
+				blockoverride "interaction_effects_scrollbox_size" {
+					size = { 730 140 }
+				}
+
+				blockoverride "effect_descriptions_visibility" {
+					visible = "[Or5( CharacterInteractionConfirmationWindow.HasSelectedTradeGoodType, CharacterInteractionConfirmationWindow.HasSelectedTradeGoodCategoryType, TradeMarketInteractionWindow.IsCompleteMonopoly, TradeMarketInteractionWindow.IsTollLevelInteractionValid, IsRevokeTollInteraction )]"
+				}
+
+				blockoverride "extra_content" {
+					text_multi = {
+						name = "no_trade_good_selected_info"
+						visible = "[And( CharacterInteractionConfirmationWindow.UsesTradeGoodTypeTarget, Not( CharacterInteractionConfirmationWindow.HasSelectedTradeGoodType ) )]"
+						layoutpolicy_horizontal = expanding
+						autoresize = yes
+						max_width = 700
+						text = "CHARACTER_INTERACTION_SELECT_TRADE_GOOD_INFO"
+					}
+					text_multi = {
+						name = "no_trade_category_selected_info"
+						visible = "[And3( CharacterInteractionConfirmationWindow.UsesTradeGoodCategoryTypeTarget, Not( CharacterInteractionConfirmationWindow.HasSelectedTradeGoodCategoryType ), Not( TradeMarketInteractionWindow.IsCompleteMonopoly ) )]"
+						layoutpolicy_horizontal = expanding
+						autoresize = yes
+						max_width = 700
+						text = "CHARACTER_INTERACTION_SELECT_TRADE_CATEGORY_INFO"
+					}
+				}
+			}
+
+			# Acceptance
+			hbox_character_interaction_acceptance = {
+				visible = "[CharacterInteractionConfirmationWindow.ShouldShowAnswer]"
+				layoutpolicy_horizontal = expanding
+			}
+
+			text_multi_on_decline_summary = {}
+
+			# Cost
+			hbox = {
+				visible = "[CharacterInteractionConfirmationWindow.HasCost]"
+				layoutpolicy_horizontal = expanding
+				spacing = 6
+				tooltip = "[CharacterInteractionConfirmationWindow.GetCostTooltip]"
+
+				text_single = {
+					text = "INTERACTION_COST"
+				}
+				text_single = {
+					text = "[CharacterInteractionConfirmationWindow.GetCostDescription]"
+				}
+				expand = {}
+			}
+
+			# Send Offer Button
+			button_primary_text = {
+				name = "send_offer_button"
+				layoutpolicy_horizontal = expanding
+				onclick = "[TradeMarketInteractionWindow.Send]"
+				enabled = "[TradeMarketInteractionWindow.CanSendOffer]"
+				tooltip = "[TradeMarketInteractionWindow.GetCanSendDescription]"
+				shortcut = confirm
+
+				blockoverride "disabled" {
+					visible = "[Not( TradeMarketInteractionWindow.CanSendOffer )]"
+				}
+				blockoverride "text" {
+					raw_text = "[CharacterInteractionConfirmationWindow.GetSendName]."
+				}
+			}
+
+			expand = {}
+		}
+	}
+}
