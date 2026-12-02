@@ -43,8 +43,6 @@ window = {
 			layoutpolicy_horizontal = expanding
 			layoutpolicy_vertical = expanding
 			base_event_ocr = { }
-
-			expand = { }
 		}
 	}
 

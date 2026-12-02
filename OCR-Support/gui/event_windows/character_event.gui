@@ -1,4 +1,4 @@
-﻿window = {
+window = {
 	name = "character_event"
 	using = base_ocr_window
 	layer = events
@@ -62,8 +62,6 @@
 			####
 			base_event_ocr = { }
 			###
-
-			expand = { }
 		}
 	}
 
@@ -147,7 +145,7 @@ types OCR {
 				# layoutpolicy_vertical = preferred
 				block "activity scroll" {
 					minimumsize = { 900 -1 }
-					maximumsize = { 900 600 }
+					maximumsize = { 900 360 }
 				}
 				autoresizescrollarea = yes
 
@@ -509,7 +507,6 @@ types OCR {
 					}
 				}
 			}
-			expand = { }
 		}
 	}
 
@@ -574,8 +571,6 @@ types OCR {
 				####
 				base_event_ocr = { }
 				###
-
-				expand = { }
 			}
 		}
 	}

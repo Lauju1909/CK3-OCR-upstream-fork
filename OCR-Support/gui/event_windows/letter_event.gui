@@ -1,4 +1,4 @@
-﻿window = {
+window = {
 	name = "letter_event"
 	gfxtype = windowgfx
 	using = base_ocr_window
@@ -61,8 +61,6 @@
 					}
 				}
 			}
-
-			expand = { }
 		}
 	}
 
