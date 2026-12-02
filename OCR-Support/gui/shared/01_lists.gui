@@ -753,7 +753,7 @@ types OCR {
 									button_recruit_character = { }
 
 									text_single = {
-										raw_text = "Might leave."
+										raw_text = "[Localize('ocr_gui_might_leave')]"
 										visible = "[And( Character.CourtierWantsToLeaveCourt, Not( Character.IsImprisoned))]"
 										tooltip = "[Character.GetCourtierLeaveDescription]"
 										align = left

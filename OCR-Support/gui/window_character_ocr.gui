@@ -1,4 +1,4 @@
-﻿types OCR {
+types OCR {
 	type vbox_character_window_ocr = vbox {
 		layoutpolicy_horizontal = expanding
 		layoutpolicy_vertical = expanding
@@ -834,11 +834,11 @@
 
 								button_text = {
 									blockoverride "text" {
-										raw_text = "Unmarried."
+										raw_text = "[Localize('ocr_gui_unmarried')]"
 									}
 									blockoverride "extra" {
 										text_single = {
-											raw_text = "find Spouse, U."
+											raw_text = "[Localize('ocr_gui_find_spouse_u')]"
 											visible = "[Character.IsPlayerInteractionValid('marry_off_interaction')]"
 										}
 									}
@@ -1225,7 +1225,7 @@
 								}
 
 								text_single = {
-									raw_text = "Piety, [Character.GetPiety|0],"
+									raw_text = "[Localize('ocr_gui_piety')], [Character.GetPiety|0],"
 								}
 
 								text_single = {
@@ -1385,7 +1385,7 @@
 								}
 
 								text_single = {
-									raw_text = "[GetDynastyPrestigeLevelName(Character.GetDynasty.GetPrestigeLevel)] dynasty."
+									raw_text = "[GetDynastyPrestigeLevelName(Character.GetDynasty.GetPrestigeLevel)] [Localize('ocr_gui_dynasty')]."
 								}
 							}
 						}
@@ -2463,7 +2463,7 @@
 							}
 
 							text_single = {
-								raw_text = "Renown: [Character.GetDynasty.GetPrestige|0],"
+								raw_text = "[Localize('ocr_gui_renown')]: [Character.GetDynasty.GetPrestige|0],"
 								tooltip = "[Character.GetDynasty.GetPrestigeBreakdown]"
 							}
 
@@ -2843,7 +2843,7 @@
 									raw_text = "[Select_CString( Character.IsFemale, 'Female', 'Male' )],"
 								}
 								text_single = {
-									raw_text = "Unmarried."
+									raw_text = "[Localize('ocr_gui_unmarried')]"
 									visible = "[Not(Character.GetPrimarySpouseOrBetrothed.IsValid)]"
 								}
 								flowcontainer = {
@@ -2900,7 +2900,7 @@
 										onclick = "[CharacterWindow.Close]"
 										text_single = {
 											resizeparent = yes
-											raw_text = "Find spouse."
+											raw_text = "[Localize('ocr_gui_find_spouse')]"
 										}
 									}
 

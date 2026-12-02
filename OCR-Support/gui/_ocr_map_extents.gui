@@ -1,4 +1,4 @@
-﻿types OCR {
+types OCR {
 	type farthest_county = button_text {
 		using = prov_click
     visible = "[Title.IsValid]"
@@ -235,7 +235,7 @@
 
 		blockoverride "pre" {
 			text_single = {
-				raw_text = "Map extents, M."
+				raw_text = "[Localize('ocr_gui_map_extents_m')]"
 			}
 		}
 		blockoverride "text" {
