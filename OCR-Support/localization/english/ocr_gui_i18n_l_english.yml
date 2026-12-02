@@ -1956,3 +1956,6 @@
  ocr_gui_unforce_knight:0 "Unforce to be a knight"
  ocr_gui_allow_knight:0 "Allow"
  ocr_gui_could_serve_as:0 "Could serve as:"
+ ocr_gui_ratio:0 "ratio."
+ ocr_gui_enemy_side:0 "Enemy side:"
+ ocr_gui_missing:0 "Missing"

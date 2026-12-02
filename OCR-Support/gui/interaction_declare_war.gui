@@ -1,4 +1,4 @@
-﻿######################################################
+######################################################
 #################### DECLARE WAR "####################
 ######################################################
 
@@ -556,7 +556,7 @@ window = {
 				using = agot_show_war_comparison
 
 				text_single = {
-					raw_text = "[DeclareWarInteractionWindow.GetMilitaryStrength] [GuiMilitaryStrength.GetRatio|0]% ratio."
+					raw_text = "[DeclareWarInteractionWindow.GetMilitaryStrength] [GuiMilitaryStrength.GetRatio|0]% [Localize('ocr_gui_ratio')]"
 				}
 
 				text_single = {
@@ -584,7 +584,7 @@ window = {
 					datacontext = "[DeclareWarInteractionWindow.GetDefenderCharacter]"
 					datacontext = "[CharacterItem.GetComposition]"
 					blockoverride "side" {
-						raw_text = "Enemy side:"
+						raw_text = "[Localize('ocr_gui_enemy_side')]"
 					}
 				}
 
@@ -1123,7 +1123,7 @@ types CharacterGold
 
 		text_single = {
 			block "missing_text" {
-				raw_text = "Missing [Subtract_int32(ArmyComposition.GetMaxNumberOfSoldiers, ArmyComposition.GetCurrentNumberOfSoldiers)]."
+				raw_text = "[Localize('ocr_gui_missing')] [Subtract_int32(ArmyComposition.GetMaxNumberOfSoldiers, ArmyComposition.GetCurrentNumberOfSoldiers)]."
 			}
 			block "missing_visible" {
 				visible = "[And( NotEqualTo_int32(ArmyComposition.GetCurrentNumberOfSoldiers, ArmyComposition.GetMaxNumberOfSoldiers), NotEqualTo_int32(ArmyComposition.GetMaxNumberOfSoldiers, '(int32)0' ) )]"
