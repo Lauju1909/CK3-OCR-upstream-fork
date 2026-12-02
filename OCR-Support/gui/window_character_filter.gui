@@ -17,7 +17,7 @@ types Filters {
 			}
 
 			blockoverride "text_button_drop" {
-				raw_text = "[CharacterListFilterOption.GetName]."
+				raw_text = "[CharacterListFilterOption.GetName] [Localize('ocr_gui_1894')]."
 				margin_left = 2
 				# tooltip = "[CharacterListFilterOption.GetDescription]"
 			}

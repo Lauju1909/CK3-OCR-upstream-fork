@@ -1148,7 +1148,6 @@ types Lists
 				button_drop = {
 					allow_outside = yes
 					text = ""
-					block "dropdown_shortcut" {}
 					hbox = {
 						margin_left = 15
 						margin_bottom = 5
@@ -1165,7 +1164,7 @@ types Lists
 						text_single = {
 							block "text_button_drop" {
 								margin_left = 2
-								raw_text = "[CharacterListSortItem.GetName][Localize('ocr_gui_shift_r')]"
+								raw_text = "[CharacterListSortItem.GetName]."
 							}
 						}
 						block "sort_text_extra" {}
@@ -1493,9 +1492,6 @@ types Lists
 
 			block "sort_dropdown" {
 				dropdown_sort_characterlist = {
-					blockoverride "dropdown_shortcut" {
-						shortcut = _shift_r
-					}
 				}
 			}
 			expand = { }
