@@ -1,4 +1,4 @@
-﻿######################################################
+######################################################
 ################# ACCOLADE VIEW ###################
 ######################################################
 
@@ -517,7 +517,7 @@ window = {
 													visible = "[Not(Character.IsKnightForced)]"
 													onclick = "[MilitaryView.SetKnightForced( Character.Self )]"
 													blockoverride "text" {
-														raw_text = "[Select_CString(Character.IsKnightForced, 'Is forced', 'Force to be a knight')],"
+														raw_text = "[SelectLocalization(Character.IsKnightForced, 'ocr_gui_is_forced', 'ocr_gui_force_knight')],"
 													}
 													# tooltip = "KNIGHTS_VIEW_TITLE_FORCE_TT"
 												}
@@ -526,7 +526,7 @@ window = {
 													visible = "[Not(Character.IsKnightDefault)]"
 													onclick = "[MilitaryView.SetKnightDefault( Character.Self )]"
 													blockoverride "text" {
-														raw_text = "[Select_CString(Character.IsKnightForced, 'Unforce to be a knight', 'Allow')],"
+														raw_text = "[SelectLocalization(Character.IsKnightForced, 'ocr_gui_unforce_knight', 'ocr_gui_allow_knight')],"
 													}
 													# tooltip = "KNIGHTS_VIEW_TITLE_BY_PROWESS_TT"
 												}
@@ -780,7 +780,7 @@ window = {
 														visible = "[Not(Character.IsKnightForced)]"
 														onclick = "[MilitaryView.SetKnightForced( Character.Self )]"
 														blockoverride "text" {
-															raw_text = "[Select_CString(Character.IsKnightForced, 'Is forced', 'Force to be a knight')],"
+															raw_text = "[SelectLocalization(Character.IsKnightForced, 'ocr_gui_is_forced', 'ocr_gui_force_knight')],"
 														}
 														# tooltip = "KNIGHTS_VIEW_TITLE_FORCE_TT"
 													}
@@ -789,7 +789,7 @@ window = {
 														visible = "[Not(Character.IsKnightDefault)]"
 														onclick = "[MilitaryView.SetKnightDefault( Character.Self )]"
 														blockoverride "text" {
-															raw_text = "[Select_CString(Character.IsKnightForced, 'Unforce to be a knight', 'Allow')],"
+															raw_text = "[SelectLocalization(Character.IsKnightForced, 'ocr_gui_unforce_knight', 'ocr_gui_allow_knight')],"
 														}
 														# tooltip = "KNIGHTS_VIEW_TITLE_BY_PROWESS_TT"
 													}
@@ -1061,7 +1061,7 @@ window = {
 												visible = "[Not(Character.IsKnightForced)]"
 												onclick = "[MilitaryView.SetKnightForced( Character.Self )]"
 												blockoverride "text" {
-													raw_text = "[Select_CString(Character.IsKnightForced, 'Is forced', 'Force to be a knight')],"
+													raw_text = "[SelectLocalization(Character.IsKnightForced, 'ocr_gui_is_forced', 'ocr_gui_force_knight')],"
 												}
 												# tooltip = "KNIGHTS_VIEW_TITLE_FORCE_TT"
 											}
@@ -1070,7 +1070,7 @@ window = {
 												visible = "[Not(Character.IsKnightDefault)]"
 												onclick = "[MilitaryView.SetKnightDefault( Character.Self )]"
 												blockoverride "text" {
-													raw_text = "[Select_CString(Character.IsKnightForced, 'Unforce to be a knight', 'Allow')],"
+													raw_text = "[SelectLocalization(Character.IsKnightForced, 'ocr_gui_unforce_knight', 'ocr_gui_allow_knight')],"
 												}
 												# tooltip = "KNIGHTS_VIEW_TITLE_BY_PROWESS_TT"
 											}

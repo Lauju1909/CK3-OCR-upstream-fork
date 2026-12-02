@@ -1951,3 +1951,8 @@
  ocr_gui_might_leave:0 "Might leave."
  ocr_gui_shift_f9:0 ", Shift F9."
  ocr_gui_encyclopedia_f10:0 "Encyclopedia, F10."
+ ocr_gui_is_forced:0 "Is forced"
+ ocr_gui_force_knight:0 "Force to be a knight"
+ ocr_gui_unforce_knight:0 "Unforce to be a knight"
+ ocr_gui_allow_knight:0 "Allow"
+ ocr_gui_could_serve_as:0 "Could serve as:"

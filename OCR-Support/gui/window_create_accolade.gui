@@ -1,4 +1,4 @@
-﻿######################################################
+######################################################
 ################# CREATE ACCOLADE VIEW ###################
 ######################################################
 
@@ -132,7 +132,7 @@ window = {
 								visible = "[And(Not(Character.IsKnightForced), Not(Character.IsKnight))]"
 								onclick = "[MilitaryView.SetKnightForced( Character.Self )]"
 								blockoverride "text" {
-									raw_text = "[Select_CString(Character.IsKnightForced, 'Is forced', 'Force to be a knight')], F."
+									raw_text = "[SelectLocalization(Character.IsKnightForced, 'ocr_gui_is_forced', 'ocr_gui_force_knight')], F."
 								}
 								shortcut = army_split_half
 								# tooltip = "KNIGHTS_VIEW_TITLE_FORCE_TT"
@@ -577,7 +577,7 @@ window = {
 															}
 															text_single = {
 																visible = "[Not( KnightsView.CanBeAcclaimedKnight( Character.Self ) )]"
-																raw_text = "Could serve as:"
+																raw_text = "[Localize('ocr_gui_could_serve_as')] "
 															}
 														}
 													}
@@ -612,7 +612,7 @@ window = {
 														visible = "[Not(Character.IsKnightForced)]"
 														onclick = "[MilitaryView.SetKnightForced( Character.Self )]"
 														blockoverride "text" {
-															raw_text = "[Select_CString(Character.IsKnightForced, 'Is forced', 'Force to be a knight')],"
+															raw_text = "[SelectLocalization(Character.IsKnightForced, 'ocr_gui_is_forced', 'ocr_gui_force_knight')],"
 														}
 														# tooltip = "KNIGHTS_VIEW_TITLE_FORCE_TT"
 													}
