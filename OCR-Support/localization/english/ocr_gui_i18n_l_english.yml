@@ -1928,3 +1928,6 @@
  ocr_gui_oldest:0 "oldest"
  ocr_gui_previous_saves:0 "previous saves:"
  ocr_gui_saved:0 "saved"
+ ocr_gui_shift_g:0 ", Shift G."
+ ocr_gui_show_menus_shortcuts:0 "Show menus and shortcuts, Shift H."
+ ocr_gui_hide_menus_shortcuts:0 "Hide menus and shortcuts, Shift H."

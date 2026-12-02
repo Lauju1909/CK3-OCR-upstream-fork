@@ -1548,27 +1548,15 @@ types Notifications {
                         onclick = "[GuiActionItem.OnClick]"
                       }
 
-                      flowcontainer = {
-                        ignoreinvisible = yes
+                      button_current_situation_item_ocr = {
+                        visible = "[And(GuiActionItem.IsVisible, Not(GuiActionItem.HasMultipleActions))]"
+                        datacontext = "[GuiActionItem.GetFirstVisibleActionItem]"
                         minimumsize = { @sug_width 0 }
-                        direction = horizontal
+                      }
 
-                        text_single = {
-                          visible = "[And( GuiActionItem.IsVisible, Or( Not( GuiActionItem.HasMultipleActions ), Not( GuiActionItem.IsExpanded ) ) )]"
-                          raw_text = "[Add_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)1' )], "
-                          margin_right = 3
-                        }
-
-                        button_current_situation_item_ocr = {
-                          visible = "[And(GuiActionItem.IsVisible, Not(GuiActionItem.HasMultipleActions))]"
-                          datacontext = "[GuiActionItem.GetFirstVisibleActionItem]"
-                          minimumsize = { @sug_width 0 }
-                        }
-
-                        button_current_situation_item_multiple_ocr = {
-                          visible = "[And(And(GuiActionItem.IsVisible, GuiActionItem.HasMultipleActions), Not(GuiActionItem.IsExpanded))]"
-                          minimumsize = { @sug_width 0 }
-                        }
+                      button_current_situation_item_multiple_ocr = {
+                        visible = "[And(And(GuiActionItem.IsVisible, GuiActionItem.HasMultipleActions), Not(GuiActionItem.IsExpanded))]"
+                        minimumsize = { @sug_width 0 }
                       }
                     }
                   }
@@ -2861,7 +2849,7 @@ types Suggestions
       text_multi = {
         autoresize = yes
         max_width = @sug_width
-        text = "ACTION_IS_VISIBLE_READ_UNREAD"
+        raw_text = "[IndexNumber], [ImportantActionItem.GetLabel]"
         alwaystransparent = yes
         # align = left
       }
@@ -2893,23 +2881,11 @@ types Suggestions
       tooltip = "[GuiActionItem.GetCombinedTooltip]"
 
 
-      text_single = {
-        margin_right = 0
-        raw_text = "[AddTextIf(GuiActionItem.IsExpanded, 'Expanded,')]"
-        align = nobaseline
-      }
-
       text_multi = {
         autoresize = yes
         max_width = @sug_width
-        text = "IMPORTANT_ACTION_COMBINED_LABEL"
+        raw_text = "[IndexNumber], [GuiActionItem.GetCombinedGroupLabel], [GuiActionItem.GetNumberOfVisibleItems]."
         alwaystransparent = yes
-      }
-
-      text_single = {
-        raw_text = ", [GuiActionItem.GetNumberOfVisibleItems]."
-        alwaystransparent = yes
-        align = nobaseline
       }
     }
   }

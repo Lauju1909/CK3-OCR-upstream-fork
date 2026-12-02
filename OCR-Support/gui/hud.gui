@@ -2714,9 +2714,10 @@ widget = {
 					button_text = {
 						datacontext = "[GetPlayer]"
 						blockoverride "text" {
-								raw_text = "[Localize('ocr_gui_0201')] [Character.GetDiarchyTypeName][Localize('ocr_gui_0275')]"
+								raw_text = "[Localize('ocr_gui_0201')] [Character.GetDiarchyTypeName][Localize('ocr_gui_shift_g')]"
 						}
 						shortcut = zoom_out
+						shortcut = map_mode_mandala
 						onclick = "[ToggleGameViewData( 'diarchy', Character.GetID )]"
 						visible = "[IsDiarchyVisible]"
 						# tooltip = "DIARCHY_WINDOW_OPEN_TOOLTIP"
@@ -3665,9 +3666,10 @@ widget = {
 
 					button_text = {
 						blockoverride "text" {
-							raw_text = "[Select_CString( Or( And(GetTutorial.ShouldBeVisible, Show('toggle_hud_hotkeys')), And(Not(GetTutorial.ShouldBeVisible), Not(Show('toggle_hud_hotkeys'))) ), 'Hide', 'Show')] [Localize('ocr_gui_0305')]"
+							raw_text = "[SelectLocalization( Or( And(GetTutorial.ShouldBeVisible, Show('toggle_hud_hotkeys')), And(Not(GetTutorial.ShouldBeVisible), Not(Show('toggle_hud_hotkeys'))) ), 'ocr_gui_hide_menus_shortcuts', 'ocr_gui_show_menus_shortcuts')]"
 						}
 						shortcut = zoom_in
+						shortcut = map_mode_dejure_hegemonies
 						onclick = "[Click('toggle_hud_hotkeys')]"
 						# onclick = "[Sgui('toggle_hud_hotkeys', Execute, GetPlayer)]"
 						# onclick = "[Toggle('hide_shortcuts')]"

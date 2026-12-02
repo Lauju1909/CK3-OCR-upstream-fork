@@ -1928,3 +1928,6 @@
  ocr_gui_oldest:0 "älteste"
  ocr_gui_previous_saves:0 "vorherige Spielstände:"
  ocr_gui_saved:0 "gespeichert"
+ ocr_gui_shift_g:0 ", Umschalt G."
+ ocr_gui_show_menus_shortcuts:0 "Menüs und Tastenkürzel anzeigen, Umschalt H."
+ ocr_gui_hide_menus_shortcuts:0 "Menüs und Tastenkürzel ausblenden, Umschalt H."
