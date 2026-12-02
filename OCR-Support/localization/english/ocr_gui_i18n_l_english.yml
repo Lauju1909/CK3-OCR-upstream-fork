@@ -1933,3 +1933,8 @@
  ocr_gui_hide_menus_shortcuts:0 "Hide menus and shortcuts, Shift H."
  ocr_gui_hotkey:0 "hotkey"
  ocr_gui_shift_r:0 ", Shift R."
+ ocr_gui_overview:0 "Overview"
+ ocr_gui_cast_vote:0 "Cast vote"
+ ocr_gui_skills:0 "Skills:"
+ ocr_gui_scroll_up:0 "Scroll up."
+ ocr_gui_scroll_down:0 "Scroll down."

@@ -508,7 +508,7 @@ types OCR {
 				}
 
 				text_single = {
-					raw_text = "Skills:"
+					raw_text = "[Localize('ocr_gui_skills')]"
 				}
 
 				hbox_skills_grid_character_named = { }
@@ -1309,7 +1309,7 @@ types Lists
 		spacing = 3
 
 		text_single = {
-			raw_text = "Skills: "
+			raw_text = "[Localize('ocr_gui_skills')] "
 			align = left
 			using = ocr
 		}
@@ -1455,7 +1455,7 @@ types Lists
 		spacing = 3
 		ignoreinvisible = yes
 		text_single = {
-			raw_text = "Skills:"
+			raw_text = "[Localize('ocr_gui_skills')]"
 		}
 		text_single = {
 			raw_text = "[Character.GetSkill('diplomacy')],"

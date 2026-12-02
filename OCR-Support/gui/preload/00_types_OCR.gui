@@ -230,7 +230,7 @@ template Scrollbar_Vertical
 					using = ocr
 					alwaystransparent = no
 					text_single = {
-						raw_text = " Scroll up."
+						raw_text = " [Localize('ocr_gui_scroll_up')]"
 					}
 				}
 			}
@@ -241,7 +241,7 @@ template Scrollbar_Vertical
 					background = { using = Background_Area_Solid margin_left = 10 margin_bottom = 2 }
 					alwaystransparent = no
 					text_single = {
-						raw_text = " Scroll down."
+						raw_text = " [Localize('ocr_gui_scroll_down')]"
 					}
 				}
 			}

@@ -1,4 +1,4 @@
-﻿
+
 ######################################################
 ################# ELECTION WINDOW ####################
 ######################################################
@@ -87,7 +87,7 @@ window = {
 				shortcut = map_mode_dejure_empires
 				blockoverride "extra" {
 					text_single = {
-						raw_text = "Overview [Collapse('election_header')] [Localize('ocr_gui_0454')]"
+						raw_text = "[Localize('ocr_gui_overview')] [Collapse('election_header')] [Localize('ocr_gui_0454')]"
 					}
 				}
 			}
@@ -453,7 +453,7 @@ window = {
 
 															button_text = {
 																blockoverride "text" {
-																	raw_text = "Cast vote"
+																	raw_text = "[Localize('ocr_gui_cast_vote')]"
 																	align = left
 																}
 																blockoverride "dot" { margin_top = 0 }
