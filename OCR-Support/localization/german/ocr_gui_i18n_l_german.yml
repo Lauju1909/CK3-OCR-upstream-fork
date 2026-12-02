@@ -1949,3 +1949,5 @@
  ocr_gui_dynasty:0 "Dynastie"
  ocr_gui_map_extents_m:0 "Kartenausdehnung, M."
  ocr_gui_might_leave:0 "Verlässt bald den Hof."
+ ocr_gui_shift_f9:0 ", Umschalt F9."
+ ocr_gui_encyclopedia_f10:0 "Enzyklopädie, F10."

@@ -3418,7 +3418,7 @@ widget = {
 						}
 						button_text = {
 							blockoverride "text" {
-								raw_text = "[Localize('ACTIVITY_LIST_BUTTON')], Shift F9."
+								raw_text = "[Localize('ACTIVITY_LIST_BUTTON')][Localize('ocr_gui_shift_f9')]"
 							}
 							onclick = "[ToggleGameView('activity_list_window')]"
 							shortcut = "_shift_f9"
@@ -3427,7 +3427,7 @@ widget = {
 
 						button_text = {
 							blockoverride "text" {
-								raw_text = "[Localize('ENCYCLOPEDIA_TITLE')], F10."
+								raw_text = "[Localize('ocr_gui_encyclopedia_f10')]"
 							}
 							onclick = "[ToggleEncyclopedia]"
 							shortcut = "encyclopedia"

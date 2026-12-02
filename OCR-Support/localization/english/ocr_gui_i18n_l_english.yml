@@ -1949,3 +1949,5 @@
  ocr_gui_dynasty:0 "dynasty"
  ocr_gui_map_extents_m:0 "Map extents, M."
  ocr_gui_might_leave:0 "Might leave."
+ ocr_gui_shift_f9:0 ", Shift F9."
+ ocr_gui_encyclopedia_f10:0 "Encyclopedia, F10."
