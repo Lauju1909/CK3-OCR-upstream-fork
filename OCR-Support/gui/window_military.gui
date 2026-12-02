@@ -915,7 +915,7 @@ window = {
 									blockoverride "pre" {
 										# tooltip = "[MilitaryView.GetMilitaryReinforcementCostTooltip]"
 										text_single = {
-											raw_text = "[Select_CString(MilitaryView.IsMilitaryReinforcementsEnabled, 'Disable', 'Enable')]"
+											raw_text = "[SelectLocalization(MilitaryView.IsMilitaryReinforcementsEnabled, 'ocr_gui_disable', 'ocr_gui_enable')]"
 										}
 									}
 									blockoverride "dot" {

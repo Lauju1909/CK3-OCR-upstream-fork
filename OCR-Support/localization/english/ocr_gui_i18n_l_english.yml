@@ -1959,3 +1959,5 @@
  ocr_gui_ratio:0 "ratio."
  ocr_gui_enemy_side:0 "Enemy side:"
  ocr_gui_missing:0 "Missing"
+ ocr_gui_disable:0 "Disable"
+ ocr_gui_enable:0 "Enable"
