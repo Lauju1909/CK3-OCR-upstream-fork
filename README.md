@@ -1,52 +1,80 @@
-# CK3-OCR (CK3 1.21+ / English & Deutsch)
+# OCR Support for CK3 1.21+ (English & Deutsch)
 
-Weiterführung und zweisprachige (EN & DE) Übersetzung der Original-Mod [Agamidae/CK3-OCR](https://github.com/Agamidae/CK3-OCR) (Basis: Version 4.2):
+> **Full Guide, Website & All Links (English & Deutsch):**
+> **https://lauju1909.github.io/CK3-OCR-upstream-fork/**
+>
+> Jump to: [English](#english) | [Deutsch](#deutsch)
+
+---
+
+<a id="english"></a>
+## English
+
+Community continuation and bilingual (English & German) fork of **Agamidae's** original [CK3-OCR](https://github.com/Agamidae/CK3-OCR) mod, updated for **Crusader Kings III 1.21+**.
+
+* **Full Website & Installation Guide:** [lauju1909.github.io/CK3-OCR-upstream-fork](https://lauju1909.github.io/CK3-OCR-upstream-fork/)
 * **Steam Workshop:** [OCR Support (1.21+ / EN & DE)](https://steamcommunity.com/sharedfiles/filedetails/?id=3849216115)
-* **Fokus:**
-  1. **Kompatibilität mit neueren CK3-Versionen (1.18–1.21+)**
-  2. **Vollständige zweisprachige Lokalisierung (Deutsch & Englisch)**
-  3. **Unterstützung für deutsche QWERTZ-Tastaturen & Numpad 0–9**
+* **GitHub Releases (ZIP, AutoHotkey scripts, `pdx_settings.txt`):** [GitHub Releases](https://github.com/Lauju1909/CK3-OCR-upstream-fork/releases)
+* **Original Mod & Credits:** [Agamidae/CK3-OCR](https://github.com/Agamidae/CK3-OCR) — All credit for the original mod and concept belongs to **Agamidae**. If Agamidae updates the original mod for 1.21+, please support and use the original.
+
+### Manual Installation (GitHub)
+
+For the full setup guide (including NVDA, `pdx_settings.txt`, and AutoHotkey hotkeys), see the website:
+**https://lauju1909.github.io/CK3-OCR-upstream-fork/**
+
+1. **Download:** Go to [GitHub Releases](https://github.com/Lauju1909/CK3-OCR-upstream-fork/releases) and download the latest ZIP file (or click **Code -> Download ZIP** on this repository).
+2. **Extract** the downloaded ZIP archive to a temporary folder.
+3. **Copy mod files:** Copy **both** the `OCR-Support` folder **and** the `OCR-Support.mod` file into:
+   ```text
+   Documents\Paradox Interactive\Crusader Kings III\mod\
+   ```
+   *(Create the `mod` folder if it does not exist yet. Do not keep both the Steam Workshop version and the manual copy active at the same time.)*
+4. **Enable in Paradox Launcher:** Open the Paradox Launcher, go to **Playsets**, add/enable **OCR Support (1.21+ / EN & DE)**, and disable the older original OCR Support mod if you were subscribed to it.
+5. **Optional – Recommended Settings:** Copy `pdx_settings.txt` into `Documents\Paradox Interactive\Crusader Kings III\` (sets UI scaling to 100% and lowers graphics for fast, reliable OCR; if you play in English, change `value="l_german"` to `value="l_english"` or switch language in the launcher).
+6. **AutoHotkey Script:** Run `AHK script.ahk` (QWERTY) or `AHK Script German.ahk` (German QWERTZ) with [AutoHotkey v1.1](https://www.autohotkey.com/) before launching CK3.
+
+### What's New in the 1.21+ Fork?
+
+* **CK3 1.18–1.21+ Compatibility:** Removed the outdated pre-1.18 `map_data/provinces.png` causing startup crashes, guarded East Asia map coordinates (*All Under Heaven*), fixed the Continue button on the main menu, fixed monthly gold balance display, fixed long start-of-game event descriptions pushing option buttons off-screen, added an OCR-friendly Personal Beliefs window (*By God Alone*), and updated Ruler Designer, Save Game screen, and 1.21 map-mode shortcuts.
+* **Bilingual English & German:** Over 3,000 strings localized cleanly in both English and German. Playing in English keeps everything in English.
+* **Numpad 0–9 Support:** All 0–9 menu, speed, filter, and sort hotkeys also work on the Numpad.
+* **AutoHotkey Scripts:** Includes both the standard QWERTY script (`AHK script.ahk`) and a German QWERTZ script (`AHK Script German.ahk`) with one-step army movement (`Alt + -` / `Alt + #`).
+
+> **Note about newer DLCs:** I do not own the newest DLCs (*All Under Heaven*, *By God Alone*, *Silk & Silver*) myself, so some brand-new DLC-specific UI windows are untested. If you run into any crashes, missing buttons, or UI issues on 1.21+, please open an Issue or share your `error.log` from `Documents\Paradox Interactive\Crusader Kings III\logs\error.log`.
 
 ---
 
-## Was wurde gegenüber Agamidae v4.2 verbessert?
+<a id="deutsch"></a>
+## Deutsch
 
-### 1. Kompatibilität mit CK3 1.18–1.21
-* **Lade-Absturz behoben (`map_data/provinces.png` entfernt):** Die Original-Mod enthielt eine eigene `provinces.png` (8192×4096) aus der alten Karte vor Patch 1.18 (*All Under Heaven*). Da Paradox die Weltkarte in 1.18 nach Ost- und Südostasien erweitert hat, führte diese Datei beim Spielstart sofort zum Absturz. Durch das Entfernen nutzt das Spiel wieder seine eigene aktuelle Karte.
-* **Schutz vor fehlenden 1.18+-Kartenkoordinaten (Ostasien):** In `common/script_values/sval_map_grid.txt` und `common/scripted_effects/ocr_effects_map.txt` werden fehlende `pos_x`/`pos_y`-Koordinaten neuer Provinzen aus *All Under Heaven* jetzt sauber abgefangen, statt Skriptfehler in der `error.log` auszulösen.
-* **Veraltete Dateien & Mod-Konflikte bereinigt:**
-  * Alte Sicherungsdatei `gui/00_window_court_positions.old` entfernt.
-  * `remote_file_id` aus `OCR-Support/descriptor.mod` entfernt und Mod-Namen auf `OCR Support Deutsch (1.18+)` geändert, damit es keinen Konflikt mit der Steam-Workshop-Version gibt.
+Weiterführung und zweisprachige (Englisch & Deutsch) Version der Original-Mod [Agamidae/CK3-OCR](https://github.com/Agamidae/CK3-OCR) für **Crusader Kings III 1.21+**.
 
-> **Wichtiger Hinweis zu CK3 1.18–1.21 DLCs:**
-> Die großen Erweiterungen *All Under Heaven* (1.18), *By God Alone* (1.20) und *Silk & Silver* (1.21) haben viele neue Benutzeroberflächen hinzugefügt. Sollten einzelne neue Fenster noch Fehler zeigen oder unvollständig sein, schick am besten deine `error.log` aus `Dokumente\Paradox Interactive\Crusader Kings III\logs\error.log`, damit die betroffenen `.gui`-Dateien gezielt angepasst werden können.
+* **Vollständige Website & Anleitung:** [lauju1909.github.io/CK3-OCR-upstream-fork](https://lauju1909.github.io/CK3-OCR-upstream-fork/)
+* **Steam Workshop:** [OCR Support (1.21+ / EN & DE)](https://steamcommunity.com/sharedfiles/filedetails/?id=3849216115)
+* **GitHub Releases (ZIP, AutoHotkey-Skripte, `pdx_settings.txt`):** [GitHub Releases](https://github.com/Lauju1909/CK3-OCR-upstream-fork/releases)
+* **Original-Mod & Credits:** [Agamidae/CK3-OCR](https://github.com/Agamidae/CK3-OCR) — Alle Verdienste für die Original-Mod und das Konzept gebühren **Agamidae**.
 
-### 2. Deutsche Lokalisierung & Armee-Overlay
-* Alle 8 Dateien unter `OCR-Support/localization/german/` (inkl. `ocr_l_german.yml`, `replace_ocr_l_german.yml`, `replace_tutorial_l_german.yml`, `km_localisation_l_german.yml`, `raid_intents_l_german.yml`, `message_settings_window_l_german.yml`, `common_ocr_l_german.yml`) wurden vollständig mit den offiziellen deutschen CK3-Begriffen übersetzt und im von Paradox geforderten Format **UTF-8 mit BOM** gespeichert.
-* Das Armee-Senden-Overlay in `OCR-Support/gui/_OCR_WIDGET.gui` wurde ebenfalls auf Deutsch übersetzt.
+### Manuelle Installation (GitHub)
 
-### 3. Deutsches AutoHotkey-Skript (`AHK Script German.ahk`) inkl. 1-Schritt-Armeebewegung
-Neu für deutsche QWERTZ-Tastaturen:
-* **`^` (Taste links neben `1`)**: OCR-Ansicht schließen und Bildschirm neu scannen
-* **`-` (Taste neben rechter Umschalttaste)**: Linksklick + neu scannen
-* **`Strg + -`**: Strg-Klick + neu scannen
-* **`Umschalt + -`**: Mauszeiger auf Objekt bewegen (Tooltip öffnen) + neu scannen
-* **`#` (Taste neben Enter)**: Rechtsklick + neu scannen
-* **`Alt + -` *(NEU)* – Armee in einem Schritt schicken**: Auf einem Ziel im Armeefenster drücken → klickt das Ziel an, wartet auf den Kameraschwenk, führt automatisch den Rechtsklick in der Mitte aus und scannt neu!
-* **`Alt + #` *(NEU)* – Marsch-Wegpunkt in einem Schritt hinzufügen**: Wie `Alt + -`, aber als zusätzlicher Wegpunkt (`Umschalt + Rechtsklick`).
-* **`Strg + D`**: Tooltip schließen (Maus wegbewegen)
-* **`Strg + Umschalt + D`**: Tooltip schließen + neu scannen
-* **`Strg + 2`**: Bildschirmmitte rechtsklicken (manuell Armee bewegen)
-* **`Strg + Feststelltaste` / `Strg + Einfg` / `Strg + Num-Einfg`**: NVDA-Taste umschalten
-* **`Umschalt + F12`**: Bestätigungstöne ein-/ausschalten
+Die vollständige Anleitung (inkl. NVDA, `pdx_settings.txt` und aller AutoHotkey-Tastenkürzel) findest du auf der Website:
+**https://lauju1909.github.io/CK3-OCR-upstream-fork/**
 
----
+1. **Herunterladen:** Lade die neueste ZIP-Datei unter [GitHub Releases](https://github.com/Lauju1909/CK3-OCR-upstream-fork/releases) herunter (oder klicke hier oben auf **Code -> Download ZIP**).
+2. **Entpacken:** Entpacke das ZIP-Archiv in einen beliebigen Ordner.
+3. **Mod-Dateien kopieren:** Kopiere **sowohl** den Ordner `OCR-Support` **als auch** die Datei `OCR-Support.mod` nach:
+   ```text
+   Dokumente\Paradox Interactive\Crusader Kings III\mod\
+   ```
+   *(Falls der Ordner `mod` noch nicht existiert, einfach neu anlegen. Bitte nicht gleichzeitig die Steam-Workshop-Version und die manuelle Kopie aktivieren.)*
+4. **Im Paradox-Launcher aktivieren:** Öffne den Paradox-Launcher, gehe zu **Playsets**, aktiviere **OCR Support (1.21+ / EN & DE)** und deaktiviere die ältere Original-Mod, falls diese noch abonniert ist.
+5. **Optional – Empfohlene Einstellungen:** Kopiere `pdx_settings.txt` nach `Dokumente\Paradox Interactive\Crusader Kings III\` (setzt die Sprache auf Deutsch, die UI-Skalierung auf 100 % und reduziert die Grafik für schnelles, zuverlässiges OCR).
+6. **AutoHotkey-Skript starten:** Starte vor dem Spielen `AHK Script German.ahk` (deutsche QWERTZ-Tastatur) mit [AutoHotkey v1.1](https://www.autohotkey.com/).
 
-## Installation
+### Was wurde gegenüber Agamidae v4.2 verbessert?
 
-1. Dieses Repository herunterladen oder klonen.
-2. Den Ordner `OCR-Support` und die Datei `OCR-Support.mod` nach
-   `Dokumente\Paradox Interactive\Crusader Kings III\mod\` kopieren.
-3. Optional: `pdx_settings.txt` nach `Dokumente\Paradox Interactive\Crusader Kings III\` kopieren (setzt UI-Skalierung auf 100 % für zuverlässiges OCR).
-4. Im Paradox-Launcher die Mod **OCR Support Deutsch (1.18+)** aktivieren und die Spielsprache auf **Deutsch** stellen.
-5. Vor dem Spielen `AHK Script German.ahk` mit [AutoHotkey v1.1](https://www.autohotkey.com/) starten (oder weiterhin die englische `AutoHotkey.exe` nutzen).
+* **Kompatibilität mit CK3 1.18–1.21+:** Veraltete Kartendatei (`map_data/provinces.png`) entfernt, Ostasien-Kartenkoordinaten (*All Under Heaven*) gegen Skriptfehler abgesichert, „Weiter“-Button im Hauptmenü repariert, monatliche Gold-Bilanz korrigiert, Event-Fenster-Layout korrigiert (lange Start-Ereignisse schieben Antwort-Buttons nicht mehr aus dem OCR-Bereich), OCR-freundliches Fenster für *Persönliche Überzeugungen* (*By God Alone*) ergänzt sowie Herrscher-Designer, Speicherbildschirm und 1.21-Kartenmodi aktualisiert.
+* **Vollständige deutsche & englische Lokalisierung:** Über 3.000 Texte sauber auf Deutsch und Englisch (UTF-8 mit BOM).
+* **Ziffernblock 0–9:** Alle 0–9-Tastenkürzel für Menüs, Spielgeschwindigkeit, Filter und Sortierung funktionieren auch auf dem Ziffernblock.
+* **Deutsches AutoHotkey-Skript (`AHK Script German.ahk`):** Angepasst für QWERTZ-Tastaturen inkl. 1-Schritt-Armeebewegung (`Alt + -` zum Senden, `Alt + #` für Wegpunkte).
+
+> **Wichtiger Hinweis zu neueren DLCs:** Ich besitze die neuesten DLCs (*All Under Heaven*, *By God Alone*, *Silk & Silver*) selbst nicht und kann DLC-spezifische Fenster daher nicht direkt testen. Falls Fehler auftreten, schicke gerne deine `error.log` aus `Dokumente\Paradox Interactive\Crusader Kings III\logs\error.log` über ein GitHub Issue.
