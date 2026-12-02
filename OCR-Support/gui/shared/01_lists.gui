@@ -1165,7 +1165,7 @@ types Lists
 						text_single = {
 							block "text_button_drop" {
 								margin_left = 2
-								raw_text = "[CharacterListSortItem.GetName], R."
+								raw_text = "[CharacterListSortItem.GetName][Localize('ocr_gui_shift_r')]"
 							}
 						}
 						block "sort_text_extra" {}
@@ -1500,7 +1500,7 @@ types Lists
 			block "sort_dropdown" {
 				dropdown_sort_characterlist = {
 					blockoverride "dropdown_shortcut" {
-						shortcut = _r
+						shortcut = _shift_r
 					}
 				}
 			}

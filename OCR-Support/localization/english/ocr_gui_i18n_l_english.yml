@@ -1932,3 +1932,4 @@
  ocr_gui_show_menus_shortcuts:0 "Show menus and shortcuts, Shift H."
  ocr_gui_hide_menus_shortcuts:0 "Hide menus and shortcuts, Shift H."
  ocr_gui_hotkey:0 "hotkey"
+ ocr_gui_shift_r:0 ", Shift R."
