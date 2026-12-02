@@ -1,4 +1,4 @@
-﻿
+
 ######################################################
 ################# ADD MEN-AT-ARMS ####################
 ######################################################
@@ -381,7 +381,7 @@ types MenAtArms
 			}
 
 			text_single = {
-				raw_text = "damage,"
+				raw_text = "[Localize('ocr_gui_damage')]"
 			}
 
 		}
@@ -402,7 +402,7 @@ types MenAtArms
 			}
 
 			text_single = {
-				raw_text = "toughness,"
+				raw_text = "[Localize('ocr_gui_toughness')]"
 			}
 
 		}
@@ -426,7 +426,7 @@ types MenAtArms
 			}
 
 			text_single = {
-				raw_text = "pursuit,"
+				raw_text = "[Localize('ocr_gui_pursuit')]"
 			}
 
 		}
@@ -450,7 +450,7 @@ types MenAtArms
 			}
 
 			text_single = {
-				raw_text = "screen."
+				raw_text = "[Localize('ocr_gui_screen')]"
 			}
 		}
 
@@ -501,7 +501,7 @@ types MenAtArms
 			}
 
 			text_single = {
-				raw_text = "damage,"
+				raw_text = "[Localize('ocr_gui_damage')]"
 			}
 
 		}
@@ -523,7 +523,7 @@ types MenAtArms
 			}
 
 			text_single = {
-				raw_text = "toughness,"
+				raw_text = "[Localize('ocr_gui_toughness')]"
 			}
 
 		}
@@ -548,7 +548,7 @@ types MenAtArms
 			}
 
 			text_single = {
-				raw_text = "pursuit,"
+				raw_text = "[Localize('ocr_gui_pursuit')]"
 			}
 
 		}
@@ -573,7 +573,7 @@ types MenAtArms
 			}
 
 			text_single = {
-				raw_text = "screen."
+				raw_text = "[Localize('ocr_gui_screen')]"
 			}
 		}
 

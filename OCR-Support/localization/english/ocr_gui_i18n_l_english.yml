@@ -1961,3 +1961,7 @@
  ocr_gui_missing:0 "Missing"
  ocr_gui_disable:0 "Disable"
  ocr_gui_enable:0 "Enable"
+ ocr_gui_damage:0 "damage,"
+ ocr_gui_toughness:0 "toughness,"
+ ocr_gui_pursuit:0 "pursuit,"
+ ocr_gui_screen:0 "screen."
