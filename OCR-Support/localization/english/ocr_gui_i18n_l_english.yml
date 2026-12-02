@@ -1940,3 +1940,6 @@
  ocr_gui_scroll_down:0 "Scroll down."
  ocr_gui_show_desc:0 "Show descriptions, Shift D."
  ocr_gui_hide_desc:0 "Hide descriptions, Shift D."
+ ocr_gui_left:0 "left"
+ ocr_gui_resources_r:0 "Resources, R."
+ ocr_gui_inventory_i:0 "Inventory, i."

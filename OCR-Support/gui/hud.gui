@@ -2387,7 +2387,7 @@ widget = {
 								raw_text = "[Localize('ocr_gui_0262')] [TravelPlanData.GetFinalDestination.GetProvince.GetNameNoTooltip],"
 							}
 							text_single = {
-								raw_text = "[TravelPlanData.GetFinalDestination.GetEstimatedArrivalDate.GetTimeDiffFromNow] left, [TravelPlanData.GetFinalDestinationProgress|%0]."
+								raw_text = "[TravelPlanData.GetFinalDestination.GetEstimatedArrivalDate.GetTimeDiffFromNow] [Localize('ocr_gui_left')], [TravelPlanData.GetFinalDestinationProgress|%0]."
 							}
 						}
 					}
@@ -3591,7 +3591,7 @@ widget = {
 							shortcut = map_mode_religions
 							visible = "[Isnt('mp_lobby_tabs')]"
 							blockoverride "text" {
-								raw_text = "Resources, R."
+								raw_text = "[Localize('ocr_gui_resources_r')]"
 							}
 						}
 
@@ -3609,7 +3609,7 @@ widget = {
 							shortcut = mapmode_kingdoms_secondary
 							visible = "[Isnt('mp_lobby_tabs')]"
 							blockoverride "text" {
-								raw_text = "Inventory, i. [Val('num_artifacts')] [Localize('ocr_gui_0302')]"
+								raw_text = "[Localize('ocr_gui_inventory_i')] [Val('num_artifacts')] [Localize('ocr_gui_0302')]"
 							}
 						}
 
