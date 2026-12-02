@@ -6,9 +6,8 @@
  # 3. push
  # 4. Disconnect
  # 5. upload
-
- mod_version: "Mod-Version 4.3-DE (Deutsch / 1.18+ Kompatibilitäts-Fork auf Basis von Agamidae 4.2)."
- mod_changes: "4.3-DE Update: Vollständige deutsche Übersetzung aller Mod-Lokalisierungsdateien und des Tutorials.\nVeraltete map_data/provinces.png entfernt, um den Lade-Absturz in CK3 1.18–1.21 (All Under Heaven / By God Alone / Silk & Silver) zu beheben.\nDeutsches AutoHotkey-Skript (AHK Script German.ahk) für QWERTZ-Tastaturen hinzugefügt.\n4.2: Auswahl eines Vasallen eines Vasallen in der Untertanenliste behoben. Klargestellt, dass das Entscheidungsfenster nur angenommene Anliegen zeigt.\n4.1: Kartenausdehnungen und Statistiken für Reiche, Glauben und Kulturen hinzugefügt. Neue Tastenkürzel (q, Entf, a) zur Vermeidung von NVDA-Konflikten."
+ mod_version: "Mod-Version 4.6.0 (CK3 1.21+ / EN & DE — Fork auf Basis von Agamidae 4.2)."
+ mod_changes: "4.6.0 Update: FMOD-Absturz beim Beenden behoben (native CK3-Sounds statt alter Soundbank). Event-Antwortoptionen immer sichtbar für OCR. Filter- und Sortier-Dropdowns mit 1–9/0 und Nummernblock. Speicher-Textfeld verbessert. Matrilinear-Hinweis ergänzt.\n4.5 Update: Alle Ressourcen im R-Fenster überarbeitet (echtes monatliches Gold-Einkommen, bessere Abstände). Alle Checkboxen und über 150 GUI-Texte zweisprachig (DE & EN) bereinigt.\n4.4 Update: Zifferntasten 1–9/0 und Nummernblock in Warnungen, Vorschlägen und Persönlichen Überzeugungen ergänzt. Vollständige Zweisprachigkeit (EN & DE).\n4.3 Update: Volle CK3 1.21-Kompatibilität (Kartenmodi, Hauptmenü, Herrscher-Designer, Persönliche Überzeugungen) und deutsche Übersetzung."
 
 ##########################################
 

@@ -6,9 +6,8 @@
  # 3. push
  # 4. Disconnect
  # 5. upload
-
- mod_version: "Mod version 4.2 for CK3 1.16, last DLC not supported yet."
- mod_changes: "Fixed selecting a vassal of a vassal sometimes in the subjects list.\nMade it clear that decisions window shows only accepted issues.\n4.1 update: Added map extents and a bunch of stats for realms, faiths and cultures.\nAdded hotkeys to avoid overlap with NVDA:\nq closes menus like Escape, delete closes all windows on screen.\na can be used instead of Control A. Old hotkeys are still there, not replacing them.\nReworked the faith window to show more info and be easier to navigate.\nAdded buildings to the list of holdings in the county view.\nNote, this might not show buildings added in recent patches, will update later.\nAdded a header to the county view, listing holding, county, top liege, de jure titles and short coordinates.\nFixed not being able to accept invites to activities."
+ mod_version: "Mod version 4.6.0 (CK3 1.21+ / EN & DE — fork based on Agamidae 4.2)."
+ mod_changes: "4.6.0 Update: Fixed FMOD exit crash (using native CK3 sounds instead of incompatible custom bank). Event options always visible for OCR. Filter and sort dropdowns numbered 1-9/0 with Numpad shortcuts. Improved Save Game editbox. Added Matrilineal hint.\n4.5 Update: Overhauled all Resources panel displays (fixed monthly Gold balance and spacing). Localized all checked/unchecked checkboxes and polished 150+ bilingual GUI strings.\n4.4 Update: Added 1-9/0 and Numpad shortcuts to Alerts, Suggestions, and Personal Beliefs. Full bilingual (EN & DE) GUI localization.\n4.3 Update: Full CK3 1.21 compatibility (map modes, main menu, Ruler Designer, Personal Beliefs) and German translation."
 
 ##########################################
 

@@ -50,6 +50,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Sync in-game mod_version with release tag
+        run: python3 scripts/sync_version.py "${GITHUB_REF_NAME}"
+
       - name: Package CK3-OCR-Deutsch.zip
         run: |
           zip -r CK3-OCR-Deutsch.zip \
