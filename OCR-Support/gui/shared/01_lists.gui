@@ -1202,18 +1202,12 @@ types Lists
 					}
 					text = ""
 
-					hbox = {
+					text_single = {
 						position = { 10 0 }
-						spacing = 4
-						text_single = {
-							raw_text = "[IndexNumber],"
+						alwaystransparent = yes
+						block "text_button_drop" {
+							raw_text = "[CharacterListSortItem.GetName]"
 						}
-						text_single = {
-							block "text_button_drop" {
-								raw_text = "[CharacterListSortItem.GetName]"
-							}
-						}
-						expand = {}
 					}
 
 					default_format = "#clickable"
