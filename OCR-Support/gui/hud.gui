@@ -2119,6 +2119,7 @@ icon = {
 		onclick = "[OnPause]"
 		onclick = "[GetVariableSystem.Clear('hide_event')]"
 		shortcut = pause
+		shortcut = _shift_space
 	}
 
 	# OCR
