@@ -6,8 +6,7 @@
 	size = { 100% 100% }
 	layer = middle
 	movable = no
-
-	using = ocr_window
+	alwaystransparent = no
 
 	state = {
 		name = default_tab
