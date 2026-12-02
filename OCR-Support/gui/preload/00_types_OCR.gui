@@ -225,7 +225,7 @@ template Scrollbar_Vertical
 		block "scrollbuttons" {
 			dec_button = {
 				button = {
-					size = { 100 20 }
+					size = { 180 22 }
 					background = { using = Background_Area_Solid }
 					using = ocr
 					alwaystransparent = no
@@ -236,7 +236,7 @@ template Scrollbar_Vertical
 			}
 			inc_button = {
 				button = {
-					size = { 100 20 }
+					size = { 180 22 }
 					using = ocr
 					background = { using = Background_Area_Solid margin_left = 10 margin_bottom = 2 }
 					alwaystransparent = no
