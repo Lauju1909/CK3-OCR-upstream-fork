@@ -2850,7 +2850,7 @@ types Suggestions
       text_multi = {
         autoresize = yes
         max_width = @sug_width
-        raw_text = "[IndexNumber]: [ImportantActionItem.GetLabel]"
+        raw_text = "[ImportantActionItem.GetLabel], [Localize('ocr_gui_hotkey')] [IndexNumber]."
         alwaystransparent = yes
         # align = left
       }
@@ -2885,7 +2885,7 @@ types Suggestions
       text_multi = {
         autoresize = yes
         max_width = @sug_width
-        raw_text = "[IndexNumber]: [GuiActionItem.GetCombinedGroupLabel], [GuiActionItem.GetNumberOfVisibleItems]."
+        raw_text = "[GuiActionItem.GetCombinedGroupLabel], [GuiActionItem.GetNumberOfVisibleItems], [Localize('ocr_gui_hotkey')] [IndexNumber]."
         alwaystransparent = yes
       }
     }

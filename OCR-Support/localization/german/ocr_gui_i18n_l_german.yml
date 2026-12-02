@@ -1931,3 +1931,4 @@
  ocr_gui_shift_g:0 ", Umschalt G."
  ocr_gui_show_menus_shortcuts:0 "Menüs und Tastenkürzel anzeigen, Umschalt H."
  ocr_gui_hide_menus_shortcuts:0 "Menüs und Tastenkürzel ausblenden, Umschalt H."
+ ocr_gui_hotkey:0 "Taste"
