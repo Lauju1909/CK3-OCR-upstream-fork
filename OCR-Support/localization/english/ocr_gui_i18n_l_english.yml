@@ -1969,3 +1969,7 @@
  ocr_gui_hide:0 "Hide"
  ocr_gui_automated:0 "automated"
  ocr_gui_zero_percent:0 ", zero percent."
+ ocr_gui_results:0 "Results:"
+ ocr_gui_they_lost:0 "they lost"
+ ocr_gui_survived:0 "Survived:"
+ ocr_gui_minimize_esc:0 "Minimize, Escape."

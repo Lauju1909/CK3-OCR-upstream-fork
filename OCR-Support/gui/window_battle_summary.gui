@@ -90,7 +90,7 @@ window = {
 							spacing = 3
 
 							text_single = {
-								raw_text = "Results:"
+								raw_text = "[Localize('ocr_gui_results')]"
 							}
 
 							hbox = {
@@ -213,7 +213,7 @@ window = {
 							space = { }
 
 							text_single = {
-								raw_text = " they lost [Subtract_float('(float)100', BattleSummaryWindow.GetRightSideResult.GetLossPercent)|0]%."
+								raw_text = " [Localize('ocr_gui_they_lost')] [Subtract_float('(float)100', BattleSummaryWindow.GetRightSideResult.GetLossPercent)|0]%."
 								tooltip = "[BattleSummaryWindow.GetRightTotalTooltip]"
 							}
 
@@ -238,7 +238,7 @@ window = {
 							}
 
 							text_single = {
-								raw_text = " Survived: [BattleSummaryWindow.GetLeftSideResult.GetNumberOfSurvivingSoldiers|0]."
+								raw_text = " [Localize('ocr_gui_survived')] [BattleSummaryWindow.GetLeftSideResult.GetNumberOfSurvivingSoldiers|0]."
 							}
 
 							expand = { }
@@ -262,7 +262,7 @@ window = {
 							}
 
 							text_single = {
-								raw_text = " Survived: [BattleSummaryWindow.GetRightSideResult.GetNumberOfSurvivingSoldiers|0]."
+								raw_text = " [Localize('ocr_gui_survived')] [BattleSummaryWindow.GetRightSideResult.GetNumberOfSurvivingSoldiers|0]."
 							}
 
 							expand = { }
@@ -817,7 +817,7 @@ window = {
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "Minimize, Escape."
+								raw_text = "[Localize('ocr_gui_minimize_esc')]"
 							}
 							onclick = "[BattleSummaryWindow.Close]"
 							using = close_window_ocr
