@@ -203,8 +203,9 @@ window = {
 
 			button_text = {
 				shortcut = undo
+				shortcut = _ctrl_t
 				blockoverride "text" {
-					raw_text = "[Localize('ocr_gui_0167')] [Select_CString(Not(GetVariableSystem.Exists('hide_tooltips')), 'Hidden', 'Visible')][Localize('ocr_gui_0168')]"
+					raw_text = "[Localize('ocr_gui_0167')] [SelectLocalization(Not(GetVariableSystem.Exists('hide_tooltips')), 'ocr_gui_hidden', 'ocr_gui_visible')][Localize('ocr_gui_0168')]"
 				}
 				down = "[GetVariableSystem.Exists('hide_tooltips')]"
 

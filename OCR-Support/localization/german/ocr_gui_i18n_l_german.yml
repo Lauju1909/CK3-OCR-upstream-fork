@@ -1978,3 +1978,5 @@
  ocr_gui_riverside:0 "Flussufer,"
  ocr_gui_header_h:0 "Kopfzeile, H."
  ocr_gui_hotkeys_c:0 "Tastenkürzel, C."
+ ocr_gui_hidden:0 "Ausgeblendet"
+ ocr_gui_visible:0 "Sichtbar"

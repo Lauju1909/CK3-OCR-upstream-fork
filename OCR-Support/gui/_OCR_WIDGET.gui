@@ -161,6 +161,7 @@ window = {
 		visible = "[InReleaseMode]"
 		onclick = "[GetVariableSystem.Toggle('hide_tooltips')]"
 		shortcut = undo
+		shortcut = _ctrl_t
 	}
 
 	widget = {

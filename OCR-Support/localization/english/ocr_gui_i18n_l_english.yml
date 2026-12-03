@@ -1978,3 +1978,5 @@
  ocr_gui_riverside:0 "Riverside,"
  ocr_gui_header_h:0 "header, H."
  ocr_gui_hotkeys_c:0 "hotkeys, C."
+ ocr_gui_hidden:0 "Hidden"
+ ocr_gui_visible:0 "Visible"
