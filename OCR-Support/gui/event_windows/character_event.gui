@@ -453,7 +453,7 @@ types OCR {
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "[Select_CString(Not(GetVariableSystem.Exists('event_desc')), 'Show', 'Hide')] [Localize('ocr_gui_1802')]"
+								raw_text = "[SelectLocalization(Not(GetVariableSystem.Exists('event_desc')), 'ocr_gui_show', 'ocr_gui_hide')] [Localize('ocr_gui_1802')]"
 							}
 							shortcut = map_mode_dejure_empires
 							# onclick = "[PdxGuiTriggerAllAnimations('dismiss_toast')]"
@@ -486,7 +486,7 @@ types OCR {
 							button_text = {
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
-									raw_text = "[Select_CString(Not(GetVariableSystem.Exists('event_desc')), 'Hide', 'Show')] [Localize('ocr_gui_1805')]"
+									raw_text = "[SelectLocalization(Not(GetVariableSystem.Exists('event_desc')), 'ocr_gui_hide', 'ocr_gui_show')] [Localize('ocr_gui_1805')]"
 								}
 								shortcut = mapmode_house_secondary
 								onclick = "[GetVariableSystem.Clear('event_options')]"

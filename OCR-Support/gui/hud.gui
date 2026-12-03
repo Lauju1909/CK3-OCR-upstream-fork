@@ -2678,7 +2678,7 @@ widget = {
 						onclick = "[GetVariableSystem.Toggle('hide_event')]"
 						shortcut = map_mode_realms
 						blockoverride "text" {
-							raw_text = "[Select_CString(Is('hide_event'), 'Show', 'Hide')] [Localize('ocr_gui_0272')]"
+							raw_text = "[SelectLocalization(Is('hide_event'), 'ocr_gui_show', 'ocr_gui_hide')] [Localize('ocr_gui_0272')]"
 						}
 					}
 
@@ -2815,7 +2815,7 @@ widget = {
 						}
 
 						text_single = {
-							raw_text = "automated"
+							raw_text = "[Localize('ocr_gui_automated')]"
 						}
 
 						text_single = {
@@ -2987,7 +2987,7 @@ widget = {
 										}
 										text_single = {
 											visible = "[EqualTo_CFixedPoint(WarItem.GetWarScoreFraction, '(CFixedPoint)0')]"
-											raw_text = ", zero percent."
+											raw_text = "[Localize('ocr_gui_zero_percent')]"
 										}
 										text_single = {
 											visible = "[WarItem.CanEnforceVictory]"
