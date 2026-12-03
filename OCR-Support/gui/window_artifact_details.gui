@@ -76,7 +76,7 @@
 									}
 
 									text_single = {
-										raw_text = "[AddTextIf(StringIsEmpty(Artifact.GetNameNoTooltip), 'Unnamed')]"
+										raw_text = "[AddTextIf(StringIsEmpty(Artifact.GetNameNoTooltip), Localize('ocr_gui_2317'))]"
 									}
 									text_single = {
 										raw_text = ", [Artifact.GetRarityAndSlotType]."
@@ -99,7 +99,7 @@
 							button_text = {
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
-									raw_text = "[Localize('ocr_gui_0201')] [GetDataModelSize(Artifact.GetKills)] kills."
+									raw_text = "[Localize('ocr_gui_0201')] [GetDataModelSize(Artifact.GetKills)][Localize('ocr_gui_2318')]"
 								}
 								visible = "[DataModelHasItems( Artifact.GetKills )]"
 								onclick = "[ToggleGameViewData( 'artifact_kill_list', Artifact.GetID  )]"
@@ -147,7 +147,7 @@
 								visible = "[Not(Artifact.GetOwner.IsPlayerInteractionValid('start_stealing_back_artifact'))]"
 							}
 							blockoverride "text" {
-								raw_text = "Steal artifact."
+								raw_text = "[Localize('ocr_gui_2319')]"
 							}
 							enabled = "[Artifact.GetOwner.IsPlayerInteractionValid('start_stealing_back_artifact')]"
 							onclick = "[Artifact.GetOwner.OpenPlayerInteraction('start_stealing_back_artifact')]"
@@ -173,7 +173,7 @@
 								visible = "[Not(Artifact.GetOwner.IsPlayerInteractionValid('challenge_for_artifact_interaction'))]"
 							}
 							blockoverride "text" {
-								raw_text = "Challenge in duel."
+								raw_text = "[Localize('ocr_gui_2320')]"
 							}
 
 							enabled = "[Artifact.GetOwner.IsPlayerInteractionValid('challenge_for_artifact_interaction')]"
@@ -213,7 +213,7 @@
 								align = left
 							}
 							blockoverride "text" {
-								raw_text = "Repair"
+								raw_text = "[Localize('ocr_gui_2321')]"
 								align = left
 							}
 							blockoverride "extra" {
@@ -298,7 +298,7 @@
 						datacontext = "[Artifact.GetOwner]"
 						blockoverride "pre" {
 							text_single = {
-								raw_text = "Owner:"
+								raw_text = "[Localize('ocr_gui_2322')]"
 							}
 						}
 					}

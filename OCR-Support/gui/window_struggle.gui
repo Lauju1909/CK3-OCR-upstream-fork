@@ -189,7 +189,7 @@ window = {
 											}
 											blockoverride "extra" {
 												text_single = {
-													raw_text = ", Incomplete"
+													raw_text = "[Localize('ocr_gui_2847')]"
 													margin_left = -3
 													visible = "[Not(Decision.IsPossibleForPlayer)]"
 												}
@@ -777,7 +777,7 @@ types OCR {
 					margin_left = -3
 					spacing = 3
 					text_single = {
-						raw_text = "[StrugglePhase.GetNameNoTooltip] phase"
+						raw_text = "[StrugglePhase.GetNameNoTooltip][Localize('ocr_gui_2848')]"
 					}
 
 					text_single = {

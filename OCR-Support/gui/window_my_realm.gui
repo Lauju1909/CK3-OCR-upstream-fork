@@ -151,7 +151,7 @@ window = {
 					button_text = {
 						layoutpolicy_horizontal = expanding
 						blockoverride "text" {
-							raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('special_buildings'))] special [Select_CString(GetPlayer.MakeScope.Var('empty_sp_slots').IsSet, 'slots', 'buildings')] [Localize('ocr_gui_1463')]"
+							raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('special_buildings'))][Localize('ocr_gui_2769')][Select_CString(GetPlayer.MakeScope.Var('empty_sp_slots').IsSet, Localize('ocr_gui_2770'), Localize('ocr_gui_1050'))] [Localize('ocr_gui_1463')]"
 						}
 						shortcut = map_mode_dejure_empires
 						onclick = "[GetScriptedGui('special_buildings_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -285,7 +285,7 @@ window = {
 							comma = {}
 						}
 						blockoverride "text" {
-							raw_text = "Income [Collapse('realm_income')] [Localize('ocr_gui_0146')]"
+							raw_text = "[Localize('ocr_gui_2771')][Collapse('realm_income')] [Localize('ocr_gui_0146')]"
 						}
 						onclick = "[GetVariableSystem.Toggle('realm_income')]"
 						shortcut = mapmode_house_secondary
@@ -635,7 +635,7 @@ window = {
 							}
 							text_single = {
 								visible = "[GetPlayer.UsesObedience]"
-								raw_text = "[GetPlayer.MakeScope.ScriptValue('disobedient_vassals')|0] disobedient,"
+								raw_text = "[GetPlayer.MakeScope.ScriptValue('disobedient_vassals')|0][Localize('ocr_gui_2772')]"
 							}
 							text_single = {
 								raw_text = "[GetPlayer.MakeScope.ScriptValue('num_of_tributaries')] [Localize('ocr_gui_0899')]"
@@ -666,7 +666,7 @@ window = {
 						    }
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "[Localize('ocr_gui_1472')] [Select_CString( GetVariableSystem.Exists('stances'), 'hide', 'show')]."
+									raw_text = "[Localize('ocr_gui_1472')] [Select_CString( GetVariableSystem.Exists('stances'), Localize('ocr_gui_2294'), Localize('ocr_gui_1265'))]."
 								}
 							}
 							onclick = "[GetVariableSystem.Toggle('stances')]"
@@ -752,7 +752,7 @@ window = {
 											blockoverride "pre" {
 												spacing = 3
 												text_single = {
-													raw_text = "[Select_CString(GetPlayer.GetGovernment.IsType('landless_adventurer_government'), 'become', 'pass')]"
+													raw_text = "[Select_CString(GetPlayer.GetGovernment.IsType('landless_adventurer_government'), Localize('ocr_gui_2773'), Localize('ocr_gui_2774'))]"
 													visible = "[Not(GuiLaw.IsEnacted)]"
 												}
 												text_single = {
@@ -801,7 +801,7 @@ window = {
 						datacontext = "[GetPlayer.GetOverlord]"
 						visible = "[GetPlayer.HasOverlord]"
 						datacontext = "[Character.GetActiveLawInGroupWithFlag( 'realm_law' )]"
-						raw_text = "Suzerain's authority: [Law.GetName]."
+						raw_text = "[Localize('ocr_gui_2775')][Law.GetName]."
 					}
 				}
 
@@ -928,7 +928,7 @@ window = {
 							}
 						}
 						blockoverride "text" {
-							raw_text = "Macro builder"
+							raw_text = "[Localize('ocr_gui_2776')]"
 						}
 						blockoverride "dot" {
 
@@ -971,14 +971,14 @@ window = {
 					button_text = {
 						layoutpolicy_horizontal = expanding
 					    blockoverride "text" {
-					        raw_text = "Domain."
+					        raw_text = "[Localize('ocr_gui_2777')]"
 					    }
 					}
 
 					button_text = {
 						layoutpolicy_horizontal = expanding
 					    blockoverride "text" {
-					        raw_text = "[Select_CString(GetVariableSystem.Exists('county_focus'), 'Show all', 'Show only counties')]."
+					        raw_text = "[Select_CString(GetVariableSystem.Exists('county_focus'), Localize('ocr_gui_2562'), Localize('ocr_gui_2778'))]."
 					    }
 						onclick = "[GetVariableSystem.Toggle('county_focus')]"
 					}
@@ -1146,7 +1146,7 @@ window = {
 																    layoutpolicy_horizontal = expanding
 																	spacing = 5
 																	text_single = {
-																		raw_text = "Can construct,"
+																		raw_text = "[Localize('ocr_gui_2779')]"
 																		visible = "[HoldingItem.GetHolding.CanConstructAnyBuilding(GetPlayer)]"
 																	}
 																	text_single = {
@@ -1283,7 +1283,7 @@ window = {
 							}
 
 							text_single = {
-								raw_text = "Filtered."
+								raw_text = "[Localize('ocr_gui_2780')]"
 								visible = "[MyRealmWindow.HasActiveGovernmentTypeFilter]"
 							}
 						}
@@ -1370,7 +1370,7 @@ window = {
 						visible = "[Isnt('seen_vassals')]"
 
 						text_multi_wide = {
-							raw_text = "Tip: [AddTextIf(GetPlayer.GetGovernment.IsType('clan_government'), 'click the tax decree name to change jurisdiction, ')][Localize('ocr_gui_1486')]"
+							raw_text = "[Localize('ocr_gui_2781')][AddTextIf(GetPlayer.GetGovernment.IsType('clan_government'), Localize('ocr_gui_2782'))][Localize('ocr_gui_1486')]"
 						}
 
 						expand = { }
@@ -1566,7 +1566,7 @@ window = {
 
 						text_single = {
 							layoutpolicy_horizontal = expanding
-							raw_text = "Succession."
+							raw_text = "[Localize('ocr_gui_2783')]"
 						}
 
 						vbox = {
@@ -2222,7 +2222,7 @@ window = {
 												blockoverride "pre" {
 													spacing = 3
 													text_single = {
-														raw_text = "Pass"
+														raw_text = "[Localize('ocr_gui_2784')]"
 														visible = "[Not(GuiLaw.IsEnacted)]"
 													}
 													text_single = {
@@ -2285,7 +2285,7 @@ window = {
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "[Select_CString(ScriptedGui.IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'Sorted by tax, sort by distance', 'Sorted by distance, sort by tax')][Localize('ocr_gui_0323')]"
+									raw_text = "[Select_CString(ScriptedGui.IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Localize('ocr_gui_2785'), Localize('ocr_gui_2786'))][Localize('ocr_gui_0323')]"
 								}
 							}
 							onclick = "[GetScriptedGui('sort_sp_tax').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -2297,7 +2297,7 @@ window = {
 
 						button_text = {
 						    blockoverride "text" {
-						        raw_text = "[Select_CString(GetPlayer.MakeScope.Var('empty_sp_slots').IsSet, 'Show special buildings', 'Show empty special slots')] [Localize('ocr_gui_1492')]"
+						        raw_text = "[Select_CString(GetPlayer.MakeScope.Var('empty_sp_slots').IsSet, Localize('ocr_gui_2787'), Localize('ocr_gui_2788'))] [Localize('ocr_gui_1492')]"
 								align = left
 						    }
 							shortcut = map_mode_realms
@@ -2352,7 +2352,7 @@ window = {
 											}
 
 											text_single = {
-												raw_text = "[AddTextIf(Not(Province.MakeScope.Var('special_building').IsSet), 'Empty slot,')]"
+												raw_text = "[AddTextIf(Not(Province.MakeScope.Var('special_building').IsSet), Localize('ocr_gui_2789'))]"
 											}
 
 											text_single = {
@@ -2440,7 +2440,7 @@ window = {
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						raw_text = "Macro builder. Work in progress."
+						raw_text = "[Localize('ocr_gui_2790')]"
 						# visible = "[Not(GetVariableSystem.Exists('macrobuilder'))]"
 					}
 
@@ -2455,7 +2455,7 @@ window = {
 							blockoverride "pre" {
 								spacing = 3
 								text_single = {
-									raw_text = "Build"
+									raw_text = "[Localize('ocr_gui_2791')]"
 								}
 								text_single = {
 									raw_text = "[GetPlayer.MakeScope.ScriptValue('build_farms')]"
@@ -2472,7 +2472,7 @@ window = {
 							onclick = "[GetScriptedGui('integrate_titles').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "Integrate [GetDataModelSize(GetPlayer.MakeScope.GetList('integrate_titles'))] [Localize('ocr_gui_0486')]"
+								raw_text = "[Localize('ocr_gui_2496')][GetDataModelSize(GetPlayer.MakeScope.GetList('integrate_titles'))] [Localize('ocr_gui_0486')]"
 							}
 						}
 
@@ -2709,7 +2709,7 @@ window = {
 										blockoverride "extra" {
 											text_single = {
 												visible = "[GetScriptedGui('has_county_corruption_trigger_sgui').IsShown( GuiScope.SetRoot( Title.MakeScope ).End )]"
-												raw_text = " Corrupted."
+												raw_text = "[Localize('ocr_gui_2792')]"
 											}
 										}
 									}
@@ -2774,7 +2774,7 @@ types OCR
 	type vassal_expected_legitimacy_text = text_single {
 		visible = "[And( Character.IsVassalOf( GetPlayer ), Not( Character.IsPlayer ) )]"
 
-		raw_text = "Legit [Character.GetLegitimacyExpectationsOfLiege]."
+		raw_text = "[Localize('ocr_gui_2793')][Character.GetLegitimacyExpectationsOfLiege]."
 
 		tooltip = "VASSAL_EXPECTED_LEGITIMACY_TT"
 	}

@@ -239,7 +239,7 @@
 								onclick = "[ActivityWindow.Close]"
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
-									raw_text = "Location, [Province.GetTitle.GetNameNoTooltip], in [Province.GetCounty.GetTitle.GetNameNoTierNoTooltip]."
+									raw_text = "[Localize('ocr_gui_2205')][Province.GetTitle.GetNameNoTooltip], in [Province.GetCounty.GetTitle.GetNameNoTierNoTooltip]."
 								}
 							}
 
@@ -301,7 +301,7 @@
 							button_text = {
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
-									raw_text = "[GetDataModelSize(ActivityWindow.GetCharacters)] [Localize('ocr_gui_0529')] [Select_CString(Is('hide_activity_chars'), 'Show', 'Hide')] [Localize('ocr_gui_0530')]"
+									raw_text = "[GetDataModelSize(ActivityWindow.GetCharacters)] [Localize('ocr_gui_0529')] [Select_CString(Is('hide_activity_chars'), Localize('ocr_gui_0047'), Localize('ocr_gui_1999'))] [Localize('ocr_gui_0530')]"
 								}
 								onclick = "[Toggle('hide_activity_chars')]"
 								shortcut = character_finder
@@ -391,7 +391,7 @@
 														shortcut = "mapmode_kingdoms_secondary"
 														blockoverride "pre" {
 															text_single = {
-																raw_text = "Intent"
+																raw_text = "[Localize('ocr_gui_2206')]"
 															}
 															text_single = {
 																margin_left = -3
@@ -2657,7 +2657,7 @@ types OCR {
 				layoutpolicy_horizontal = expanding
 			    blockoverride "text" {
 					visible = "[GreaterThan_int32(GetDataModelSize(Activity.GetPlannedPhases), '(int32)1')]"
-					raw_text = "[Localize('ocr_gui_0124')] [GetDataModelSize(Activity.GetPlannedPhases)] phases,"
+					raw_text = "[Localize('ocr_gui_0124')] [GetDataModelSize(Activity.GetPlannedPhases)][Localize('ocr_gui_2207')]"
 			    }
 				blockoverride "extra" {
 					block "phases" {}
@@ -2678,7 +2678,7 @@ types OCR {
 						}
 					    blockoverride "extra" {
 							text_single = {
-								raw_text = "One phase,"
+								raw_text = "[Localize('ocr_gui_2208')]"
 								visible = "[EqualTo_int32(GetDataModelSize(Activity.GetPlannedPhases), '(int32)1')]"
 							}
 							text_single = {

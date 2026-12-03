@@ -32,7 +32,7 @@
 				blockoverride "pre" {
 					text_single = {
 						visible = "[HiredTroop.IsHired]"
-						raw_text = "Hired,"
+						raw_text = "[Localize('ocr_gui_2686')]"
 					}
 					text_single = {
 						raw_text = "HIRED_TROOPS_VIEW_LIST_NUMBER_OF_SOLDIERS"
@@ -378,7 +378,7 @@
 						}
 
 						text_single = {
-							raw_text = ", [HiredTroop.GetSoldiersProgressBarRatio]% reinforced."
+							raw_text = ", [HiredTroop.GetSoldiersProgressBarRatio][Localize('ocr_gui_2687')]"
 						}
 						expand = { }
 					}

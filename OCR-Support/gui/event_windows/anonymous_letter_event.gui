@@ -50,7 +50,7 @@ window = {
 				blockoverride "event_header" {
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						raw_text = "Letter"
+						raw_text = "[Localize('ocr_gui_2007')]"
 					}
 				}
 			}

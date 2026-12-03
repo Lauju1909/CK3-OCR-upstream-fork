@@ -177,7 +177,7 @@ window = {
 						onclick = "[MenAtArmsView.DestroyMaaRegiment]"
 						blockoverride "text" {
 							margin_left = 5
-							raw_text = "Destroy regiment."
+							raw_text = "[Localize('ocr_gui_2748')]"
 						}
 					}
 				}
@@ -269,7 +269,7 @@ window = {
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						raw_text = "Stats:"
+						raw_text = "[Localize('ocr_gui_2749')]"
 					}
 
 					vbox_maa_active_regiment_stats_numbers = {
@@ -406,7 +406,7 @@ types MenAtArmsTypes
 		layoutpolicy_horizontal = expanding
 	    blockoverride "text" {
 				alwaystransparent = yes
-        raw_text = "[Localize('ocr_gui_0605')] [stationed|e] regiment."
+        raw_text = "[Localize('ocr_gui_0605')] [stationed|e][Localize('ocr_gui_2750')]"
 	    }
 		blockoverride "disabled" {
 			visible = "[Not(MenAtArmsView.CanChangeOriginProvince)]"

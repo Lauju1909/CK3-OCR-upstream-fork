@@ -28,7 +28,7 @@ widget = {
 
 				blockoverride "header_text"
 				{
-					raw_text = "bodies that can be buried."
+					raw_text = "[Localize('ocr_gui_1987')]"
 				}
 				blockoverride "button_close"
 				{

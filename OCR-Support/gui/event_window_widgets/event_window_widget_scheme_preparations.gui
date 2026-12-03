@@ -16,7 +16,7 @@
 
 
 			text_single = {
-				raw_text = "Exposed!"
+				raw_text = "[Localize('ocr_gui_2006')]"
 				visible = "[Scheme.IsExposed]"
 				tooltip = "SCHEME_WINDOW_EXPOSED_TOOLTIP"
 			}

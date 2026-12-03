@@ -110,7 +110,7 @@ window = {
 
 							text_single = {
 								visible = "[ArmyComposition.HasRaisedSoldiers]"
-								raw_text = "[ArmyComposition.GetUnraisedNumberOfSoldiers] unraised,"
+								raw_text = "[ArmyComposition.GetUnraisedNumberOfSoldiers][Localize('ocr_gui_2756')]"
 							}
 
 							text_single = {
@@ -214,7 +214,7 @@ window = {
 						}
 
 						blockoverride "text" {
-							raw_text = "adventurers"
+							raw_text = "[Localize('ocr_gui_2757')]"
 						}
 					}
 
@@ -333,7 +333,7 @@ window = {
 							datacontext = "[MilitaryView.GetDefaultRaidIntent]"
 							visible = "[Character.CanRaid]"
 							blockoverride "text" {
-								raw_text = "Raid intent: [RaidIntent.GetName][Localize('ocr_gui_1421')]"
+								raw_text = "[Localize('ocr_gui_2758')][RaidIntent.GetName][Localize('ocr_gui_1421')]"
 							}
 							shortcut = map_mode_diplomatic_relations
 
@@ -599,7 +599,7 @@ window = {
 													text = MV_LEVY_MAINTENANCE
 												}
 												text_single = {
-													raw_text = "text"
+													raw_text = "[Localize('ocr_gui_2759')]"
 													visible = "[NotEqualTo_int32(ArmyComposition.GetCurrentNumberOfLevies, ArmyComposition.GetMaxNumberOfLevies)]"
 												}
 											}
@@ -805,7 +805,7 @@ window = {
 											}
 											blockoverride "extra" {
 												text_single = {
-													raw_text = "[Localize('ocr_gui_0724')] [Select_CString(GetVariableSystem.Exists('special_troops'), 'Show', 'Hide')]."
+													raw_text = "[Localize('ocr_gui_0724')] [Select_CString(GetVariableSystem.Exists('special_troops'), Localize('ocr_gui_0047'), Localize('ocr_gui_1999'))]."
 												}
 											}
 									    blockoverride "text" {
@@ -1074,7 +1074,7 @@ window = {
 					visible = "[GetVariableSystem.HasValue( 'military_view_tabs', 'mercenaries' )]"
 					layoutpolicy_horizontal = expanding
 					blockoverride "text" {
-						raw_text = "[GetDataModelSize(MilitaryView.GetAllMercenaries)] mercenaries, in [SelectLocalization(GetVariableSystem.Exists('merc_sorting'), 'ocr_gui_descending', 'ocr_gui_ascending')] [Localize('ocr_gui_1431')]"
+						raw_text = "[GetDataModelSize(MilitaryView.GetAllMercenaries)][Localize('ocr_gui_2760')][SelectLocalization(GetVariableSystem.Exists('merc_sorting'), 'ocr_gui_descending', 'ocr_gui_ascending')] [Localize('ocr_gui_1431')]"
 					}
 					shortcut = mapmode_house_secondary
 					onclick = "[GetVariableSystem.Toggle('merc_sorting')]"
@@ -1450,7 +1450,7 @@ window = {
 													}
 
 													text_single = {
-														raw_text = ", started [GuiScope.SetRoot(War.MakeScope).ScriptValue('war_days_sval')] [Localize('ocr_gui_0019')]"
+														raw_text = "[Localize('ocr_gui_2761')][GuiScope.SetRoot(War.MakeScope).ScriptValue('war_days_sval')] [Localize('ocr_gui_0019')]"
 													}
 													#
 													# text_single = {
@@ -1681,7 +1681,7 @@ window = {
 					layoutpolicy_horizontal = expanding
 					using = agot_hide
 					blockoverride "text" {
-						raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('great_holy_wars')] Crusades."
+						raw_text = "[GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('great_holy_wars')][Localize('ocr_gui_2762')]"
 					}
 					onclick = "[GetScriptedGui('filter_wars_great_holy_wars').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					onclick = "[GetScriptedGui('ongoing_wars_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -2329,7 +2329,7 @@ types OCR {
 					block "num_adjusted" {}
 					text_single = {
 						tooltip = "[Title.GetAdministrativeArmyStatus]"
-						raw_text = "[Select_CString(HiredTroopItem.IsHired, 'Employed', 'owner is')] [Localize('ocr_gui_1451')]"
+						raw_text = "[Select_CString(HiredTroopItem.IsHired, Localize('ocr_gui_2763'), Localize('ocr_gui_2764'))] [Localize('ocr_gui_1451')]"
 						# hired by someone at war
 						# or not hired and the holder is at war
 						# and not hired by you and the holder isn't at war
@@ -2414,7 +2414,7 @@ types OCR {
 						}
 
 						text_single = {
-							raw_text = "currently"
+							raw_text = "[Localize('ocr_gui_2765')]"
 						}
 
 						text_single = {
@@ -2735,7 +2735,7 @@ types OCR {
 
 			text_single = {
 				visible = "[Is('count_all_titles')]"
-				raw_text = "Counting"
+				raw_text = "[Localize('ocr_gui_2766')]"
 			}
 
 			text_single = {
@@ -2843,7 +2843,7 @@ types OCR {
 				visible = "[Isnt('insta_hire_title_troops')]"
 			}
 			blockoverride "text" {
-				raw_text = "[Localize('ocr_gui_1456')] [Select_CString( Is('insta_hire_title_troops'), 'Hire', 'Select')] [Localize('ocr_gui_1457')]"
+				raw_text = "[Localize('ocr_gui_1456')] [Select_CString( Is('insta_hire_title_troops'), Localize('ocr_gui_0063'), Localize('ocr_gui_0006'))] [Localize('ocr_gui_1457')]"
 			}
 		}
 
@@ -2961,7 +2961,7 @@ types OCR {
 								}
 							}
 							blockoverride "text" {
-								raw_text = "[Localize('ocr_gui_1460')] [GuiScope.SetRoot(Title.MakeScope).AddScope('actor', GetPlayer.MakeScope).ScriptValue('admin_title_troop_command_cost_value')][AddTextIf(IsIndexFirst, ' influence')] get"
+								raw_text = "[Localize('ocr_gui_1460')] [GuiScope.SetRoot(Title.MakeScope).AddScope('actor', GetPlayer.MakeScope).ScriptValue('admin_title_troop_command_cost_value')][AddTextIf(IsIndexFirst, Localize('ocr_gui_2767'))][Localize('ocr_gui_2768')]"
 							}
 
 							button = {

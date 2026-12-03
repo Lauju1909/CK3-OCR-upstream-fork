@@ -2194,7 +2194,7 @@ types OCR {
 											# name = "replace"
 											blockoverride "text" {
 												# raw_text = "Appoint "
-												raw_text = "[Select_CString(Character.IsValid, '', 'Appoint')]"
+												raw_text = "[Select_CString(Character.IsValid, '', Localize('ocr_gui_2446'))]"
 												align = left
 											}
 											# blockoverride "disabled" {
@@ -2215,7 +2215,7 @@ types OCR {
 										button_text = {
 											name = "replace"
 											blockoverride "text" {
-												raw_text = "Resign as "
+												raw_text = "[Localize('ocr_gui_2447')]"
 												align = left
 											}
 											# name = "leave"
@@ -2372,7 +2372,7 @@ types OCR {
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "[Select_CString(Character.IsValid, 'Replace', '')]"
+								raw_text = "[Select_CString(Character.IsValid, Localize('ocr_gui_2448'), '')]"
 							}
 							blockoverride "extra" {
 								text_single = {
@@ -2428,7 +2428,7 @@ types OCR {
 							text_single = {
 								layoutpolicy_horizontal = expanding
 								visible = "[Character.IsTheocraticLesseeOf( GetPlayer )]"
-								raw_text = "[Select_CString( And( Character.TheocraticLesseeHasApprovalStatus, Character.TheocraticLesseeApprovesOfLiege ), 'Endorses you.', 'Does not endorse you.' )]"
+								raw_text = "[Select_CString( And( Character.TheocraticLesseeHasApprovalStatus, Character.TheocraticLesseeApprovesOfLiege ), Localize('ocr_gui_2449'), Localize('ocr_gui_2450') )]"
 								tooltip = "[Character.GetTheocraticLesseeApprovalTooltip]"
 							}
 							expand = {}
@@ -2442,7 +2442,7 @@ types OCR {
 							layoutpolicy_horizontal = expanding
 							text_single = {
 								visible = no#"[Character.HasLandedTitles]"
-								raw_text = "Strength: [Character.GetMaxMilitaryStrength|0]."
+								raw_text = "[Localize('ocr_gui_2451')][Character.GetMaxMilitaryStrength|0]."
 								align = left
 								# layoutpolicy_horizontal = expanding
 							}
@@ -2809,7 +2809,7 @@ types OCR {
 				block "button" { }
 			}
 			blockoverride "text" {
-				raw_text = "[AddTextIf(Not(Character.IsValid), 'No ')][ActiveCouncilTask.GetPositionName],"
+				raw_text = "[AddTextIf(Not(Character.IsValid), Localize('ocr_gui_2452'))][ActiveCouncilTask.GetPositionName],"
 			}
 
 			blockoverride "extra" {
@@ -2819,7 +2819,7 @@ types OCR {
 
 				text_single = {
 					visible = "[And(GuiCouncilPosition.CanPotentiallySelectCouncillor, Not(Character.IsValid))]"
-					raw_text = "Appoint."
+					raw_text = "[Localize('ocr_gui_2453')]"
 				}
 
 				flowcontainer = {
@@ -2828,7 +2828,7 @@ types OCR {
 					visible = "[Character.IsValid]"
 					text_single = {
 						visible = "[ActiveCouncilTask.HasMainSkill]"
-						raw_text = "[GuiCouncilPosition.GetMainSkillItem.GetValue] skill."
+						raw_text = "[GuiCouncilPosition.GetMainSkillItem.GetValue][Localize('ocr_gui_2454')]"
 					}
 					text_single = {
 						raw_text = "[Localize('ocr_gui_1005')]"
@@ -2877,7 +2877,7 @@ types OCR {
 				}
 				text_single = {
 					visible = "[Character.IsTheocraticLesseeOf( GetPlayer )]"
-					raw_text = "[Select_CString( And( Character.TheocraticLesseeHasApprovalStatus, Character.TheocraticLesseeApprovesOfLiege ), 'Endorses you.', 'Does not endorse you.' )]"
+					raw_text = "[Select_CString( And( Character.TheocraticLesseeHasApprovalStatus, Character.TheocraticLesseeApprovesOfLiege ), Localize('ocr_gui_2449'), Localize('ocr_gui_2450') )]"
 					tooltip = "[Character.GetTheocraticLesseeApprovalTooltip]"
 				}
 			}

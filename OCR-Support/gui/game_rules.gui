@@ -98,7 +98,7 @@
 								raw_text = "[GetDataModelSize(JominiGameRules.GetSettings)] [Localize('GAME_RULES_HEADER')]."
 							}
 							text_single = {
-								raw_text = "[Select_CString(Is('game_rules_list'), 'Show controls, Shift E', 'Expand the list with E')]."
+								raw_text = "[Select_CString(Is('game_rules_list'), Localize('ocr_gui_2057'), Localize('ocr_gui_2058'))]."
 							}
 							button = {
 								onclick = "[Set('game_rules_list', 'yes')]"
@@ -164,7 +164,7 @@
 
 								blockoverride "dropdown_active_item_properties"
 								{
-									raw_text = "[Select_CString( JominiGameRules.HasSelectedCategoryIndex, GameRuleCategory.GetName, Localize( 'Filter by category.' ) )] [AddTextIf(JominiGameRules.HasSelectedCategoryIndex, 'category.')]"
+									raw_text = "[Select_CString( JominiGameRules.HasSelectedCategoryIndex, GameRuleCategory.GetName, Localize( 'Filter by category.' ) )] [AddTextIf(JominiGameRules.HasSelectedCategoryIndex, Localize('ocr_gui_2059'))]"
 								}
 
 								blockoverride "dropdown_item_properties"
@@ -217,7 +217,7 @@
 									onclick = "[SetOrToggle('show_all_rule_pages', 'yes')]"
 
 									blockoverride "text" {
-										raw_text = "[Select_CString(Is('rules_page'), 'Show pages, Control R', 'Rule pages')]."
+										raw_text = "[Select_CString(Is('rules_page'), Localize('ocr_gui_2060'), Localize('ocr_gui_2061'))]."
 									}
 								}
 
@@ -738,7 +738,7 @@ types GameRuleTypes
 
 				blockoverride "dropdown_active_item_properties"
 				{
-					raw_text = "Preset, [SelectLocalization( JominiGameRules.HasValidPresetSelected, JominiGameRules.GetSelectedPreset.GetName, 'GAME_RULES_PRESET_DROPDOWN_NO_SELECTED' )]"
+					raw_text = "[Localize('ocr_gui_2062')][SelectLocalization( JominiGameRules.HasValidPresetSelected, JominiGameRules.GetSelectedPreset.GetName, 'GAME_RULES_PRESET_DROPDOWN_NO_SELECTED' )]"
 				}
 
 				blockoverride "dropdown_item_properties"

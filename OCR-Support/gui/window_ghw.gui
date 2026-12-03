@@ -551,7 +551,7 @@ window = {
 							tooltip = "GHW_WAR_CHEST_PIETY_TOOLTIP"
 
 							text_single = {
-								raw_text = "Piety"
+								raw_text = "[Localize('ocr_gui_2662')]"
 								align = left
 								margin_right = 3
 							}
@@ -741,7 +741,7 @@ window = {
 						layoutpolicy_horizontal = expanding
 						name = "designated_winner_label"
 
-						raw_text = "Attacker, [head_of_faith|E]:"
+						raw_text = "[Localize('ocr_gui_2663')][head_of_faith|E]:"
 						align = left
 					}
 
@@ -763,7 +763,7 @@ window = {
 							}
 						}
 					    blockoverride "text" {
-					        raw_text = " [GetDataModelSize(GreatHolyWar.GetPledgedAttackers)] attackers."
+					        raw_text = " [GetDataModelSize(GreatHolyWar.GetPledgedAttackers)][Localize('ocr_gui_2664')]"
 					    }
 
 						onclick = "[GetVariableSystem.Set( 'ghw_view', 'tab_view' )]"
@@ -807,7 +807,7 @@ window = {
 							}
 						}
 					    blockoverride "text" {
-					        raw_text = " [GetDataModelSize(GreatHolyWar.GetPledgedDefenders)] defenders."
+					        raw_text = " [GetDataModelSize(GreatHolyWar.GetPledgedDefenders)][Localize('ocr_gui_2665')]"
 					    }
 						onclick = "[GetVariableSystem.Set( 'ghw_view', 'tab_view' )]"
 						onclick = "[GetVariableSystem.Set( 'ghw_tab', 'defenders' )]"
@@ -1049,13 +1049,13 @@ types GHWTypes {
 
 					text_single = {
 						datacontext = "[Character]"
-						raw_text = "[GreatHolyWarWindow.GetScore( Character.Self ).GetScorePercent|0V%/] share."
+						raw_text = "[GreatHolyWarWindow.GetScore( Character.Self ).GetScorePercent|0V%/][Localize('ocr_gui_2666')]"
 						tooltip = "GHW_SCORE_TT"
 					}
 
 					text_single = {
 						name = "score"
-						raw_text = "[GreatHolyWarWindow.GetScore( Character.Self ).GetScore|0V] contribution."
+						raw_text = "[GreatHolyWarWindow.GetScore( Character.Self ).GetScore|0V][Localize('ocr_gui_2667')]"
 						tooltip = "GHW_MY_SCORE_OTHER_TT"
 					}
 					expand = { }

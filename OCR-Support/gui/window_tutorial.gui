@@ -241,7 +241,7 @@
 					hbox = {
 						spacing = 3
 						text_single = {
-							raw_text = "Tutorial, [Tutorial.GetStepName],"
+							raw_text = "[Localize('ocr_gui_2899')][Tutorial.GetStepName],"
 						}
 						text_single = {
 							visible = "[Not( StringIsEmpty( Tutorial.GetStepHeaderInfo ) )]"

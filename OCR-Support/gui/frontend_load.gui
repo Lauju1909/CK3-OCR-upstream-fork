@@ -61,7 +61,7 @@ types LoadGameTypes
 						blockoverride "header_text"
 						{
 							# raw_text = "Spielstand zum Laden auswählen."
-							raw_text = "[Select_CString(FrontEndLoadView.HasSelectedSavegame, 'Selected save:', 'Select a save to laod.')]"
+							raw_text = "[Select_CString(FrontEndLoadView.HasSelectedSavegame, Localize('ocr_gui_0215'), Localize('ocr_gui_2042'))]"
 						}
 
 						blockoverride "button_close" {
@@ -261,24 +261,24 @@ types LoadGameTypes
 					}
 
 					text_single = {
-						raw_text = "Multiplayer."
+						raw_text = "[Localize('ocr_gui_2043')]"
 						visible = "[SaveGameItem.IsMultiplayer]"
 					}
 
 					text_single = {
-						raw_text = "Invalid."
+						raw_text = "[Localize('ocr_gui_2044')]"
 						visible = "[Not(SaveGameItem.IsValid)]"
 						tooltip = "LOAD_INVALID_TOOLTIP"
 					}
 
 					text_single = {
 						visible = "[SaveGameItem.HasMissingMods]"
-						raw_text = "Missing mods."
+						raw_text = "[Localize('ocr_gui_2045')]"
 					}
 
 					text_single = {
 						visible = "[SaveGameItem.HasMissingDLCs]"
-						raw_text = "Missing DLCs."
+						raw_text = "[Localize('ocr_gui_2046')]"
 					}
 
 					# text_single = {
@@ -294,7 +294,7 @@ types LoadGameTypes
 					}
 
 					text_single = {
-						raw_text = "Different checksum."
+						raw_text = "[Localize('ocr_gui_2047')]"
 						visible = "[And( SaveGameItem.CanGetAchievements, Not( IsGameChecksumOk ) )]"
 						tooltip = "GAME_CHECKSUM_CHANGED_FROM_SAVE_FILE"
 					}
@@ -341,7 +341,7 @@ types LoadGameTypes
 			margin = { 10 0 }
 
 			text_single = {
-				raw_text = "Name: [SaveGameItem.GetName]."
+				raw_text = "[Localize('ocr_gui_2048')][SaveGameItem.GetName]."
 				max_width = 560
 				layoutpolicy_horizontal = expanding
 			}

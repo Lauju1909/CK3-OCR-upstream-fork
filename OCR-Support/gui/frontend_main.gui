@@ -353,7 +353,7 @@ widget = {
 								    direction = vertical
 
 									text_single = {
-										raw_text = "[AddTextIf(SaveGameItem.HasMissingDLCs, 'Cannot ')][Localize('ocr_gui_0191')][AddTextIf(Not(SaveGameItem.HasMissingDLCs), ', hotkey Enter')]."
+										raw_text = "[AddTextIf(SaveGameItem.HasMissingDLCs, Localize('ocr_gui_2049'))][Localize('ocr_gui_0191')][AddTextIf(Not(SaveGameItem.HasMissingDLCs), Localize('ocr_gui_0878'))]."
 									}
 									text_single = {
 										raw_text = "[Localize('ocr_gui_0192')] [SaveGameItem.GetName]."
@@ -378,7 +378,7 @@ widget = {
 									}
 
 									text_single = {
-										raw_text = "Different checksum."
+										raw_text = "[Localize('ocr_gui_2047')]"
 										visible = "[And( SaveGameItem.CanGetAchievements, Not( IsGameChecksumOk ) )]"
 										tooltip = "GAME_CHECKSUM_CHANGED_FROM_SAVE_FILE"
 									}
@@ -513,7 +513,7 @@ widget = {
 							}
 
 							text_single = {
-								raw_text = "[Select_CString(StatusIsLoggedIn, 'Online', 'Offline')]."
+								raw_text = "[Select_CString(StatusIsLoggedIn, Localize('ocr_gui_2050'), Localize('ocr_gui_2051'))]."
 							}
 
 					    expand = { }
@@ -920,7 +920,7 @@ widget = {
 						blockoverride "extra" {
 							datacontext = "[GetGameRules]"
 							text_single = {
-								raw_text = "Achievements"
+								raw_text = "[Localize('ocr_gui_2052')]"
 							}
 							text_single = {
 								visible = "[Not( CanGetAchievements )]"
@@ -954,7 +954,7 @@ widget = {
 						comma = {}
 
 						text_single = {
-							raw_text = "Date: [ChallengeCharacter.GetStartDate.GetStringLong]."
+							raw_text = "[Localize('ocr_gui_2053')][ChallengeCharacter.GetStartDate.GetStringLong]."
 						}
 					}
 
@@ -1003,7 +1003,7 @@ widget = {
 								spacing = 3
 
 								text_single = {
-									raw_text = "Unlocked,"
+									raw_text = "[Localize('ocr_gui_1979')]"
 									visible = "[GUIAchievement.GetAchievement.IsUnlocked]"
 								}
 
@@ -1449,7 +1449,7 @@ widget = {
 
 	button_standard_hover = {
 		visible = "[And(InDebugMode, Is('ocr'))]"
-		raw_text = "Console, F11"
+		raw_text = "[Localize('ocr_gui_2054')]"
 		parentanchor = right|bottom
 		position = { -40 -70 }
 		onclick = "[GetVariableSystem.Toggle('console')]"

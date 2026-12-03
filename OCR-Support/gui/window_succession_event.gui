@@ -353,7 +353,7 @@ window = {
 
 									text_single = {
 										layoutpolicy_horizontal = expanding
-										raw_text = "Dynasty."
+										raw_text = "[Localize('ocr_gui_2851')]"
 									}
 
 									text_multi = {
@@ -529,7 +529,7 @@ window = {
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						raw_text = "[Localize('ocr_gui_1657')] [GetDataModelSize(SuccessionEventWindow.GetLegacy)] predecessors."
+						raw_text = "[Localize('ocr_gui_1657')] [GetDataModelSize(SuccessionEventWindow.GetLegacy)][Localize('ocr_gui_2852')]"
 					}
 
 					vbox = {
@@ -1605,7 +1605,7 @@ types OCR {
 					}
 					text_single = {
 						visible = "[Character.IsDeadAndValid]"
-						raw_text = "Dead, can't pick"
+						raw_text = "[Localize('ocr_gui_2853')]"
 					}
 				}
 				blockoverride "text" {

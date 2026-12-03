@@ -195,7 +195,7 @@ window = {
 
 						text_single = {
 							layoutpolicy_horizontal = expanding
-							raw_text = "10 debug commands:"
+							raw_text = "[Localize('ocr_gui_1994')]"
 						}
 
 						button_text = {
@@ -240,14 +240,14 @@ window = {
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "Disable ai."
+								raw_text = "[Localize('ocr_gui_1995')]"
 							}
 							onclick = "[ExecuteConsoleCommand('ai.disable')]"
 						}
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "Enable ai."
+								raw_text = "[Localize('ocr_gui_1996')]"
 							}
 							onclick = "[ExecuteConsoleCommand('ai.enable')]"
 						}
@@ -268,7 +268,7 @@ window = {
 						button_text = {
 							layoutpolicy_horizontal = expanding
 						    blockoverride "text" {
-						   		raw_text = "[Select_CString(InDebugMode, 'Disable', 'Enable')] [Localize('ocr_gui_0140')]"
+						   		raw_text = "[Select_CString(InDebugMode, Localize('ocr_gui_1997'), Localize('ocr_gui_1998'))] [Localize('ocr_gui_0140')]"
 						    }
 							onclick = "[ExecuteConsoleCommand('debug_mode')]"
 						}
@@ -285,7 +285,7 @@ window = {
 		button_text = {
 			layoutpolicy_horizontal = expanding
 			blockoverride "text" {
-				raw_text = "[Select_CString(GetVariableSystem.Exists('console_tools'), 'Show', 'Hide')] menus"
+				raw_text = "[Select_CString(GetVariableSystem.Exists('console_tools'), Localize('ocr_gui_0047'), Localize('ocr_gui_1999'))][Localize('ocr_gui_2000')]"
 				margin_left = 5
 			}
 			onclick = "[GetVariableSystem.Toggle('console_tools')]"

@@ -132,7 +132,7 @@
 							on_start = "[PdxGuiWidget.Hide]"
 						}
 						visible = no
-						raw_text = "[GetDataModelSize(Encyclopedia.GetViewedEntries)] results."
+						raw_text = "[GetDataModelSize(Encyclopedia.GetViewedEntries)][Localize('ocr_gui_2129')]"
 					}
 
 					expand = { }
@@ -233,7 +233,7 @@
 									name = hide_wiki
 									on_start = "[PdxGuiWidget.Hide]"
 								}
-								raw_text = " Up arrow key."
+								raw_text = "[Localize('ocr_gui_2130')]"
 							}
 						}
 						visible = "[Encyclopedia.CanFilterFromHistoryBack]"
@@ -260,7 +260,7 @@
 									name = hide_wiki
 									on_start = "[PdxGuiWidget.Hide]"
 								}
-								raw_text = " Down arrow key."
+								raw_text = "[Localize('ocr_gui_2131')]"
 							}
 						}
 						visible = "[Encyclopedia.CanFilterFromHistoryForward]"

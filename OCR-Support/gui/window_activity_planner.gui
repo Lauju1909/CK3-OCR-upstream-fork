@@ -254,7 +254,7 @@
 								text_single = {
 									visible = "[ActivityPlanner.HasPickedPhase]"
 									margin_left = -1
-									raw_text = ", [Select_CString(Is('order_tour'), 'Select more', 'view all')], E."
+									raw_text = ", [Select_CString(Is('order_tour'), Localize('ocr_gui_2221'), Localize('ocr_gui_2222'))], E."
 								}
 							}
 							shortcut = map_mode_realms
@@ -465,19 +465,19 @@
 												}
 												text_single = {
 												    visible = "[HasVal('num_vassals_kids_for_tour')]"
-													raw_text = "[Val('num_vassals_kids_for_tour')] child[ValPlural('num_vassals_kids_for_tour', 'ren')],"
+													raw_text = "[Val('num_vassals_kids_for_tour')][Localize('ocr_gui_2223')][ValPlural('num_vassals_kids_for_tour', 'ren')],"
 												}
 												text_single = {
 												    visible = "[HasVal('num_vassals_barons')]"
-													raw_text = "[Val('num_vassals_barons')] baron[Vals('num_vassals_barons')],"
+													raw_text = "[Val('num_vassals_barons')][Localize('ocr_gui_2224')][Vals('num_vassals_barons')],"
 												}
 												text_single = {
 												    visible = "[HasVal('num_vassals_titular')]"
-													raw_text = "[Val('num_vassals_titular')] unlanded,"
+													raw_text = "[Val('num_vassals_titular')][Localize('ocr_gui_2225')]"
 												}
 												text_single = {
 												    visible = "[HasVal('num_vassals_travelling')]"
-													raw_text = "[Val('num_vassals_travelling')] travelling,"
+													raw_text = "[Val('num_vassals_travelling')][Localize('ocr_gui_2226')]"
 												}
 												text_single = {
 												    visible = "[HasVal('num_vassals_is_in_army')]"
@@ -485,27 +485,27 @@
 												}
 												text_single = {
 												    visible = "[HasVal('num_vassals_is_imprisoned')]"
-													raw_text = "[Val('num_vassals_is_imprisoned')] imprisoned,"
+													raw_text = "[Val('num_vassals_is_imprisoned')][Localize('ocr_gui_2227')]"
 												}
 												text_single = {
 												    visible = "[HasVal('num_vassals_has_contagious_deadly_disease_trigger')]"
-													raw_text = "[Val('num_vassals_has_contagious_deadly_disease_trigger')] mortally ill,"
+													raw_text = "[Val('num_vassals_has_contagious_deadly_disease_trigger')][Localize('ocr_gui_2228')]"
 												}
 												text_single = {
 												    visible = "[HasVal('num_vassals_is_incapable')]"
-													raw_text = "[Val('num_vassals_is_incapable')] incapable,"
+													raw_text = "[Val('num_vassals_is_incapable')][Localize('ocr_gui_2229')]"
 												}
 												text_single = {
 												    visible = "[HasVal('num_vassals_in_activity')]"
-													raw_text = "[Val('num_vassals_in_activity')] in an activity,"
+													raw_text = "[Val('num_vassals_in_activity')][Localize('ocr_gui_2230')]"
 												}
 												text_single = {
 												    visible = "[HasVal('num_vassals_planning_activity')]"
-													raw_text = "[Val('num_vassals_planning_activity')] planning an activity,"
+													raw_text = "[Val('num_vassals_planning_activity')][Localize('ocr_gui_2231')]"
 												}
 												text_single = {
 												    visible = "[HasVal('num_vassals_gone_adventuring')]"
-													raw_text = "[Val('num_vassals_gone_adventuring')] adventuring,"
+													raw_text = "[Val('num_vassals_gone_adventuring')][Localize('ocr_gui_2232')]"
 												}
 											}
 										}
@@ -569,7 +569,7 @@
 														visible = "[EqualTo_int32(ActivityPlanner.GetSelectedSpecialOption.GetIndexInCategory, '(int32)2')]"
 
 														text_single = {
-															raw_text = "[Character.GetBalance|1=] income,"
+															raw_text = "[Character.GetBalance|1=][Localize('ocr_gui_2233')]"
 														}
 													}
 
@@ -644,7 +644,7 @@
 			blockoverride "ocr_header" {
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "Filter[AddTextIf(Show('filter_tour_all_filters'), 'ed')] [GetDataModelSize( GetPlayer.MakeScope.GetList('maa_origins'))] [Localize('ocr_gui_0577')]"
+					raw_text = "[Localize('ocr_gui_2234')][AddTextIf(Show('filter_tour_all_filters'), 'ed')] [GetDataModelSize( GetPlayer.MakeScope.GetList('maa_origins'))] [Localize('ocr_gui_0577')]"
 				}
 			}
 			blockoverride "ocr_content" {
@@ -673,7 +673,7 @@
 							visible = "[Not(ShowAddFlag('filter_tour_any', 'powerful'))]"
 						}
 						blockoverride "text" {
-							raw_text = "powerful,"
+							raw_text = "[Localize('ocr_gui_2235')]"
 						}
 						blockoverride "extra" {
 							text_single = {
@@ -692,7 +692,7 @@
 							visible = "[Show('filter_tour_all_tiers')]"
 						}
 					    blockoverride "text" {
-					        raw_text = "any tier."
+					        raw_text = "[Localize('ocr_gui_2236')]"
 					    }
 					}
 
@@ -704,7 +704,7 @@
 							visible = "[Not(Show('filter_tour_kings'))]"
 						}
 					    blockoverride "text" {
-					        raw_text = "Kings,"
+					        raw_text = "[Localize('ocr_gui_2237')]"
 					    }
 						blockoverride "extra" {
 							text_single = {
@@ -722,7 +722,7 @@
 							visible = "[Not(Show('filter_tour_dukes'))]"
 						}
 					    blockoverride "text" {
-					        raw_text = "Dukes,"
+					        raw_text = "[Localize('ocr_gui_2238')]"
 					    }
 						blockoverride "extra" {
 							text_single = {
@@ -740,7 +740,7 @@
 							visible = "[Not(Show('filter_tour_counts'))]"
 						}
 					    blockoverride "text" {
-					        raw_text = "Counts,"
+					        raw_text = "[Localize('ocr_gui_2239')]"
 					    }
 						blockoverride "extra" {
 							text_single = {
@@ -758,7 +758,7 @@
 							visible = "[Not(ShowAddFlag('filter_tour_any', 'in_faction'))]"
 						}
 					    blockoverride "text" {
-					        raw_text = "in a faction,"
+					        raw_text = "[Localize('ocr_gui_2240')]"
 					    }
 						blockoverride "extra" {
 							text_single = {
@@ -776,7 +776,7 @@
 							visible = "[Not(ShowAddFlag('filter_tour_any', 'can_join_faction'))]"
 						}
 					    blockoverride "text" {
-					        raw_text = "can join a faction,"
+					        raw_text = "[Localize('ocr_gui_2241')]"
 					    }
 						blockoverride "extra" {
 							text_single = {
@@ -866,7 +866,7 @@
 							visible = "[Not(ShowAddFlag('filter_tour_any', 'intimidated'))]"
 						}
 					    blockoverride "text" {
-					        raw_text = "intimidated,"
+					        raw_text = "[Localize('ocr_gui_2242')]"
 					    }
 						blockoverride "extra" {
 							text_single = {
@@ -899,7 +899,7 @@
 							visible = "[Not(ShowAddFlag('filter_tour_any', 'generous'))]"
 						}
 					    blockoverride "text" {
-					        raw_text = "generous,"
+					        raw_text = "[Localize('ocr_gui_2243')]"
 					    }
 						blockoverride "extra" {
 							text_single = {
@@ -996,7 +996,7 @@ types OCR {
 					visible = "[EqualTo_int32(ActivityPlanner.GetSelectedSpecialOption.GetIndexInCategory, '(int32)2')]"
 
 					text_single = {
-						raw_text = "[Character.GetBalance|=1] income,"
+						raw_text = "[Character.GetBalance|=1][Localize('ocr_gui_2233')]"
 						tooltip = "[Character.GetBalanceBreakdown]"
 					}
 				}
@@ -1010,7 +1010,7 @@ types OCR {
 					}
 					text_single = {
 						visible = "[Character.ShouldShowDreadEffectIconFor( GetPlayer )]"
-						raw_text = "intimidated,"
+						raw_text = "[Localize('ocr_gui_2242')]"
 						tooltip = "[Character.GetDreadEffectTooltipFor( GetPlayer )]"
 					}
 
@@ -1071,7 +1071,7 @@ types OCR {
 
 				text_single = {
 					visible = "[Not(ObjectsEqual( GetPlayer.GetCulture, Character.GetCulture))]"
-					raw_text = "[GetPlayer.GetCulture.GetAcceptance( Character.GetCulture )|=0] cultural acceptance."
+					raw_text = "[GetPlayer.GetCulture.GetAcceptance( Character.GetCulture )|=0][Localize('ocr_gui_2244')]"
 				}
 
 				expand = { }
@@ -1105,7 +1105,7 @@ types OCR {
 							visible = "[ObjectsEqual(PlannedActivityPhase.GetPhase, ActivityPhase.Self)]"
 							blockoverride "pre" {
 								text_single = {
-									raw_text = "Activity:"
+									raw_text = "[Localize('ocr_gui_2245')]"
 								}
 							}
 							blockoverride "text" {
@@ -1137,7 +1137,7 @@ types OCR {
 
 			text_single = {
 				layoutpolicy_horizontal = expanding
-				raw_text = "Activity:"
+				raw_text = "[Localize('ocr_gui_2245')]"
 			}
 
 			vbox = {
@@ -1301,7 +1301,7 @@ types OCR {
 				spacing = 3
 				text_single = {
 					name = "activity"
-					raw_text = "Planning a"
+					raw_text = "[Localize('ocr_gui_2246')]"
 				}
 				block "tournament_name" {}
 
@@ -2611,7 +2611,7 @@ types ActivityPlannerTypes
 			    }
 				blockoverride "extra" {
 					text_single = {
-						raw_text = "[Select_CString(GetVariableSystem.Exists('activity_details'), 'Collapsed', 'Expanded')][Localize('ocr_gui_0609')]"
+						raw_text = "[Select_CString(GetVariableSystem.Exists('activity_details'), Localize('ocr_gui_2247'), Localize('ocr_gui_2248'))][Localize('ocr_gui_0609')]"
 					}
 				}
 				shortcut = zoom_in

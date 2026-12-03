@@ -373,7 +373,7 @@ types POPS
 						text_single = {
 							layoutpolicy_horizontal = expanding
 							visible = "[POPSLoginView.IsConnectingAccount]"
-							raw_text = "Connecting account, please wait."
+							raw_text = "[Localize('ocr_gui_1938')]"
 						}
 					}
 
@@ -470,7 +470,7 @@ types POPS
 									visible = "[And( POPSStatusIsLoggedIn, POPSStatusIsSupportConnectedAccount )]"
 									blockoverride "pre" {
 										text_single = {
-											raw_text = "[Select_CString(POPSStatusIsAccountConnected, 'Enabled', 'Disabled')],"
+											raw_text = "[Select_CString(POPSStatusIsAccountConnected, Localize('ocr_gui_1939'), Localize('ocr_gui_0222'))],"
 										}
 										space = { }
 									}

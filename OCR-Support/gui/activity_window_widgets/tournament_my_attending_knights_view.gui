@@ -276,7 +276,7 @@
 										button_text = {
 											layoutpolicy_horizontal = expanding
 											blockoverride "text" {
-												raw_text = "Participating,"
+												raw_text = "[Localize('ocr_gui_1993')]"
 											}
 											blockoverride "extra" {
 												text_single = {

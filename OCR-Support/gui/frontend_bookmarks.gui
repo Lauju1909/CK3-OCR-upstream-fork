@@ -336,11 +336,11 @@
 									spacer = { size = { 0 0 }}
 
 									text_single = {
-										raw_text = "bookmark,"
+										raw_text = "[Localize('ocr_gui_2015')]"
 									}
 
 									text_single = {
-										raw_text = "Recommended."
+										raw_text = "[Localize('ocr_gui_2016')]"
 										visible = "[Bookmark.IsRecommended]"
 									}
 
@@ -509,7 +509,7 @@
 								}
 
 								text_single = {
-									raw_text = "[BookmarkCharacter.GetDifficulty] difficulty."
+									raw_text = "[BookmarkCharacter.GetDifficulty][Localize('ocr_gui_2017')]"
 								}
 
 							}
@@ -714,7 +714,7 @@
 
 							blockoverride "extra" {
 								text_single = {
-									raw_text = " as [BookmarkCharacter.GetName]"
+									raw_text = "[Localize('ocr_gui_2018')][BookmarkCharacter.GetName]"
 								}
 							}
 
@@ -765,11 +765,11 @@
 								}
 								text_single = {
 									visible = "[Not(IsIronmanEnabled)]"
-									raw_text = "Off"
+									raw_text = "[Localize('ocr_gui_2019')]"
 								}
 								text_single = {
 									visible = "[IsIronmanEnabled]"
-									raw_text = "On"
+									raw_text = "[Localize('ocr_gui_2020')]"
 								}
 								dot_l = {}
 
@@ -3469,7 +3469,7 @@ types OCR {
 				ignoreinvisible = yes
 				visible = "[Not(GameSetup.IsBookmarkGroupSelected( BookmarkGroup.Self ))]"
 				text_single = {
-					raw_text = "F one."
+					raw_text = "[Localize('ocr_gui_2021')]"
 					visible = "[IsIndex( '(int32)0' )]"
 					button = {
 						shortcut = character_window
@@ -3536,7 +3536,7 @@ types OCR {
 					}
 				}
 				text_single = {
-					raw_text = "F five"
+					raw_text = "[Localize('ocr_gui_2022')]"
 					visible = "[IsIndex( '(int32)1' )]"
 					button = {
 						shortcut = court_window
@@ -3579,7 +3579,7 @@ types OCR {
 			}
 
 			text_single = {
-				raw_text = "Recommended."
+				raw_text = "[Localize('ocr_gui_2016')]"
 				visible = "[Bookmark.IsRecommended]"
 			}
 		}

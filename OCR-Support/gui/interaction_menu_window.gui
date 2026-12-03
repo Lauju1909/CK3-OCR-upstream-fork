@@ -78,7 +78,7 @@ window_ocr = {
 
 								text_single = {
 									visible = "[Character.IsLocalPlayer]"
-									raw_text = "yourself."
+									raw_text = "[Localize('ocr_gui_2121')]"
 								}
 							}
 						}
@@ -91,7 +91,7 @@ window_ocr = {
 
 						button_text = {
 							blockoverride "text" {
-								raw_text = "[AddTextIf(Character.IsPinned, 'Un')]pin [Select_CString(Character.IsPinned, 'from', 'to')] [Localize('ocr_gui_0111')]"
+								raw_text = "[AddTextIf(Character.IsPinned, 'Un')][Localize('ocr_gui_2122')][Select_CString(Character.IsPinned, Localize('ocr_gui_0131'), Localize('ocr_gui_0057'))] [Localize('ocr_gui_0111')]"
 							}
 							shortcut = mapmode_empires_secondary
 							name = "button_pin"
@@ -173,7 +173,7 @@ window_ocr = {
 						onclick = "[GetVariableSystem.Clear('action_category')]"
 						shortcut = go_back
 						blockoverride "text" {
-							raw_text = "Filtered, [GetVariableSystem.Get('action_category')][Localize('ocr_gui_0432')]"
+							raw_text = "[Localize('ocr_gui_2123')][GetVariableSystem.Get('action_category')][Localize('ocr_gui_0432')]"
 						}
 					}
 				}
@@ -199,7 +199,7 @@ window_ocr = {
 			text_single = {
 				margin_left = 3
 				layoutpolicy_horizontal = expanding
-				raw_text = "[PdxGuiWidget.FindChild('items').GetChildrenCount] [Get('more_category')] Extras, [CountItems] [Localize('ocr_gui_0435')]"
+				raw_text = "[PdxGuiWidget.FindChild('items').GetChildrenCount] [Get('more_category')][Localize('ocr_gui_2124')][CountItems] [Localize('ocr_gui_0435')]"
 				visible = "[And(CharacterInteractionMenuWindow.AreMoreInteractionsVisisble, Isnt('ocr'))]"
 
 				hbox = {
@@ -293,7 +293,7 @@ window_ocr = {
 				}
 
 				text_single = {
-					raw_text = "Settings:"
+					raw_text = "[Localize('ocr_gui_2125')]"
 					margin_left = 3
 					using = ocr
 				}

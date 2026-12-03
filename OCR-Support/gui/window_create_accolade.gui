@@ -77,11 +77,11 @@ window = {
 
 								text_single = {
 									visible = "[Character.IsKnight]"
-									raw_text = "will be"
+									raw_text = "[Localize('ocr_gui_2534')]"
 								}
 								text_single = {
 									visible = "[Not(Character.IsKnight)]"
-									raw_text = "could be"
+									raw_text = "[Localize('ocr_gui_2535')]"
 								}
 
 								text_single = {
@@ -219,7 +219,7 @@ window = {
 												}
 											}
 											blockoverride "text" {
-												raw_text = "[AccoladeType.GetName], Primary,"
+												raw_text = "[AccoladeType.GetName][Localize('ocr_gui_2536')]"
 											}
 											blockoverride "extra" {
 												text_single = {
@@ -235,7 +235,7 @@ window = {
 
 										text_single = {
 											layoutpolicy_horizontal = expanding
-											raw_text = "Unlocks [MenAtArmsType.GetNameNoTooltip]."
+											raw_text = "[Localize('ocr_gui_2537')][MenAtArmsType.GetNameNoTooltip]."
 											visible = "[AccoladeType.GetPrimaryMaaUnlock.IsValid]"
 											datacontext = "[AccoladeType.GetPrimaryMaaUnlock]"
 
@@ -264,7 +264,7 @@ window = {
 												}
 											}
 											blockoverride "text" {
-												raw_text = "[AccoladeType.GetName], Secondary,"
+												raw_text = "[AccoladeType.GetName][Localize('ocr_gui_2538')]"
 											}
 											blockoverride "extra" {
 												text_single = {
@@ -280,7 +280,7 @@ window = {
 
 										text_single = {
 											layoutpolicy_horizontal = expanding
-											raw_text = "[Localize('ocr_gui_1142')] [MenAtArmsType.GetNameNoTooltip] if primary."
+											raw_text = "[Localize('ocr_gui_1142')] [MenAtArmsType.GetNameNoTooltip][Localize('ocr_gui_2539')]"
 											visible = "[AccoladeType.GetPrimaryMaaUnlock.IsValid]"
 											datacontext = "[AccoladeType.GetPrimaryMaaUnlock]"
 
@@ -357,7 +357,7 @@ window = {
 									blockoverride "progress" {
 									}
 									blockoverride "marker_text" {
-										raw_text = "[Localize('ocr_gui_1145')] [IndexNumber], at [ComplexBarItem.GetValue] glory."
+										raw_text = "[Localize('ocr_gui_1145')] [IndexNumber][Localize('ocr_gui_2157')][ComplexBarItem.GetValue][Localize('ocr_gui_2540')]"
 									}
 									blockoverride "visible_active" {
 										visible = no
@@ -525,11 +525,11 @@ window = {
 																visible = "[Not(Character.IsGuest)]"
 
 																text_single = {
-																	raw_text = "[Select_CString(Character.IsKnightForced, 'Forced', '')]"
+																	raw_text = "[Select_CString(Character.IsKnightForced, Localize('ocr_gui_2202'), '')]"
 																}
 
 																text_single = {
-																	raw_text = "[Select_CString(Character.IsKnightDisallowed, 'Forbidden,', '')]"
+																	raw_text = "[Select_CString(Character.IsKnightDisallowed, Localize('ocr_gui_2203'), '')]"
 																}
 															}
 
@@ -573,7 +573,7 @@ window = {
 														blockoverride "extra" {
 															text_single = {
 																visible = "[KnightsView.CanBeAcclaimedKnight( Character.Self )]"
-																raw_text = "Can serve as:"
+																raw_text = "[Localize('ocr_gui_2541')]"
 															}
 															text_single = {
 																visible = "[Not( KnightsView.CanBeAcclaimedKnight( Character.Self ) )]"
@@ -621,7 +621,7 @@ window = {
 														visible = "[Not(Character.IsKnightDefault)]"
 														onclick = "[MilitaryView.SetKnightDefault( Character.Self )]"
 														blockoverride "text" {
-															raw_text = "[Select_CString(Character.IsKnightForced, 'Unforce', 'Allow')],"
+															raw_text = "[Select_CString(Character.IsKnightForced, Localize('ocr_gui_2542'), Localize('ocr_gui_2543'))],"
 														}
 														# tooltip = "KNIGHTS_VIEW_TITLE_BY_PROWESS_TT"
 													}
@@ -630,7 +630,7 @@ window = {
 														onclick = "[MilitaryView.SetKnightDisallowed( Character.Self )]"
 														visible = "[Not(Character.IsKnightDisallowed)]"
 														blockoverride "text" {
-															raw_text = "[Select_CString(Character.IsKnightDisallowed, '', 'Forbid')]."
+															raw_text = "[Select_CString(Character.IsKnightDisallowed, '', Localize('ocr_gui_2544'))]."
 														}
 														# tooltip = "KNIGHTS_VIEW_TITLE_FORBID_TT"
 													}
@@ -655,7 +655,7 @@ window = {
 														blockoverride "extra" {
 															text_single = {
 																visible = "[Character.IsGuest]"
-																raw_text = "Guest,"
+																raw_text = "[Localize('ocr_gui_2545')]"
 															}
 															flowcontainer = {
 																ignoreinvisible = yes
@@ -723,23 +723,23 @@ window = {
 							spacing = 3
 
 							text_single = {
-								raw_text = "Changing"
+								raw_text = "[Localize('ocr_gui_2546')]"
 							}
 
 						    text_single = {
 								visible = "[CreateAccoladeView.IsChangingPrimaryType]"
 								datacontext = "[CreateAccoladeView.GetSelectedPrimaryType]"
-						    	raw_text = "primary [AccoladeType.GetName]"
+						    	raw_text = "[Localize('ocr_gui_2547')][AccoladeType.GetName]"
 						    }
 
 							text_single = {
 								visible = "[CreateAccoladeView.IsChangingSecondaryType]"
 								datacontext = "[CreateAccoladeView.GetSelectedSecondaryType]"
-						    	raw_text = "secondary [AccoladeType.GetName]"
+						    	raw_text = "[Localize('ocr_gui_2548')][AccoladeType.GetName]"
 						    }
 
 							text_single = {
-								raw_text = "attribute,"
+								raw_text = "[Localize('ocr_gui_2549')]"
 							}
 
 

@@ -171,7 +171,7 @@ window = {
 							blockoverride "extra" {
 								comma = {}
 								text_single = {
-									raw_text = "[PdxGuiWidget.AccessParent.FindChild('successors').CountVisibleChildren] found,"
+									raw_text = "[PdxGuiWidget.AccessParent.FindChild('successors').CountVisibleChildren][Localize('ocr_gui_2197')]"
 								}
 								flowcontainer = {
 								    ignoreinvisible = yes
@@ -211,7 +211,7 @@ window = {
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						raw_text = "Attributes:"
+						raw_text = "[Localize('ocr_gui_2198')]"
 					}
 
 					hbox = {
@@ -220,7 +220,7 @@ window = {
 						spacing = 3
 
 						text_single = {
-							raw_text = "[AccoladeType.GetNameWithAccolade( Accolade.Self )], primary,"
+							raw_text = "[AccoladeType.GetNameWithAccolade( Accolade.Self )][Localize('ocr_gui_2199')]"
 						}
 
 						text_single = {
@@ -241,7 +241,7 @@ window = {
 
 						text_single = {
 							datacontext = "[Accolade.GetSecondaryType]"
-							raw_text = "[AccoladeType.GetNameWithAccolade( Accolade.Self )], secondary,"
+							raw_text = "[AccoladeType.GetNameWithAccolade( Accolade.Self )][Localize('ocr_gui_2200')]"
 						}
 
 						text_single = {
@@ -346,7 +346,7 @@ window = {
 						}
 						blockoverride "extra" {
 							text_single = {
-								raw_text = ", [PdxGuiWidget.AccessParent.FindChild('successors').CountVisibleChildren] found."
+								raw_text = ", [PdxGuiWidget.AccessParent.FindChild('successors').CountVisibleChildren][Localize('ocr_gui_2201')]"
 							}
 							flowcontainer = {
 								ignoreinvisible = yes
@@ -475,11 +475,11 @@ window = {
 															visible = "[Not(Character.IsGuest)]"
 
 															text_single = {
-																raw_text = "[Select_CString(Character.IsKnightForced, 'Forced', '')]"
+																raw_text = "[Select_CString(Character.IsKnightForced, Localize('ocr_gui_2202'), '')]"
 															}
 
 															text_single = {
-																raw_text = "[Select_CString(Character.IsKnightDisallowed, 'Forbidden,', '')]"
+																raw_text = "[Select_CString(Character.IsKnightDisallowed, Localize('ocr_gui_2203'), '')]"
 															}
 														}
 
@@ -737,11 +737,11 @@ window = {
 															visible = "[Not(Character.IsGuest)]"
 
 															text_single = {
-																raw_text = "[Select_CString(Character.IsKnightForced, 'Forced', '')]"
+																raw_text = "[Select_CString(Character.IsKnightForced, Localize('ocr_gui_2202'), '')]"
 															}
 
 															text_single = {
-																raw_text = "[Select_CString(Character.IsKnightDisallowed, 'Forbidden,', '')]"
+																raw_text = "[Select_CString(Character.IsKnightDisallowed, Localize('ocr_gui_2203'), '')]"
 															}
 														}
 
@@ -1017,11 +1017,11 @@ window = {
 													visible = "[Not(Character.IsGuest)]"
 
 													text_single = {
-														raw_text = "[Select_CString(Character.IsKnightForced, 'Forced', '')]"
+														raw_text = "[Select_CString(Character.IsKnightForced, Localize('ocr_gui_2202'), '')]"
 													}
 
 													text_single = {
-														raw_text = "[Select_CString(Character.IsKnightDisallowed, 'Forbidden,', '')]"
+														raw_text = "[Select_CString(Character.IsKnightDisallowed, Localize('ocr_gui_2203'), '')]"
 													}
 												}
 
@@ -1112,7 +1112,7 @@ window = {
 						comma = {}
 
 						text_single = {
-							raw_text = "[GetDataModelSize(Accolade.GetHistory)] entries."
+							raw_text = "[GetDataModelSize(Accolade.GetHistory)][Localize('ocr_gui_2204')]"
 						}
 
 

@@ -61,7 +61,7 @@ window = {
 
 				text_single = {
 					visible = "[DynastyHouseView.HasHouseUnity]"
-					raw_text = "[DynastyHouse.GetHouseUnityValue] unity."
+					raw_text = "[DynastyHouse.GetHouseUnityValue][Localize('ocr_gui_2604')]"
 				}
 				text_single = {
 					visible = [Dynasty.IsValid]
@@ -774,7 +774,7 @@ window = {
 									}
 
 									text_single = {
-										raw_text = "unlocked legacies, [Collapse('unlocked_legacies')]"
+										raw_text = "[Localize('ocr_gui_2605')][Collapse('unlocked_legacies')]"
 									}
 								}
 							}

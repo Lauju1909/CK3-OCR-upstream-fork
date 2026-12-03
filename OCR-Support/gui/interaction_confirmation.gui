@@ -126,7 +126,7 @@ window = {
 								datacontext = "[CharacterInteractionConfirmationWindow.GetSchemeInfo]"
 
 								text_single = {
-									raw_text = "Will replace scheme,"
+									raw_text = "[Localize('ocr_gui_2103')]"
 									visible = "[InteractionSchemeInfo.IsReplace]"
 								}
 							}
@@ -248,7 +248,7 @@ window = {
 
 						text_single = {
 							layoutpolicy_horizontal = expanding
-							raw_text = "[Localize('ocr_gui_0038')] [Artifact.GetName], [Select_CString( StringIsEmpty(Artifact.GetRarity), 'common', Artifact.GetRarity)][Localize('ocr_gui_0367')] [Artifact.MakeScope.ScriptValue('artifact_rarity_UI_svalue')] rarity."
+							raw_text = "[Localize('ocr_gui_0038')] [Artifact.GetName], [Select_CString( StringIsEmpty(Artifact.GetRarity), Localize('ocr_gui_1910'), Artifact.GetRarity)][Localize('ocr_gui_0367')] [Artifact.MakeScope.ScriptValue('artifact_rarity_UI_svalue')][Localize('ocr_gui_2104')]"
 
 							tooltipwidget = {
 								artifact_tooltip = {}
@@ -258,7 +258,7 @@ window = {
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "[Select_CString(GetVariableSystem.Exists('character_interaction_change_artifact'), 'Close artifact selection.', 'Change artifact.')]"
+								raw_text = "[Select_CString(GetVariableSystem.Exists('character_interaction_change_artifact'), Localize('ocr_gui_2105'), Localize('ocr_gui_2106'))]"
 							}
 							datacontext = "[GetVariableSystem]"
 							onclick = "[VariableSystem.Toggle( 'character_interaction_change_artifact' )]"

@@ -146,7 +146,7 @@
 						shortcut = map_mode_realms
 						onclick = "[Toggle('switch_languges')]"
 						blockoverride "text" {
-							raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('royal_court_languages'))] [AddTextIf(And(Not(GetPlayer.MakeScope.Var('all_languages').IsSet), GetPlayer.HasRoyalCourt), 'grander ')]languages, [Collapse('switch_languges')] E."
+							raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('royal_court_languages'))] [AddTextIf(And(Not(GetPlayer.MakeScope.Var('all_languages').IsSet), GetPlayer.HasRoyalCourt), Localize('ocr_gui_2725'))][Localize('ocr_gui_2726')][Collapse('switch_languges')] E."
 						}
 					}
 
@@ -188,7 +188,7 @@
 								blockoverride "extra" {
 
 									text_single = {
-										raw_text = "[Scope.GetCharacter.GetCourtGrandeurData.GetCurrent|0] highest."
+										raw_text = "[Scope.GetCharacter.GetCourtGrandeurData.GetCurrent|0][Localize('ocr_gui_2727')]"
 									}
 								}
 							}
@@ -235,7 +235,7 @@
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						raw_text = "[GetDataModelSize(LanguageWindow.GetRankedRoyalCourtItems)] courts speaking [CulturePillar.GetName]:"
+						raw_text = "[GetDataModelSize(LanguageWindow.GetRankedRoyalCourtItems)][Localize('ocr_gui_2728')][CulturePillar.GetName]:"
 					}
 
 					vbox = {
@@ -261,7 +261,7 @@
 											raw_text = "[Character.GetPrimaryTitle.GetNameNoTooltip],"
 										}
 										text_single = {
-											raw_text = "[Character.GetCourtGrandeurData.GetCurrent|0] grandeur."
+											raw_text = "[Character.GetCourtGrandeurData.GetCurrent|0][Localize('ocr_gui_2729')]"
 										}
 								    }
 								}

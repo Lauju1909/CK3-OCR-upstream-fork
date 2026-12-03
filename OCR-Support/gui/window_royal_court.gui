@@ -215,7 +215,7 @@ window = {
 								}
 
 								text_single = {
-									raw_text = "Speaking [Character.GetCourtLanguage.GetName]."
+									raw_text = "[Localize('ocr_gui_2801')][Character.GetCourtLanguage.GetName]."
 								}
 
 								 expand = { }
@@ -227,7 +227,7 @@ window = {
 								layoutpolicy_horizontal = expanding
 								shortcut = map_mode_realms
 								blockoverride "text" {
-									raw_text = "[Select_CString(Is('hide_event'), 'Show', 'Hide')] [Localize('ocr_gui_0272')]"
+									raw_text = "[Select_CString(Is('hide_event'), Localize('ocr_gui_0047'), Localize('ocr_gui_1999'))] [Localize('ocr_gui_0272')]"
 								}
 							}
 
@@ -324,7 +324,7 @@ window = {
 
 									text_single = {
 										visible = "[EqualTo_CFixedPoint(CourtGrandeurData.GetCurrent, CourtGrandeurData.GetBase)]"
-										raw_text = "At baseline."
+										raw_text = "[Localize('ocr_gui_2802')]"
 									}
 
 									text_single = {
@@ -347,7 +347,7 @@ window = {
 
 									text_single = {
 										visible = "[GreaterThan_int32(CourtGrandeurData.GetCurrentLevel, CourtGrandeurData.GetMinimumExpectedLevel)]"
-										raw_text = "Above"
+										raw_text = "[Localize('ocr_gui_2803')]"
 									}
 
 									text_single = {
@@ -367,12 +367,12 @@ window = {
 
 									text_single = {
 										visible = "[GreaterThan_int32(CourtGrandeurData.GetCurrentLevel, CourtGrandeurData.GetMinimumExpectedLevel)]"
-										raw_text = "providing benefits."
+										raw_text = "[Localize('ocr_gui_2804')]"
 									}
 
 									text_single = {
 										visible = "[LessThan_int32(CourtGrandeurData.GetCurrentLevel, CourtGrandeurData.GetMinimumExpectedLevel)]"
-										raw_text = "causing issues."
+										raw_text = "[Localize('ocr_gui_2805')]"
 									}
 
 									text_single = {
@@ -394,14 +394,14 @@ window = {
 									}
 
 									text_single = {
-										raw_text = "Will reach it in"
+										raw_text = "[Localize('ocr_gui_2806')]"
 									}
 									text_single = {
 										raw_text = "[GetTimeDifferenceWithDays( CourtGrandeurData.GetDaysUntilAtBase )],"
 									}
 
 									text_single = {
-										raw_text = "at [CourtGrandeurData.GetChangeTowardsBase] [Localize('ocr_gui_0923')]"
+										raw_text = "[Localize('ocr_gui_2165')][CourtGrandeurData.GetChangeTowardsBase] [Localize('ocr_gui_0923')]"
 									}
 
 
@@ -566,7 +566,7 @@ window = {
 							shortcut = map_mode_dejure_empires
 							onclick = "[Toggle('grandeur')]"
 							blockoverride "text" {
-								raw_text = "[Select_CString(Is('grandeur'), 'Show', 'Hide')] [Localize('ocr_gui_1538')]"
+								raw_text = "[Select_CString(Is('grandeur'), Localize('ocr_gui_0047'), Localize('ocr_gui_1999'))] [Localize('ocr_gui_1538')]"
 							}
 						}
 
@@ -1202,7 +1202,7 @@ window = {
 
 								blockoverride "extra" {
 									text_single = {
-										raw_text = "[CountItems] displayed."
+										raw_text = "[CountItems][Localize('ocr_gui_2807')]"
 										hbox = {
 											name = "items"
 											datamodel = "[RoyalCourtWindow.GetSortedArtifacts]"
@@ -1221,7 +1221,7 @@ window = {
 										# visible = "[Has('royal_details', 'artifacts')]"
 										shortcut = map_mode_realms
 										blockoverride "text" {
-											raw_text = "[Select_CString(GetVariableSystem.Exists('artifact_effects'), 'Hide', 'Show')] [Localize('ocr_gui_1546')]"
+											raw_text = "[Select_CString(GetVariableSystem.Exists('artifact_effects'), Localize('ocr_gui_1999'), Localize('ocr_gui_0047'))] [Localize('ocr_gui_1546')]"
 										}
 										onclick = "[GetVariableSystem.Toggle('artifact_effects')]"
 									}
@@ -1248,7 +1248,7 @@ window = {
 										# visible = "[Has('royal_details', 'artifacts')]"
 										shortcut = map_mode_realms
 										blockoverride "text" {
-											raw_text = "[Select_CString(GetVariableSystem.Exists('artifact_effects'), 'Hide', 'Show')] [Localize('ocr_gui_1546')]"
+											raw_text = "[Select_CString(GetVariableSystem.Exists('artifact_effects'), Localize('ocr_gui_1999'), Localize('ocr_gui_0047'))] [Localize('ocr_gui_1546')]"
 										}
 										onclick = "[GetVariableSystem.Toggle('artifact_effects')]"
 									}
@@ -1308,7 +1308,7 @@ window = {
 
 									blockoverride "dropdown_item_properties"
 									{
-										raw_text = "[Localize( CString.GetString )] sorting"
+										raw_text = "[Localize( CString.GetString )][Localize('ocr_gui_2808')]"
 									}
 								}
 
@@ -1387,7 +1387,7 @@ window = {
 										# visible = "[Has('royal_details', 'artifacts')]"
 										shortcut = map_mode_realms
 										blockoverride "text" {
-											raw_text = "[Select_CString(GetVariableSystem.Exists('artifact_effects'), 'Hide', 'Show')] [Localize('ocr_gui_1546')]"
+											raw_text = "[Select_CString(GetVariableSystem.Exists('artifact_effects'), Localize('ocr_gui_1999'), Localize('ocr_gui_0047'))] [Localize('ocr_gui_1546')]"
 										}
 										onclick = "[GetVariableSystem.Toggle('artifact_effects')]"
 									}
@@ -1425,7 +1425,7 @@ window = {
 
 									blockoverride "dropdown_item_properties"
 									{
-										raw_text = "[Localize( CString.GetString )] sorting"
+										raw_text = "[Localize( CString.GetString )][Localize('ocr_gui_2808')]"
 									}
 								}
 
@@ -1512,7 +1512,7 @@ window = {
 						}
 
 						text_single = {
-							raw_text = "First [CourtGrandeurData.GetCurrentLevel] [Localize('ocr_gui_1548')]"
+							raw_text = "[Localize('ocr_gui_2809')][CourtGrandeurData.GetCurrentLevel] [Localize('ocr_gui_1548')]"
 						}
 
 
@@ -1540,12 +1540,12 @@ window = {
 
 								text_single = {
 									visible = "[Not(EqualTo_int32( CourtGrandeurLevel.GetValue, CourtGrandeurData.GetCurrentLevel ))]"
-									raw_text = "[Select_CString(GreaterThan_int32(CourtGrandeurLevel.GetValue, CourtGrandeurData.GetCurrentLevel), 'Inactive', 'Active')]."
+									raw_text = "[Select_CString(GreaterThan_int32(CourtGrandeurLevel.GetValue, CourtGrandeurData.GetCurrentLevel), Localize('ocr_gui_2164'), Localize('ocr_gui_1236'))]."
 								}
 
 								text_single = {
 									visible = "[EqualTo_int32( CourtGrandeurLevel.GetValue, CourtGrandeurData.GetMinimumExpectedLevel )]"
-									raw_text = "Expected."
+									raw_text = "[Localize('ocr_gui_2810')]"
 								}
 
 							    expand = { }
@@ -1597,7 +1597,7 @@ window = {
 									item = {
 										text_single = {
 											visible = "[CourtAmenitiesSettingItem.WasSelected]"
-											raw_text = "[CourtAmenitiesSettingItem.GetSetting.GetName] chosen!"
+											raw_text = "[CourtAmenitiesSettingItem.GetSetting.GetName][Localize('ocr_gui_2811')]"
 										}
 									}
 								}
@@ -1940,7 +1940,7 @@ window = {
 									text_single = {
 										layoutpolicy_horizontal = expanding
 										visible = "[DataModelHasItems(EventWindowData.GetInvolvedCharacters)]"
-										raw_text = "[GetDataModelSize(EventWindowData.GetInvolvedCharacters)] participants:"
+										raw_text = "[GetDataModelSize(EventWindowData.GetInvolvedCharacters)][Localize('ocr_gui_2812')]"
 									}
 
 									vbox = {
@@ -2627,7 +2627,7 @@ types OCR {
 		blockoverride "pre" {
 			text_single = {
 				visible = "[InventorySlot.IsEmpty]"
-				raw_text = "Empty"
+				raw_text = "[Localize('ocr_gui_2813')]"
 			}
 			text_single = {
 				visible = "[Not(InventorySlot.IsEmpty)]"

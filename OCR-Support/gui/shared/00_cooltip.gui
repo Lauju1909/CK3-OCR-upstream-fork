@@ -1199,7 +1199,7 @@ template unit_icon_item_tooltip_ocr {
 
 				button_text = {
 					blockoverride "text" {
-						raw_text = "Owner: [Army.GetOwner.GetPrimaryTitle.GetNameNoTierNoTooltip]."
+						raw_text = "[Localize('ocr_gui_2154')][Army.GetOwner.GetPrimaryTitle.GetNameNoTierNoTooltip]."
 					}
 					layoutpolicy_horizontal = expanding
 				}
@@ -1253,7 +1253,7 @@ template unit_icon_item_tooltip_ocr {
 
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "Orders."
+					raw_text = "[Localize('ocr_gui_2155')]"
 				}
 				# text_single = {
 				# 	visible = "[And( InDebugMode, Not(ReleaseMode) )]"
@@ -1537,7 +1537,7 @@ template character_trait_tooltip {
 										blockoverride "track_name" {
 											text_single = {
 												visible = "[GreaterThan_int32(GetDataModelSize(Trait.GetLevelTracks), '(int32)1')]"
-												raw_text = "Track [TraitLevelTrack.GetName]"
+												raw_text = "[Localize('ocr_gui_2156')][TraitLevelTrack.GetName]"
 											}
 
 											text_single = {
@@ -1594,7 +1594,7 @@ template character_trait_tooltip {
 
 												blockoverride "marker_text"
 												{
-													raw_text = "[TraitLevelTrackEntry.GetLevel], at [TraitLevelTrackEntry.GetXpRequired] xp."
+													raw_text = "[TraitLevelTrackEntry.GetLevel][Localize('ocr_gui_2157')][TraitLevelTrackEntry.GetXpRequired][Localize('ocr_gui_2158')]"
 												}
 											}
 										}
@@ -1654,7 +1654,7 @@ template accolade_type_tooltip {
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						raw_text = "If primary attribute:"
+						raw_text = "[Localize('ocr_gui_2159')]"
 					}
 
 					vbox = {
@@ -1719,7 +1719,7 @@ template accolade_type_tooltip {
 						shortcut = map_mode_realms
 						onclick = "[Toggle('accolade_rank')]"
 					    blockoverride "text" {
-					        raw_text = "[Select_CString(Is('accolade_rank'), 'Show other ranks', 'Skip to fifth rank')][Localize('ocr_gui_1492')]"
+					        raw_text = "[Select_CString(Is('accolade_rank'), Localize('ocr_gui_2160'), Localize('ocr_gui_2161'))][Localize('ocr_gui_1492')]"
 					    }
 					}
 				}
@@ -1824,7 +1824,7 @@ template accolade_tooltip {
 						layoutpolicy_horizontal = expanding
 
 						text_single = {
-							raw_text = "[Accolade.GetPrimaryType.GetNameWithAccolade( Accolade.Self )], Primary."
+							raw_text = "[Accolade.GetPrimaryType.GetNameWithAccolade( Accolade.Self )][Localize('ocr_gui_2162')]"
 						}
 
 						expand = {}
@@ -1834,7 +1834,7 @@ template accolade_tooltip {
 						layoutpolicy_horizontal = expanding
 
 						text_single = {
-							raw_text = "[Accolade.GetSecondaryType.GetNameWithAccolade( Accolade.Self )], secondary."
+							raw_text = "[Accolade.GetSecondaryType.GetNameWithAccolade( Accolade.Self )][Localize('ocr_gui_2163')]"
 						}
 
 						expand = {}

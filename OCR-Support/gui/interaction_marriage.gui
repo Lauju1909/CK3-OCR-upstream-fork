@@ -82,7 +82,7 @@ window = {
 				spacing = 3
 				margin_left = 10
 				text_single = {
-					raw_text = "[CharacterInteractionConfirmationWindow.GetSendName][AddTextIf(MarriageInfo.IsMatrilineal, ', Matrilineal')]."
+					raw_text = "[CharacterInteractionConfirmationWindow.GetSendName][AddTextIf(MarriageInfo.IsMatrilineal, Localize('ocr_gui_2114'))]."
 				}
 
 				datacontext = "[MatchmakerInteractionWindow.GetCharacterList]"
@@ -533,7 +533,7 @@ window = {
 																margin_top = 1
 																visible = "[Trait.IsValid]"
 																datacontext = "[Character.GetFaith]"
-																raw_text = "[Trait.GetNameNoTooltip(Character.Self)][AddTextIf(Faith.IsTraitVirtue( Trait.Self ), ' (virtue)')][AddTextIf(Faith.IsTraitSin( Trait.Self ), ' (sin)')][AddTextIf(Trait.IsInheritable, ' (inheritable)')],"
+																raw_text = "[Trait.GetNameNoTooltip(Character.Self)][AddTextIf(Faith.IsTraitVirtue( Trait.Self ), Localize('ocr_gui_2115'))][AddTextIf(Faith.IsTraitSin( Trait.Self ), Localize('ocr_gui_2116'))][AddTextIf(Trait.IsInheritable, Localize('ocr_gui_2117'))],"
 															}
 														}
 													}
@@ -838,7 +838,7 @@ types OCR {
 									hbox = {
 										datacontext = "[CharacterListItem.GetCharacter]"
 										text_single = {
-											raw_text = "[Character.GetSkill('diplomacy')] diplo,"
+											raw_text = "[Character.GetSkill('diplomacy')][Localize('ocr_gui_2118')]"
 											align = left
 											visible = "[CharacterSelectionList.IsSortingBySkill('(int32)0')]"
 										}
@@ -848,7 +848,7 @@ types OCR {
 											visible = "[CharacterSelectionList.IsSortingBySkill('(int32)1')]"
 										}
 										text_single = {
-											raw_text = "[Character.GetSkill('stewardship')] steward,"
+											raw_text = "[Character.GetSkill('stewardship')][Localize('ocr_gui_2119')]"
 											align = left
 											visible = "[CharacterSelectionList.IsSortingBySkill('(int32)2')]"
 										}
@@ -1041,7 +1041,7 @@ types OCR {
 																margin_left = 3
 																visible = "[Trait.IsValid]"
 																datacontext = "[Character.GetFaith]"
-																raw_text = "[Trait.GetNameNoTooltip(Character.Self)][AddTextIf(Faith.IsTraitVirtue( Trait.Self ), ' (virtue)')][AddTextIf(Faith.IsTraitSin( Trait.Self ), ' (sin)')][AddTextIf(Trait.IsInheritable, ' (inheritable)')]."
+																raw_text = "[Trait.GetNameNoTooltip(Character.Self)][AddTextIf(Faith.IsTraitVirtue( Trait.Self ), Localize('ocr_gui_2115'))][AddTextIf(Faith.IsTraitSin( Trait.Self ), Localize('ocr_gui_2116'))][AddTextIf(Trait.IsInheritable, Localize('ocr_gui_2117'))]."
 																tooltip = "trait_tooltip"
 															}
 														}

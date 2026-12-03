@@ -40,7 +40,7 @@
 					}
 
 					text_single = {
-						raw_text = "search results hidden,"
+						raw_text = "[Localize('ocr_gui_2755')]"
 						visible = "[And(Isnt('focused_message_group'), And(Not(MessageSettingsWindow.IsTextFilterEmpty), Is('hide_search_results')))]"
 					}
 
@@ -180,7 +180,7 @@
 					# shortcut = map_mode_dejure_empires
 					# onclick = "[PdxGuiTriggerAllAnimations('collapse_message_groups')]"
 					blockoverride "text" {
-						raw_text = "[GetDataModelSize(MessageSettingsWindow.GetMessageGroupItems)] groups,"
+						raw_text = "[GetDataModelSize(MessageSettingsWindow.GetMessageGroupItems)][Localize('ocr_gui_2669')]"
 					}
 					# blockoverride "extra" {
 					# 	text_single = {
@@ -1032,7 +1032,7 @@ types OCR {
 
 							text_single = {
 								visible = "[CustomMessageWindow.MessageArrivesToday]"
-								raw_text = "cant"
+								raw_text = "[Localize('ocr_gui_2602')]"
 							}
 							text_single = {
 								raw_text = "decrease_one_ocr"

@@ -135,7 +135,7 @@ window = {
 						}
 						blockoverride "extra" {
 							text_single = {
-								raw_text = "[Select_CString( StringIsEmpty( FaithCreationWindow.GetNewFaithName ), '', ', click to change name.' )]"
+								raw_text = "[Select_CString( StringIsEmpty( FaithCreationWindow.GetNewFaithName ), '', Localize('ocr_gui_2655') )]"
 								align = left
 							}
 						}
@@ -724,7 +724,7 @@ window = {
 							text_single = {
 								name = "text"
 								margin_left = 10
-								raw_text = "Enter name."
+								raw_text = "[Localize('ocr_gui_2656')]"
 								align = left
 							}
 						}
@@ -748,7 +748,7 @@ window = {
 							text_single = {
 								name = "text"
 								margin_left = 10
-								raw_text = "Enter adjectives."
+								raw_text = "[Localize('ocr_gui_2657')]"
 								align = left
 							}
 						}
@@ -772,7 +772,7 @@ window = {
 							text_single = {
 								name = "text"
 								margin_left = 10
-								raw_text = "Enter single follower."
+								raw_text = "[Localize('ocr_gui_2658')]"
 								align = left
 							}
 						}
@@ -796,7 +796,7 @@ window = {
 							text_single = {
 								name = "text"
 								margin_left = 10
-								raw_text = "Enter many followers."
+								raw_text = "[Localize('ocr_gui_2659')]"
 								align = left
 							}
 						}

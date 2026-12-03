@@ -532,7 +532,7 @@ window = {
 																						margin_left = 3
 																						visible = "[Trait.IsValid]"
 																						datacontext = "[Character.GetFaith]"
-																						raw_text = "[Trait.GetNameNoTooltip(Character.Self)][AddTextIf(Faith.IsTraitVirtue( Trait.Self ), ' (virtue)')][AddTextIf(Faith.IsTraitSin( Trait.Self ), ' (sin)')][AddTextIf(Trait.IsInheritable, ' (inheritable)')]."
+																						raw_text = "[Trait.GetNameNoTooltip(Character.Self)][AddTextIf(Faith.IsTraitVirtue( Trait.Self ), Localize('ocr_gui_2115'))][AddTextIf(Faith.IsTraitSin( Trait.Self ), Localize('ocr_gui_2116'))][AddTextIf(Trait.IsInheritable, Localize('ocr_gui_2117'))]."
 																						tooltip = "trait_tooltip"
 																					}
 																				}
@@ -621,7 +621,7 @@ window = {
 												layoutpolicy_horizontal = expanding
 												blockoverride "pre" {
 													text_single = {
-														raw_text = "Elector: "
+														raw_text = "[Localize('ocr_gui_2884')]"
 													}
 												}
 												blockoverride "width" {
@@ -660,7 +660,7 @@ window = {
 														tooltip = "[SuccessionElectionWindow.GetElectorVoteStrengthBreakdown(SuccessionElectionWindowElector.GetElector)]"
 
 														text_single = {
-															raw_text = "Voting strength:"
+															raw_text = "[Localize('ocr_gui_2885')]"
 														}
 
 														text_single = {
@@ -697,7 +697,7 @@ window = {
 												}
 
 												text_single = {
-													raw_text = "Candidate:"
+													raw_text = "[Localize('ocr_gui_2886')]"
 												}
 
 												hbox = {

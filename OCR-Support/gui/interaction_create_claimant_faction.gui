@@ -96,7 +96,7 @@ window = {
 				blockoverride "pre" {
 					spacing =3
 					text_single = {
-						raw_text = "Claimant,"
+						raw_text = "[Localize('ocr_gui_2110')]"
 					}
 				}
 			}

@@ -414,7 +414,7 @@
 						visible = "[ActiveCouncilTask.GetTaskType.IsPercentageTask]"
 
 						text_single = {
-							raw_text = "Gain:"
+							raw_text = "[Localize('ocr_gui_2179')]"
 						}
 
 						space = { }
@@ -435,7 +435,7 @@
 						visible = "[Not( ActiveCouncilTask.GetTaskType.IsPercentageTask )]"
 
 						text_single = {
-							raw_text = "Gain:"
+							raw_text = "[Localize('ocr_gui_2179')]"
 						}
 
 						space = { }
@@ -802,7 +802,7 @@
 					datacontext = "[CostBreakdown.AccessBreakdownTooltip( 'renown' )]"
 					visible = "[CostBreakdown.HasCost( 'renown' )]"
 
-					raw_text = "renown [CostBreakdown.GetCost( 'renown' )|0]."
+					raw_text = "[Localize('ocr_gui_2180')][CostBreakdown.GetCost( 'renown' )|0]."
 
 
 

@@ -60,13 +60,13 @@
 		    }
 			text_single = {
 				visible = "[Not(GUIAchievement.GetAchievement.IsUnlocked)]"
-				raw_text = "Locked,"
+				raw_text = "[Localize('ocr_gui_1978')]"
 				# tooltip = "ACHIEVEMENT_LOCKED"
 			}
 
 			text_single = {
 				visible = "[GUIAchievement.GetAchievement.IsUnlocked]"
-				raw_text = "Unlocked,"
+				raw_text = "[Localize('ocr_gui_1979')]"
 			}
 
 			text_single = {

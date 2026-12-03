@@ -94,7 +94,7 @@
 						    }
 
 								text_single = {
-									raw_text = "in progress."
+									raw_text = "[Localize('ocr_gui_1932')]"
 								}
 
 						    expand = { }
@@ -109,12 +109,12 @@
 								}
 
 								text_single = {
-									raw_text = "left."
+									raw_text = "[Localize('ocr_gui_1933')]"
 								}
 
 								text_single = {
 									layoutpolicy_horizontal = expanding
-									raw_text = "[Inspiration.GetProgress] [Localize('ocr_gui_0081')] [GetDefine( 'NInspiration', 'MAX_PROGRESS')] steps, [Inspiration.GetProgressChance][Localize('ocr_gui_0082')]"
+									raw_text = "[Inspiration.GetProgress] [Localize('ocr_gui_0081')] [GetDefine( 'NInspiration', 'MAX_PROGRESS')][Localize('ocr_gui_1934')][Inspiration.GetProgressChance][Localize('ocr_gui_0082')]"
 								}
 
 						    expand = { }
@@ -242,7 +242,7 @@
 			}
 			text_single = {
 				visible = "[And( Inspiration.GetSponsor.IsValid, Not( Inspiration.IsComplete ) )]"
-				raw_text = "left,"
+				raw_text = "[Localize('ocr_gui_1935')]"
 			}
 			text_single = {
 				visible = "[ObjectsEqual( InspirationsWindow.GetSelectedInspiration, Inspiration.Self )]"
@@ -255,7 +255,7 @@
 			}
 			text_single = {
 				visible = "[Inspiration.GetOwner.IsGuest]"
-				raw_text = "guest"
+				raw_text = "[Localize('ocr_gui_1936')]"
 			}
 
 			comma = { }
@@ -344,7 +344,7 @@
 					visible = "[DataModelHasItems(InspirationsWindow.GetSponsoredInspirations)]"
 
 					text_single = {
-						raw_text = "[GetDataModelSize(InspirationsWindow.GetSponsoredInspirations)] sponsored inspirations:"
+						raw_text = "[GetDataModelSize(InspirationsWindow.GetSponsoredInspirations)][Localize('ocr_gui_1937')]"
 					}
 
 					flowcontainer = {

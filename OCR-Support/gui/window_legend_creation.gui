@@ -31,7 +31,7 @@
 				blockoverride "extra" {
 					comma = {}
 					text_single = {
-						raw_text = "Instructions [Collapse('hide_create_legend_tip')] E."
+						raw_text = "[Localize('ocr_gui_2731')][Collapse('hide_create_legend_tip')] E."
 					}
 				}
 			}
@@ -54,7 +54,7 @@
 					}
 					blockoverride "extra" {
 						text_single = {
-							raw_text = "[CharAreIs( Character) ] the [legend_protagonist|e]."
+							raw_text = "[CharAreIs( Character) ][Localize('ocr_gui_2732')][legend_protagonist|e]."
 						}
 					}
 				}
@@ -83,7 +83,7 @@
 						}
 						blockoverride "extra" {
 							text_single = {
-								raw_text = "legend"
+								raw_text = "[Localize('ocr_gui_2733')]"
 							}
 						}
 						blockoverride "disabled" {
@@ -189,7 +189,7 @@
 
 							blockoverride "tab_name"
 							{
-								raw_text = "[PdxGuiTabItem.LocalizeTab( 'legend_quality' )] [AddTextIf(PdxGuiTabs.IsTabItemSet( PdxGuiTabItem.Self ), 'quality')]"
+								raw_text = "[PdxGuiTabItem.LocalizeTab( 'legend_quality' )] [AddTextIf(PdxGuiTabs.IsTabItemSet( PdxGuiTabItem.Self ), Localize('ocr_gui_2734'))]"
 							}
 						}
 

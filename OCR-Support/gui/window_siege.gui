@@ -114,7 +114,7 @@ window = {
 					layoutpolicy_horizontal = expanding
 
 					text_single = {
-						raw_text = "[SiegeWindow.GetDailyProgress|1=] Daily progress."
+						raw_text = "[SiegeWindow.GetDailyProgress|1=][Localize('ocr_gui_2842')]"
 						tooltip = "[SiegeWindow.GetDailyProgressTooltip]"
 					}
 
@@ -190,11 +190,11 @@ window = {
 					using = tooltip_above
 
 					text_single = {
-						raw_text = "Besiegers [UnitItem.GetCombatStrength]."
+						raw_text = "[Localize('ocr_gui_2843')][UnitItem.GetCombatStrength]."
 					}
 
 					text_single = {
-						raw_text = "Attrition [Army.GetArmyAttritionPercentage|%0]."
+						raw_text = "[Localize('ocr_gui_2844')][Army.GetArmyAttritionPercentage|%0]."
 						tooltip = "[Army.GetArmyAttritionBreakdown]"
 					}
 
@@ -300,10 +300,10 @@ window = {
 					}
 
 					text_single = {
-						raw_text = "Garrison: [Siege.GetDefenderMen]."
+						raw_text = "[Localize('ocr_gui_2485')][Siege.GetDefenderMen]."
 					}
 					text_single = {
-						raw_text = "Balance [Siege.GetSiegeMenBalance|0]%."
+						raw_text = "[Localize('ocr_gui_2845')][Siege.GetSiegeMenBalance|0]%."
 					}
 
 					hbox = {
@@ -445,7 +445,7 @@ window = {
 					layoutpolicy_horizontal = expanding
 					blockoverride "pre" {
 						text_single = {
-							raw_text = "Attacker:"
+							raw_text = "[Localize('ocr_gui_2846')]"
 							margin_right = 3
 						}
 					}
@@ -460,7 +460,7 @@ window = {
 					layoutpolicy_horizontal = expanding
 					blockoverride "pre" {
 						text_single = {
-							raw_text = "Attacker:"
+							raw_text = "[Localize('ocr_gui_2846')]"
 							margin_right = 3
 						}
 					}
@@ -474,7 +474,7 @@ window = {
 					layoutpolicy_horizontal = expanding
 					blockoverride "pre" {
 						text_single = {
-							raw_text = "Defender:"
+							raw_text = "[Localize('ocr_gui_2797')]"
 							margin_right = 3
 						}
 					}

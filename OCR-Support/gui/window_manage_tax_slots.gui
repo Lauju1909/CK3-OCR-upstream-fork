@@ -238,7 +238,7 @@ types OCR
 				shortcut = decrease_speed_2
 				layoutpolicy_horizontal = expanding
 				blockoverride "text" {
-					raw_text = "[Select_CString(TaxSlotItem.HasTaxCollector, 'Change', 'Appoint a')] [Localize('ocr_gui_1400')]"
+					raw_text = "[Select_CString(TaxSlotItem.HasTaxCollector, Localize('ocr_gui_0604'), Localize('ocr_gui_2745'))] [Localize('ocr_gui_1400')]"
 				}
 				onclick = "[ToggleGameViewData( 'tax_slot_appoint_tax_collector', TaxSlotItem.GetTaxSlot.GetID )]"
 				onclick = "[Clear('focused_taxslot')]"
@@ -251,7 +251,7 @@ types OCR
 				onclick = "[ManageTaxSlotsWindow.RemoveTaxCollector( TaxSlotItem.AccessSelf )]"
 				onclick = "[Clear('focused_taxslot')]"
 				blockoverride "text" {
-					raw_text = "Fire [Character.GetFirstNameNoTooltip], X."
+					raw_text = "[Localize('ocr_gui_2746')][Character.GetFirstNameNoTooltip], X."
 				}
 			}
 		}
@@ -346,7 +346,7 @@ types OCR
 				blockoverride "num" {
 				}
 				blockoverride "text" {
-					raw_text = "[TaxSlot.GetName], appoint."
+					raw_text = "[TaxSlot.GetName][Localize('ocr_gui_2747')]"
 				}
 			}
 		}

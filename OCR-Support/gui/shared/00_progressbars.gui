@@ -327,7 +327,7 @@
 				}
 
 				text_single = {
-					raw_text = "Inactive"
+					raw_text = "[Localize('ocr_gui_2164')]"
 
 					block "visible_inactive" {}
 				}
@@ -341,7 +341,7 @@
 
 				text_single = {
 					block "progress" {
-						raw_text = "at [Divide_CFixedPoint(ComplexBarItem.GetValue, ComplexBar.GetMaxValue)|%0]."
+						raw_text = "[Localize('ocr_gui_2165')][Divide_CFixedPoint(ComplexBarItem.GetValue, ComplexBar.GetMaxValue)|%0]."
 					}
 				}
 			}

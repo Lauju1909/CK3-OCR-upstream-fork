@@ -41,7 +41,7 @@ window = {
 					text_single = {
 						datacontext = "[DiarchyWindow.GetAlternativePowerLevels]"
 						visible = "[And(ComplexBarItem.IsVisible, Diarchy.IsValid)]"
-						raw_text = ", [ComplexBar.GetCurrentValue] swing"
+						raw_text = ", [ComplexBar.GetCurrentValue][Localize('ocr_gui_2574')]"
 					}
 					dot = {}
 				}
@@ -80,7 +80,7 @@ window = {
 							layoutpolicy_horizontal = expanding
 							visible = "[Not(DiarchyWindow.IsYourDiarchyShown)]"
 							blockoverride "text" {
-								raw_text = "yours,"
+								raw_text = "[Localize('ocr_gui_2575')]"
 							}
 							blockoverride "pre" {
 								text_single = {
@@ -94,7 +94,7 @@ window = {
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "shortcut E"
+									raw_text = "[Localize('ocr_gui_2576')]"
 									visible = "[Not(DiarchyWindow.IsYourDiarchyShown)]"
 								}
 							}
@@ -226,7 +226,7 @@ window = {
 							layoutpolicy_horizontal = expanding
 							shortcut = mapmode_house_secondary
 							blockoverride "text" {
-								raw_text = "Designate [GetPlayer.GetDiarchTitle][Localize('ocr_gui_0078')]"
+								raw_text = "[Localize('ocr_gui_2577')][GetPlayer.GetDiarchTitle][Localize('ocr_gui_0078')]"
 							}
 							name = "view_available_diarchs_tutorial_uses_this"
 							visible = "[And( DiarchyWindow.CanDesignateDiarch, Not( DiarchyWindow.IsAvailableDiarchsShown ) )]"
@@ -340,13 +340,13 @@ window = {
 											spacing = 3
 
 											text_single = {
-												raw_text = "When [DiarchyWindow.GetDiarchyOwner.GetDiarchyTypeName] starts,"
+												raw_text = "[Localize('ocr_gui_2578')][DiarchyWindow.GetDiarchyOwner.GetDiarchyTypeName][Localize('ocr_gui_2579')]"
 												visible = "[And( Not( Diarchy.IsValid ), Not( StringIsEmpty( DiarchyWindow.GetModifierDescription( Character.Self ) ) ) )]"
 												tooltip = "DIARCHY_WINDOW_BENEFITS_INACTIVE_DIARCHY"
 											}
 
 											text_single = {
-												raw_text = "When [Character.GetDiarchTitle] [Localize('ocr_gui_1188')]"
+												raw_text = "[Localize('ocr_gui_2578')][Character.GetDiarchTitle] [Localize('ocr_gui_1188')]"
 												visible = "[And( And( Diarchy.IsValid, Not( DiarchyWindow.GetDisplayedDiarch.IsDiarchAble ) ), Not( StringIsEmpty( DiarchyWindow.GetModifierDescription( Character.Self ) ) ) )]"
 												tooltip = "DIARCHY_WINDOW_BENEFITS_DIARCH_INDISPOSED"
 											}
@@ -473,7 +473,7 @@ window = {
 															visible = "[InDebugMode]"
 															layoutpolicy_horizontal = expanding
 
-															raw_text = "Qualification: [DiarchyWindow.GetQualificationScore( Mandate.Self )]"
+															raw_text = "[Localize('ocr_gui_2580')][DiarchyWindow.GetQualificationScore( Mandate.Self )]"
 															default_format = "#D"
 														}
 													}
@@ -1891,7 +1891,7 @@ types DiarchyWindowTypes {
 							visible = "[InDebugMode]"
 							layoutpolicy_horizontal = expanding
 
-							raw_text = "Qualification: [DiarchyWindow.GetQualificationScore( Mandate.Self )]"
+							raw_text = "[Localize('ocr_gui_2580')][DiarchyWindow.GetQualificationScore( Mandate.Self )]"
 							default_format = "#D"
 						}
 					}

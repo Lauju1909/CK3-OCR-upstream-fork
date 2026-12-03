@@ -267,7 +267,7 @@
 
 		block "aptitude" {
 			text_single = {
-				raw_text = "aptitude"
+				raw_text = "[Localize('ocr_gui_1922')]"
 			}
 		}
 
@@ -375,7 +375,7 @@
 
 				text_single = {
 					visible = "[And(Not( CourtPositionType.HasAutomationNone( GetPlayer ) ), CourtPositionItem.IsEmployed)]"
-					raw_text = "Automated."
+					raw_text = "[Localize('ocr_gui_1923')]"
 				}
 			}
 		}
@@ -566,19 +566,19 @@
 
 					text_single = {
 						visible = "[CourtPositionType.HasAutomationAssignBest( GetPlayer.Self )]"
-						raw_text = "Will auto-assign highest [aptitude|e] [Localize('ocr_gui_0073')]"
+						raw_text = "[Localize('ocr_gui_1924')][aptitude|e] [Localize('ocr_gui_0073')]"
 					}
 
 					text_single = {
 						visible = "[CourtPositionType.HasAutomationAssignBestOrEvent( GetPlayer.Self )]"
-						raw_text = "Auto-assign highest [aptitude|e] [Localize('ocr_gui_0074')]"
+						raw_text = "[Localize('ocr_gui_1925')][aptitude|e] [Localize('ocr_gui_0074')]"
 					}
 
 					button_text = {
 						shortcut = map_mode_houses
 						visible = "[Not( CourtPositionType.HasAutomationNone( GetPlayer ) )]"
 						blockoverride "text" {
-							raw_text = "Disable automation, Y."
+							raw_text = "[Localize('ocr_gui_1926')]"
 						}
 					}
 
@@ -592,7 +592,7 @@
 							visible = "[Not(IsValidCommand( CourtPositionType.ToggleAutomationCmd ))]"
 						}
 						blockoverride "text" {
-							raw_text = "Automate hiring,"
+							raw_text = "[Localize('ocr_gui_1927')]"
 						}
 						blockoverride "extra" {
 							text_single = {
@@ -704,12 +704,12 @@
 
 						text_single = {
 							visible = "[Not(GetPlayer.IsIndependentRuler)]"
-							raw_text = "[GetDataModelSize(GetPlayer.GetHeldCourtPositions)] held,"
+							raw_text = "[GetDataModelSize(GetPlayer.GetHeldCourtPositions)][Localize('ocr_gui_1928')]"
 						}
 
 						text_single = {
 							# visible = "[DataModelHasItems(GetPlayer.GetEmployedCourtPositions)]"
-							raw_text = "[GetDataModelSize(GetPlayer.GetEmployedCourtPositions)] hired,"
+							raw_text = "[GetDataModelSize(GetPlayer.GetEmployedCourtPositions)][Localize('ocr_gui_1929')]"
 						}
 						text_single = {
 							raw_text = "[GetDataModelSize(CourtPositionsWindow.GetCourtPositions)] [Localize('ocr_gui_0077')]"
@@ -763,7 +763,7 @@
 						}
 
 						text_single = {
-							raw_text = "paid in"
+							raw_text = "[Localize('ocr_gui_1930')]"
 						}
 
 						text_single = {
@@ -888,7 +888,7 @@
 						shortcut = army_create_new
 						onclick = "[Toggle('hired_positions')]"
 						blockoverride "text" {
-							raw_text = "[GetDataModelSize(GetPlayer.GetEmployedCourtPositions)] hired positions, [Collapse('hired_positions')] H."
+							raw_text = "[GetDataModelSize(GetPlayer.GetEmployedCourtPositions)][Localize('ocr_gui_1931')][Collapse('hired_positions')] H."
 						}
 					}
 

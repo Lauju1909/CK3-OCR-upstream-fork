@@ -219,12 +219,12 @@
 							}
 
 							text_single = {
-								raw_text = "Male."
+								raw_text = "[Localize('ocr_gui_2833')]"
 								visible = "[Not( SaveRulerItem.IsFemale )]"
 							}
 
 							text_single = {
-								raw_text = "Female."
+								raw_text = "[Localize('ocr_gui_2834')]"
 								visible = "[SaveRulerItem.IsFemale]"
 							}
 
@@ -241,7 +241,7 @@
 							space = { }
 
 							text_single = {
-								raw_text = "Random"
+								raw_text = "[Localize('ocr_gui_2817')]"
 								visible = "[SaveRulerItem.HasSexuality( 'none' )]"
 							}
 
@@ -362,7 +362,7 @@
 											datacontext = "[SaveRulerTraitGui.GetTrait]"
 											datacontext = "[GetNullCharacter]"
 											datacontext = "[SaveRulerItem.GetFaith]"
-											raw_text = "[Trait.GetNameNoTooltip(Character.Self)][AddTextIf(Faith.IsTraitVirtue( Trait.Self ), ' (virtue)')][AddTextIf(Faith.IsTraitSin( Trait.Self ), ' (sin)')]."
+											raw_text = "[Trait.GetNameNoTooltip(Character.Self)][AddTextIf(Faith.IsTraitVirtue( Trait.Self ), Localize('ocr_gui_2115'))][AddTextIf(Faith.IsTraitSin( Trait.Self ), Localize('ocr_gui_2116'))]."
 										}
 									}
 								}

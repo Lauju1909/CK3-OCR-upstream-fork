@@ -471,7 +471,7 @@ types MenAtArms
 			}
 
 			text_single = {
-				raw_text = "siege."
+				raw_text = "[Localize('ocr_gui_2751')]"
 			}
 		}
 
@@ -595,7 +595,7 @@ types MenAtArms
 			}
 
 			text_single = {
-				raw_text = "siege."
+				raw_text = "[Localize('ocr_gui_2751')]"
 			}
 		}
 	}
@@ -740,12 +740,12 @@ types MenAtArms
 						tooltip = "REGIMENT_TERRAIN_MODIFIER_TOOLTIP"
 
 						text_single = {
-							raw_text = "Bonus in"
+							raw_text = "[Localize('ocr_gui_2752')]"
 							visible = "[RegimentTerrainModifier.IsPositive]"
 						}
 
 						text_single = {
-							raw_text = "Penalty in"
+							raw_text = "[Localize('ocr_gui_2753')]"
 							visible = "[Not( RegimentTerrainModifier.IsPositive )]"
 						}
 
@@ -813,7 +813,7 @@ types MenAtArms
 				tooltip = "REGIMENT_WINTER_HARSH_MODIFIER_TOOLTIP"
 
 				text_single = {
-					raw_text = "[Select_CString(MenAtArmsType.GetWinterHarshModifier.IsPositive, 'Bonus', 'Penalty')] in"
+					raw_text = "[Select_CString(MenAtArmsType.GetWinterHarshModifier.IsPositive, 'Bonus', Localize('ocr_gui_2754'))] in"
 				}
 
 				space = { }
@@ -834,7 +834,7 @@ types MenAtArms
 				tooltip = "REGIMENT_WINTER_NORMAL_MODIFIER_TOOLTIP"
 
 				text_single = {
-					raw_text = "[Select_CString(MenAtArmsType.GetWinterNormalModifier.IsPositive, 'Bonus', 'Penalty')] in"
+					raw_text = "[Select_CString(MenAtArmsType.GetWinterNormalModifier.IsPositive, 'Bonus', Localize('ocr_gui_2754'))] in"
 				}
 
 				space = { }

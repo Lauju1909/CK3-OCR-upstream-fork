@@ -299,7 +299,7 @@ types army_select_commander
 
 			button_text = {
 			    blockoverride "text" {
-			        raw_text = "Recruit."
+			        raw_text = "[Localize('ocr_gui_2316')]"
 					align = left
 			    }
 				blockoverride "extra" {

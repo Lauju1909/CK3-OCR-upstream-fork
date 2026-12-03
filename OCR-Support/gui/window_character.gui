@@ -484,7 +484,7 @@ types CharOCRTypes {
 					}
 
 					text_single = {
-						raw_text = "Empty."
+						raw_text = "[Localize('ocr_gui_2337')]"
 						visible = "[EqualTo_string(Province.GetHolding.GetType.GetKey, '')]"
 					}
 
@@ -533,7 +533,7 @@ types CharOCRTypes {
 			# 	raw_text = "[Character.GetPrimaryTitle.GetRankConcept],"
 			# }
 			text_single = {
-				raw_text = "[Character.RealmSize] count[Select_CString(GreaterThan_int32(Character.RealmSize, '(int32)1'), 'ies', 'y')],"
+				raw_text = "[Character.RealmSize][Localize('ocr_gui_2338')][Select_CString(GreaterThan_int32(Character.RealmSize, '(int32)1'), 'ies', 'y')],"
 			}
 			text_single = {
 				raw_text = "[GuiScope.SetRoot(CharacterWindow.GetCharacter.GetCapitalLocation.MakeScope).AddScope('second', Scope.GetCharacter.GetCapitalLocation.MakeScope).Custom('province_direction')]."
@@ -553,7 +553,7 @@ types CharOCRTypes {
 
 			text_single = {
 				visible = "[Character.GetPrimaryTitle.GetDeJureLiege.IsValid]"
-				raw_text = "de jure in [Character.GetPrimaryTitle.GetDeJureLiege.GetNameNoTierNoTooltip],"
+				raw_text = "[Localize('ocr_gui_2339')][Character.GetPrimaryTitle.GetDeJureLiege.GetNameNoTierNoTooltip],"
 			}
 			text_single = {
 				visible = "[And(Character.GetPrimaryTitle.GetDeJureLiege.GetDeJureLiege.IsValid, LessThan_int32(Character.GetPrimaryTitle.GetTierFrame, '(int32)4'))]"
@@ -771,7 +771,7 @@ types CharOCRTypes {
 		     ignoreinvisible = yes
 
 			 text_single = {
-				 raw_text = "[Select_CString( Character.IsFemale, 'Female', 'Male' )],"
+				 raw_text = "[Select_CString( Character.IsFemale, Localize('ocr_gui_2340'), Localize('ocr_gui_2341') )],"
 			 }
 
 			 text_single = {
@@ -788,7 +788,7 @@ types CharOCRTypes {
 
 
 		 text_single = {
-			raw_text = "Weight, [Character.GetCurrentWeight|=]% [Select_CString(GreaterThan_int32(Character.GetCurrentWeight, '(int32)0'), 'above', 'below')] average."
+			raw_text = "[Localize('ocr_gui_2342')][Character.GetCurrentWeight|=]% [Select_CString(GreaterThan_int32(Character.GetCurrentWeight, '(int32)0'), Localize('ocr_gui_2343'), Localize('ocr_gui_2344'))][Localize('ocr_gui_2345')]"
 		 }
 	 }
 
@@ -859,12 +859,12 @@ types CharOCRTypes {
 							layoutpolicy_horizontal = expanding
 							blockoverride "pre" {
 								text_single = {
-									raw_text = "Dead,"
+									raw_text = "[Localize('ocr_gui_2085')]"
 									visible = "[Character.IsDeadAndValid]"
 								}
 
 								text_single = {
-									raw_text = "In prison,"
+									raw_text = "[Localize('ocr_gui_2346')]"
 									visible = "[Character.IsImprisoned]"
 								}
 							}
@@ -926,7 +926,7 @@ types CharOCRTypes {
 							visible = no
 						}
 						margin_right = 3
-						raw_text = "Tab 1,"
+						raw_text = "[Localize('ocr_gui_2347')]"
 					}
 				}
 				blockoverride "text" {
@@ -949,7 +949,7 @@ types CharOCRTypes {
 							visible = no
 						}
 						margin_right = 3
-						raw_text = "Tab 2,"
+						raw_text = "[Localize('ocr_gui_2348')]"
 					}
 				}
 				blockoverride "text" {
@@ -973,7 +973,7 @@ types CharOCRTypes {
 						visible = no
 					}
 					margin_right = 3
-					raw_text = "Tab 3,"
+					raw_text = "[Localize('ocr_gui_2349')]"
 				}
 			}
 			blockoverride "text" {
@@ -996,7 +996,7 @@ types CharOCRTypes {
 						visible = no
 					}
 					margin_right = 3
-					raw_text = "Tab 4,"
+					raw_text = "[Localize('ocr_gui_2350')]"
 				}
 			}
 			blockoverride "text" {
@@ -1093,7 +1093,7 @@ types CharOCRTypes {
 					blockoverride "extra" {
 						text_single = {
 							visible = "[Not(ObjectsEqual(Character.GetCulture, GetPlayer.GetCulture))]"
-							raw_text = "[Culture.GetAcceptance( GetPlayer.GetCulture )|0]% acceptance."
+							raw_text = "[Culture.GetAcceptance( GetPlayer.GetCulture )|0][Localize('ocr_gui_2351')]"
 						}
 						flowcontainer = {
 							ignoreinvisible = yes
@@ -1152,7 +1152,7 @@ types CharOCRTypes {
 			}
 
 			text_single = {
-				raw_text = "[Select_CString( Character.IsFemale, 'female', 'male')|U],"
+				raw_text = "[Select_CString( Character.IsFemale, Localize('ocr_gui_2352'), Localize('ocr_gui_2353'))|U],"
 			}
 			text_single = {
 				visible = "[Character.HasSexuality]"
@@ -1175,7 +1175,7 @@ types CharOCRTypes {
 					layoutpolicy_horizontal = expanding
 					block "hide" { }
 					blockoverride "text" {
-						raw_text = "Skills."
+						raw_text = "[Localize('ocr_gui_2354')]"
 					}
 					blockoverride "extra" {
 						text_single = {
@@ -1280,7 +1280,7 @@ types CharOCRTypes {
 
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "Knows [Character.GetKnownLanguagesString] [languages|E], [Character.MakeScope.ScriptValue('current_extra_languages')|V0] [Localize('ocr_gui_0081')] [Character.MakeScope.ScriptValue('language_soft_cap')|V0] [Concept('language_limit', 'limit')]."
+					raw_text = "[Localize('ocr_gui_2355')][Character.GetKnownLanguagesString] [languages|E], [Character.MakeScope.ScriptValue('current_extra_languages')|V0] [Localize('ocr_gui_0081')] [Character.MakeScope.ScriptValue('language_soft_cap')|V0] [Concept('language_limit', 'limit')]."
 				}
 			}
 
@@ -1291,7 +1291,7 @@ types CharOCRTypes {
 
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "Known [languages|E]: [Character.GetKnownLanguagesString]."
+					raw_text = "[Localize('ocr_gui_2356')][languages|E]: [Character.GetKnownLanguagesString]."
 				}
 
 				text_single = {
@@ -1315,7 +1315,7 @@ types CharOCRTypes {
 					item = {
 						text_single = {
 							datacontext = "[Character.GetFaith]"
-							raw_text = "[Trait.GetName(Character.Self)][AddTextIf(Faith.IsTraitVirtue( Trait.Self ), ' (virtue)')][AddTextIf(Faith.IsTraitSin( Trait.Self ), ' (sin)')],"
+							raw_text = "[Trait.GetName(Character.Self)][AddTextIf(Faith.IsTraitVirtue( Trait.Self ), Localize('ocr_gui_2115'))][AddTextIf(Faith.IsTraitSin( Trait.Self ), Localize('ocr_gui_2116'))],"
 							# [AddTextIf(Faith.IsTraitVirtue( Trait.Self ), ' (virtue)')][AddTextIf(Faith.IsTraitSin( Trait.Self ), ' (sin)')].
 						}
 					}
@@ -1333,7 +1333,7 @@ types CharOCRTypes {
 			button_text = {
 				layoutpolicy_horizontal = expanding
 				blockoverride "text" {
-					raw_text = "Lifestyle, [CharacterWindow.GetCharacter.GetFocus.GetName]."
+					raw_text = "[Localize('ocr_gui_2357')][CharacterWindow.GetCharacter.GetFocus.GetName]."
 				}
 				blockoverride "extra" {
 					text_single = {
@@ -1366,7 +1366,7 @@ types CharOCRTypes {
 
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "Personaity:"
+					raw_text = "[Localize('ocr_gui_2358')]"
 				}
 
 				vbox = {
@@ -1377,7 +1377,7 @@ types CharOCRTypes {
 						text_single = {
 							layoutpolicy_horizontal = expanding
 							datacontext = "[Character.GetFaith]"
-							raw_text = "[Trait.GetName(Character.Self)][AddTextIf(Faith.IsTraitVirtue( Trait.Self ), ' (virtue)')][AddTextIf(Faith.IsTraitSin( Trait.Self ), ' (sin)')],"
+							raw_text = "[Trait.GetName(Character.Self)][AddTextIf(Faith.IsTraitVirtue( Trait.Self ), Localize('ocr_gui_2115'))][AddTextIf(Faith.IsTraitSin( Trait.Self ), Localize('ocr_gui_2116'))],"
 							# [AddTextIf(Faith.IsTraitVirtue( Trait.Self ), ' (virtue)')][AddTextIf(Faith.IsTraitSin( Trait.Self ), ' (sin)')].
 						}
 					}
@@ -1452,7 +1452,7 @@ types CharOCRTypes {
 				button_text = {
 					layoutpolicy_horizontal = expanding
 						blockoverride "text" {
-						raw_text = "[GetDataModelSize(CharacterWindow.GetTimedModifiers)] Modifiers."
+						raw_text = "[GetDataModelSize(CharacterWindow.GetTimedModifiers)][Localize('ocr_gui_2359')]"
 						}
 					blockoverride "extra" {
 						text_single = {
@@ -1567,7 +1567,7 @@ types CharOCRTypes {
 						}
 
 						text_single = {
-							raw_text = "[AddTextIf(Character.IsDeadAndValid, 'Dead ')]"
+							raw_text = "[AddTextIf(Character.IsDeadAndValid, Localize('ocr_gui_2360'))]"
 						}
 
 						text_single = {
@@ -1674,7 +1674,7 @@ types CharOCRTypes {
 						blockoverride "pre" {
 							spacing = 3
 							text_single = {
-								raw_text = "Heir,"
+								raw_text = "[Localize('ocr_gui_2361')]"
 							}
 						}
 					}
@@ -1715,7 +1715,7 @@ types CharOCRTypes {
 				spacing = 3
 				block "tab" {
 					text_single = {
-						raw_text = "Tab 1,"
+						raw_text = "[Localize('ocr_gui_2347')]"
 					}
 				}
 
@@ -1748,7 +1748,7 @@ types CharOCRTypes {
 
 				block "tab" {
 					text_single = {
-						raw_text = "Tab 2,"
+						raw_text = "[Localize('ocr_gui_2348')]"
 					}
 				}
 
@@ -1780,7 +1780,7 @@ types CharOCRTypes {
 
 				block "tab" {
 					text_single = {
-						raw_text = "Tab 3,"
+						raw_text = "[Localize('ocr_gui_2349')]"
 					}
 				}
 				text_single = {
@@ -1813,7 +1813,7 @@ types CharOCRTypes {
 
 				block "tab" {
 					text_single = {
-						raw_text = "Tab 4,"
+						raw_text = "[Localize('ocr_gui_2350')]"
 					}
 				}
 

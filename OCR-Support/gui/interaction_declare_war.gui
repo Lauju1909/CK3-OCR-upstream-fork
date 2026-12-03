@@ -161,7 +161,7 @@ window = {
 						}
 
 						text_single = {
-							raw_text = "[GetDataModelSize(DeclareWarInteractionWindow.GetDefenders)] joining:"
+							raw_text = "[GetDataModelSize(DeclareWarInteractionWindow.GetDefenders)][Localize('ocr_gui_2111')]"
 						}
 
 						hbox = {
@@ -414,7 +414,7 @@ window = {
 
 											text_single = {
 												margin_left = 3
-												raw_text = "Coastal."
+												raw_text = "[Localize('ocr_gui_2112')]"
 												visible = "[GetScriptedGui('is_coastal_or_river').IsShown( GuiScope.SetRoot( Title.MakeScope ).End )]"
 											}
 										}
@@ -814,7 +814,7 @@ types DeclareWarTypes
 				datacontext = "[DeclareWarInteractionWindow.GetCostBreakdown( 'renown' )]"
 				visible = "[NotEqualTo_CFixedPoint( DeclareWarInteractionWindow.GetSpecificCost( 'renown' ), '(CFixedPoint)0' )]"
 
-				raw_text = "[DeclareWarInteractionWindow.GetSpecificCost( 'renown' )|0] renown"
+				raw_text = "[DeclareWarInteractionWindow.GetSpecificCost( 'renown' )|0][Localize('ocr_gui_2113')]"
 
 				tooltipwidget = { widget_value_breakdown_tooltip = { } }
 			}

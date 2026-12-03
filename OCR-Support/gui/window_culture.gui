@@ -117,7 +117,7 @@ window = {
 						shortcut = speed_1
 						shortcut = _kp_1
 						blockoverride "text" {
-							raw_text = "Overview,"
+							raw_text = "[Localize('ocr_gui_2550')]"
 						}
 						blockoverride "pre" {
 							text_single = {
@@ -133,7 +133,7 @@ window = {
 						shortcut = _kp_2
 						name = innovations_tab_tutorial_uses_this
 						blockoverride "text" {
-							raw_text = "2, Innovations,"
+							raw_text = "[Localize('ocr_gui_2551')]"
 						}
 						onclick = "[GetVariableSystem.Set( 'culture_view_tabs', 'innovations' )]"
 						onclick = "[CultureWindow.HideReformationMode]"
@@ -262,7 +262,7 @@ window = {
 							onclick = "[Set('culture_view_tabs', 'adjacent cultures')]"
 							onclick = "[GetScriptedGui('adjacent_cultures_ocr').Execute( GuiScope.SetRoot( Culture.MakeScope ).AddScope('player', GetPlayer.MakeScope).End )]"
 							blockoverride "text" {
-								raw_text = "Adjacent cultures, A."
+								raw_text = "[Localize('ocr_gui_2552')]"
 							}
 						}
 
@@ -292,7 +292,7 @@ window = {
 
 							text_single = {
 								visible = "[NotEqualTo_CFixedPoint( Culture.GetAcceptanceDiff( GetPlayer.GetCulture ), '(CFixedPoint)0')]"
-								raw_text = "per year."
+								raw_text = "[Localize('ocr_gui_2553')]"
 							}
 							text_single = {
 								raw_text = "F."
@@ -520,7 +520,7 @@ window = {
 							visible = "[Not(GetPlayer.MakeScope.Var('heritage_filter').IsSet)]"
 						}
 						blockoverride "text" {
-							raw_text = "same heritage, H, [Culture.MakeScope.ScriptValue('same_heritage_cultures')]."
+							raw_text = "[Localize('ocr_gui_2554')][Culture.MakeScope.ScriptValue('same_heritage_cultures')]."
 						}
 					}
 
@@ -536,14 +536,14 @@ window = {
 						onclick = "[ClickAdd('culture_list', GetPlayer, Culture)]"
 						shortcut = map_mode_cultures
 						blockoverride "text" {
-							raw_text = "[Localize('ocr_gui_0834')] [Select_CString( GetPlayer.MakeScope.Var('cultural_acceptance_sorting').IsSet, 'acceptance', 'counties' )][Localize('ocr_gui_1166')] [Select_CString( GetPlayer.MakeScope.Var('cultural_acceptance_sorting').IsSet, 'counties', 'acceptance' )]."
+							raw_text = "[Localize('ocr_gui_0834')] [Select_CString( GetPlayer.MakeScope.Var('cultural_acceptance_sorting').IsSet, Localize('ocr_gui_2555'), Localize('ocr_gui_0693') )][Localize('ocr_gui_1166')] [Select_CString( GetPlayer.MakeScope.Var('cultural_acceptance_sorting').IsSet, Localize('ocr_gui_0693'), Localize('ocr_gui_2555') )]."
 						}
 					}
 
 					text_single = {
 						visible = "[Not(GetPlayer.MakeScope.Var('heritage_filter').IsSet)]"
 						layoutpolicy_horizontal = expanding
-						raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('cultures'))] cultures:"
+						raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('cultures'))][Localize('ocr_gui_2556')]"
 					}
 
 					item = {
@@ -574,7 +574,7 @@ window = {
 
 								text_single = {
 									visible = "[And(Not( ObjectsEqual( Culture.Self, GetPlayer.GetCulture ) ), Not(GetPlayer.MakeScope.Var('cultural_acceptance_sorting').IsSet))]"
-									raw_text = "[Culture.GetAcceptance( GetPlayer.GetCulture )|%/0] acceptance."
+									raw_text = "[Culture.GetAcceptance( GetPlayer.GetCulture )|%/0][Localize('ocr_gui_2557')]"
 									tooltip = "CULTURE_ACCEPTANCE_TOOLTIP"
 								}
 							}
@@ -660,7 +660,7 @@ window = {
 							onclick = "[Click('culture_characters_sorting')]"
 							onclick = "[ClickAdd('culture_characters_list', GetPlayer, Culture)]"
 							blockoverride "text" {
-								raw_text = "[Select_CString(GetPlayer.MakeScope.Var('culture_characters_sorting').IsSet, 'Sorted by distance, sort by size', 'Sorted by size, sort by distance')], T."
+								raw_text = "[Select_CString(GetPlayer.MakeScope.Var('culture_characters_sorting').IsSet, Localize('ocr_gui_2558'), Localize('ocr_gui_2559'))], T."
 							}
 						}
 
@@ -746,11 +746,11 @@ window = {
 										}
 										text_single = {
 											visible = "[EqualTo_string(GetPlayer.MakeScope.Var('culture_followers_sort').GetFlagName, 'sins')]"
-											raw_text = "[Character.MakeScope.ScriptValue('num_of_sins')] sins,"
+											raw_text = "[Character.MakeScope.ScriptValue('num_of_sins')][Localize('ocr_gui_2560')]"
 										}
 										text_single = {
 											visible = "[EqualTo_string(GetPlayer.MakeScope.Var('culture_followers_sort').GetFlagName, 'virtues')]"
-											raw_text = "[Character.MakeScope.ScriptValue('num_of_virtues')] virtues,"
+											raw_text = "[Character.MakeScope.ScriptValue('num_of_virtues')][Localize('ocr_gui_2561')]"
 										}
 										text_single = {
 											raw_text = "[Character.RealmSize] [Localize('ocr_gui_0116')]"
@@ -879,7 +879,7 @@ window = {
 							onclick = "[Click('culture_counties_filter')]"
 							onclick = "[ClickAdd('culture_counties_list', GetPlayer, Culture)]"
 							blockoverride "text" {
-								raw_text = "[Select_CString(GetPlayer.MakeScope.Var('culture_counties_filter').IsSet, 'Show all', 'filter held by foreigners')], F."
+								raw_text = "[Select_CString(GetPlayer.MakeScope.Var('culture_counties_filter').IsSet, Localize('ocr_gui_2562'), Localize('ocr_gui_2563'))], F."
 							}
 						}
 
@@ -896,7 +896,7 @@ window = {
 						}
 
 						text_single = {
-							raw_text = "[AddTextIf(GetPlayer.MakeScope.Var('culture_counties_filter').IsSet, 'held by foreigners')]"
+							raw_text = "[AddTextIf(GetPlayer.MakeScope.Var('culture_counties_filter').IsSet, Localize('ocr_gui_2564'))]"
 						}
 
 						text_single = {
@@ -1122,7 +1122,7 @@ window = {
 						}
 
 						text_single = {
-							raw_text = "[GetDataModelSize(Culture.GetTraditions)] [Localize('ocr_gui_0081')] [Culture.GetMaxNumberOfTraditions] possible."
+							raw_text = "[GetDataModelSize(Culture.GetTraditions)] [Localize('ocr_gui_0081')] [Culture.GetMaxNumberOfTraditions][Localize('ocr_gui_2565')]"
 							tooltip = "[Culture.GetMaxNumberOfTraditionsBreakdown]"
 						}
 						expand = { }
@@ -1216,7 +1216,7 @@ window = {
 												visible = "[Not(GuiCultureTradition.IsEmpty)]"
 												blockoverride "pre" {
 													text_single = {
-														raw_text = "Replace"
+														raw_text = "[Localize('ocr_gui_2448')]"
 													}
 												}
 												tooltipwidget = {
@@ -1310,7 +1310,7 @@ window = {
 						shortcut = map_mode_realms
 						onclick = "[Toggle('all_eras')]"
 						blockoverride "text" {
-							raw_text = "[Select_CString(Is('all_eras'), 'Hide', 'Show')] [Localize('ocr_gui_1174')]"
+							raw_text = "[Select_CString(Is('all_eras'), Localize('ocr_gui_1999'), Localize('ocr_gui_0047'))] [Localize('ocr_gui_1174')]"
 						}
 					}
 
@@ -1383,7 +1383,7 @@ window = {
 												layoutpolicy_horizontal = expanding
 
 												text_label_left = {
-													raw_text = "[CultureEra.GetCultureEraProgressEstimation] left. [CultureEra.GetProgress]% done."
+													raw_text = "[CultureEra.GetCultureEraProgressEstimation][Localize('ocr_gui_2566')][CultureEra.GetProgress][Localize('ocr_gui_2475')]"
 												}
 
 												expand = { }
@@ -1535,7 +1535,7 @@ window = {
 													using = culture_innovation_tooltip
 												}
 												name = "current_fascination"
-												raw_text = "Fascination: [CultureWindow.GetCulture.GetFascination.GetName],"
+												raw_text = "[Localize('ocr_gui_2567')][CultureWindow.GetCulture.GetFascination.GetName],"
 											}
 
 											text_single = {
@@ -1569,7 +1569,7 @@ window = {
 								text_single = {
 									layoutpolicy_horizontal = expanding
 									margin_left = 5
-									raw_text = "Average [Culture.MakeScope.ScriptValue('culture_avg_development')|1] [Localize('ocr_gui_1176')] [Culture.GetNameNoTooltip] [Localize('ocr_gui_0486')]"
+									raw_text = "[Localize('ocr_gui_2568')][Culture.MakeScope.ScriptValue('culture_avg_development')|1] [Localize('ocr_gui_1176')] [Culture.GetNameNoTooltip] [Localize('ocr_gui_0486')]"
 								}
 							}
 						}
@@ -1618,7 +1618,7 @@ types OCR {
 			blockoverride "extra" {
 
 				text_single = {
-					raw_text = "era,"
+					raw_text = "[Localize('ocr_gui_2569')]"
 				}
 
 				text_single = {
@@ -1626,7 +1626,7 @@ types OCR {
 				}
 
 				text_single = {
-					raw_text = "innovations discovered."
+					raw_text = "[Localize('ocr_gui_2570')]"
 				}
 
 				text_single = {
@@ -1915,7 +1915,7 @@ types OCR {
 
 			text_single = {
 				name = "name"
-				raw_text = "[CulturePillar.GetNameNoTooltip] ethos."
+				raw_text = "[CulturePillar.GetNameNoTooltip][Localize('ocr_gui_2571')]"
 			}
 
 			hbox = {
@@ -1990,7 +1990,7 @@ types OCR {
 					text_single = {
 						name = "name_unlocked"
 						visible = "[CultureInnovation.IsActive]"
-						raw_text = ", discovered."
+						raw_text = "[Localize('ocr_gui_2572')]"
 					}
 
 					text_single = {
@@ -2073,7 +2073,7 @@ types CultureShared
 
 				text_single = {
 					name = "name"
-					raw_text = "[CulturePillar.GetNameNoTooltip] ethos."
+					raw_text = "[CulturePillar.GetNameNoTooltip][Localize('ocr_gui_2571')]"
 				}
 
 				hbox = {
@@ -2182,7 +2182,7 @@ types CultureShared
 			button_text = {
 				parentanchor = hcenter|bottom
 				blockoverride "text" {
-					raw_text = "Replace tradition."
+					raw_text = "[Localize('ocr_gui_2573')]"
 				}
 				visible = "[Not(GuiCultureTradition.IsEmpty)]"
 				onclick = "[Culture.OpenReplaceTraditionWindow(CultureTradition.Self)]"

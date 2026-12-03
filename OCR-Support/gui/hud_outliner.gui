@@ -85,7 +85,7 @@ widget = {
 						item = {
 							button = {
 								size = { 0 0 }
-								raw_text = "unit"
+								raw_text = "[Localize('ocr_gui_2083')]"
 								onclick = "[PdxGuiWidget.TriggerAnimation('select_first_army')]"
 								shortcut = mapmode_duchies_secondary
 
@@ -290,12 +290,12 @@ widget = {
 												visible = "[Character.IsDeadAndValid]"
 												onclick = "[Character.ToggleCharacterPinned]"
 											    blockoverride "text" {
-											        raw_text = "Unpin"
+											        raw_text = "[Localize('ocr_gui_2084')]"
 											    }
 											}
 											text_single = {
 												visible = "[Character.IsDeadAndValid]"
-												raw_text = "Dead,"
+												raw_text = "[Localize('ocr_gui_2085')]"
 											}
 											text_single = {
 												visible = "[Character.IsAtWar]"
@@ -562,7 +562,7 @@ widget = {
 
 									text_single = {
 										layoutpolicy_horizontal = expanding
-										raw_text = "Sorted [Select_CString(GetScriptedGui('army_sorting').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'by size', 'by distance')][Localize('ocr_gui_0315')] [GetPlayer.Custom('army_grouping')]."
+										raw_text = "[Localize('ocr_gui_2086')][Select_CString(GetScriptedGui('army_sorting').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Localize('ocr_gui_2087'), Localize('ocr_gui_2088'))][Localize('ocr_gui_0315')] [GetPlayer.Custom('army_grouping')]."
 									}
 
 								}
@@ -660,7 +660,7 @@ widget = {
 
 										blockoverride "oh_name"
 										{
-											raw_text = "pinned province[Select_CString(GreaterThan_int32(GetDataModelSize(GetPlayer.MakeScope.GetList('outliner_provinces')), '(int32)1'), 's', '')],"
+											raw_text = "[Localize('ocr_gui_2089')][Select_CString(GreaterThan_int32(GetDataModelSize(GetPlayer.MakeScope.GetList('outliner_provinces')), '(int32)1'), 's', '')],"
 											margin_right = 3
 										}
 
@@ -848,7 +848,7 @@ widget = {
 					layoutpolicy_horizontal = expanding
 					blockoverride "text" {
 						margin_left = 10
-						raw_text = "[Select_CString(GetVariableSystem.Exists('compact_units'), 'Hide', 'Show')] [Localize('ocr_gui_0321')]"
+						raw_text = "[Select_CString(GetVariableSystem.Exists('compact_units'), Localize('ocr_gui_1999'), Localize('ocr_gui_0047'))] [Localize('ocr_gui_0321')]"
 					}
 					visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.Var('army_grouping').GetValue, '(CFixedPoint)1')]"
 					onclick = "[GetVariableSystem.Toggle('compact_units')]"
@@ -862,7 +862,7 @@ widget = {
 					onclick = "[GetScriptedGui('army_sorting').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					onclick = "[GetScriptedGui('sort_armies').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'location', GetPlayer.GetCapitalLocation.MakeScope ).End )]"
 					blockoverride "text" {
-						raw_text = "[Localize('ocr_gui_0322')] [Select_CString( GetScriptedGui('army_sorting').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'size. Sort by distance', 'distance. Sort by size.')][Localize('ocr_gui_0323')]"
+						raw_text = "[Localize('ocr_gui_0322')] [Select_CString( GetScriptedGui('army_sorting').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Localize('ocr_gui_2090'), Localize('ocr_gui_2091'))][Localize('ocr_gui_0323')]"
 					}
 				}
 				button_text = {
@@ -1168,7 +1168,7 @@ types OCR {
 							spacing = 3
 
 							text_single = {
-								raw_text = "In battle."
+								raw_text = "[Localize('ocr_gui_2092')]"
 								block "fog" {
 									visible = "[GetScriptedGui('is_army_in_combat').IsShown( GuiScope.SetRoot( Army.MakeScope ).End )]"
 								}
@@ -1246,7 +1246,7 @@ types OCR {
 						}
 
 						text_single = {
-							raw_text = "Raiders, "
+							raw_text = "[Localize('ocr_gui_2093')]"
 							visible = "[Army.IsRaidArmy]"
 						}
 
@@ -1274,7 +1274,7 @@ types OCR {
 							}
 
 							text_single = {
-								raw_text = "Gathering, [Army.GetGatheringDaysLeft] [Localize('ocr_gui_0334')]"
+								raw_text = "[Localize('ocr_gui_2094')][Army.GetGatheringDaysLeft] [Localize('ocr_gui_0334')]"
 								block "fog" {
 									visible = "[And(Army.IsGathering, Not(Army.IsMoving))]"
 								}
@@ -1286,14 +1286,14 @@ types OCR {
 								block "fog" { }
 
 								text_single = {
-									raw_text = "Sieging, [Army.GetLocation.GetSiege.GetProgress|0]%[AddTextIf(Army.GetLocation.GetSiege.IsAssaultInProgress, ', Assaulting')]."
+									raw_text = "[Localize('ocr_gui_2095')][Army.GetLocation.GetSiege.GetProgress|0]%[AddTextIf(Army.GetLocation.GetSiege.IsAssaultInProgress, Localize('ocr_gui_2096'))]."
 									visible = "[And(Army.IsSieging, Not(Army.IsMoving))]"
 								}
 
 								container = {
 									visible = "[GetVariableSystem.Exists('compact_units')]"
 									text_single = {
-										raw_text = "attrition [Army.GetArmyAttritionPercentage|%0]."
+										raw_text = "[Localize('ocr_gui_2097')][Army.GetArmyAttritionPercentage|%0]."
 										visible = "[GreaterThanOrEqualTo_CFixedPoint(Army.GetArmyAttritionPercentage, '(CFixedPoint)0.01')]"
 									}
 								}
@@ -1423,7 +1423,7 @@ types OCR {
 
 								text_single = {
 									visible = "[GetScriptedGui('is_army_in_the_fog').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'army', Army.MakeScope ).End )]"
-									raw_text = "Hiding"
+									raw_text = "[Localize('ocr_gui_2098')]"
 								}
 
 								text_single = {
@@ -1719,7 +1719,7 @@ types OCR {
 		text_single = {
 			margin_left = 10
 			layoutpolicy_horizontal = expanding
-			raw_text = "Units in [GetDataModelSize(GetPlayer.MakeScope.GetList('hidden_wars'))] [Localize('ocr_gui_0345')]"
+			raw_text = "[Localize('ocr_gui_2099')][GetDataModelSize(GetPlayer.MakeScope.GetList('hidden_wars'))] [Localize('ocr_gui_0345')]"
 			visible = "[GetScriptedGui('are_any_wars_hidden').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 		}
 
@@ -2105,7 +2105,7 @@ types Outliner {
 		blockoverride "extra" {
 			text_single = {
 				visible = "[ShowRoot('is_river', Province)]"
-				raw_text = "River"
+				raw_text = "[Localize('ocr_gui_2100')]"
 			}
 			text_single = {
 				visible = "[Holding.IsEmpty]"

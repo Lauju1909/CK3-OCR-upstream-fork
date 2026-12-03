@@ -41,7 +41,7 @@
 				button_text = {
 					layoutpolicy_horizontal = expanding
 				    blockoverride "text" {
-				        raw_text = "Numbers"
+				        raw_text = "[Localize('ocr_gui_2153')]"
 				    }
 					onclick = "[PdxGuiTriggerAllAnimations('first')]"
 				}
@@ -130,7 +130,7 @@
 
 									button_text = {
 										blockoverride "text" {
-											raw_text = "[IndexNumber], [SettingsPage.GetName] [Localize('ocr_gui_1295')][AddTextIf(SettingsPage.IsSelected, ', selected')]."
+											raw_text = "[IndexNumber], [SettingsPage.GetName] [Localize('ocr_gui_1295')][AddTextIf(SettingsPage.IsSelected, Localize('ocr_gui_0218'))]."
 											margin_left = 10
 										}
 										onclick = "[SettingsPage.OnClick]"
@@ -363,7 +363,7 @@
 			}
 			blockoverride "extra" {
 				text_single = {
-					raw_text = " [Select_CString(GetIsChecked(PdxSetting.GetSetting), 'Enabled', 'Disabled')]."
+					raw_text = " [Select_CString(GetIsChecked(PdxSetting.GetSetting), Localize('ocr_gui_1939'), Localize('ocr_gui_0222'))]."
 				}
 			}
 		}

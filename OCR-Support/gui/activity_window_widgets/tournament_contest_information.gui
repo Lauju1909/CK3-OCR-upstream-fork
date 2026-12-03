@@ -29,7 +29,7 @@
 
 					blockoverride "header_text"
 					{
-						raw_text = "[ActivityPhase.GetName] information."
+						raw_text = "[ActivityPhase.GetName][Localize('ocr_gui_1988')]"
 					}
 
 					blockoverride "button_close"
@@ -98,7 +98,7 @@
 								text_single = {
 									visible = "[Not(Or( And( Not( IsMartialContest ), IsPlayerAvailableToCompeteNonMartial ), And( IsMartialContest, And( CanPlayerCompeteInMartialContest( GetPlayer ), IsPlayerAvailableToCompeteMartial ) ) ))]"
 									tooltip = contest_planner_contest_cannot_participate
-									raw_text = "Cannot participate."
+									raw_text = "[Localize('ocr_gui_1989')]"
 									layoutpolicy_horizontal = expanding
 								}
 

@@ -96,7 +96,7 @@
 							button_text = {
 								blockoverride "pre" {
 									text_single = {
-										raw_text = "[Select_CString(ActivityIntentData.GetTarget.IsValid, 'Change', 'Select')]"
+										raw_text = "[Select_CString(ActivityIntentData.GetTarget.IsValid, Localize('ocr_gui_0604'), Localize('ocr_gui_0006'))]"
 									}
 								}
 								blockoverride "text" {

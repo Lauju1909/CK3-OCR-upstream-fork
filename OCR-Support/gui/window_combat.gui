@@ -267,7 +267,7 @@
 									text_single = {
 										datacontext = "[CombatWindow.GetRightCombatSide]"
 										datacontext = "[CombatSide.GetComposition]"
-										raw_text = ", they lost [CombatSide.GetSoftCasualties|0]."
+										raw_text = "[Localize('ocr_gui_2433')][CombatSide.GetSoftCasualties|0]."
 										tooltip = "COW_TT_SOFT_CASUALTIES_RIGHT"
 									}
 								}
@@ -285,7 +285,7 @@
 					text_single = {
 						layoutpolicy_horizontal = expanding
 						visible = "[Not(CombatWindow.ShowRetreatIcon)]"
-						raw_text = "Cannot retreat."
+						raw_text = "[Localize('ocr_gui_2434')]"
 					}
 
 					button_text = {
@@ -351,17 +351,17 @@
 						spacing = 3
 
 					    text_single = {
-					    	raw_text = "Fighting in"
+					    	raw_text = "[Localize('ocr_gui_2435')]"
 					    }
 
 						text_single = {
 							visible = "[GetScriptedGui('is_hostile_barony').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'target', CombatWindow.GetCombat.GetProvince.MakeScope ).End )]"
-							raw_text = "hostile"
+							raw_text = "[Localize('ocr_gui_2436')]"
 						}
 
 						text_single = {
 							visible = "[GetScriptedGui('is_friendly_barony').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'target', CombatWindow.GetCombat.GetProvince.MakeScope ).End )]"
-							raw_text = "friendly"
+							raw_text = "[Localize('ocr_gui_2437')]"
 						}
 
 						text_single = {
@@ -380,7 +380,7 @@
 						visible = "[Not(CombatWindow.IsCombatInPursuitPhase)]"
 
 						text_single = {
-							raw_text = "Commanders:"
+							raw_text = "[Localize('ocr_gui_2438')]"
 						}
 
 						text_single = {
@@ -423,7 +423,7 @@
 							spacing = 3
 
 							text_single = {
-								raw_text = "Battle rolls:"
+								raw_text = "[Localize('ocr_gui_2439')]"
 							}
 
 							text_single = {
@@ -510,14 +510,14 @@
 
 							text_single = {
 								visible = "[Not(Character.IsValid)]"
-								raw_text = "[Localize('ocr_gui_0979')] [Select_CString(CombatWindow.IsAttackerOnLeftSide, 'attacking', 'defending')] [Localize('ocr_gui_0980')]"
+								raw_text = "[Localize('ocr_gui_0979')] [Select_CString(CombatWindow.IsAttackerOnLeftSide, Localize('ocr_gui_2440'), Localize('ocr_gui_2441'))] [Localize('ocr_gui_0980')]"
 							}
 
 							button_text = {
 								visible = "[Character.IsValid]"
 								using = char_click
 								blockoverride "text" {
-									raw_text = "[Select_CString(CombatWindow.IsAttackerOnLeftSide, 'Attacker', 'Defender')]:"
+									raw_text = "[Select_CString(CombatWindow.IsAttackerOnLeftSide, Localize('ocr_gui_2442'), Localize('ocr_gui_2443'))]:"
 								}
 								blockoverride "extra" {
 									text_single = {
@@ -551,14 +551,14 @@
 
 							text_single = {
 								visible = "[Not(Character.IsValid)]"
-								raw_text = "[Localize('ocr_gui_0979')] [Select_CString(CombatWindow.IsAttackerOnLeftSide, 'defending', 'attacking')] [Localize('ocr_gui_0980')]"
+								raw_text = "[Localize('ocr_gui_0979')] [Select_CString(CombatWindow.IsAttackerOnLeftSide, Localize('ocr_gui_2441'), Localize('ocr_gui_2440'))] [Localize('ocr_gui_0980')]"
 							}
 
 							button_text = {
 								visible = "[Character.IsValid]"
 								using = char_click
 								blockoverride "text" {
-									raw_text = "[Select_CString(CombatWindow.IsAttackerOnLeftSide, 'Defender', 'Attacker')]:"
+									raw_text = "[Select_CString(CombatWindow.IsAttackerOnLeftSide, Localize('ocr_gui_2443'), Localize('ocr_gui_2442'))]:"
 								}
 								blockoverride "extra" {
 									text_single = {
@@ -1145,12 +1145,12 @@ types CombatWindow
 
 		 text_single = {
 			 visible = "[And(EqualTo_int32(CombatMaaItem.GetPerformance, '(int32)3'), Not(CombatWindow.IsCombatInPursuitPhase))]"
-			raw_text = "disadvantage."
+			raw_text = "[Localize('ocr_gui_2444')]"
 		 }
 
 		 text_single = {
 			 visible = "[And(EqualTo_int32(CombatMaaItem.GetPerformance, '(int32)2'), Not(CombatWindow.IsCombatInPursuitPhase))]"
-			raw_text = "mild disadvantage."
+			raw_text = "[Localize('ocr_gui_2445')]"
 		 }
 
 		 text_single = {

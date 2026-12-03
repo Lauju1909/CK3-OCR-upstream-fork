@@ -47,7 +47,7 @@ window = {
 
 			text_single = {
 				layoutpolicy_horizontal = expanding
-				raw_text = "[Localize('ocr_gui_0034')] [AddTraditionWindow.GetSelectedTradition.GetNameNoTooltip] tradition."
+				raw_text = "[Localize('ocr_gui_0034')] [AddTraditionWindow.GetSelectedTradition.GetNameNoTooltip][Localize('ocr_gui_2249')]"
 				visible = "[AddTraditionWindow.GetSelectedTradition.IsValid]"
 			}
 
@@ -126,7 +126,7 @@ window = {
 			button_text = {
 				layoutpolicy_horizontal = expanding
 				blockoverride "text" {
-					raw_text = "[Select_CString(Not(GetVariableSystem.Exists('cheap_traditions')), 'Showing available first, click to reset', 'Showing all alphabetically, click to show available first')]."
+					raw_text = "[Select_CString(Not(GetVariableSystem.Exists('cheap_traditions')), Localize('ocr_gui_2250'), Localize('ocr_gui_2251'))]."
 				}
 				onclick = "[GetVariableSystem.Toggle('cheap_traditions')]"
 			}

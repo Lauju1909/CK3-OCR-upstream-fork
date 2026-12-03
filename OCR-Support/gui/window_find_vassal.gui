@@ -177,7 +177,7 @@
 									parentanchor = right
 									position = { -10 0 }
 									name = "debug_relevance_score"
-									raw_text = "Relevance: [FindVassalListWindow.GetRelevance( CharacterListItem.Self )]"
+									raw_text = "[Localize('ocr_gui_2661')][FindVassalListWindow.GetRelevance( CharacterListItem.Self )]"
 									default_format = "D"
 									visible = "[InDebugMode]"
 

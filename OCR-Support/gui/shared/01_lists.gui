@@ -24,7 +24,7 @@ template character_age_or_death_text
 				name = "is_dead"
 				visible = "[Character.IsDeadAndValid]"
 				size = { 23 23 }
-				raw_text = "Dead."
+				raw_text = "[Localize('ocr_gui_2181')]"
 				tooltip = "CHARACTER_DEAD_TOOLTIP"
 			}
 		}
@@ -74,7 +74,7 @@ types OCR {
 
 							block "vassal_name" {
 								text_single = {
-									raw_text = "Tributary,"
+									raw_text = "[Localize('ocr_gui_2182')]"
 									# raw_text = "[Character.GetRelationToString(GetPlayer)]."
 									tooltip = "EXTENDED_RELATIONS_TOOLTIP"
 									max_width = 300
@@ -411,11 +411,11 @@ types OCR {
 										}
 										text_single = {
 											visible = "[Character.GetGovernment.IsType('feudal_government')]"
-											raw_text = "feudal"
+											raw_text = "[Localize('ocr_gui_2183')]"
 										}
 										text_single = {
 											visible = "[Character.GetGovernment.IsType('clan_government')]"
-											raw_text = "clan"
+											raw_text = "[Localize('ocr_gui_2184')]"
 										}
 										text_single = {
 											raw_text = "[Localize('ocr_gui_1889')]"
@@ -462,7 +462,7 @@ types OCR {
 								}
 
 								text_single = {
-									raw_text = "Blocked."
+									raw_text = "[Localize('ocr_gui_2185')]"
 									tooltip = "VASSAL_CONTRACT_IS_BLOCKED"
 									visible = "[SubjectContract.IsBlockedFromModification]"
 								}
@@ -586,7 +586,7 @@ types OCR {
 									hbox = {
 										datacontext = "[CharacterListItem.GetCharacter]"
 										text_single = {
-											raw_text = "[Character.GetSkill('diplomacy')] diplo,"
+											raw_text = "[Character.GetSkill('diplomacy')][Localize('ocr_gui_2118')]"
 											align = left
 											visible = "[CharacterSelectionList.IsSortingBySkill('(int32)0')]"
 										}
@@ -596,7 +596,7 @@ types OCR {
 											visible = "[CharacterSelectionList.IsSortingBySkill('(int32)1')]"
 										}
 										text_single = {
-											raw_text = "[Character.GetSkill('stewardship')] steward,"
+											raw_text = "[Character.GetSkill('stewardship')][Localize('ocr_gui_2119')]"
 											align = left
 											visible = "[CharacterSelectionList.IsSortingBySkill('(int32)2')]"
 										}
@@ -864,7 +864,7 @@ types OCR {
 																margin_left = 3
 																visible = "[Trait.IsValid]"
 																datacontext = "[Character.GetFaith]"
-																raw_text = "[Trait.GetNameNoTooltip(Character.Self)][AddTextIf(Faith.IsTraitVirtue( Trait.Self ), ' (virtue)')][AddTextIf(Faith.IsTraitSin( Trait.Self ), ' (sin)')][AddTextIf(Trait.IsInheritable, ' (inheritable)')]."
+																raw_text = "[Trait.GetNameNoTooltip(Character.Self)][AddTextIf(Faith.IsTraitVirtue( Trait.Self ), Localize('ocr_gui_2115'))][AddTextIf(Faith.IsTraitSin( Trait.Self ), Localize('ocr_gui_2116'))][AddTextIf(Trait.IsInheritable, Localize('ocr_gui_2117'))]."
 																tooltip = "trait_tooltip"
 															}
 														}
@@ -1031,7 +1031,7 @@ types OCR {
 
 			blockoverride "dropdown_active_item_properties"
 			{
-				raw_text = "Dropdown [DataModelGroupedFilter.GetGroupName]: [CString.GetString]"
+				raw_text = "[Localize('ocr_gui_2186')][DataModelGroupedFilter.GetGroupName]: [CString.GetString]"
 			}
 
 			blockoverride "dropdown_item_properties"
@@ -1274,15 +1274,15 @@ types Lists
 								blockoverride "extra" {
 									text_single = {
 										visible = "[And(Claim.IsPressed, Not(Claim.IsImplicit))]"
-										raw_text = "Pressed."
+										raw_text = "[Localize('ocr_gui_2187')]"
 									}
 									text_single = {
 										visible = "[And(Not(Claim.IsPressed), Not(Claim.IsImplicit))]"
-										raw_text = "Unpressed."
+										raw_text = "[Localize('ocr_gui_2188')]"
 									}
 									text_single = {
 										visible = "[Claim.IsImplicit]"
-										raw_text = "Implicit."
+										raw_text = "[Localize('ocr_gui_2189')]"
 									}
 								}
 							}
@@ -1367,7 +1367,7 @@ types Lists
 	type hbox_skills_grid_character_named = hbox {
 		spacing = 3
 		text_single = {
-			raw_text = "Dip [Character.GetSkill('diplomacy')],"
+			raw_text = "[Localize('ocr_gui_2190')][Character.GetSkill('diplomacy')],"
 			tooltip = "diplomacy_concept"
 		}
 		text_single = {
@@ -1375,19 +1375,19 @@ types Lists
 			tooltip = "martial_concept"
 		}
 		text_single = {
-			raw_text = "Stew [Character.GetSkill('stewardship')],"
+			raw_text = "[Localize('ocr_gui_2191')][Character.GetSkill('stewardship')],"
 			tooltip = "stewardship_concept"
 		}
 		text_single = {
-			raw_text = "Int [Character.GetSkill('intrigue')],"
+			raw_text = "[Localize('ocr_gui_2192')][Character.GetSkill('intrigue')],"
 			tooltip = "intrigue_concept"
 		}
 		text_single = {
-			raw_text = "Learn [Character.GetSkill('learning')],"
+			raw_text = "[Localize('ocr_gui_2193')][Character.GetSkill('learning')],"
 			tooltip = "learning_concept"
 		}
 		text_single = {
-			raw_text = "Prow [Character.GetSkill('prowess')],"
+			raw_text = "[Localize('ocr_gui_2194')][Character.GetSkill('prowess')],"
 			tooltip = "prowess_concept"
 		}
 	}
@@ -1990,7 +1990,7 @@ types Lists
 			tooltip = "[Character.GetPlayerInteractionTooltip('recruit_guest_interaction')]"
 
 			blockoverride "text" {
-				raw_text = "[AddTextIf(Character.IsPlayerInteractionValid('recruit_guest_interaction'), 'Click to ')]Recruit[AddTextIf(Not(Character.IsPlayerInteractionValid('recruit_guest_interaction')), ', disabled')]."
+				raw_text = "[AddTextIf(Character.IsPlayerInteractionValid('recruit_guest_interaction'), Localize('ocr_gui_2195'))][Localize('ocr_gui_2196')][AddTextIf(Not(Character.IsPlayerInteractionValid('recruit_guest_interaction')), Localize('ocr_gui_0657'))]."
 			}
 		}
 

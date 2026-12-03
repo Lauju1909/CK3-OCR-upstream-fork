@@ -85,7 +85,7 @@ window = {
 				shortcut = mapmode_duchies_secondary
 				visible = "[Or(GetVariableSystem.Exists('unlock_legacy'), Dynasty.CanUnlockRelevantPerk)]"
 				blockoverride "text" {
-					raw_text = "[AddTextIf(GetVariableSystem.Exists('unlock_legacy'), 'Do not ')][Localize('ocr_gui_1237')]"
+					raw_text = "[AddTextIf(GetVariableSystem.Exists('unlock_legacy'), Localize('ocr_gui_2606'))][Localize('ocr_gui_1237')]"
 				}
 				onclick = "[GetVariableSystem.Toggle('unlock_legacy')]"
 			}
@@ -123,7 +123,7 @@ window = {
 					hbox = {
 						layoutpolicy_horizontal = expanding
 						text_single = {
-							raw_text = "Perk"
+							raw_text = "[Localize('ocr_gui_2607')]"
 						}
 						space = { }
 
@@ -151,7 +151,7 @@ window = {
 
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "[GetDataModelSize(DynastyView.GetLegacies)] legacies:"
+					raw_text = "[GetDataModelSize(DynastyView.GetLegacies)][Localize('ocr_gui_2608')]"
 				}
 			}
 		}
@@ -201,7 +201,7 @@ window = {
 									blockoverride "extra" {
 										comma = {}
 										text_single = {
-											raw_text = "[CountItems] unlocked."
+											raw_text = "[CountItems][Localize('ocr_gui_2367')]"
 											hbox = {
 												name = "items"
 												datamodel = "[DynastyLegacy.GetPerks]"
@@ -240,13 +240,13 @@ window = {
 												}
 												blockoverride "extra" {
 													text_single = {
-														raw_text = " Unlocked."
+														raw_text = "[Localize('ocr_gui_2609')]"
 														visible = "[Dynasty.HasPerk( DynastyPerk.Self )]"
 														align = left
 													}
 													text_single = {
 														visible = "[Is('unlock_legacy')]"
-														raw_text = "[DynastyLegacy.GetName] legacy."
+														raw_text = "[DynastyLegacy.GetName][Localize('ocr_gui_2610')]"
 													}
 												}
 												enabled = "[DynastyView.CanSelectPerk( DynastyPerk.Self )]"
@@ -286,7 +286,7 @@ window = {
 
 								text_single = {
 									layoutpolicy_horizontal = expanding
-									raw_text = "[DynastyLegacy.GetName] legacy."
+									raw_text = "[DynastyLegacy.GetName][Localize('ocr_gui_2610')]"
 								}
 
 								ignoreinvisible = yes
@@ -347,7 +347,7 @@ window = {
 												margin_left = 3
 												margin_top = 1
 												text_single = {
-													raw_text = "[IndexNumber], [AddTextIf(DynastyView.CanSelectPerk( DynastyPerk.Self ), 'Unlock ')][DynastyPerk.GetNameNoTooltip][AddTextIf(Dynasty.HasPerk( DynastyPerk.Self ), ', Unlocked')]."
+													raw_text = "[IndexNumber], [AddTextIf(DynastyView.CanSelectPerk( DynastyPerk.Self ), Localize('ocr_gui_2611'))][DynastyPerk.GetNameNoTooltip][AddTextIf(Dynasty.HasPerk( DynastyPerk.Self ), Localize('ocr_gui_2612'))]."
 												}
 
 												text_multi_wide = {

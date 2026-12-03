@@ -97,7 +97,7 @@
 									button_text = {
 										# layoutpolicy_horizontal = expanding
 										blockoverride "text" {
-											raw_text = "[AddTextIf(Not(Title.GetHolder.IsValid), 'Not created: ')][Title.GetNameNoTooltip]."
+											raw_text = "[AddTextIf(Not(Title.GetHolder.IsValid), Localize('ocr_gui_2660'))][Title.GetNameNoTooltip]."
 										}
 										onclick = "[FindTitleView.Close]"
 										onclick = "[ToggleOnCoatOfArmsClick(Title.GetID)]"
@@ -139,7 +139,7 @@
 									visible = "[Title.GetHolder.IsValid]"
 									blockoverride "pre" {
 										text_single = {
-											raw_text = "Holder: "
+											raw_text = "[Localize('ocr_gui_2653')]"
 										}
 									}
 									blockoverride "text" {

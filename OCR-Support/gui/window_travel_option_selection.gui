@@ -92,7 +92,7 @@
 
 				blockoverride "header_text"
 				{
-					raw_text = "[GetDataModelSize(TravelOptionSelectionWindow.GetShownOptions)] [Localize('TRAVEL_OPTIONS_HEADER')], [GetDataModelSize(TravelPlanData.GetTravelOptions)] picked."
+					raw_text = "[GetDataModelSize(TravelOptionSelectionWindow.GetShownOptions)] [Localize('TRAVEL_OPTIONS_HEADER')], [GetDataModelSize(TravelPlanData.GetTravelOptions)][Localize('ocr_gui_2887')]"
 				}
 
 				blockoverride "button_close"

@@ -75,7 +75,7 @@ window = {
 
 							text_single = {
 								using = locr_hide
-								raw_text = "on"
+								raw_text = "[Localize('ocr_gui_2329')]"
 							}
 
 							text_single = {
@@ -678,7 +678,7 @@ window = {
 
 											text_single = {
 												layoutpolicy_horizontal = expanding
-												raw_text = "[GetDataModelSize( BattleSummaryWindow.GetRightKnightsStats )] enemy [BattleSummaryWindow.GetRightSideMainParticipant.Custom('KnightCulturePlural')]."
+												raw_text = "[GetDataModelSize( BattleSummaryWindow.GetRightKnightsStats )][Localize('ocr_gui_2330')][BattleSummaryWindow.GetRightSideMainParticipant.Custom('KnightCulturePlural')]."
 											}
 
 											vbox = {
@@ -792,7 +792,7 @@ window = {
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "[Select_CString(GetVariableSystem.Exists('battle_details'), 'Hide', 'See')] [Localize('ocr_gui_0841')]"
+								raw_text = "[Select_CString(GetVariableSystem.Exists('battle_details'), Localize('ocr_gui_1999'), Localize('ocr_gui_2331'))] [Localize('ocr_gui_0841')]"
 							}
 							# visible = "[Not(Or(BattleSummaryWindow.IsSoldiersShown, BattleSummaryWindow.IsKnightsShown))]"
 							name = "show_more"
@@ -852,7 +852,7 @@ types BattleSummary
 			spacing = 3
 
 			text_single = {
-				raw_text = "[RegimentCombatStats.GetTotalKills|0] Kills,"
+				raw_text = "[RegimentCombatStats.GetTotalKills|0][Localize('ocr_gui_2332')]"
 			}
 
 			text_single = {
@@ -1037,7 +1037,7 @@ types BattleSummary
 				}
 
 				text_single = {
-					raw_text = "killed"
+					raw_text = "[Localize('ocr_gui_2333')]"
 				}
 
 				hbox = {
@@ -1093,7 +1093,7 @@ types BattleSummary
 					visible = "[Not(EqualTo_CFixedPoint(RegimentCombatStats.GetFinalCount, RegimentCombatStats.GetInitialCount))]"
 
 					text_single = {
-						raw_text = "Survived"
+						raw_text = "[Localize('ocr_gui_2334')]"
 					}
 
 					text_single = {
@@ -1112,12 +1112,12 @@ types BattleSummary
 					}
 
 					text_single = {
-						raw_text = "Was disadvantaged."
+						raw_text = "[Localize('ocr_gui_2335')]"
 						visible = "[EqualTo_int32( BattleSummaryWindow.GetBonusLeft( MenAtArmsType.Self ), '(int32)2' )]"
 					}
 
 					text_single = {
-						raw_text = "Had some disadvantage."
+						raw_text = "[Localize('ocr_gui_2336')]"
 						visible = "[EqualTo_int32( BattleSummaryWindow.GetBonusLeft( MenAtArmsType.Self ), '(int32)3' )]"
 					}
 

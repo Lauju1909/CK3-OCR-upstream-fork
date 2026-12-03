@@ -62,7 +62,7 @@
 						raw_text = "[Localize('ocr_gui_1002')]"
 					}
 					text_single = {
-						raw_text = "Tab 1,"
+						raw_text = "[Localize('ocr_gui_2347')]"
 					}
 				}
 				blockoverride "text" {
@@ -83,7 +83,7 @@
 						raw_text = "[Localize('ocr_gui_1002')]"
 					}
 					text_single = {
-						raw_text = "Tab 2,"
+						raw_text = "[Localize('ocr_gui_2348')]"
 					}
 				}
 				blockoverride "text" {
@@ -273,7 +273,7 @@
 										visible = "[DataModelHasItems( AssignedVassalList.GetSelectedCharacters )]"
 										onclick = "[AssignedVassalList.ClearSelectedCharacters]"
 										blockoverride "text" {
-											raw_text = "Clear selection, X."
+											raw_text = "[Localize('ocr_gui_2859')]"
 										}
 									}
 								}
@@ -527,7 +527,7 @@
 								visible = "[DataModelHasItems( UnassignedVassalList.GetSelectedCharacters )]"
 								onclick = "[UnassignedVassalList.ClearSelectedCharacters]"
 								blockoverride "text" {
-									raw_text = "Clear selection, X."
+									raw_text = "[Localize('ocr_gui_2859')]"
 								}
 								tooltip = "TAX_SLOT_VASSAL_WINDOW_CLEAR_SELECTION"
 							}
@@ -557,7 +557,7 @@
 									visible = "[Isnt('unassigned_vassals')]"
 								}
 								blockoverride "text" {
-									raw_text = "[Localize('ocr_gui_1636')] [CountItems] unassigned, shift D."
+									raw_text = "[Localize('ocr_gui_1636')] [CountItems][Localize('ocr_gui_2860')]"
 									hbox = {
 										name = "items"
 										datacontext = "[TaxSlotVassalWindow.AccessUnassignedVassalsBase]"
@@ -794,7 +794,7 @@ types OCR
 
 					text_single = {
 						visible = "[Not(Character.IsAssignedAsTaxpayer)]"
-						raw_text = "Unassigned,"
+						raw_text = "[Localize('ocr_gui_2861')]"
 					}
 
 					text_single = {

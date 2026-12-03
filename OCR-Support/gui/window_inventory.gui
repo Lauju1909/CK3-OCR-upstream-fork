@@ -163,23 +163,23 @@ window = {
 					}
 					blockoverride "extra" {
 						text_single = {
-							raw_text = "headgears."
+							raw_text = "[Localize('ocr_gui_2706')]"
 							visible = "[GetScriptedGui('filter_artifacts_helmet').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						}
 						text_single = {
-							raw_text = "regalia."
+							raw_text = "[Localize('ocr_gui_2707')]"
 							visible = "[GetScriptedGui('filter_artifacts_regalia').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						}
 						text_single = {
-							raw_text = "armor."
+							raw_text = "[Localize('ocr_gui_2708')]"
 							visible = "[GetScriptedGui('filter_artifacts_armor').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						}
 						text_single = {
-							raw_text = "weapons."
+							raw_text = "[Localize('ocr_gui_2709')]"
 							visible = "[GetScriptedGui('filter_artifacts_primary_armament').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						}
 						text_single = {
-							raw_text = "trinkets."
+							raw_text = "[Localize('ocr_gui_2710')]"
 							visible = "[GetScriptedGui('filter_artifacts_miscellaneous').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						}
 
@@ -282,7 +282,7 @@ window = {
 						button_text = {
 							shortcut = map_mode_realms
 							blockoverride "text" {
-								raw_text = "[Select_CString(GetVariableSystem.Exists('artifact_effects'), 'Show', 'Hide')] [Localize('ocr_gui_1370')]"
+								raw_text = "[Select_CString(GetVariableSystem.Exists('artifact_effects'), Localize('ocr_gui_0047'), Localize('ocr_gui_1999'))] [Localize('ocr_gui_1370')]"
 							}
 							onclick = "[GetVariableSystem.Toggle('artifact_effects')]"
 						}
@@ -290,7 +290,7 @@ window = {
 						button_text = {
 							shortcut = mapmode_house_secondary
 							blockoverride "text" {
-								raw_text = "[Select_CString(GetVariableSystem.Exists('artifact_desc'), 'Hide', 'Show')] [Localize('ocr_gui_0002')]"
+								raw_text = "[Select_CString(GetVariableSystem.Exists('artifact_desc'), Localize('ocr_gui_1999'), Localize('ocr_gui_0047'))] [Localize('ocr_gui_0002')]"
 							}
 							onclick = "[GetVariableSystem.Toggle('artifact_desc')]"
 						}
@@ -367,7 +367,7 @@ window = {
 						layoutpolicy_horizontal = expanding
 						shortcut = map_mode_dejure_empires
 					    blockoverride "text" {
-					        raw_text = "[AddTextIf(GetVariableSystem.Exists('equipped'), 'Do not ')][Localize('ocr_gui_1373')]"
+					        raw_text = "[AddTextIf(GetVariableSystem.Exists('equipped'), Localize('ocr_gui_2606'))][Localize('ocr_gui_1373')]"
 					    }
 						visible = "[Not(GetVariableSystem.Exists('claims'))]"
 						onclick = "[GetVariableSystem.Toggle('equipped')]"
@@ -686,7 +686,7 @@ window = {
 					button_text = {
 						layoutpolicy_horizontal = expanding
 						blockoverride "text" {
-							raw_text = "[Localize('ocr_gui_0834')] [Select_CString(GetScriptedGui('sort_rarity').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'rarity', 'distance')][Localize('ocr_gui_1376')] [Select_CString(GetScriptedGui('sort_rarity').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'distance', 'rarity')]."
+							raw_text = "[Localize('ocr_gui_0834')] [Select_CString(GetScriptedGui('sort_rarity').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Localize('ocr_gui_2711'), Localize('ocr_gui_2406'))][Localize('ocr_gui_1376')] [Select_CString(GetScriptedGui('sort_rarity').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Localize('ocr_gui_2406'), Localize('ocr_gui_2711'))]."
 						}
 						onclick = "[GetScriptedGui('sort_rarity').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						onclick = "[GetScriptedGui('artifacts_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -712,7 +712,7 @@ window = {
 							shortcut = _kp_1
 
 						    blockoverride "text" {
-						        raw_text = "Headgear 1"
+						        raw_text = "[Localize('ocr_gui_2712')]"
 						    }
 							blockoverride "extra" {
 								text_single = {
@@ -731,7 +731,7 @@ window = {
 							shortcut = _kp_2
 
 						    blockoverride "text" {
-						        raw_text = "Regalia 2"
+						        raw_text = "[Localize('ocr_gui_2713')]"
 						    }
 							blockoverride "extra" {
 								text_single = {
@@ -750,7 +750,7 @@ window = {
 							shortcut = _kp_3
 
 						    blockoverride "text" {
-						        raw_text = "Weapons 3"
+						        raw_text = "[Localize('ocr_gui_2714')]"
 						    }
 							blockoverride "extra" {
 								text_single = {
@@ -769,7 +769,7 @@ window = {
 							shortcut = _kp_4
 
 						    blockoverride "text" {
-						        raw_text = "Armor 4"
+						        raw_text = "[Localize('ocr_gui_2715')]"
 						    }
 							blockoverride "extra" {
 								text_single = {
@@ -788,7 +788,7 @@ window = {
 							shortcut = _kp_5
 
 						    blockoverride "text" {
-						        raw_text = "Trinkets 5"
+						        raw_text = "[Localize('ocr_gui_2716')]"
 						    }
 							blockoverride "extra" {
 								text_single = {
@@ -905,7 +905,7 @@ window = {
 														page_index = {}
 													}
 													blockoverride "text" {
-														raw_text = "[Artifact.GetNameNoTooltip], [AddTextIf(Artifact.IsUnique, 'Unique ')][Artifact.GetRarityAndType]."
+														raw_text = "[Artifact.GetNameNoTooltip], [AddTextIf(Artifact.IsUnique, Localize('ocr_gui_2717'))][Artifact.GetRarityAndType]."
 													}
 												}
 												char_name = {
@@ -1652,7 +1652,7 @@ types InventoryViewTypes
 						blockoverride "extra" {
 							text_single = {
 								margin_left = -2
-								raw_text = "[AddTextIf(StringIsEmpty(Artifact.GetNameNoTooltip),'Unnamed')][Artifact.GetNameNoTooltip],"
+								raw_text = "[AddTextIf(StringIsEmpty(Artifact.GetNameNoTooltip),Localize('ocr_gui_2317'))][Artifact.GetNameNoTooltip],"
 							}
 							text_single = {
 								raw_text = "[Artifact.GetRarityAndSlotType]."
@@ -1793,7 +1793,7 @@ types InventoryViewTypes
 								align = left
 							}
 							blockoverride "text" {
-								raw_text = "Repair."
+								raw_text = "[Localize('ocr_gui_2718')]"
 								align = left
 								margin_right = 3
 							}
@@ -1832,7 +1832,7 @@ types InventoryViewTypes
 						visible = "[Not(Artifact.GetOwner.IsPlayerInteractionValid('start_stealing_back_artifact'))]"
 					}
 					blockoverride "text" {
-						raw_text = "Steal artifact."
+						raw_text = "[Localize('ocr_gui_2319')]"
 					}
 					enabled = "[Artifact.GetOwner.IsPlayerInteractionValid('start_stealing_back_artifact')]"
 					onclick = "[Artifact.GetOwner.OpenPlayerInteraction('start_stealing_back_artifact')]"
@@ -1856,7 +1856,7 @@ types InventoryViewTypes
 						visible = "[Not(Artifact.GetOwner.IsPlayerInteractionValid('challenge_for_artifact_interaction'))]"
 					}
 					blockoverride "text" {
-						raw_text = "Challenge in duel."
+						raw_text = "[Localize('ocr_gui_2320')]"
 					}
 
 					enabled = "[Artifact.GetOwner.IsPlayerInteractionValid('challenge_for_artifact_interaction')]"
@@ -2112,7 +2112,7 @@ types InventoryViewTypes
 					datacontext = "[Artifact.GetOwner]"
 					blockoverride "pre" {
 						text_single = {
-							raw_text = "Owner:"
+							raw_text = "[Localize('ocr_gui_2322')]"
 						}
 					}
 					blockoverride "extra" {

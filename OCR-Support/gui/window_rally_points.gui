@@ -240,7 +240,7 @@
 			button_text = {
 				layoutpolicy_horizontal = expanding
 		    blockoverride "text" {
-		        raw_text = "Move rally point, E."
+		        raw_text = "[Localize('ocr_gui_2798')]"
 		    }
 				shortcut = map_mode_realms
 				onclick = "[RallyPointWindow.OnMove]"

@@ -63,7 +63,7 @@
 							visible = "[And(Not(ActivityPlanner.IsEditingAnyPhase), Isnt('selected_phase'))]"
 
 							text_single = {
-								raw_text = "[GetDataModelSize(ActivityPlanner.AccessPlayerPickedPhases)] picked contests."
+								raw_text = "[GetDataModelSize(ActivityPlanner.AccessPlayerPickedPhases)][Localize('ocr_gui_1990')]"
 							}
 
 							text_single = {
@@ -396,11 +396,11 @@ types OCR
 					tooltip = contest_planner_contest_selected_tooltip
 
 					text_single = {
-						raw_text = "participating."
+						raw_text = "[Localize('ocr_gui_1991')]"
 						visible = "[Not(ActivityPlanner.IsCharacterInPlanningSubset( PlannedActivityPhase.Self, GetPlayer, 'spectator'))]"
 					}
 					text_single = {
-						raw_text = "spectating."
+						raw_text = "[Localize('ocr_gui_1992')]"
 						visible = "[ActivityPlanner.IsCharacterInPlanningSubset( PlannedActivityPhase.Self, GetPlayer, 'spectator')]"
 					}
 
@@ -475,7 +475,7 @@ types OCR
 					text_single = {
 						visible = "[Not(Or( And( Not( IsMartialContest ), IsPlayerAvailableToCompeteNonMartial ), And( IsMartialContest, And( CanPlayerCompeteInMartialContest( GetPlayer ), IsPlayerAvailableToCompeteMartial ) ) ))]"
 						tooltip = contest_planner_contest_cannot_participate
-						raw_text = "Cannot participate."
+						raw_text = "[Localize('ocr_gui_1989')]"
 						layoutpolicy_horizontal = expanding
 					}
 

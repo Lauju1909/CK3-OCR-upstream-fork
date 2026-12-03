@@ -137,7 +137,7 @@
 				tooltip = "SCHEME_WINDOW_SECRECY_TOOLTIP"
 
 				text_single = {
-					raw_text = "Secrecy,"
+					raw_text = "[Localize('ocr_gui_2005')]"
 				}
 
 				text_single = {

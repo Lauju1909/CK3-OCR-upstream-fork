@@ -76,7 +76,7 @@
 		blockoverride "extra" {
 			text_single = {
 				visible = "[Decision.IsImportantForPlayer]"
-				raw_text = "will notify."
+				raw_text = "[Localize('ocr_gui_2166')]"
 			}
 		}
 		tooltip_visible = "[Not(Decision.IsPossibleForPlayer)]"
@@ -95,7 +95,7 @@
 		blockoverride "extra" {
 			text_single = {
 				visible = "[Decision.IsImportantForPlayer]"
-				raw_text = "will notify."
+				raw_text = "[Localize('ocr_gui_2166')]"
 			}
 		}
 		tooltip_visible = "[Not(DecisionsViewItem.IsPossibleForPlayer)]"
@@ -138,12 +138,12 @@
 				}
 
 				text_single = {
-					raw_text = "Tier [AddTextIf(TaskContract.IsEasy, 'one')][AddTextIf(TaskContract.IsMedium, 'two')][AddTextIf(TaskContract.IsHard, 'three')]"
+					raw_text = "[Localize('ocr_gui_2167')][AddTextIf(TaskContract.IsEasy, Localize('ocr_gui_2168'))][AddTextIf(TaskContract.IsMedium, Localize('ocr_gui_2169'))][AddTextIf(TaskContract.IsHard, Localize('ocr_gui_2170'))]"
 				}
 
 				text_single = {
 					visible = "[TaskContract.IsCriminal]"
-					raw_text = "criminal"
+					raw_text = "[Localize('ocr_gui_2171')]"
 				}
 
 				text_single = {
@@ -169,7 +169,7 @@
 			visible = "[Character.IsValid]"
 			using = char_click
 			blockoverride "text" {
-				raw_text = "Contractor:"
+				raw_text = "[Localize('ocr_gui_2172')]"
 			}
 			blockoverride "extra" {
 				text_single = {

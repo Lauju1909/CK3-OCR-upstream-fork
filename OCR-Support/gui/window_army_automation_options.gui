@@ -56,7 +56,7 @@ window = {
 				text_single = {
 					layoutpolicy_horizontal = expanding
 					visible = "[Isnt('focused_auto_setting')]"
-					raw_text = "Changes will be applied when closed."
+					raw_text = "[Localize('ocr_gui_2315')]"
 				}
 
 				button = {

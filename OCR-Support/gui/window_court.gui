@@ -85,7 +85,7 @@
 
 					blockoverride "extra" {
 						text_single = {
-							raw_text = "[GetDataModelSize(CourtWindow.GetCourtOwner.GetEmployedCourtPositions)] hired."
+							raw_text = "[GetDataModelSize(CourtWindow.GetCourtOwner.GetEmployedCourtPositions)][Localize('ocr_gui_2525')]"
 						}
 					}
 
@@ -112,7 +112,7 @@
 					blockoverride "extra" {
 						text_single = {
 							visible = "[GetPlayer.IsValid]"
-							raw_text = "[GetPlayer.MakeScope.ScriptValue('num_of_guests')|0] guests."
+							raw_text = "[GetPlayer.MakeScope.ScriptValue('num_of_guests')|0][Localize('ocr_gui_2526')]"
 						}
 					}
 				}
@@ -396,7 +396,7 @@
 
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "Prison."
+					raw_text = "[Localize('ocr_gui_2527')]"
 				}
 
 				text_single = {
@@ -486,14 +486,14 @@
 												datacontext = "[CharacterListItem.GetCharacter]"
 												onclick = "[Set('filtered_actions', 'yes')]"
 												blockoverride "text" {
-													raw_text = "[GetNumberOfValidInteractionsWithFilter(Character.Self, 'interaction_category_prison')] [prison|E] Interactions,"
+													raw_text = "[GetNumberOfValidInteractionsWithFilter(Character.Self, 'interaction_category_prison')] [prison|E][Localize('ocr_gui_2528')]"
 												}
 												onclick = "[ToggleFilteredCharacterInteractionMenu(Character.Self, 'interaction_category_prison')]"
 											}
 
 											button_text = {
 												blockoverride "text" {
-													raw_text = "[Select_CString(CharacterListItem.GetBool('is_mass_action_locked'), 'Already excluded', 'Exclude from mass actions')]."
+													raw_text = "[Select_CString(CharacterListItem.GetBool('is_mass_action_locked'), Localize('ocr_gui_2529'), Localize('ocr_gui_2530'))]."
 												}
 												onclick = "[CharacterListItem.OnClick('mass_action_lock')]"
 												# tooltip = "[CharacterListItem.GetText('mass_action_lock_tooltip')]"

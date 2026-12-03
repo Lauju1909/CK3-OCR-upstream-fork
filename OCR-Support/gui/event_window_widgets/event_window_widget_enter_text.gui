@@ -38,7 +38,7 @@
 					}
 					text_single = {
 						visible = "[Not(EventWindowWidgetEnterTextDefaultEntry.IsSelected)]"
-						raw_text = "Pick"
+						raw_text = "[Localize('ocr_gui_2004')]"
 					}
 				}
 				blockoverride "text" {

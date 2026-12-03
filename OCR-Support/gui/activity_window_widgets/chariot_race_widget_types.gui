@@ -839,7 +839,7 @@ types OCR
 
 				text_single = {
 					visible = "[Character.HasTrait( GetTrait( 'charioteer_blue' ) )]"
-					raw_text = "Blue"
+					raw_text = "[Localize('ocr_gui_1983')]"
 					datacontext = "[GetTrait('charioteer_blue')]"
 					tooltipwidget = {
 						using = character_trait_tooltip
@@ -847,7 +847,7 @@ types OCR
 				}
 				text_single = {
 					visible = "[Character.HasTrait( GetTrait( 'charioteer_red' ) )]"
-					raw_text = "Red"
+					raw_text = "[Localize('ocr_gui_1984')]"
 					datacontext = "[GetTrait('charioteer_red')]"
 					tooltipwidget = {
 						using = character_trait_tooltip
@@ -855,11 +855,11 @@ types OCR
 				}
 				text_single = {
 					visible = "[Character.HasTrait( GetTrait( 'charioteer_green' ) )]"
-					raw_text = "Green"
+					raw_text = "[Localize('ocr_gui_1985')]"
 				}
 				text_single = {
 					visible = "[Character.HasTrait( GetTrait( 'charioteer_white' ) )]"
-					raw_text = "White"
+					raw_text = "[Localize('ocr_gui_1986')]"
 				}
 				, = {}
 			}

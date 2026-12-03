@@ -40,7 +40,7 @@
 				dot_l = {}
 
 				text_single = {
-					raw_text = "[Situation.MakeScope.ScriptValue('all_nomads')] nomads,"
+					raw_text = "[Situation.MakeScope.ScriptValue('all_nomads')][Localize('ocr_gui_2862')]"
 				}
 
 				text_single = {
@@ -156,7 +156,7 @@
 								raw_text = "[Situation.MakeScope.ScriptValue('all_nomads')][Localize('ocr_gui_0297')]"
 							}
 							text_single = {
-								raw_text = "[Situation.MakeScope.ScriptValue('all_nomads_indy')] fully independent."
+								raw_text = "[Situation.MakeScope.ScriptValue('all_nomads_indy')][Localize('ocr_gui_2863')]"
 							}
 						}
 
@@ -170,7 +170,7 @@
 
 					button_text = {
 						blockoverride "text" {
-							raw_text = "[GetDataModelSize(Situation.MakeScope.GetList('neighbours'))] realms bordering the Steppe, G."
+							raw_text = "[GetDataModelSize(Situation.MakeScope.GetList('neighbours'))][Localize('ocr_gui_2864')]"
 						}
 					}
 
@@ -189,7 +189,7 @@
 								datacontext = "[Scope.GetCharacter]"
 								blockoverride "pre" {
 									text_single = {
-										raw_text = "Strongest: [Character.GetPrimaryTitle.GetNameNoTierNoTooltip], [Character.GetMilitaryStrengthText] [Localize('ocr_gui_0629')]"
+										raw_text = "[Localize('ocr_gui_2865')][Character.GetPrimaryTitle.GetNameNoTierNoTooltip], [Character.GetMilitaryStrengthText] [Localize('ocr_gui_0629')]"
 									}
 								}
 							}
@@ -246,7 +246,7 @@
 									}
 
 									text_single = {
-										raw_text = "[Scope.ScriptValue('situation_region_avg_fertility')|0] fertility."
+										raw_text = "[Scope.ScriptValue('situation_region_avg_fertility')|0][Localize('ocr_gui_2866')]"
 									}
 								}
 							}
@@ -279,11 +279,11 @@
 
 
 								text_single = {
-									raw_text = "Season predictions,"
+									raw_text = "[Localize('ocr_gui_2867')]"
 								}
 
 								text_single = {
-									raw_text = "based on [CourtPosition.GetAptitudeText] [Localize('ocr_gui_1684')] [CourtPosition.GetNameNoTooltip]."
+									raw_text = "[Localize('ocr_gui_2868')][CourtPosition.GetAptitudeText] [Localize('ocr_gui_1684')] [CourtPosition.GetNameNoTooltip]."
 									margin_top = 2
 								}
 							}
@@ -314,7 +314,7 @@
 
 											blockoverride "extra" {
 												text_single = {
-													raw_text = "[CourtAstrologerPrediction.GetPercentFirst|%0] chance."
+													raw_text = "[CourtAstrologerPrediction.GetPercentFirst|%0][Localize('ocr_gui_2869')]"
 												}
 											}
 										}
@@ -341,7 +341,7 @@
 						text_single = {
 							layoutpolicy_horizontal = expanding
 							visible = "[Isnt('gurkhan_tip')]"
-							raw_text = "Tip: remember that low aptitide [CourtPosition.GetNameNoTooltip] can get both seasons wrong."
+							raw_text = "[Localize('ocr_gui_2870')][CourtPosition.GetNameNoTooltip][Localize('ocr_gui_2871')]"
 						}
 
 						spacer = {
@@ -364,7 +364,7 @@
 										raw_text = "[Character.GetAge],"
 									}
 									text_single = {
-										raw_text = "[CourtPosition.GetAptitudeText|V] aptitude,"
+										raw_text = "[CourtPosition.GetAptitudeText|V][Localize('ocr_gui_2872')]"
 										tooltipwidget = {
 											court_position_aptitude_breakdown_tooltip = {
 												datacontext = "[CourtPosition.GetAptitudeTooltip]"
@@ -502,7 +502,7 @@
 									}
 									blockoverride "extra" {
 										text_single = {
-											raw_text = "[Scope.Title.MakeScope.ScriptValue('situation_region_avg_fertility')|0] average fertility."
+											raw_text = "[Scope.Title.MakeScope.ScriptValue('situation_region_avg_fertility')|0][Localize('ocr_gui_2873')]"
 										}
 									}
 								}
@@ -514,10 +514,10 @@
 									}
 									blockoverride "extra" {
 										text_single = {
-											raw_text = "[Scope.Title.MakeScope.ScriptValue('situation_region_herders')] herders,"
+											raw_text = "[Scope.Title.MakeScope.ScriptValue('situation_region_herders')][Localize('ocr_gui_2874')]"
 										}
 										text_single = {
-											raw_text = "[Scope.Title.MakeScope.ScriptValue('situation_region_indy')] fully independent."
+											raw_text = "[Scope.Title.MakeScope.ScriptValue('situation_region_indy')][Localize('ocr_gui_2863')]"
 										}
 									}
 								}
@@ -578,7 +578,7 @@
 
 												blockoverride "extra" {
 													text_single = {
-														raw_text = "[CourtAstrologerPrediction.GetPercentFirst|%0] chance."
+														raw_text = "[CourtAstrologerPrediction.GetPercentFirst|%0][Localize('ocr_gui_2869')]"
 													}
 												}
 											}

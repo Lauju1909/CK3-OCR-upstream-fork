@@ -80,7 +80,7 @@ window = {
 							spacing = 3
 							text_single = {
 								visible = "[Isnt('title_tabs')]"
-								raw_text = "general"
+								raw_text = "[Localize('ocr_gui_2875')]"
 							}
 
 							text_single = {
@@ -147,7 +147,7 @@ window = {
 							blockoverride "extra" {
 								text_single = {
 									visible = "[DataModelHasItems(TitleViewWindow.GetLiegeItems)]"
-									raw_text = "De jure in [Title.GetDeJureLiege.GetNameNoTooltip][Localize('ocr_gui_0275')]"
+									raw_text = "[Localize('ocr_gui_2464')][Title.GetDeJureLiege.GetNameNoTooltip][Localize('ocr_gui_0275')]"
 								}
 							}
 							enabled = "[DataModelHasItems(TitleViewWindow.GetLiegeItems)]"
@@ -193,7 +193,7 @@ window = {
 								spacing = 3
 
 								text_single = {
-									raw_text = "[Character.GetSheHe|U] holds [GuiScope.SetRoot(Title.MakeScope).AddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title')] [Localize('ocr_gui_0693')]"
+									raw_text = "[Character.GetSheHe|U][Localize('ocr_gui_2253')][GuiScope.SetRoot(Title.MakeScope).AddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title')] [Localize('ocr_gui_0693')]"
 								}
 
 								text_single = {
@@ -356,7 +356,7 @@ window = {
 								}
 								text_single = {
 									visible = "[Not(GetPlayer.MakeScope.Var('filter_counties_title_you').IsSet)]"
-									raw_text = "Filter out, E."
+									raw_text = "[Localize('ocr_gui_2876')]"
 								}
 							}
 						}
@@ -387,7 +387,7 @@ window = {
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "general."
+									raw_text = "[Localize('ocr_gui_2877')]"
 								}
 							}
 						}
@@ -437,7 +437,7 @@ window = {
 								}
 							}
 							blockoverride "text" {
-								raw_text = "Allegiance"
+								raw_text = "[Localize('ocr_gui_2878')]"
 							}
 							blockoverride "dot" {
 							}
@@ -455,7 +455,7 @@ window = {
 								}
 							}
 							blockoverride "text" {
-								raw_text = "Adjacent"
+								raw_text = "[Localize('ocr_gui_2879')]"
 							}
 							blockoverride "dot" {
 							}
@@ -624,7 +624,7 @@ window = {
 
 							shortcut = mapmode_empires_secondary
 							blockoverride "text" {
-								raw_text = "[Select_CString(ShowAdd('is_in_outliner', GetPlayer, Title), 'Unpin from', 'Pin to')] [Localize('ocr_gui_0111')]"
+								raw_text = "[Select_CString(ShowAdd('is_in_outliner', GetPlayer, Title), Localize('ocr_gui_1957'), Localize('ocr_gui_1958'))] [Localize('ocr_gui_0111')]"
 							}
 						}
 
@@ -870,7 +870,7 @@ window = {
 
 								text_single = {
 									layoutpolicy_horizontal = expanding
-									raw_text = "Requirements:"
+									raw_text = "[Localize('ocr_gui_2880')]"
 								}
 
 								hbox = {
@@ -879,7 +879,7 @@ window = {
 									spacing = 3
 
 									text_single = {
-										raw_text = "complete,"
+										raw_text = "[Localize('ocr_gui_2881')]"
 										visible = "[TitleViewWindow.HasEnoughCounties]"
 									}
 
@@ -902,7 +902,7 @@ window = {
 									spacing = 3
 
 									text_single = {
-										raw_text = "complete,"
+										raw_text = "[Localize('ocr_gui_2881')]"
 										visible = "[TitleViewWindow.HasEnoughGold]"
 									}
 
@@ -926,7 +926,7 @@ window = {
 									spacing = 3
 
 									text_single = {
-										raw_text = "complete,"
+										raw_text = "[Localize('ocr_gui_2881')]"
 										visible = "[TitleViewWindow.HasTitlesOfTier]"
 									}
 
@@ -999,7 +999,7 @@ window = {
 										comma = {}
 										text_single = {
 											visible = "[GreaterThan_int32(GetDataModelSize(TitleViewWindow.GetLineOfSuccession), '(int32)5')]"
-											raw_text = "top 5:"
+											raw_text = "[Localize('ocr_gui_2882')]"
 										}
 										text_single = {
 											visible = "[Not(GreaterThan_int32(GetDataModelSize(TitleViewWindow.GetLineOfSuccession), '(int32)5'))]"
@@ -1352,7 +1352,7 @@ window = {
 										}
 										text_single = {
 											visible = "[Not(GetPlayer.MakeScope.Var('filter_counties_title_faith').IsSet)]"
-											raw_text = "Filter out, F."
+											raw_text = "[Localize('ocr_gui_2403')]"
 										}
 									}
 								}
@@ -1389,7 +1389,7 @@ window = {
 										}
 										text_single = {
 											visible = "[Not(GetPlayer.MakeScope.Var('filter_counties_title_culture').IsSet)]"
-											raw_text = "Filter out, C."
+											raw_text = "[Localize('ocr_gui_2404')]"
 										}
 									}
 								}

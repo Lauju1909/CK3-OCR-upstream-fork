@@ -132,7 +132,7 @@ types Filters {
 				    }
 					blockoverride "extra" {
 						text_single = {
-							raw_text = " Unsaved!"
+							raw_text = "[Localize('ocr_gui_2362')]"
 							align = left
 							visible = "[Not( StringIsEmpty( CharacterSelectionList.GetUnsaveableFiltersWarning ) )]"
 						}
@@ -159,12 +159,12 @@ types Filters {
 
 					blockoverride "dropdown_active_item_properties"
 					{
-						raw_text = "[AddTextIf(CharacterSelectionList.HasSelectedPreset, 'Preset: ')][SelectLocalization(CharacterSelectionList.HasSelectedPreset, CharacterSelectionList.GetSelectedPreset.GetName, 'CHARACTER_LIST_OPEN_FILTER_PRESET_BUTTON_SELECT')]."
+						raw_text = "[AddTextIf(CharacterSelectionList.HasSelectedPreset, Localize('ocr_gui_2363'))][SelectLocalization(CharacterSelectionList.HasSelectedPreset, CharacterSelectionList.GetSelectedPreset.GetName, 'CHARACTER_LIST_OPEN_FILTER_PRESET_BUTTON_SELECT')]."
 					}
 
 					blockoverride "dropdown_item_properties"
                 	{
-						raw_text = "[Select_CString(FilterPresetItem.CanBeApplied, '', 'cannot select ')][FilterPresetItem.GetPreset.GetName]."
+						raw_text = "[Select_CString(FilterPresetItem.CanBeApplied, '', Localize('ocr_gui_2364'))][FilterPresetItem.GetPreset.GetName]."
 						tooltip = "CHARACTER_LIST_FILTER_PRESET_APPLY_TOOLTIP"
 						enabled = "[FilterPresetItem.CanBeApplied]"
 					}
@@ -210,7 +210,7 @@ types Filters {
 								onclick = "[CharacterSelectionList.ClearPattern]"
 								# onclick = "[PdxGuiWidget.AccessParent.FindChild('text').Show]"
 								blockoverride "text" {
-									raw_text = "Clear search."
+									raw_text = "[Localize('ocr_gui_2365')]"
 								}
 							}
 
@@ -698,7 +698,7 @@ types Filters {
 
 												text_label_left = {
 													layoutpolicy_horizontal = expanding
-													raw_text = "Name: [FilterPresetItem.GetPreset.GetName]."
+													raw_text = "[Localize('ocr_gui_2048')][FilterPresetItem.GetPreset.GetName]."
 													align = left
 													margin_left = 2
 													margin_top = 5

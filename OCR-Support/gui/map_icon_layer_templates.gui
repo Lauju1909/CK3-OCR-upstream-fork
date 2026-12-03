@@ -36,7 +36,7 @@ template combat_prediction_tooltip
 			}
 
 			text_single = {
-				raw_text = "Enemy side, [GetDataModelSize(CombatPredictionMapIcon.GetEnemySideEdges)] [Localize('ocr_gui_0470')]"
+				raw_text = "[Localize('ocr_gui_2136')][GetDataModelSize(CombatPredictionMapIcon.GetEnemySideEdges)] [Localize('ocr_gui_0470')]"
 			}
 
 			dynamicgridbox = {
@@ -69,7 +69,7 @@ template siege_goto_template
 {
 	button_text = {
 	    blockoverride "text" {
-	        raw_text = "Siege [Siege.GetProgress|0][Localize('ocr_gui_0471')]"
+	        raw_text = "[Localize('ocr_gui_2137')][Siege.GetProgress|0][Localize('ocr_gui_0471')]"
 			align = left
 	    }
 		block "key" { }

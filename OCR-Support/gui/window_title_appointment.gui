@@ -67,7 +67,7 @@
 					blockoverride "pre" {
 						text_single = {
 							datacontext = "[SuccessionAppointmentWindow.GetCandidates]"
-							raw_text = "[GetDataModelSize(CharacterSelectionList.GetList)] candidates,"
+							raw_text = "[GetDataModelSize(CharacterSelectionList.GetList)][Localize('ocr_gui_2883')]"
 						}
 						text_single = {
 							raw_text = "[Localize('ocr_gui_1709')]"

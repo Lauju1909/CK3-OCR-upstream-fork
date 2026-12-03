@@ -101,14 +101,14 @@ window = {
 
 									datacontext = "[CharacterInteractionConfirmationWindow.GetRecipient]"
 									tooltip = "INTRIGUE_WINDOW_BLACKMAIL_WEAK_HOOK_TT"
-									raw_text = "Weak hook."
+									raw_text = "[Localize('ocr_gui_2101')]"
 								}
 								text_single = {
 									visible = "[And( BlackmailInteractionWindow.IsBlackmail, BlackmailSecretItem.IsStrongHook )]"
 
 									datacontext = "[CharacterInteractionConfirmationWindow.GetRecipient]"
 									tooltip = "INTRIGUE_WINDOW_BLACKMAIL_STRONG_HOOK_TT"
-									raw_text = "Strong hook."
+									raw_text = "[Localize('ocr_gui_2102')]"
 								}
 							}
 							tooltip = "[BlackmailSecretItem.GetTooltip]"

@@ -170,7 +170,7 @@
 
 						text_single = {
 							layoutpolicy_horizontal = expanding
-							raw_text = "[GetDataModelSize(GameMpSetup.GetSaveGames)] saves:"
+							raw_text = "[GetDataModelSize(GameMpSetup.GetSaveGames)][Localize('ocr_gui_2055')]"
 							visible = "[GetVariableSystem.Exists('load_game_mp')]"
 						}
 
@@ -310,7 +310,7 @@
 
 								blockoverride "editbox_label"
 								{
-									raw_text = "[Localize('JOMINI_MULTIPLAYER_GUI_SERVER_PASSWORD')], optional,"
+									raw_text = "[Localize('JOMINI_MULTIPLAYER_GUI_SERVER_PASSWORD')][Localize('ocr_gui_2056')]"
 									layoutpolicy_horizontal = expanding
 								}
 
@@ -521,7 +521,7 @@
 					button_text = {
 						layoutpolicy_horizontal = expanding
 					    blockoverride "text" {
-					        raw_text = "[Select_CString(GetVariableSystem.Exists('game_info'), 'Close', 'View')] [Localize('ocr_gui_0225')]"
+					        raw_text = "[Select_CString(GetVariableSystem.Exists('game_info'), Localize('ocr_gui_2035'), Localize('ocr_gui_0201'))] [Localize('ocr_gui_0225')]"
 					    }
 						onclick = "[GetVariableSystem.Toggle('game_info')]"
 						shortcut = map_mode_realms

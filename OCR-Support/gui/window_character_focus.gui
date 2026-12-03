@@ -128,7 +128,7 @@ window = {
 				name = "selected_focus_name"
 				visible = "[Not(StringIsEmpty(CharacterFocusWindow.GetSelectedFocusName))]"
 
-				raw_text = "About [CharacterFocusWindow.GetSelectedFocusName]:"
+				raw_text = "[Localize('ocr_gui_2366')][CharacterFocusWindow.GetSelectedFocusName]:"
 			}
 
 			@focus_width = 550

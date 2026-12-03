@@ -155,7 +155,7 @@ window = {
 
 									text_single = {
 										visible = "[Isnt('activity_focus')]"
-										raw_text = "[IndexNumber|O] group,"
+										raw_text = "[IndexNumber|O][Localize('ocr_gui_2212')]"
 									}
 								}
 								blockoverride "text" {
@@ -526,7 +526,7 @@ window = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "pre" {
 								text_single = {
-									raw_text = "Signed,"
+									raw_text = "[Localize('ocr_gui_2213')]"
 								}
 							}
 						}
@@ -577,7 +577,7 @@ window = {
 									shortcut = mapmode_house_secondary
 
 									blockoverride "text" {
-										raw_text = "Decline invitation, shift D."
+										raw_text = "[Localize('ocr_gui_2214')]"
 									}
 								}
 							}
@@ -971,7 +971,7 @@ types OCR {
 
 			text_single = {
 				visible = "[ActivityItem.IsOngoing]"
-				raw_text = "Join"
+				raw_text = "[Localize('ocr_gui_2141')]"
 			}
 
 			text_single = {
@@ -992,7 +992,7 @@ types OCR {
 
 				text_single = {
 					visible = "[And( Not( ActivityItem.IsOngoing ), Not( Or(ActivityType.CanPlanActivity( GetPlayer ), ActivityType.CanAlwaysPlan() ) ) )]"
-					raw_text = "can't host."
+					raw_text = "[Localize('ocr_gui_2215')]"
 				}
 			}
 

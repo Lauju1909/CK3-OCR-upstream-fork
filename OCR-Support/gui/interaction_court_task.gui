@@ -94,7 +94,7 @@
 
 			text_single = {
 				layoutpolicy_horizontal = expanding
-				raw_text = "[GetDataModelSize(CourtTaskInteractionWindow.AccessPositions)] positions:"
+				raw_text = "[GetDataModelSize(CourtTaskInteractionWindow.AccessPositions)][Localize('ocr_gui_2109')]"
 			}
 
 			vbox = {

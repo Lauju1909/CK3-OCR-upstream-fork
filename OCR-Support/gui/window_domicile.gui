@@ -79,12 +79,12 @@
 
 						text_single = {
 							visible = "[Has('camp_tab', 'patrons')]"
-							raw_text = "[GetDataModelSize(Character.GetTaskContractEmployers)] patrons."
+							raw_text = "[GetDataModelSize(Character.GetTaskContractEmployers)][Localize('ocr_gui_2581')]"
 						}
 
 						text_single = {
 							visible = "[Has('camp_tab', 'followers')]"
-							raw_text = "[GetDataModelSize(Character.GetCourt)] followers."
+							raw_text = "[GetDataModelSize(Character.GetCourt)][Localize('ocr_gui_2582')]"
 						}
 
 						text_single = {
@@ -246,7 +246,7 @@
 
 
 							text_single = {
-								raw_text = "Tab 1."
+								raw_text = "[Localize('ocr_gui_2583')]"
 							}
 
 						}
@@ -268,7 +268,7 @@
 							comma = {}
 
 							text_single = {
-								raw_text = "Tab 2."
+								raw_text = "[Localize('ocr_gui_2584')]"
 							}
 						}
 					}
@@ -280,11 +280,11 @@
 						shortcut = _kp_3
 						onclick = "[Set('camp_tab', 'followers')]"
 						blockoverride "text" {
-							raw_text = "[GetDataModelSize(Character.GetCourt)] followers,"
+							raw_text = "[GetDataModelSize(Character.GetCourt)][Localize('ocr_gui_2585')]"
 						}
 						blockoverride "extra" {
 							text_single = {
-								raw_text = "Tab 3."
+								raw_text = "[Localize('ocr_gui_2586')]"
 							}
 						}
 					}
@@ -362,7 +362,7 @@
 									}
 
 									text_single = {
-										raw_text = "[GetDataModelSize(DomicileBuildingSlot.GetInternalSlots)] internal,"
+										raw_text = "[GetDataModelSize(DomicileBuildingSlot.GetInternalSlots)][Localize('ocr_gui_2587')]"
 										visible = "[And(Not( DomicileBuildingSlot.IsDirty ), Not(DomicileBuildingSlot.IsFree))]"
 									}
 
@@ -377,11 +377,11 @@
 
 									text_single = {
 										visible = "[DomicileBuildingSlot.IsUnderConstruction]"
-										raw_text = "Constructing [DomicileBuildingSlot.GetBuildingTypeUnderConstruction.GetNameNoTooltip], [DomicileBuildingSlot.GetConstructionDaysLeft], [DomicileWindow.GetDomicile.GetConstructionProgress|0%]."
+										raw_text = "[Localize('ocr_gui_2588')][DomicileBuildingSlot.GetBuildingTypeUnderConstruction.GetNameNoTooltip], [DomicileBuildingSlot.GetConstructionDaysLeft], [DomicileWindow.GetDomicile.GetConstructionProgress|0%]."
 									}
 
 									text_single = {
-										raw_text = "Locked slot."
+										raw_text = "[Localize('ocr_gui_2589')]"
 										visible = "[Not( DomicileBuildingSlot.IsUnlocked )]"
 									}
 								}
@@ -556,7 +556,7 @@
 							}
 
 							text_single = {
-								raw_text = "[PdxGuiWidget.AccessParent.AccessParent.FindChild('items').CountVisibleChildren] groups:"
+								raw_text = "[PdxGuiWidget.AccessParent.AccessParent.FindChild('items').CountVisibleChildren][Localize('ocr_gui_2590')]"
 							}
 						}
 
@@ -612,7 +612,7 @@
 											datacontext = "[DomicileFollowerCardItem.GetFeaturedCharacter]"
 											blockoverride "pre" {
 												text_single = {
-													raw_text = "Leader:"
+													raw_text = "[Localize('ocr_gui_2591')]"
 												}
 												text_single = {
 													raw_text = "[Character.GetOpinionOf( GetPlayer )|=] [Localize('ocr_gui_0290')]"
@@ -904,7 +904,7 @@ types OCR {
 		### Time Cost ###
 		text_single = {
 			datacontext = "[PotentialBuildingItem.GetConstructionTime]"
-			raw_text = "time: [ValueBreakdown.GetValue]."
+			raw_text = "[Localize('ocr_gui_2592')][ValueBreakdown.GetValue]."
 
 			tooltip_visible = "[ValueBreakdown.HasTooltip]"
 
@@ -1061,7 +1061,7 @@ types OCR {
 					visible = "[Not(IsValidCommand( Domicile.DemolishBuilding( DomicileBuilding.Self ) ))]"
 				}
 				blockoverride "text" {
-					raw_text = "Demolish [DomicileBuilding.GetName], X."
+					raw_text = "[Localize('ocr_gui_2593')][DomicileBuilding.GetName], X."
 				}
 			}
 
@@ -1123,7 +1123,7 @@ types OCR {
 					onclick = "[DomicileBuildingSlot.ScrollInternalUpgradesLeft]"
 					shortcut = zoom_out
 					blockoverride "text" {
-						raw_text = "Scroll up, Page up."
+						raw_text = "[Localize('ocr_gui_2594')]"
 					}
 				}
 
@@ -1142,7 +1142,7 @@ types OCR {
 								blockoverride "num" {}
 								visible = "[Not(DomicileInternalGuiSlot.IsUnlocked)]"
 								blockoverride "text" {
-									raw_text = "Locked."
+									raw_text = "[Localize('ocr_gui_2595')]"
 								}
 							}
 
@@ -1214,7 +1214,7 @@ types OCR {
 										}
 										text_single = {
 											visible = "[DomicileInternalGuiSlot.CanUpgrade]"
-											raw_text = "can upgrage."
+											raw_text = "[Localize('ocr_gui_2596')]"
 										}
 									}
 								}
@@ -1229,7 +1229,7 @@ types OCR {
 					onclick = "[DomicileBuildingSlot.ScrollInternalUpgradesRight]"
 					shortcut = zoom_in
 					blockoverride "text" {
-						raw_text = "Scroll down, Page down."
+						raw_text = "[Localize('ocr_gui_2597')]"
 					}
 				}
 			}
@@ -1265,7 +1265,7 @@ types OCR {
 
 						text_multi_wide = {
 							visible = "[And( Not( PotentialBuildingItem.GetBuilding.IsInternal ), PotentialBuildingItem.HasInternalUpgrades )]"
-							raw_text = "Potential [PotentialBuildingItem.GetInternalBuildingsList]"
+							raw_text = "[Localize('ocr_gui_2598')][PotentialBuildingItem.GetInternalBuildingsList]"
 						}
 					}
 				}
@@ -1325,7 +1325,7 @@ types OCR {
 					blockoverride "extra" {
 						text_single = {
 							visible = "[DomicileTreeNode.IsUnlocked]"
-							raw_text = "built,"
+							raw_text = "[Localize('ocr_gui_2599')]"
 						}
 					}
 				}
@@ -1368,7 +1368,7 @@ types OCR {
 				visible = "[DomicileWindow.IsEditMode]"
 
 				text_single = {
-					raw_text = "[Select_CString(IsValidCommand( Domicile.CancelConstruction ), 'Click to abort, X', 'cannot abort')]."
+					raw_text = "[Select_CString(IsValidCommand( Domicile.CancelConstruction ), Localize('ocr_gui_2600'), Localize('ocr_gui_2601'))]."
 				}
 			}
 		}
@@ -1400,7 +1400,7 @@ types OCR {
 
 		blockoverride "extra" {
 			text_single = {
-				raw_text = "Provisions:"
+				raw_text = "[Localize('ocr_gui_2071')]"
 			}
 
 			text_single = {
@@ -1415,7 +1415,7 @@ types OCR {
 				visible = "[Character.IsLocalPlayer]"
 				text_single = {
 					visible = "[Decision.IsShownForPlayer]"
-					raw_text = "[Select_CString(Decision.IsPossibleForPlayer, 'click to', 'cant')] [Decision.GetName], G."
+					raw_text = "[Select_CString(Decision.IsPossibleForPlayer, Localize('ocr_gui_2263'), Localize('ocr_gui_2602'))] [Decision.GetName], G."
 				}
 			}
 
@@ -3657,7 +3657,7 @@ types DomicileWindowTypes {
 		### AI Will Do ###
 		text_single = {
 			visible = "[InDebugMode]"
-			raw_text = "AI will build: [PotentialBuildingItem.GetAIWillDo]"
+			raw_text = "[Localize('ocr_gui_2603')][PotentialBuildingItem.GetAIWillDo]"
 			default_format = "#D"
 			align = nobaseline
 		}

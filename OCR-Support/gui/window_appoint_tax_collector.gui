@@ -35,7 +35,7 @@
 					char_name = {
 						blockoverride "pre" {
 							text_single = {
-								raw_text = "Hiring"
+								raw_text = "[Localize('ocr_gui_2258')]"
 							}
 						}
 					}
@@ -108,7 +108,7 @@
 					comma = {}
 
 					text_single = {
-						raw_text = "taxpayer limit:"
+						raw_text = "[Localize('ocr_gui_2259')]"
 					}
 
 					text_single = {
@@ -238,7 +238,7 @@
 											layoutpolicy_horizontal = expanding
 											spacing = 3
 											text_single = {
-												raw_text = "Replacing"
+												raw_text = "[Localize('ocr_gui_2260')]"
 											}
 
 											text_single = {

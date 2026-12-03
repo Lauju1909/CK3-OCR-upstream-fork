@@ -493,12 +493,12 @@ window = {
 						}
 
 						text_single = {
-							raw_text = "[WarParticipantItem.GetContributionPercentage|%] share."
+							raw_text = "[WarParticipantItem.GetContributionPercentage|%][Localize('ocr_gui_2666')]"
 						}
 
 						text_single = {
 							name = "score"
-							raw_text = "[WarParticipantItem.GetContribution] contribution."
+							raw_text = "[WarParticipantItem.GetContribution][Localize('ocr_gui_2667')]"
 						}
 					}
 				}
@@ -663,7 +663,7 @@ window = {
 				text_single = {
 					layoutpolicy_horizontal = expanding
 					# visible = "[And(WarOverviewWindow.IsPlayerParticipant, WarOverviewWindow.NeedsAnswer)]"
-					raw_text = "[WarOverviewWindow.GetAnswerScore|0] reasons, [WarOverviewWindow.GetAnswer][Localize('ocr_gui_1765')]"
+					raw_text = "[WarOverviewWindow.GetAnswerScore|0][Localize('ocr_gui_2900')][WarOverviewWindow.GetAnswer][Localize('ocr_gui_1765')]"
 					tooltip = "[WarOverviewWindow.GetAnswerReason]"
 					visible = no
 				}
@@ -817,7 +817,7 @@ types OCR {
 						}
 
 					    blockoverride "text" {
-					        raw_text = "1, Offer a hostage."
+					        raw_text = "[Localize('ocr_gui_2901')]"
 					    }
 						shortcut = speed_1
 						shortcut = _kp_1
@@ -865,7 +865,7 @@ types OCR {
 						}
 
 						blockoverride "text" {
-							raw_text = "2, Demand a hostage."
+							raw_text = "[Localize('ocr_gui_2902')]"
 						}
 						shortcut = speed_2
 						shortcut = _kp_2
@@ -1022,7 +1022,7 @@ types OCR {
 				visible = "[Character.IsValid]"
 				blockoverride "pre" {
 					text_single = {
-						raw_text = "Hostage,"
+						raw_text = "[Localize('ocr_gui_2393')]"
 					}
 				}
 			}

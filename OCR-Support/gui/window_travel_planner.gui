@@ -1937,7 +1937,7 @@ types OCR {
 						blockoverride "extra" {
 							text_single = {
 								block "expanded" { }
-								raw_text = "[Select_CString(GetVariableSystem.Exists('travel_planner'), 'Collapsed', 'Expanded')][Localize('ocr_gui_0275')]"
+								raw_text = "[Select_CString(GetVariableSystem.Exists('travel_planner'), Localize('ocr_gui_2247'), Localize('ocr_gui_2248'))][Localize('ocr_gui_0275')]"
 							}
 						}
 						onclick = "[GetVariableSystem.Toggle('travel_planner')]"
@@ -2398,7 +2398,7 @@ types OCR {
 						visible = "[Not(TravelPlanData.HasNextDestination)]"
 						spacing = 3
 						text_single = {
-							raw_text = "Location:"
+							raw_text = "[Localize('ocr_gui_2854')]"
 						}
 
 						text_single = {
@@ -2446,14 +2446,14 @@ types OCR {
 			layoutpolicy_horizontal = expanding
 			spacing = 3
 			text_single = {
-				raw_text = "[TravelPlanner.GetVeryLikelyDangers] high,"
+				raw_text = "[TravelPlanner.GetVeryLikelyDangers][Localize('ocr_gui_2888')]"
 			}
 			text_single = {
-				raw_text = "[TravelPlanner.GetLikelyDangers] medium"
+				raw_text = "[TravelPlanner.GetLikelyDangers][Localize('ocr_gui_2889')]"
 			}
 
 			text_single = {
-				raw_text = "[Localize('ocr_gui_0241')] [TravelPlanner.GetUnlikelyDangers] low risk locations."
+				raw_text = "[Localize('ocr_gui_0241')] [TravelPlanner.GetUnlikelyDangers][Localize('ocr_gui_2890')]"
 			}
 
 			# [Max_int32(Subtract_int32(TravelPlanner.GetUnlikelyDangers, '(int32)1'), '(int32)0')]
@@ -2593,13 +2593,13 @@ types OCR {
 			text_single = {
 				layoutpolicy_horizontal = expanding
 				visible = "[GetVariableSystem.Exists('dangers_done')]"
-				raw_text = "Please scan the screen again."
+				raw_text = "[Localize('ocr_gui_2891')]"
 			}
 
 			text_single = {
 				visible = "[Not(GetVariableSystem.Exists('dangers_done'))]"
 				layoutpolicy_horizontal = expanding
-				raw_text = "Safety [TravelPlanData.GetSafetyValue]."
+				raw_text = "[Localize('ocr_gui_2533')][TravelPlanData.GetSafetyValue]."
 			}
 
 			hbox = {
@@ -2607,14 +2607,14 @@ types OCR {
 				layoutpolicy_horizontal = expanding
 				spacing = 3
 				text_single = {
-					raw_text = "[TravelPlanner.GetVeryLikelyDangers] high,"
+					raw_text = "[TravelPlanner.GetVeryLikelyDangers][Localize('ocr_gui_2888')]"
 				}
 				text_single = {
-					raw_text = "[TravelPlanner.GetLikelyDangers] medium"
+					raw_text = "[TravelPlanner.GetLikelyDangers][Localize('ocr_gui_2889')]"
 				}
 
 				text_single = {
-					raw_text = "[Localize('ocr_gui_0241')] [TravelPlanner.GetUnlikelyDangers] low risk locations."
+					raw_text = "[Localize('ocr_gui_0241')] [TravelPlanner.GetUnlikelyDangers][Localize('ocr_gui_2890')]"
 				}
 
 				# [Max_int32(Subtract_int32(TravelPlanner.GetUnlikelyDangers, '(int32)1'), '(int32)0')]
@@ -2715,12 +2715,12 @@ types OCR {
 								spacing = 3
 
 								text_single = {
-									raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('high_dangers'))] High percent,"
+									raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('high_dangers'))][Localize('ocr_gui_2892')]"
 								}
 
 								text_single = {
 									visible = "[GreaterThan_int32(TravelPlanner.GetVeryLikelyDangers, GetDataModelSize(GetPlayer.MakeScope.GetList('high_dangers')))]"
-									raw_text = "[Subtract_int32(TravelPlanner.GetVeryLikelyDangers, GetDataModelSize(GetPlayer.MakeScope.GetList('high_dangers')))] missing,"
+									raw_text = "[Subtract_int32(TravelPlanner.GetVeryLikelyDangers, GetDataModelSize(GetPlayer.MakeScope.GetList('high_dangers')))][Localize('ocr_gui_2893')]"
 								}
 
 							    expand = { }
@@ -2742,12 +2742,12 @@ types OCR {
 								spacing = 3
 
 								text_single = {
-									raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('medium_dangers'))] medium percent,"
+									raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('medium_dangers'))][Localize('ocr_gui_2894')]"
 								}
 
 								text_single = {
 									visible = "[GreaterThan_int32(TravelPlanner.GetLikelyDangers, GetDataModelSize(GetPlayer.MakeScope.GetList('medium_dangers')))]"
-									raw_text = "[Subtract_int32(TravelPlanner.GetLikelyDangers, GetDataModelSize(GetPlayer.MakeScope.GetList('medium_dangers')))] missing,"
+									raw_text = "[Subtract_int32(TravelPlanner.GetLikelyDangers, GetDataModelSize(GetPlayer.MakeScope.GetList('medium_dangers')))][Localize('ocr_gui_2893')]"
 								}
 
 							    expand = { }
@@ -2768,12 +2768,12 @@ types OCR {
 								spacing = 3
 
 								text_single = {
-									raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('low_dangers'))] low percent,"
+									raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('low_dangers'))][Localize('ocr_gui_2895')]"
 								}
 
 								text_single = {
 									visible = "[GreaterThan_int32(TravelPlanner.GetUnlikelyDangers, GetDataModelSize(GetPlayer.MakeScope.GetList('low_dangers')))]"
-									raw_text = "[Subtract_int32(TravelPlanner.GetUnlikelyDangers, GetDataModelSize(GetPlayer.MakeScope.GetList('low_dangers')))] missing,"
+									raw_text = "[Subtract_int32(TravelPlanner.GetUnlikelyDangers, GetDataModelSize(GetPlayer.MakeScope.GetList('low_dangers')))][Localize('ocr_gui_2893')]"
 								}
 
 							    expand = { }

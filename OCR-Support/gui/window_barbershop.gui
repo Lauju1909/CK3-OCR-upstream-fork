@@ -85,7 +85,7 @@
 							layoutpolicy_horizontal = expanding
 							background = { using = Background_Area_Border_Solid }
 							blockoverride "text" {
-								raw_text = "[Select_CString( GetVariableSystem.Exists('barber'), 'Show', 'Hide')] [Localize('ocr_gui_0817')]"
+								raw_text = "[Select_CString( GetVariableSystem.Exists('barber'), Localize('ocr_gui_0047'), Localize('ocr_gui_1999'))] [Localize('ocr_gui_0817')]"
 							}
 							shortcut = character_finder
 							onclick = "[GetVariableSystem.Toggle('barber')]"
@@ -114,7 +114,7 @@
 							layoutpolicy_horizontal = expanding
 							background = { using = Background_Area_Border_Solid }
 							blockoverride "text" {
-								raw_text = "[Select_CString( GetVariableSystem.Exists('barber_head'), 'Show the whole body', 'Show head only')][Localize('ocr_gui_0821')]"
+								raw_text = "[Select_CString( GetVariableSystem.Exists('barber_head'), Localize('ocr_gui_2327'), Localize('ocr_gui_2328'))][Localize('ocr_gui_0821')]"
 							}
 							shortcut = army_create_new
 							onclick = "[GetVariableSystem.Toggle('barber_head')]"
@@ -125,7 +125,7 @@
 							layoutpolicy_horizontal = expanding
 							background = { using = Background_Area_Border_Solid }
 							blockoverride "text" {
-								raw_text = "[Select_CString( GetVariableSystem.Exists('barber_bg'), 'Hide', 'Show')] [Localize('ocr_gui_0822')]"
+								raw_text = "[Select_CString( GetVariableSystem.Exists('barber_bg'), Localize('ocr_gui_1999'), Localize('ocr_gui_0047'))] [Localize('ocr_gui_0822')]"
 							}
 							shortcut = go_back
 							onclick = "[GetVariableSystem.Toggle('barber_bg')]"
@@ -263,7 +263,7 @@
 				layoutpolicy_horizontal = expanding
 				background = { using = Background_Area_Border_Solid }
 				blockoverride "text" {
-					raw_text = "[Select_CString( GetVariableSystem.Exists('barber'), 'Show', 'Hide')] [Localize('ocr_gui_0817')]"
+					raw_text = "[Select_CString( GetVariableSystem.Exists('barber'), Localize('ocr_gui_0047'), Localize('ocr_gui_1999'))] [Localize('ocr_gui_0817')]"
 				}
 				shortcut = character_finder
 				onclick = "[GetVariableSystem.Toggle('barber')]"
@@ -282,7 +282,7 @@
 				layoutpolicy_horizontal = expanding
 				background = { using = Background_Area_Border_Solid }
 				blockoverride "text" {
-					raw_text = "[Select_CString( GetVariableSystem.Exists('barber_head'), 'Show the whole body', 'Show head only')][Localize('ocr_gui_0821')]"
+					raw_text = "[Select_CString( GetVariableSystem.Exists('barber_head'), Localize('ocr_gui_2327'), Localize('ocr_gui_2328'))][Localize('ocr_gui_0821')]"
 				}
 				shortcut = army_create_new
 				onclick = "[GetVariableSystem.Toggle('barber_head')]"
@@ -292,7 +292,7 @@
 				layoutpolicy_horizontal = expanding
 				background = { using = Background_Area_Border_Solid }
 				blockoverride "text" {
-					raw_text = "[Select_CString( GetVariableSystem.Exists('barber_bg'), 'Hide', 'Show')] [Localize('ocr_gui_0822')]"
+					raw_text = "[Select_CString( GetVariableSystem.Exists('barber_bg'), Localize('ocr_gui_1999'), Localize('ocr_gui_0047'))] [Localize('ocr_gui_0822')]"
 				}
 				shortcut = go_back
 				onclick = "[GetVariableSystem.Toggle('barber_bg')]"

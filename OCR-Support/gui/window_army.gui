@@ -165,7 +165,7 @@ window = {
 
 								text_single = {
 									visible = [Army.IsRaidArmy]
-									raw_text = "raiders,"
+									raw_text = "[Localize('ocr_gui_2261')]"
 								}
 
 								army_location = {}
@@ -186,11 +186,11 @@ window = {
 
 								blockoverride "extra" {
 									text_single = {
-										raw_text = "[RaidIntent.GetName] intent."
+										raw_text = "[RaidIntent.GetName][Localize('ocr_gui_2262')]"
 									}
 
 									text_single = {
-										raw_text = "[Select_CString(ArmyWindow.CanDisband, 'click to', 'cannot')] [Localize('ocr_gui_0644')]"
+										raw_text = "[Select_CString(ArmyWindow.CanDisband, Localize('ocr_gui_2263'), Localize('ocr_gui_2264'))] [Localize('ocr_gui_0644')]"
 									}
 								}
 							}
@@ -212,7 +212,7 @@ window = {
 
 								text_single = {
 									visible = "[Army.IsTakingRaidAction]"
-									raw_text = "Cannot leave until done."
+									raw_text = "[Localize('ocr_gui_2265')]"
 								}
 
 								text_single = {
@@ -286,14 +286,14 @@ window = {
 									blockoverride "pre" {
 										text_single = {
 											margin_left = -3
-											raw_text = "Following [Army.GetOwner.GetPrimaryTitle.GetNameNoTierNoTooltip],"
+											raw_text = "[Localize('ocr_gui_2266')][Army.GetOwner.GetPrimaryTitle.GetNameNoTierNoTooltip],"
 										}
 									}
 									blockoverride "disabled" {
 										visible = "[Not(ArmyWindow.CanDetachFromUnit)]"
 									}
 									blockoverride "text" {
-										raw_text = "Detach, T."
+										raw_text = "[Localize('ocr_gui_2267')]"
 									}
 								}
 
@@ -327,7 +327,7 @@ window = {
 									}
 
 									text_single = {
-										raw_text = "attrition,"
+										raw_text = "[Localize('ocr_gui_2268')]"
 									}
 								}
 
@@ -368,7 +368,7 @@ window = {
 
 										text_single = {
 											visible = "[GreaterThan_int32(ArmyWindow.GetFullSupplyCapacity, ArmyWindow.GetCurrentSupply)]"
-											raw_text = " [Localize('ocr_gui_0081')] [ArmyWindow.GetFullSupplyCapacity] supplies."
+											raw_text = " [Localize('ocr_gui_0081')] [ArmyWindow.GetFullSupplyCapacity][Localize('ocr_gui_2269')]"
 										}
 									}
 								}
@@ -518,7 +518,7 @@ window = {
 
 									text_single = {
 										visible = [Army.IsRaidArmy]
-										raw_text = "raiders,"
+										raw_text = "[Localize('ocr_gui_2261')]"
 									}
 
 									hbox = {
@@ -588,7 +588,7 @@ window = {
 										spacing = 3
 
 										text_single = {
-											raw_text = "Loot:"
+											raw_text = "[Localize('ocr_gui_2270')]"
 										}
 
 										text_single = {
@@ -722,7 +722,7 @@ window = {
 										}
 
 										text_single = {
-											raw_text = "attrition,"
+											raw_text = "[Localize('ocr_gui_2268')]"
 										}
 									}
 
@@ -763,7 +763,7 @@ window = {
 
 											text_single = {
 												visible = "[GreaterThan_int32(ArmyWindow.GetFullSupplyCapacity, ArmyWindow.GetCurrentSupply)]"
-												raw_text = " [Localize('ocr_gui_0081')] [ArmyWindow.GetFullSupplyCapacity] supplies."
+												raw_text = " [Localize('ocr_gui_0081')] [ArmyWindow.GetFullSupplyCapacity][Localize('ocr_gui_2269')]"
 											}
 										}
 									}
@@ -790,7 +790,7 @@ window = {
 
 									text_single = {
 										visible = "[Army.IsTakingRaidAction]"
-										raw_text = "Cannot leave until done."
+										raw_text = "[Localize('ocr_gui_2265')]"
 									}
 
 									text_single = {
@@ -864,7 +864,7 @@ window = {
 										name = "attached_to_name"
 										visible = "[ArmyWindow.IsAttachedToAnyUnit]"
 										datacontext = "[ArmyWindow.GetAttachedToArmy]"
-										raw_text = "Following [Army.GetName], [Army.GetOwner.GetPrimaryTitle.GetNameNoTierNoTooltip]."
+										raw_text = "[Localize('ocr_gui_2266')][Army.GetName], [Army.GetOwner.GetPrimaryTitle.GetNameNoTierNoTooltip]."
 									}
 
 									button_text = {
@@ -876,7 +876,7 @@ window = {
 										tooltip = "[ArmyWindow.BuildDetachFromUnitTooltip]"
 										onclick = "[ArmyWindow.DetachFromUnit]"
 										blockoverride "text" {
-											raw_text = "Detach unit"
+											raw_text = "[Localize('ocr_gui_2271')]"
 											align = left
 										}
 										blockoverride "extra" {
@@ -907,7 +907,7 @@ window = {
 											visible = "[GreaterThan_CFixedPoint(Army.GetArmyAttritionPercentage, '(CFixedPoint)0')]"
 
 											text_single = {
-												raw_text = "Attrition:"
+												raw_text = "[Localize('ocr_gui_2272')]"
 											}
 
 											text_single = {
@@ -940,11 +940,11 @@ window = {
 
 											text_single = {
 												visible = "[EqualTo_int32(ArmyWindow.GetFullSupplyCapacity, ArmyWindow.GetCurrentSupply)]"
-												raw_text = ", full"
+												raw_text = "[Localize('ocr_gui_2273')]"
 											}
 
 											text_single = {
-												raw_text = ", decreasing"
+												raw_text = "[Localize('ocr_gui_2274')]"
 												visible = "[ArmyWindow.ShowSupplyTrend]"
 											}
 
@@ -1182,12 +1182,12 @@ window = {
 									}
 
 									text_single = {
-										raw_text = " [Select_CString(Army.IsRaidArmy, 'raid', 'siege')]"
+										raw_text = " [Select_CString(Army.IsRaidArmy, Localize('ocr_gui_2275'), Localize('ocr_gui_2276'))]"
 										visible = "[GetVariableSystem.HasValue('army_tabs', 'targets')]"
 									}
 
 									text_single = {
-										raw_text = " [Select_CString(GetScriptedGui('army_sorting').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'strongest', 'closest')]"
+										raw_text = " [Select_CString(GetScriptedGui('army_sorting').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Localize('ocr_gui_2277'), Localize('ocr_gui_2278'))]"
 										visible = "[GetVariableSystem.HasValue('army_tabs', 'armies')]"
 									}
 
@@ -1319,7 +1319,7 @@ window = {
 											shortcut = map_mode_cultures
 											blockoverride "text" {
 												margin_left = -3
-												raw_text = "Attach, T."
+												raw_text = "[Localize('ocr_gui_2279')]"
 											}
 											blockoverride "disabled" {
 												visible = "[Not(ArmyWindow.CanAttachToAnyLocalUnit)]"
@@ -1396,7 +1396,7 @@ window = {
 														visible = "[Not(ObjectsEqual(Army.GetLocation.GetID, Province.GetID))]"
 
 														text_single = {
-															raw_text = "Hiding"
+															raw_text = "[Localize('ocr_gui_2098')]"
 															visible = "[GetScriptedGui('is_army_in_the_fog').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'army', Army.MakeScope ).End )]"
 														}
 
@@ -1431,7 +1431,7 @@ window = {
 													# }
 
 													text_single = {
-														raw_text = "Raiders, "
+														raw_text = "[Localize('ocr_gui_2093')]"
 														visible = "[Army.IsRaidArmy]"
 													}
 												}
@@ -1483,7 +1483,7 @@ window = {
 													}
 
 													text_single = {
-														raw_text = "Sieging, [Army.GetLocation.GetSiege.GetProgress|0]%[AddTextIf(Army.GetLocation.GetSiege.IsAssaultInProgress, ', Assaulting')]."
+														raw_text = "[Localize('ocr_gui_2095')][Army.GetLocation.GetSiege.GetProgress|0]%[AddTextIf(Army.GetLocation.GetSiege.IsAssaultInProgress, Localize('ocr_gui_2096'))]."
 														visible = "[And(Army.IsSieging, Not(Army.IsMoving))]"
 													}
 
@@ -1569,7 +1569,7 @@ window = {
 													}
 
 													text_single = {
-														raw_text = "Raiders,"
+														raw_text = "[Localize('ocr_gui_2280')]"
 														visible = "[Army.IsRaidArmy]"
 													}
 												}
@@ -1749,7 +1749,7 @@ window = {
 
 									text_single = {
 										layoutpolicy_horizontal = expanding
-										raw_text = "[AddTextIf( GreaterThan_CFixedPoint(GetPlayer.MakeScope.ScriptValue('num_of_wars'), '(CFixedPoint)1'), 'Closest ')][Localize('ocr_gui_0683')]"
+										raw_text = "[AddTextIf( GreaterThan_CFixedPoint(GetPlayer.MakeScope.ScriptValue('num_of_wars'), '(CFixedPoint)1'), Localize('ocr_gui_2281'))][Localize('ocr_gui_0683')]"
 									}
 
 									hostile_fort_item = {
@@ -1806,7 +1806,7 @@ window = {
 										shortcut = _kp_3
 
 										blockoverride "text" {
-											raw_text = "Raid targets: [GetDataModelSize(GetPlayer.MakeScope.GetList('raid_targets'))] [Localize('ocr_gui_0687')] [GetDataModelSize(GetPlayer.MakeScope.GetList('raid_counties'))] [Localize('ocr_gui_0688')]"
+											raw_text = "[Localize('ocr_gui_2282')][GetDataModelSize(GetPlayer.MakeScope.GetList('raid_targets'))] [Localize('ocr_gui_0687')] [GetDataModelSize(GetPlayer.MakeScope.GetList('raid_counties'))] [Localize('ocr_gui_0688')]"
 										}
 									}
 								}
@@ -1996,7 +1996,7 @@ window = {
 
 												text_single = {
 													layoutpolicy_horizontal = expanding
-													raw_text = "Inside [Army.GetLocation.GetCounty.GetTitle.GetHolder.GetTopLiege.GetPrimaryTitle.GetNameNoTierNoTooltip]."
+													raw_text = "[Localize('ocr_gui_2283')][Army.GetLocation.GetCounty.GetTitle.GetHolder.GetTopLiege.GetPrimaryTitle.GetNameNoTierNoTooltip]."
 												}
 
 											    expand = { }
@@ -2020,7 +2020,7 @@ window = {
 														}
 
 														text_single = {
-															raw_text = "attrition."
+															raw_text = "[Localize('ocr_gui_2284')]"
 														}
 
 													}
@@ -2062,7 +2062,7 @@ window = {
 
 													text_single = {
 														visible = "[EqualTo_int32(ArmyWindow.GetFullSupplyCapacity, ArmyWindow.GetCurrentSupply)]"
-														raw_text = " At max."
+														raw_text = "[Localize('ocr_gui_2285')]"
 													}
 
 
@@ -2072,7 +2072,7 @@ window = {
 													}
 
 													text_single = {
-														raw_text = " Decreasing."
+														raw_text = "[Localize('ocr_gui_2286')]"
 														visible = "[ArmyWindow.ShowSupplyTrend]"
 													}
 
@@ -2138,7 +2138,7 @@ window = {
 														onclick = "[GetVariableSystem.Set('army_tabs', 'resupply')]"
 														layoutpolicy_horizontal = expanding
 														blockoverride "text" {
-															raw_text = "[Localize('ocr_gui_0706')] [GetDataModelSize(GetPlayer.MakeScope.GetList('friendly_provinces'))] places."
+															raw_text = "[Localize('ocr_gui_0706')] [GetDataModelSize(GetPlayer.MakeScope.GetList('friendly_provinces'))][Localize('ocr_gui_2287')]"
 														}
 													}
 												}
@@ -2175,7 +2175,7 @@ window = {
 														onclick = "[GetVariableSystem.Set('army_tabs', 'retreat')]"
 														layoutpolicy_horizontal = expanding
 														blockoverride "text" {
-															raw_text = "[Localize('ocr_gui_0706')] [GetDataModelSize(GetPlayer.MakeScope.GetList('friendly_provinces_no_supply'))] places."
+															raw_text = "[Localize('ocr_gui_0706')] [GetDataModelSize(GetPlayer.MakeScope.GetList('friendly_provinces_no_supply'))][Localize('ocr_gui_2287')]"
 														}
 													}
 												}
@@ -2456,11 +2456,11 @@ window = {
 
 														blockoverride "extra" {
 															text_single = {
-																raw_text = "Stop raiding"
+																raw_text = "[Localize('ocr_gui_2288')]"
 																visible = "[Army.IsRaidArmy]"
 															}
 															text_single = {
-																raw_text = "Start raiding"
+																raw_text = "[Localize('ocr_gui_2289')]"
 																visible = "[Not(Army.IsRaidArmy)]"
 															}
 															text_single = {
@@ -2486,7 +2486,7 @@ window = {
 														tooltip = "[ArmyWindow.BuildSplitHalfTooltip]"
 														tooltip_visible = "[Not(ArmyWindow.CanSplitHalfSelected)]"
 														blockoverride "text" {
-															raw_text = "Split in half"
+															raw_text = "[Localize('ocr_gui_2290')]"
 															align = left
 														}
 														blockoverride "disabled" {
@@ -2539,7 +2539,7 @@ window = {
 														tooltip_visible = "[Not(ArmyWindow.CanSplitSelectedHiredAndEventTroops)]"
 
 														blockoverride "text" {
-															raw_text = "Split off hired"
+															raw_text = "[Localize('ocr_gui_2291')]"
 															align = left
 														}
 														blockoverride "disabled" {
@@ -2566,7 +2566,7 @@ window = {
 														using = tooltip_ne
 
 														blockoverride "text" {
-															raw_text = "Station besiegers"
+															raw_text = "[Localize('ocr_gui_2292')]"
 															align = left
 														}
 														blockoverride "extra" {
@@ -2589,7 +2589,7 @@ window = {
 														shortcut = army_disband
 
 														blockoverride "text" {
-															raw_text = "Disband"
+															raw_text = "[Localize('ocr_gui_2293')]"
 															align = left
 														}
 														blockoverride "disabled" {
@@ -2679,7 +2679,7 @@ window = {
 														visible = "[GreaterThan_int32(GetDataModelSize(GetPlayer.MakeScope.GetList('your_armies')), '(int32)1')]"
 													}
 													text_single = {
-														raw_text = "[Localize('ocr_gui_0724')] [Select_CString(GetVariableSystem.Exists('your_armies'), 'show', 'hide')]"
+														raw_text = "[Localize('ocr_gui_0724')] [Select_CString(GetVariableSystem.Exists('your_armies'), Localize('ocr_gui_1265'), Localize('ocr_gui_2294'))]"
 														# visible = "[GreaterThan_int32(GetDataModelSize(GetPlayer.MakeScope.GetList('hostiles_inside')), '(int32)1')]"
 													}
 												}
@@ -2834,7 +2834,7 @@ window = {
 													on_start = "[GetVariableSystem.Set('enemy_capitals', 'yes')]"
 												}
 												blockoverride "title" {
-													raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('enemy_capitals'))] enemy capitals,"
+													raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('enemy_capitals'))][Localize('ocr_gui_2295')]"
 												}
 												blockoverride "shortcut" {
 													raw_text =  " [Localize('ocr_gui_0725')]"
@@ -3229,7 +3229,7 @@ window = {
 													layoutpolicy_horizontal = expanding
 													visible = "[DataModelHasItems(GetPlayer.MakeScope.GetList('looted_raid_targets'))]"
 													blockoverride "text" {
-														raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('looted_raid_targets'))] [Localize('ocr_gui_0737')] [Select_CString(GetVariableSystem.Exists('looted_raid_targets'), 'Hide', 'Show')]"
+														raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('looted_raid_targets'))] [Localize('ocr_gui_0737')] [Select_CString(GetVariableSystem.Exists('looted_raid_targets'), Localize('ocr_gui_1999'), Localize('ocr_gui_0047'))]"
 													}
 													onclick = "[GetVariableSystem.Toggle('looted_raid_targets')]"
 												}
@@ -3324,7 +3324,7 @@ window = {
 												}
 												blockoverride "text" {
 													margin_left = 1
-													raw_text = "richest,"
+													raw_text = "[Localize('ocr_gui_2296')]"
 												}
 												blockoverride "key" {
 													shortcut = speed_2
@@ -3368,12 +3368,12 @@ window = {
 													spacing = 3
 
 													text_single = {
-														raw_text = "Search radius: [Add_CFixedPoint(Sval('raid_radius', GetPlayer), '(CFixedPoint)1')] [Localize('ocr_gui_0742')]"
+														raw_text = "[Localize('ocr_gui_2297')][Add_CFixedPoint(Sval('raid_radius', GetPlayer), '(CFixedPoint)1')] [Localize('ocr_gui_0742')]"
 													}
 
 													text_single = {
 														visible = "[Show('can_raid_across_water')]"
-														raw_text = "including across water."
+														raw_text = "[Localize('ocr_gui_2298')]"
 													}
 
 													text_single = {
@@ -3582,7 +3582,7 @@ window = {
 
 											button_army_adjacency = {
 												blockoverride "text" {
-													raw_text = "[GetDataModelSize(Army.GetLocation.MakeScope.GetList('adjacent_holdings'))] provinces,"
+													raw_text = "[GetDataModelSize(Army.GetLocation.MakeScope.GetList('adjacent_holdings'))][Localize('ocr_gui_2299')]"
 												}
 												blockoverride "key" {
 													shortcut = speed_2
@@ -3700,7 +3700,7 @@ window = {
 														}
 
 														text_single = {
-															raw_text = "Hostile."
+															raw_text = "[Localize('ocr_gui_2300')]"
 															visible = "[GetScriptedGui('is_hostile_barony').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('target', Province.MakeScope ).End )]"
 														}
 
@@ -3918,7 +3918,7 @@ window = {
 												button_text = {
 													layoutpolicy_horizontal = expanding
 													blockoverride "text" {
-														raw_text = "[Select_CString(GetVariableSystem.Exists('compact_units'), 'Hide', 'Show')] [Localize('ocr_gui_0321')]"
+														raw_text = "[Select_CString(GetVariableSystem.Exists('compact_units'), Localize('ocr_gui_1999'), Localize('ocr_gui_0047'))] [Localize('ocr_gui_0321')]"
 													}
 													onclick = "[GetVariableSystem.Toggle('compact_units')]"
 													shortcut = map_mode_dejure_kingdoms
@@ -3930,7 +3930,7 @@ window = {
 													onclick = "[GetScriptedGui('army_sorting').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 													onclick = "[PdxGuiTriggerAllAnimations('refresh_first_army')]"
 													blockoverride "text" {
-														raw_text = "[Localize('ocr_gui_0322')] [Select_CString( GetScriptedGui('army_sorting').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'size. Sort by distance', 'distance. Sort by size')][Localize('ocr_gui_0323')]"
+														raw_text = "[Localize('ocr_gui_0322')] [Select_CString( GetScriptedGui('army_sorting').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Localize('ocr_gui_2090'), Localize('ocr_gui_2301'))][Localize('ocr_gui_0323')]"
 													}
 												}
 
@@ -4074,7 +4074,7 @@ window = {
 									text_single = {
 										margin_right = 4
 										visible = "[GetScriptedGui('is_civil_war').IsShown( GuiScope.SetRoot( War.MakeScope ).End )]"
-										raw_text = "Civil"
+										raw_text = "[Localize('ocr_gui_2075')]"
 									}
 								}
 								blockoverride "text" {
@@ -4296,12 +4296,12 @@ types FortTypes {
 
 				text_single = {
 					visible = "[GreaterThan_int32(Scope.GetProvince.GetHolding.GetCurrentGarrisonSize, Army.GetComposition.GetCurrentNumberOfSoldiers)]"
-					raw_text = "[Scope.GetProvince.GetHolding.GetCurrentGarrisonSize] garrison."
+					raw_text = "[Scope.GetProvince.GetHolding.GetCurrentGarrisonSize][Localize('ocr_gui_2302')]"
 				}
 
 				text_single = {
 					visible = "[Scope.GetProvince.IsRecentlyLooted]"
-					raw_text = "Unavailable until [Scope.GetProvince.GetEndOfRecentlyLooted.GetString],"
+					raw_text = "[Localize('ocr_gui_2303')][Scope.GetProvince.GetEndOfRecentlyLooted.GetString],"
 				}
 
 				flowcontainer = {
@@ -4468,7 +4468,7 @@ types FortTypes {
 			# }
 
 			text_single = {
-				raw_text = "Coastal,"
+				raw_text = "[Localize('ocr_gui_2304')]"
 				visible = "[GetScriptedGui('is_coastal_county').IsShown( GuiScope.SetRoot( Province.GetCounty.GetTitle.MakeScope ).End )]"
 			}
 
@@ -4493,19 +4493,19 @@ types FortTypes {
 			hbox = {
 				visible = "[Not(Army.IsGathering)]"
 				text_single = {
-					raw_text = "Too large,"
+					raw_text = "[Localize('ocr_gui_2305')]"
 					visible = "[GreaterThan_int32( Province.GetHolding.GetCurrentGarrisonSize, Army.GetComposition.GetCurrentNumberOfSoldiers)]"
 				}
 			}
 
 			text_single = {
 				visible = "[GreaterThan_int32( Province.GetHolding.GetCurrentGarrisonSize, Army.GetComposition.GetCurrentNumberOfSoldiers)]"
-				raw_text = "garrison [Province.GetHolding.GetCurrentGarrisonSize],"
+				raw_text = "[Localize('ocr_gui_2306')][Province.GetHolding.GetCurrentGarrisonSize],"
 			}
 
 			text_single = {
 				visible = "[Province.HasSiege]"
-				raw_text = "Sieged, [Province.GetSiege.GetProgress|0]%."
+				raw_text = "[Localize('ocr_gui_2307')][Province.GetSiege.GetProgress|0]%."
 			}
 
 			# button_text = {
@@ -4607,7 +4607,7 @@ window = {
 			button_text = {
 				datacontext = "[ArmyReorgWindow.GetRightArmyComposition]"
 			    blockoverride "text" {
-					raw_text = "Moving [GetVariableSystem.Get('move_to_new')] [Localize('ocr_gui_0057')] [ArmyComposition.GetName][Localize('ocr_gui_0157')]"
+					raw_text = "[Localize('ocr_gui_2308')][GetVariableSystem.Get('move_to_new')] [Localize('ocr_gui_0057')] [ArmyComposition.GetName][Localize('ocr_gui_0157')]"
 			    }
 				visible = "[GetVariableSystem.Exists('move_to_new')]"
 				onclick = "[GetVariableSystem.Clear('move_to_new')]"
@@ -4617,7 +4617,7 @@ window = {
 			button_text = {
 				datacontext = "[ArmyReorgWindow.GetLeftArmyComposition]"
 			    blockoverride "text" {
-					raw_text = "Moving [GetVariableSystem.Get('move_to_old')] [Localize('ocr_gui_0057')] [ArmyComposition.GetName][Localize('ocr_gui_0157')]"
+					raw_text = "[Localize('ocr_gui_2308')][GetVariableSystem.Get('move_to_old')] [Localize('ocr_gui_0057')] [ArmyComposition.GetName][Localize('ocr_gui_0157')]"
 			    }
 				visible = "[GetVariableSystem.Exists('move_to_old')]"
 				onclick = "[GetVariableSystem.Clear('move_to_old')]"
@@ -5430,7 +5430,7 @@ types ArmyWindow
 
 			text_single = {
 				visible = "[ShowRoot('is_river', Province)]"
-				raw_text = "River [Province.GetNameNoTooltip],"
+				raw_text = "[Localize('ocr_gui_2309')][Province.GetNameNoTooltip],"
 			}
 
 			text_single = {
@@ -5627,7 +5627,7 @@ types ArmyWindow
 		}
 
 		text_single = {
-			raw_text = "Hired."
+			raw_text = "[Localize('ocr_gui_2310')]"
 			visible = "[RegimentReorgEntry.ShowCoA]"
 		}
 
@@ -5642,7 +5642,7 @@ types ArmyWindow
 			visible = "[Not( Character.IsValid )]"
 
 			text_single = {
-				raw_text = "[Subtract_int32(RegimentReorgEntry.GetMaxSoldierCount, RegimentReorgEntry.GetSoldierCount)] missing."
+				raw_text = "[Subtract_int32(RegimentReorgEntry.GetMaxSoldierCount, RegimentReorgEntry.GetSoldierCount)][Localize('ocr_gui_2311')]"
 				visible = "[GreaterThan_int32(RegimentReorgEntry.GetMaxSoldierCount, RegimentReorgEntry.GetSoldierCount)]"
 			}
 		}
@@ -6041,13 +6041,13 @@ types ArmyWindow
 
 			blockoverride "oh_name"
 			{
-				raw_text = "battle[AddTextIf(GreaterThan_int32(GetDataModelSize(GetPlayer.MakeScope.GetList('battles')), '(int32)1'), 's')]"
+				raw_text = "[Localize('ocr_gui_2312')][AddTextIf(GreaterThan_int32(GetDataModelSize(GetPlayer.MakeScope.GetList('battles')), '(int32)1'), 's')]"
 
 			}
 
 			blockoverride "extra" {
 				text_single = {
-					raw_text = "[Localize('ocr_gui_0724')] [Select_CString(GetVariableSystem.Exists('battles'), 'show', 'hide')]"
+					raw_text = "[Localize('ocr_gui_0724')] [Select_CString(GetVariableSystem.Exists('battles'), Localize('ocr_gui_1265'), Localize('ocr_gui_2294'))]"
 					# visible = "[GreaterThan_int32(GetDataModelSize(GetPlayer.MakeScope.GetList('battles')), '(int32)1')]"
 				}
 			}
@@ -6109,13 +6109,13 @@ types ArmyWindow
 
 			blockoverride "oh_name"
 			{
-				raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('battles_allies'))] allied battle[AddTextIf(GreaterThan_int32(GetDataModelSize(GetPlayer.MakeScope.GetList('battles_allies')), '(int32)1'), 's')]"
+				raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('battles_allies'))][Localize('ocr_gui_2313')][AddTextIf(GreaterThan_int32(GetDataModelSize(GetPlayer.MakeScope.GetList('battles_allies')), '(int32)1'), 's')]"
 
 			}
 
 			blockoverride "extra" {
 				text_single = {
-					raw_text = "[Localize('ocr_gui_0724')] [Select_CString(GetVariableSystem.Exists('battles_allies'), 'show', 'hide')]"
+					raw_text = "[Localize('ocr_gui_0724')] [Select_CString(GetVariableSystem.Exists('battles_allies'), Localize('ocr_gui_1265'), Localize('ocr_gui_2294'))]"
 					# visible = "[GreaterThan_int32(GetDataModelSize(GetPlayer.MakeScope.GetList('battles')), '(int32)1')]"
 				}
 			}
@@ -6159,7 +6159,7 @@ types ArmyWindow
 			}
 			text_single = {
 				visible = "[Is('army_adjacencies')]"
-				raw_text = "return, Escape"
+				raw_text = "[Localize('ocr_gui_2314')]"
 			}
 		}
 		button = {
@@ -6192,7 +6192,7 @@ types ArmyWindow
 			}
 			text_single = {
 				visible = "[Is('raid_list')]"
-				raw_text = "return, Escape"
+				raw_text = "[Localize('ocr_gui_2314')]"
 			}
 		}
 		button = {

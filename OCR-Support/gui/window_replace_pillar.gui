@@ -43,7 +43,7 @@ window = {
 					}
 					text_single = {
 						visible = "[CulturePillar.IsValid]"
-						raw_text = "Replacing [ReplacePillarWindow.GetReplacedPillar.GetName] [Localize('ocr_gui_0440')] [ReplacePillarWindow.GetSelectedPillar.GetName]"
+						raw_text = "[Localize('ocr_gui_2799')][ReplacePillarWindow.GetReplacedPillar.GetName] [Localize('ocr_gui_0440')] [ReplacePillarWindow.GetSelectedPillar.GetName]"
 					}
 				}
 

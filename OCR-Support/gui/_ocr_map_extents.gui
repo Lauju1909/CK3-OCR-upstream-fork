@@ -19,7 +19,7 @@ types OCR {
 
 			text_single = {
 				# visible = no
-				raw_text = "around [Title.GetDeJureLiege.GetDeJureLiege.GetBaseNameNoTierNoTooltip],"
+				raw_text = "[Localize('ocr_gui_1959')][Title.GetDeJureLiege.GetDeJureLiege.GetBaseNameNoTierNoTooltip],"
 			}
 
 			block "realm" {
@@ -57,7 +57,7 @@ types OCR {
 			}
 			blockoverride "extra" {
 				text_single = {
-					raw_text = "stretches across [Scope.ScriptValue('total_counties_map_extent')] [Localize('ocr_gui_0116')]"
+					raw_text = "[Localize('ocr_gui_1960')][Scope.ScriptValue('total_counties_map_extent')] [Localize('ocr_gui_0116')]"
 				}
 				text_single = {
 					block "tribs" {
@@ -85,7 +85,7 @@ types OCR {
       datacontext = "[Scope.Var('center').Title]"
       blockoverride "pre" {
         text_single = {
-          raw_text = "Center:"
+          raw_text = "[Localize('ocr_gui_1961')]"
         }
       }
     }
@@ -96,7 +96,7 @@ types OCR {
 			block "average" {}
 
 			text_single = {
-				raw_text = "Average"
+				raw_text = "[Localize('ocr_gui_1962')]"
 			}
 
 			text_single = {
@@ -122,23 +122,23 @@ types OCR {
 			block "average" {}
 
 			text_single = {
-				raw_text = "[Scope.ScriptValue('total_castles_in_counties')] castles,"
+				raw_text = "[Scope.ScriptValue('total_castles_in_counties')][Localize('ocr_gui_1963')]"
 			}
 
 			text_single = {
-				raw_text = "[Scope.ScriptValue('total_cities_in_counties')] cities,"
+				raw_text = "[Scope.ScriptValue('total_cities_in_counties')][Localize('ocr_gui_1964')]"
 			}
 
 			text_single = {
-				raw_text = "[Scope.ScriptValue('total_temples_in_counties')] temples,"
+				raw_text = "[Scope.ScriptValue('total_temples_in_counties')][Localize('ocr_gui_1965')]"
 			}
 
 			text_single = {
-				raw_text = "[Scope.ScriptValue('total_tribes_in_counties')] tribes,"
+				raw_text = "[Scope.ScriptValue('total_tribes_in_counties')][Localize('ocr_gui_1966')]"
 			}
 
 			text_single = {
-				raw_text = "[Scope.ScriptValue('total_nomadic_in_counties')] nomadic settlements,"
+				raw_text = "[Scope.ScriptValue('total_nomadic_in_counties')][Localize('ocr_gui_1967')]"
 			}
 		}
 
@@ -149,7 +149,7 @@ types OCR {
 			visible = "[DataModelHasItems(Scope.GetList('terrains'))]"
 
 			text_single = {
-				raw_text = "Dominant terrain:"
+				raw_text = "[Localize('ocr_gui_1968')]"
 			}
 
 			datamodel = "[DataModelFirst(Scope.GetList('terrains'), Min_int32('(int32)3', GetDataModelSize(Scope.GetList('terrains'))))]"
@@ -173,7 +173,7 @@ types OCR {
 			}
 
 			text_single = {
-				raw_text = "[Scope.ScriptValue('river_counties_extent')] riverside."
+				raw_text = "[Scope.ScriptValue('river_counties_extent')][Localize('ocr_gui_1969')]"
 			}
 		}
 
@@ -195,7 +195,7 @@ types OCR {
 				datacontext = "[Scope.Var('westest').Title]"
 				blockoverride "pre" {
 					text_single = {
-						raw_text = "West:"
+						raw_text = "[Localize('ocr_gui_1970')]"
 					}
 				}
 			}
@@ -204,7 +204,7 @@ types OCR {
 				datacontext = "[Scope.Var('northest').Title]"
 				blockoverride "pre" {
 					text_single = {
-						raw_text = "North:"
+						raw_text = "[Localize('ocr_gui_1971')]"
 					}
 				}
 			}
@@ -214,7 +214,7 @@ types OCR {
 				datacontext = "[Scope.Var('eastest').Title]"
 				blockoverride "pre" {
 					text_single = {
-						raw_text = "East:"
+						raw_text = "[Localize('ocr_gui_1972')]"
 					}
 				}
 			}
@@ -223,7 +223,7 @@ types OCR {
 				datacontext = "[Scope.Var('southest').Title]"
 				blockoverride "pre" {
 					text_single = {
-						raw_text = "South:"
+						raw_text = "[Localize('ocr_gui_1973')]"
 					}
 				}
 			}
@@ -288,7 +288,7 @@ types OCR {
   		visible = "[GreaterThan_int32(GetDataModelSize(Scope.GetList('area_centers')), '(int32)1')]"
 
   		text_single = {
-  			raw_text = "[Localize('ocr_gui_0124')] [GetDataModelSize(Scope.GetList('area_centers'))] areas:"
+  			raw_text = "[Localize('ocr_gui_0124')] [GetDataModelSize(Scope.GetList('area_centers'))][Localize('ocr_gui_1974')]"
   		}
 
   		flowcontainer = {
@@ -386,7 +386,7 @@ types OCR {
 
                 text_single = {
                   visible = "[ObjectsEqual(County.Self, Province.GetCounty)]"
-                  raw_text = "center,"
+                  raw_text = "[Localize('ocr_gui_1975')]"
                 }
 
                 text_single = {
@@ -480,7 +480,7 @@ types OCR {
 
         text_single = {
           margin_left = 3
-          raw_text = "meridian"
+          raw_text = "[Localize('ocr_gui_1976')]"
         }
       }
 
@@ -541,7 +541,7 @@ types OCR {
         }
 
         text_single = {
-          raw_text = "parallel"
+          raw_text = "[Localize('ocr_gui_1977')]"
         }
       }
 

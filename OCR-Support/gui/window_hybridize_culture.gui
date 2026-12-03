@@ -324,7 +324,7 @@ window = {
 										visible = "[HybridizationWindow.HasLeftNamingList]"
 									}
 									blockoverride "text" {
-										raw_text = "[GetPlayer.GetCulture.GetNamingListName] names."
+										raw_text = "[GetPlayer.GetCulture.GetNamingListName][Localize('ocr_gui_2688')]"
 									}
 								}
 
@@ -359,13 +359,13 @@ window = {
 
 									blockoverride "text"
 									{
-										raw_text = "[Culture.GetNamingListName] names."
+										raw_text = "[Culture.GetNamingListName][Localize('ocr_gui_2688')]"
 									}
 								}
 
 								text_single = {
 									layoutpolicy_horizontal = expanding
-									raw_text = "Examples:"
+									raw_text = "[Localize('ocr_gui_2689')]"
 								}
 
 								text_multi_wide = {

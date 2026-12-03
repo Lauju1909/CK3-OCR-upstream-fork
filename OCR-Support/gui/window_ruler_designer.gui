@@ -146,7 +146,7 @@
 											button_text = {
 												layoutpolicy_horizontal = expanding
 												blockoverride "text" {
-													raw_text = "[Religion.GetNameNoTooltip], [GetDataModelSize(Religion.GetFaiths)] faiths,"
+													raw_text = "[Religion.GetNameNoTooltip], [GetDataModelSize(Religion.GetFaiths)][Localize('ocr_gui_2814')]"
 													align = left
 												}
 												visible = "[Not(CollapsibleReligionListGroup.AreChildrenVisible)]"
@@ -267,7 +267,7 @@
 											button_text = {
 												layoutpolicy_horizontal = expanding
 												blockoverride "text" {
-													raw_text = "[CulturePillar.GetNameNoTooltip], [GetDataModelSize(CulturePillar.GetCulturesWithPillar)] cultures,"
+													raw_text = "[CulturePillar.GetNameNoTooltip], [GetDataModelSize(CulturePillar.GetCulturesWithPillar)][Localize('ocr_gui_2815')]"
 													align = left
 												}
 												visible = "[Not(CollapsibleCultureListGroup.AreChildrenVisible)]"
@@ -508,7 +508,7 @@
 								layoutpolicy_horizontal = expanding
 
 								blockoverride "text" {
-									raw_text = "Sexual orientation:"
+									raw_text = "[Localize('ocr_gui_2816')]"
 									align = left
 								}
 
@@ -516,7 +516,7 @@
 
 
 									text_single = {
-										raw_text = "Random"
+										raw_text = "[Localize('ocr_gui_2817')]"
 										visible = "[RulerDesignerWindow.HasSexuality( 'none' )]"
 										tooltip = RULER_DESIGNER_SET_SEXUALITY_RANDOM
 									}
@@ -609,7 +609,7 @@
 									datacontext = "[RulerDesignerWindow.GetFaith]"
 									visible = "[Faith.HasReservedNames( RulerDesignerWindow.IsFemale )]"
 									blockoverride "text" {
-										raw_text = "Pick a random [Faith.GetAdjectiveNoTooltip] name."
+										raw_text = "[Localize('ocr_gui_2818')][Faith.GetAdjectiveNoTooltip][Localize('ocr_gui_2819')]"
 									}
 									onclick = "[RulerDesignerWindow.RandomizeFirstNameFaith]"
 								}
@@ -619,7 +619,7 @@
 									name = "random_culture_name"
 									datacontext = "[RulerDesignerWindow.GetCulture]"
 									blockoverride "text" {
-										raw_text = "Pick a random [Culture.GetNameNoTooltip] name."
+										raw_text = "[Localize('ocr_gui_2818')][Culture.GetNameNoTooltip][Localize('ocr_gui_2819')]"
 									}
 									onclick = "[RulerDesignerWindow.RandomizeFirstNameCulture]"
 								}
@@ -678,7 +678,7 @@
 						visible = "[Not(GetVariableSystem.Exists('trait_select_window_open'))]"
 						layoutpolicy_horizontal = expanding
 						blockoverride "text" {
-							raw_text = "[Select_CString(GetVariableSystem.Exists('hidden_basic_designer'), 'Show', 'Hide')] [Localize('ocr_gui_1570')]"
+							raw_text = "[Select_CString(GetVariableSystem.Exists('hidden_basic_designer'), Localize('ocr_gui_0047'), Localize('ocr_gui_1999'))] [Localize('ocr_gui_1570')]"
 						}
 						onclick = "[GetVariableSystem.Toggle('hidden_basic_designer')]"
 						shortcut = speed_1
@@ -688,7 +688,7 @@
 					button_text = {
 						layoutpolicy_horizontal = expanding
 						blockoverride "text" {
-							raw_text = "[Select_CString(GetVariableSystem.Exists('hidden_traits_designer'), 'Show', 'Hide')] [Localize('ocr_gui_1571')]"
+							raw_text = "[Select_CString(GetVariableSystem.Exists('hidden_traits_designer'), Localize('ocr_gui_0047'), Localize('ocr_gui_1999'))] [Localize('ocr_gui_1571')]"
 						}
 						visible = "[GetVariableSystem.Exists('hidden_traits_designer')]"
 						onclick = "[GetVariableSystem.Toggle('hidden_traits_designer')]"
@@ -827,7 +827,7 @@
 							button_text = {
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
-									raw_text = "[Select_CString(GetVariableSystem.Exists('hidden_age_designer'), 'Show', 'Hide')] [Localize('ocr_gui_1574')]"
+									raw_text = "[Select_CString(GetVariableSystem.Exists('hidden_age_designer'), Localize('ocr_gui_0047'), Localize('ocr_gui_1999'))] [Localize('ocr_gui_1574')]"
 								}
 								onclick = "[GetVariableSystem.Toggle('hidden_age_designer')]"
 								shortcut = speed_2
@@ -950,7 +950,7 @@
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "[Select_CString(GetVariableSystem.Exists('hidden_traits_designer'), 'Show', 'Hide')] [Localize('ocr_gui_1571')]"
+								raw_text = "[Select_CString(GetVariableSystem.Exists('hidden_traits_designer'), Localize('ocr_gui_0047'), Localize('ocr_gui_1999'))] [Localize('ocr_gui_1571')]"
 							}
 							onclick = "[GetVariableSystem.Toggle('hidden_traits_designer')]"
 							shortcut = speed_3
@@ -1027,13 +1027,13 @@
 
 								text_single = {
 									layoutpolicy_horizontal = expanding
-									raw_text = "[GetDataModelSize(GetEducationTraits)] [Localize('ocr_gui_1579')] [Select_CString(GetVariableSystem.Exists('show_designer_tooltips'), 'disable', 'enable')] [Localize('ocr_gui_1580')]"
+									raw_text = "[GetDataModelSize(GetEducationTraits)] [Localize('ocr_gui_1579')] [Select_CString(GetVariableSystem.Exists('show_designer_tooltips'), Localize('ocr_gui_2820'), Localize('ocr_gui_2821'))] [Localize('ocr_gui_1580')]"
 								}
 
 								button_text = {
 									layoutpolicy_horizontal = expanding
 								    blockoverride "text" {
-							        raw_text = "[Select_CString(GetVariableSystem.Exists('hide_trait_cost'), 'Show', 'Hide')] [Localize('ocr_gui_1581')]"
+							        raw_text = "[Select_CString(GetVariableSystem.Exists('hide_trait_cost'), Localize('ocr_gui_0047'), Localize('ocr_gui_1999'))] [Localize('ocr_gui_1581')]"
 								    }
 									onclick = "[GetVariableSystem.Toggle('hide_trait_cost')]"
 								}
@@ -1067,13 +1067,13 @@
 
 								text_single = {
 									layoutpolicy_horizontal = expanding
-									raw_text = "[GetDataModelSize(GetPersonalityTraits)] [Localize('ocr_gui_1582')] [Select_CString(GetVariableSystem.Exists('show_designer_tooltips'), 'disable', 'enable')] [Localize('ocr_gui_1580')]"
+									raw_text = "[GetDataModelSize(GetPersonalityTraits)] [Localize('ocr_gui_1582')] [Select_CString(GetVariableSystem.Exists('show_designer_tooltips'), Localize('ocr_gui_2820'), Localize('ocr_gui_2821'))] [Localize('ocr_gui_1580')]"
 								}
 
 								button_text = {
 									layoutpolicy_horizontal = expanding
 								    blockoverride "text" {
-							        raw_text = "[Select_CString(GetVariableSystem.Exists('hide_trait_cost'), 'Show', 'Hide')] [Localize('ocr_gui_1581')]"
+							        raw_text = "[Select_CString(GetVariableSystem.Exists('hide_trait_cost'), Localize('ocr_gui_0047'), Localize('ocr_gui_1999'))] [Localize('ocr_gui_1581')]"
 								    }
 									onclick = "[GetVariableSystem.Toggle('hide_trait_cost')]"
 								}
@@ -1107,13 +1107,13 @@
 								text_single = {
 									layoutpolicy_horizontal = expanding
 									visible = "[And(Is('replacing_trait'), Isnt('filter_traits'))]"
-									raw_text = "Replacing [Get('replacing_trait')]"
+									raw_text = "[Localize('ocr_gui_2799')][Get('replacing_trait')]"
 								}
 
 								text_single = {
 									visible = "[Not(GetVariableSystem.Exists('filter_traits'))]"
 									layoutpolicy_horizontal = expanding
-									raw_text = "[GetDataModelSize(GetOtherRulerDesignerTraits)] [Localize('ocr_gui_1583')] [Select_CString(GetVariableSystem.Exists('show_designer_tooltips'), 'disable', 'enable')] [Localize('ocr_gui_1580')]"
+									raw_text = "[GetDataModelSize(GetOtherRulerDesignerTraits)] [Localize('ocr_gui_1583')] [Select_CString(GetVariableSystem.Exists('show_designer_tooltips'), Localize('ocr_gui_2820'), Localize('ocr_gui_2821'))] [Localize('ocr_gui_1580')]"
 								}
 
 								button_text = {
@@ -1228,7 +1228,7 @@
 
 								button_text = {
 							    blockoverride "text" {
-							        raw_text = "1, Lifestyle."
+							        raw_text = "[Localize('ocr_gui_2822')]"
 							    }
 									shortcut = speed_1
 									shortcut = _kp_1
@@ -1238,7 +1238,7 @@
 
 								button_text = {
 									blockoverride "text" {
-										raw_text = "2, Physical."
+										raw_text = "[Localize('ocr_gui_2823')]"
 									}
 									shortcut = speed_2
 									shortcut = _kp_2
@@ -1248,7 +1248,7 @@
 
 								button_text = {
 									blockoverride "text" {
-										raw_text = "3, Fame."
+										raw_text = "[Localize('ocr_gui_2824')]"
 									}
 									shortcut = speed_3
 									shortcut = _kp_3
@@ -1278,7 +1278,7 @@
 
 								button_text = {
 									blockoverride "text" {
-										raw_text = "T, Miscellaneous."
+										raw_text = "[Localize('ocr_gui_2825')]"
 									}
 									shortcut = map_mode_cultures
 									onclick = "[GetVariableSystem.Set('filter_traits', 'misc')]"
@@ -1288,7 +1288,7 @@
 								button_text = {
 									# visible = "[Not(RulerDesignerWindow.IsAdult)]"
 									blockoverride "text" {
-										raw_text = "Y, Childhood."
+										raw_text = "[Localize('ocr_gui_2826')]"
 									}
 									shortcut = map_mode_houses
 									onclick = "[GetVariableSystem.Set('filter_traits', 'game_concept_childhood_trait')]"
@@ -1298,7 +1298,7 @@
 									# visible = "[Not(RulerDesignerWindow.IsAdult)]"
 									shortcut = mapmode_duchies_secondary
 									blockoverride "text" {
-										raw_text = "U, Ungrouped."
+										raw_text = "[Localize('ocr_gui_2827')]"
 									}
 									onclick = "[GetVariableSystem.Set('filter_traits', 'ungrouped trait')]"
 									onclick = "[GetVariableSystem.Set('filter_traits_label', 'immortal')]"
@@ -1492,7 +1492,7 @@
 							min_width = 520
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "[Select_CString(GetVariableSystem.Exists('hidden_sills_designer'), 'Show', 'Hide')] [Localize('ocr_gui_1592')]"
+								raw_text = "[Select_CString(GetVariableSystem.Exists('hidden_sills_designer'), Localize('ocr_gui_0047'), Localize('ocr_gui_1999'))] [Localize('ocr_gui_1592')]"
 							}
 							onclick = "[GetVariableSystem.Toggle('hidden_sills_designer')]"
 							shortcut = speed_4
@@ -1516,7 +1516,7 @@
 								button_text = {
 									layoutpolicy_horizontal = expanding
 								    blockoverride "text" {
-								        raw_text = "[AddTextIf(Not(RulerDesignerWindow.ShouldGenerateSpouse), 'Not')] [Localize('ocr_gui_1593')]"
+								        raw_text = "[AddTextIf(Not(RulerDesignerWindow.ShouldGenerateSpouse), Localize('ocr_gui_1085'))] [Localize('ocr_gui_1593')]"
 								    }
 									onclick = "[RulerDesignerWindow.ToggleGenerateSpouse]"
 									visible = "[RulerDesignerWindow.IsAdult]"
@@ -2969,7 +2969,7 @@ types ruler_designer_types
 
 							button_text = {
 								blockoverride "text" {
-									raw_text = "[Trait.GetNameNoTooltip(GetPlayer)][AddTextIf(Faith.IsTraitVirtue( Trait.Self ), ' (virtue)')][AddTextIf(Faith.IsTraitSin( Trait.Self ), ' (sin)')]."
+									raw_text = "[Trait.GetNameNoTooltip(GetPlayer)][AddTextIf(Faith.IsTraitVirtue( Trait.Self ), Localize('ocr_gui_2115'))][AddTextIf(Faith.IsTraitSin( Trait.Self ), Localize('ocr_gui_2116'))]."
 								}
 								datacontext = "[TraitSlot.GetTrait]"
 								datacontext = "[RulerDesignerWindow.GetFaith]"
@@ -3070,7 +3070,7 @@ types ruler_designer_types
 			button_text = {
 				layoutpolicy_horizontal = expanding
 			    blockoverride "text" {
-			        raw_text = "Randomize name."
+			        raw_text = "[Localize('ocr_gui_2828')]"
 			    }
 				onclick = "[RulerDesignerWindow.RandomizeDynastyName]"
 			}
@@ -3168,7 +3168,7 @@ types ruler_designer_types
 				onclick = "[RulerDesignerWindow.ToggleTitleUsesDefiniteForm]"
 				layoutpolicy_horizontal = expanding
 			    blockoverride "text" {
-			        raw_text = "[Select_CString(RulerDesignerWindow.TitleUsesDefiniteForm, 'Enabled short style', 'Short style disabled')][Localize('ocr_gui_1610')]"
+			        raw_text = "[Select_CString(RulerDesignerWindow.TitleUsesDefiniteForm, Localize('ocr_gui_2829'), Localize('ocr_gui_2830'))][Localize('ocr_gui_1610')]"
 			    }
 			}
 

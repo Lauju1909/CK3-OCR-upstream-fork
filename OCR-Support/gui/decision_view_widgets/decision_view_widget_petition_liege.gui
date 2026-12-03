@@ -50,7 +50,7 @@ vbox = {
 		    layoutpolicy_horizontal = expanding
 
 		    text_single = {
-		    	raw_text = "[GetDataModelSize(DecisionViewWidgetOptionList.GetEntries)] petitions:"
+		    	raw_text = "[GetDataModelSize(DecisionViewWidgetOptionList.GetEntries)][Localize('ocr_gui_2003')]"
 		    }
 
 		    expand = { }

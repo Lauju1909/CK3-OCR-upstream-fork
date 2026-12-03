@@ -642,7 +642,7 @@ types OCR
 					block "focused_epidemic" {
 						visible = no
 					}
-					raw_text = "[Epidemic.GetTotalInfectedCharacters] infected,"
+					raw_text = "[Epidemic.GetTotalInfectedCharacters][Localize('ocr_gui_2613')]"
 				}
 				text_single = {
 					raw_text = "EPIDEMIC_INTENSITY"
@@ -651,7 +651,7 @@ types OCR
 					raw_text = "[Epidemic.GetType.GetName]."
 				}
 				text_single = {
-					raw_text = "Started [GetTimeBetweenDates(Epidemic.GetOutbreakStartDate, GetCurrentDate)] ago."
+					raw_text = "[Localize('ocr_gui_2614')][GetTimeBetweenDates(Epidemic.GetOutbreakStartDate, GetCurrentDate)][Localize('ocr_gui_2615')]"
 				}
 			}
 		}
@@ -666,7 +666,7 @@ types OCR
 				}
 
 				text_single = {
-					raw_text = "[Epidemic.GetTotalInfectedProvinces] baronies."
+					raw_text = "[Epidemic.GetTotalInfectedProvinces][Localize('ocr_gui_2616')]"
 				}
 
 				button_text = {
@@ -675,7 +675,7 @@ types OCR
 					blockoverride "extra" {
 						margin_left = -2
 						text_single = {
-							raw_text = "Source:"
+							raw_text = "[Localize('ocr_gui_2617')]"
 						}
 
 						flowcontainer = {
@@ -762,7 +762,7 @@ types OCR
 
 				blockoverride "extra" {
 					text_single = {
-						raw_text = "[GetDataModelSize( EpidemicInfectedRealm.GetInfectedProvinces )][AddTextIf(IsIndexFirst, ' baronies')] in"
+						raw_text = "[GetDataModelSize( EpidemicInfectedRealm.GetInfectedProvinces )][AddTextIf(IsIndexFirst, Localize('ocr_gui_2618'))] in"
 					}
 
 					text_single = {
@@ -771,7 +771,7 @@ types OCR
 					}
 
 					text_single = {
-						raw_text = "[EpidemicInfectedRealm.GetAverageInfection|0]%[AddTextIf(IsIndexFirst, ' average infection')]."
+						raw_text = "[EpidemicInfectedRealm.GetAverageInfection|0]%[AddTextIf(IsIndexFirst, Localize('ocr_gui_2619'))]."
 						tooltip = "EPIDEMIC_AVERAGE_INFECTION_RATE_TOOLTIP"
 					}
 

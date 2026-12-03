@@ -9,7 +9,7 @@ types KnightTypes {
 		onclick = "[MilitaryView.SetKnightDefault( GetPlayer.Self )]"
 		blockoverride "extra" {
 			text_single = {
-				raw_text = "[Select_CString(ScriptedGui.IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End), 'Allowed', 'Not allowed')]"
+				raw_text = "[Select_CString(ScriptedGui.IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End), Localize('ocr_gui_2719'), Localize('ocr_gui_2720'))]"
 			}
 			text_single = {
 				raw_text = "[Localize('ocr_gui_1379')]"
@@ -537,11 +537,11 @@ window = {
 													visible = "[Not(Character.IsGuest)]"
 
 													text_single = {
-														raw_text = "[Select_CString(Character.IsKnightForced, 'Forced', '')]"
+														raw_text = "[Select_CString(Character.IsKnightForced, Localize('ocr_gui_2202'), '')]"
 													}
 
 													text_single = {
-														raw_text = "[Select_CString(Character.IsKnightDisallowed, 'Forbidden,', '')]"
+														raw_text = "[Select_CString(Character.IsKnightDisallowed, Localize('ocr_gui_2203'), '')]"
 													}
 												}
 
@@ -575,7 +575,7 @@ window = {
 											visible = "[Not(Character.IsKnightForced)]"
 											onclick = "[MilitaryView.SetKnightForced( Character.Self )]"
 											blockoverride "text" {
-												raw_text = "[Select_CString(Character.IsKnightForced, 'Is forced', 'Force')],"
+												raw_text = "[Select_CString(Character.IsKnightForced, Localize('ocr_gui_2721'), Localize('ocr_gui_2722'))],"
 											}
 											# tooltip = "KNIGHTS_VIEW_TITLE_FORCE_TT"
 										}
@@ -584,7 +584,7 @@ window = {
 											visible = "[Not(Character.IsKnightDefault)]"
 											onclick = "[MilitaryView.SetKnightDefault( Character.Self )]"
 											blockoverride "text" {
-												raw_text = "[Select_CString(Character.IsKnightForced, 'Unforce', 'Allow')],"
+												raw_text = "[Select_CString(Character.IsKnightForced, Localize('ocr_gui_2542'), Localize('ocr_gui_2543'))],"
 											}
 											# tooltip = "KNIGHTS_VIEW_TITLE_BY_PROWESS_TT"
 										}
@@ -593,7 +593,7 @@ window = {
 											onclick = "[MilitaryView.SetKnightDisallowed( Character.Self )]"
 											visible = "[Not(Character.IsKnightDisallowed)]"
 											blockoverride "text" {
-												raw_text = "[Select_CString(Character.IsKnightDisallowed, '', 'Forbid')]."
+												raw_text = "[Select_CString(Character.IsKnightDisallowed, '', Localize('ocr_gui_2544'))]."
 											}
 											# tooltip = "KNIGHTS_VIEW_TITLE_FORBID_TT"
 										}
@@ -607,7 +607,7 @@ window = {
 
 											blockoverride "text"
 											{
-												raw_text = "[Select_CString( ScriptedGui.IsShown( GuiScope.SetRoot( Character.MakeScope ).End), 'Exclude', 'Is excluded')] [Localize('ocr_gui_1387')]"
+												raw_text = "[Select_CString( ScriptedGui.IsShown( GuiScope.SetRoot( Character.MakeScope ).End), Localize('ocr_gui_2723'), Localize('ocr_gui_2724'))] [Localize('ocr_gui_1387')]"
 											}
 										}
 

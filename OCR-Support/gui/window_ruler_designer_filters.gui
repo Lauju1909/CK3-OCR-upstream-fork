@@ -20,13 +20,13 @@
 					layoutpolicy_horizontal = expanding
 
 				    blockoverride "text" {
-				        raw_text = "Sexual orientation."
+				        raw_text = "[Localize('ocr_gui_2831')]"
 						align = left
 				    }
 
 					blockoverride "pre" {
 						text_single = {
-							raw_text = "Random"
+							raw_text = "[Localize('ocr_gui_2817')]"
 							visible = "[RulerDesignerWindow.HasSexuality( 'none' )]"
 							tooltip = RULER_DESIGNER_SET_SEXUALITY_RANDOM
 						}
@@ -120,7 +120,7 @@
 				}
 				button_text = {
 					blockoverride "text" {
-						raw_text = "5, Random"
+						raw_text = "[Localize('ocr_gui_2832')]"
 						tooltip = RULER_DESIGNER_SET_SEXUALITY_RANDOM
 					}
 					onclick = "[RulerDesignerWindow.SetSexuality( 'none' )]"

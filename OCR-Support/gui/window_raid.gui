@@ -113,16 +113,16 @@ window = {
 
 			text_single = {
 				name = "attacker_side"
-				raw_text = "[Raid.GetAttackerMen] raiders,"
+				raw_text = "[Raid.GetAttackerMen][Localize('ocr_gui_2794')]"
 			}
 			text_single = {
 				name = "defender_side"
-				raw_text = "[Raid.GetDefenderMen] garrison."
+				raw_text = "[Raid.GetDefenderMen][Localize('ocr_gui_2302')]"
 			}
 
 			text_single = {
 				margin_left = 2
-				raw_text = "Raid balance [Raid.GetRaidMenBalance|0]%."
+				raw_text = "[Localize('ocr_gui_2795')][Raid.GetRaidMenBalance|0]%."
 			}
 			expand = { }
 		}
@@ -153,7 +153,7 @@ window = {
 
 			text_single = {
 				tooltip = "[Province.GetRaidLootTooltip]"
-				raw_text = "Loot: [Province.GetRaidLoot|0]."
+				raw_text = "[Localize('ocr_gui_2796')][Province.GetRaidLoot|0]."
 			}
 
 			text_single = {
@@ -253,7 +253,7 @@ window = {
 			datacontext = "[Raid.GetProvince.GetTitle.GetHolder]"
 			blockoverride "pre" {
 				text_single = {
-					raw_text = "Defender:"
+					raw_text = "[Localize('ocr_gui_2797')]"
 				}
 			}
 			blockoverride "extra" {

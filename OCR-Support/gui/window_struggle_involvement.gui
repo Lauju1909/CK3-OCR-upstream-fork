@@ -76,7 +76,7 @@ window = {
 					button_text = {
 						layoutpolicy_horizontal = expanding
 						blockoverride "text" {
-							raw_text = "[Select_CString(GetVariableSystem.Exists('involvement_desc'), 'Show', 'Hide')] [Localize('ocr_gui_1644')]"
+							raw_text = "[Select_CString(GetVariableSystem.Exists('involvement_desc'), Localize('ocr_gui_0047'), Localize('ocr_gui_1999'))] [Localize('ocr_gui_1644')]"
 						}
 						onclick = "[GetVariableSystem.Toggle('involvement_desc')]"
 						shortcut = map_mode_realms
@@ -277,12 +277,12 @@ window = {
 										blockoverride "bottom_pre" {
 											text_single = {
 												margin_right = -5
-												raw_text = "Involved,"
+												raw_text = "[Localize('ocr_gui_2391')]"
 												visible = "[Struggle.IsInvolvedCharacter(Character.Self)]"
 											}
 											text_single = {
 												margin_right = -5
-												raw_text = "Interloper,"
+												raw_text = "[Localize('ocr_gui_2392')]"
 												visible = "[Struggle.IsInterloperCharacter(Character.Self)]"
 											}
 											flowcontainer = {
@@ -290,7 +290,7 @@ window = {
 												using = agot_hide
 
 												text_single = {
-													raw_text = "Detractor,"
+													raw_text = "[Localize('ocr_gui_2849')]"
 													visible = "[Character.HasTrait( GetTrait( 'fp3_struggle_detractor' ) )]"
 													datacontext = "[GetTrait( 'fp3_struggle_detractor' )]"
 													tooltipwidget = {
@@ -298,7 +298,7 @@ window = {
 													}
 												}
 												text_single = {
-													raw_text = "Supporter,"
+													raw_text = "[Localize('ocr_gui_2850')]"
 													visible = "[Character.HasTrait( GetTrait( 'fp3_struggle_supporter' ) )]"
 													datacontext = "[GetTrait( 'fp3_struggle_supporter' )]"
 													tooltipwidget = {

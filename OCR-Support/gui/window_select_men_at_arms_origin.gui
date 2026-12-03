@@ -139,7 +139,7 @@ types OCR {
 			button_text = {
 				layoutpolicy_horizontal = expanding
 				blockoverride "text" {
-					raw_text = "Clear"
+					raw_text = "[Localize('ocr_gui_2836')]"
 				}
 				datacontext = "[GetPlayer.GetCapitalLocation.GetCounty.GetTitle]"
 				onclick = "[DefaultOnCoatOfArmsRightClick(Title.GetID)]"
@@ -164,7 +164,7 @@ types OCR {
 
 			text_single = {
 				block "temp" {
-					raw_text = "[GetDataModelSize( GetPlayer.MakeScope.GetList('maa_origins_temp'))] temp targets"
+					raw_text = "[GetDataModelSize( GetPlayer.MakeScope.GetList('maa_origins_temp'))][Localize('ocr_gui_2837')]"
 				}
 				layoutpolicy_horizontal = expanding
 			}
@@ -173,7 +173,7 @@ types OCR {
 		text_single = {
 			layoutpolicy_horizontal = expanding
 			block "action" {
-				raw_text = "Station [Regiment.GetName],"
+				raw_text = "[Localize('ocr_gui_2838')][Regiment.GetName],"
 			}
 		}
 
@@ -183,7 +183,7 @@ types OCR {
 
 			text_single = {
 				block "targets" {
-					raw_text = "[GetDataModelSize( GetPlayer.MakeScope.GetList('maa_origins'))] targets,"
+					raw_text = "[GetDataModelSize( GetPlayer.MakeScope.GetList('maa_origins'))][Localize('ocr_gui_2839')]"
 				}
 			}
 
@@ -208,7 +208,7 @@ types OCR {
 				}
 				shortcut = army_split_half
 				blockoverride "text" {
-					raw_text = "Filter"
+					raw_text = "[Localize('ocr_gui_2234')]"
 				}
 				blockoverride "extra" {
 					block "filtered" {}
@@ -441,7 +441,7 @@ types OCR {
 
 			text_single = {
 				layoutpolicy_horizontal = expanding
-				raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('outliner_provinces'))] pinned province[AddTextIf(GreaterThan_int32(GetDataModelSize(GetPlayer.MakeScope.GetList('outliner_provinces')), '(int32)1'), 's')][Localize('ocr_gui_1623')]"
+				raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('outliner_provinces'))][Localize('ocr_gui_2840')][AddTextIf(GreaterThan_int32(GetDataModelSize(GetPlayer.MakeScope.GetList('outliner_provinces')), '(int32)1'), 's')][Localize('ocr_gui_1623')]"
 			}
 
 			item = {

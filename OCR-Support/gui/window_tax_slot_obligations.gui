@@ -287,7 +287,7 @@
 									layoutpolicy_horizontal = expanding
 									onclick = "[Toggle('tax_warnings')]"
 									blockoverride "text" {
-										raw_text = "Warnings, [Collapse('tax_warnings')] [Localize('ocr_gui_0197')]"
+										raw_text = "[Localize('ocr_gui_2858')][Collapse('tax_warnings')] [Localize('ocr_gui_0197')]"
 									}
 								}
 

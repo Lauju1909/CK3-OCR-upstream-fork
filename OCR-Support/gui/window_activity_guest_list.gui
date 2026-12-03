@@ -107,7 +107,7 @@
 									button_text = {
 										blockoverride "pre" {
 											text_single = {
-												raw_text = "Invited"
+												raw_text = "[Localize('ocr_gui_2209')]"
 												visible = "[ActivityGuestListWindow.IsInviteRuleActive( OrderedActivityInviteRule.Self )]"
 											}
 											text_single = {
@@ -322,7 +322,7 @@
 
 															text_single = {
 																visible = "[LessThanOrEqualTo_CFixedPoint( ActivityGuestListWindow.GetJoinChance( CharacterListItem.Self ), '(CFixedPoint)0' )]"
-																raw_text = "Will decline."
+																raw_text = "[Localize('ocr_gui_2210')]"
 
 																tooltip = "ACTIVITY_GUEST_WILL_DECLINE"
 															}
@@ -344,7 +344,7 @@
 																visible = "[GreaterThan_CFixedPoint( ActivityGuestListWindow.GetJoinChance( CharacterListItem.Self ), '(CFixedPoint)0' )]"
 
 																text_single = {
-																	raw_text = "Will accept."
+																	raw_text = "[Localize('ocr_gui_2211')]"
 																}
 															}
 

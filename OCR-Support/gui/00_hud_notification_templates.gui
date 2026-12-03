@@ -2279,7 +2279,7 @@ types Notifications {
 
           text_single = {
             visible = "[GreaterThan_int32(GetDataModelSize(MessageFeedHandler.GetItems), '(int32)3')]"
-            raw_text = "3 Most recent:"
+            raw_text = "[Localize('ocr_gui_1904')]"
           }
 
           flowcontainer = {
@@ -3908,7 +3908,7 @@ types OCR {
 
         text_single = {
           visible = "[DataModelHasItems( InGameBottomBar.GetEpidemicsBorderingRealm )]"
-          raw_text = "[GetDataModelSize( InGameBottomBar.GetEpidemicsBorderingRealm )][AddTextIf(IsDataModelEmpty( InGameBottomBar.GetEpidemicsInRealm ), ' plagues')] nearby,"
+          raw_text = "[GetDataModelSize( InGameBottomBar.GetEpidemicsBorderingRealm )][AddTextIf(IsDataModelEmpty( InGameBottomBar.GetEpidemicsInRealm ), Localize('ocr_gui_1905'))][Localize('ocr_gui_1906')]"
         }
 
         text_single = {

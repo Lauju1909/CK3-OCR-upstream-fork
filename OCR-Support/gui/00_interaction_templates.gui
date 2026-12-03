@@ -362,12 +362,12 @@ types CharacterInteraction
 							using = locr_hide
 							spacing = 3
 							text_single = {
-								raw_text = "Guaranteed."
+								raw_text = "[Localize('ocr_gui_1907')]"
 								visible = "[And( MatchmakerTraitInfo.IsGuaranteed, Not(MatchmakerTraitInfo.CanUpgrade) )]"
 							}
 
 							text_single = {
-								raw_text = "Upgrade."
+								raw_text = "[Localize('ocr_gui_1908')]"
 								visible = "[MatchmakerTraitInfo.CanUpgrade]"
 							}
 						}
@@ -473,7 +473,7 @@ types CharacterInteraction
 						}
 
 						text_single = {
-							raw_text = "Leased out."
+							raw_text = "[Localize('ocr_gui_1909')]"
 							# tooltip = "REVOKE_TITLE_UNPRESSED_CLAIM"
 							visible = "[Title.HasLeasedOutVassal]"
 							tooltip = "GRANT_TITLE_LEASED_OUT_VASSAL"
@@ -510,7 +510,7 @@ types CharacterInteraction
 					}
 				}
 		    blockoverride "text" {
-	        raw_text = "[Artifact.GetNameNoTooltip], [Select_CString( StringIsEmpty(Artifact.GetRarity), 'common', Artifact.GetRarity)], [AddTextIf(IsIndexFirst, 'level ')][Artifact.MakeScope.ScriptValue('artifact_rarity_UI_svalue')] rarity"
+	        raw_text = "[Artifact.GetNameNoTooltip], [Select_CString( StringIsEmpty(Artifact.GetRarity), Localize('ocr_gui_1910'), Artifact.GetRarity)], [AddTextIf(IsIndexFirst, Localize('ocr_gui_1911'))][Artifact.MakeScope.ScriptValue('artifact_rarity_UI_svalue')][Localize('ocr_gui_1912')]"
 		    }
 				blockoverride "extra" {
 					spacing = 3
@@ -519,7 +519,7 @@ types CharacterInteraction
 					}
 					text_single = {
 						visible = "[GetPlayer.GetInventory.IsEquipped( Artifact.Self )]"
-						raw_text = "[Select_CString( Artifact.IsCourtArtifact, 'Displayed', 'Equipped' )]."
+						raw_text = "[Select_CString( Artifact.IsCourtArtifact, Localize('ocr_gui_1913'), Localize('ocr_gui_1914') )]."
 					}
 				}
 				tooltipwidget = {
@@ -632,7 +632,7 @@ types CharacterInteraction
 				blockoverride "pre" {
 					spacing = 3
 					text_single = {
-						raw_text = "Recepient:"
+						raw_text = "[Localize('ocr_gui_1915')]"
 					}
 				}
 
@@ -1009,7 +1009,7 @@ types CharacterInteraction
 
 		text_single = {
 			layoutpolicy_horizontal = expanding
-			raw_text = "Will happen:"
+			raw_text = "[Localize('ocr_gui_1916')]"
 			margin_left = 10
 		}
 
@@ -1960,7 +1960,7 @@ types InteractionCharacterList
 				text_single = {
 					visible = "[CharacterInteractionConfirmationWindow.IsSortedBy( 'obedience' )]"
 					datacontext = "[Character.GetObedienceBreakdown]"
-					raw_text = "[ValueBreakdown.GetFixedPointValue|0] obedience,"
+					raw_text = "[ValueBreakdown.GetFixedPointValue|0][Localize('ocr_gui_1917')]"
 
 					tooltip_visible = "[ValueBreakdown.HasTooltip]"
 
@@ -1993,7 +1993,7 @@ types InteractionCharacterList
 
 					text_single = {
 						visible = "[GreaterThan_CFixedPoint( CharacterInteractionConfirmationWindow.GetAcceptanceValue( CharacterListItem.Self ), '(CFixedPoint)0' )]"
-						raw_text = "Accepts, [CharacterInteractionConfirmationWindow.GetAcceptanceValue( CharacterListItem.Self )]"
+						raw_text = "[Localize('ocr_gui_1918')][CharacterInteractionConfirmationWindow.GetAcceptanceValue( CharacterListItem.Self )]"
 						# value = "[CharacterInteractionConfirmationWindow.GetAnswerScore]"
 						tooltip = "[CharacterInteractionConfirmationWindow.GetAcceptanceBreakdown( CharacterListItem.Self )]"
 						alwaystransparent = yes
@@ -2004,7 +2004,7 @@ types InteractionCharacterList
 					text_single = {
 						alwaystransparent = yes
 						visible = "[LessThanOrEqualTo_CFixedPoint( CharacterInteractionConfirmationWindow.GetAcceptanceValue( CharacterListItem.Self ), '(CFixedPoint)0' )]"
-						raw_text = "Refuses, [CharacterInteractionConfirmationWindow.GetAcceptanceValue( CharacterListItem.Self )]"
+						raw_text = "[Localize('ocr_gui_1919')][CharacterInteractionConfirmationWindow.GetAcceptanceValue( CharacterListItem.Self )]"
 						# value = "[CharacterInteractionConfirmationWindow.GetAnswerScore]"
 						tooltip = "[CharacterInteractionConfirmationWindow.GetAcceptanceBreakdown( CharacterListItem.Self )]"
 					}
@@ -2069,7 +2069,7 @@ types OCR {
 
 						blockoverride "extra" {
 							text_single = {
-								raw_text = "won't accept."
+								raw_text = "[Localize('ocr_gui_1920')]"
 								visible = "[And(Not(InteractionItem.IsMore), Not(InteractionItem.IsPotentialAccept))]"
 							}
 
@@ -2222,7 +2222,7 @@ types OCR {
 			onclick = "[InteractionCategoryItem.ShowMoreInteractions]"
 			visible = "[Or(Not(GetVariableSystem.Exists('action_category')), GetVariableSystem.HasValue('action_category', 'yes'))]"
 			blockoverride "text" {
-				raw_text = "[GetDataModelSize(InteractionCategoryItem.GetInteractions)] [InteractionCategoryItem.GetName] actions."
+				raw_text = "[GetDataModelSize(InteractionCategoryItem.GetInteractions)] [InteractionCategoryItem.GetName][Localize('ocr_gui_1921')]"
 			}
 			enabled = "[Isnt('ocr')]"
 		}

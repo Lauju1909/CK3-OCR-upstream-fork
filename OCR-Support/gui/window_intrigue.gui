@@ -87,7 +87,7 @@ window = {
 						}
 
 						text_single = {
-							raw_text = "[Select_CString(GetVariableSystem.HasValue( 'intrigue_view_tabs', 'schemes' ), 'selected.', 'hotkey Tab')]"
+							raw_text = "[Select_CString(GetVariableSystem.HasValue( 'intrigue_view_tabs', 'schemes' ), Localize('ocr_gui_1363'), Localize('ocr_gui_2690'))]"
 						}
 					}
 				}
@@ -110,7 +110,7 @@ window = {
 						}
 
 						text_single = {
-							raw_text = "[Select_CString(GetVariableSystem.HasValue( 'intrigue_view_tabs', 'hooks_and_secrets' ), 'selected.', 'hotkey Tab')]"
+							raw_text = "[Select_CString(GetVariableSystem.HasValue( 'intrigue_view_tabs', 'hooks_and_secrets' ), Localize('ocr_gui_1363'), Localize('ocr_gui_2690'))]"
 						}
 					}
 				}
@@ -150,7 +150,7 @@ window = {
 								shortcut = map_mode_dejure_empires
 								blockoverride "extra" {
 									text_single = {
-										raw_text = "[Select_CString( Hasnt('focused_scheme', 'yes'), 'Collapse', 'Expand')]"
+										raw_text = "[Select_CString( Hasnt('focused_scheme', 'yes'), Localize('ocr_gui_2691'), Localize('ocr_gui_2692'))]"
 									}
 									text_single = {
 										raw_text = "[Localize('ocr_gui_1343')]"
@@ -383,7 +383,7 @@ window = {
 
 								# tooltip = "INTRIGUE_WINDOW_STRONG_HOOKS_COUNT"
 								text_single = {
-									raw_text = "[IntrigueWindow.GetMyStrongHooksCount] strong hooks."
+									raw_text = "[IntrigueWindow.GetMyStrongHooksCount][Localize('ocr_gui_2693')]"
 								}
 
 								# button_text = {
@@ -417,12 +417,12 @@ window = {
 											}
 											blockoverride "extra" {
 												text_single = {
-													raw_text = " Strong."
+													raw_text = "[Localize('ocr_gui_2694')]"
 													align = left
 													visible = "[EqualTo_int32(Character.GetHookOrHookableSecretsFrame, '(int32)2')]"
 												}
 												text_single = {
-													raw_text = " Weak."
+													raw_text = "[Localize('ocr_gui_2695')]"
 													align = left
 													visible = "[EqualTo_int32(Character.GetHookOrHookableSecretsFrame, '(int32)1')]"
 												}
@@ -454,7 +454,7 @@ window = {
 							button_text = {
 								layoutpolicy_horizontal = expanding
 								blockoverride "text" {
-									raw_text = "[Localize('ocr_gui_1346')] [GetDataModelSize(IntrigueWindow.GetSecretsKnownToMe)] secrets. [Select_CString(GetVariableSystem.Exists('secrets_show_all'), 'Expanded', 'Collapsed')]."
+									raw_text = "[Localize('ocr_gui_1346')] [GetDataModelSize(IntrigueWindow.GetSecretsKnownToMe)][Localize('ocr_gui_2696')][Select_CString(GetVariableSystem.Exists('secrets_show_all'), Localize('ocr_gui_2248'), Localize('ocr_gui_2247'))]."
 								}
 								onclick = "[GetVariableSystem.Toggle( 'secrets_show_all' )]"
 							}
@@ -493,7 +493,7 @@ window = {
 								}
 
 								text_single = {
-									raw_text = " [IntrigueWindow.GetStrongHooksOnMeCount] strong hooks."
+									raw_text = " [IntrigueWindow.GetStrongHooksOnMeCount][Localize('ocr_gui_2693')]"
 								}
 
 								expand = { }
@@ -689,13 +689,13 @@ types OCR_old
 							}
 
 							text_single = {
-								raw_text = ", Weak hook secret."
+								raw_text = "[Localize('ocr_gui_2697')]"
 								visible = "[IntrigueWindowSecretItem.IsWeakHook( Character.Self )]"
 								tooltip = "INTRIGUE_WINDOW_BLACKMAIL_WEAK_HOOK_TT"
 							}
 
 							text_single = {
-								raw_text = ", Strong hook secret."
+								raw_text = "[Localize('ocr_gui_2698')]"
 								visible = "[IntrigueWindowSecretItem.IsStrongHook( Character.Self )]"
 								tooltip = "INTRIGUE_WINDOW_BLACKMAIL_STRONG_HOOK_TT"
 							}
@@ -821,7 +821,7 @@ types OCR
 						raw_text = "SCHEME_WIDGET_SUCCESS_CHANCE"
 					}
 					text_single = {
-						raw_text = "Chance"
+						raw_text = "[Localize('ocr_gui_2699')]"
 					}
 					comma = {}
 				}
@@ -833,7 +833,7 @@ types OCR
 					tooltip = "SCHEME_WINDOW_SUCCESS_TOOLTIP"
 
 					text_single = {
-						raw_text = "[Scheme.GetSuccessChance] percent"
+						raw_text = "[Scheme.GetSuccessChance][Localize('ocr_gui_2700')]"
 					}
 
 					text_single = {
@@ -876,7 +876,7 @@ types OCR
 					comma = {}
 
 					text_single = {
-						raw_text = "E, [Scheme.GetAgentCharges] advantages."
+						raw_text = "E, [Scheme.GetAgentCharges][Localize('ocr_gui_2701')]"
 					}
 				}
 			}
@@ -895,7 +895,7 @@ types OCR
 
 				text_single = {
 					visible = "[Scheme.IsUnfrozen]"
-					raw_text = "[Scheme.GetSuccessChanceGrowth|1]% growth per phase."
+					raw_text = "[Scheme.GetSuccessChanceGrowth|1][Localize('ocr_gui_2702')]"
 				}
 
 				text_single = {
@@ -1066,7 +1066,7 @@ types OCR
 							raw_text = "[GetDataModelSize(Scheme.GetModifiers)]"
 						}
 						text_single = {
-							raw_text = "modifiers:"
+							raw_text = "[Localize('ocr_gui_2703')]"
 						}
 					}
 				}
@@ -1974,7 +1974,7 @@ types IntrigueWindow
 					}
 
 					text_single = {
-						raw_text = "Modifiers:"
+						raw_text = "[Localize('ocr_gui_2704')]"
 						align = nobaseline
 						margin_left = 10
 					}

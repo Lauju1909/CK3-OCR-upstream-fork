@@ -232,7 +232,7 @@
 											text_single = {
 												name = "no_councillor"
 												visible = "[Not( Character.IsValid )]"
-												raw_text = "Vacant."
+												raw_text = "[Localize('ocr_gui_2107')]"
 											}
 
 											char_name = {
@@ -242,7 +242,7 @@
 												blockoverride "pre" {
 													margin_left = 0
 													text_single = {
-														raw_text = "current:"
+														raw_text = "[Localize('ocr_gui_2108')]"
 													}
 												}
 											}

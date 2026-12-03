@@ -83,7 +83,7 @@
 						spacing = 10
 
 						JominiMultiplayerTextbox = {
-							raw_text = "Review server id:"
+							raw_text = "[Localize('ocr_gui_2138')]"
 							autoresize = yes
 						}
 
@@ -99,7 +99,7 @@
 					button_text = {
 						layoutpolicy_horizontal = expanding
 						blockoverride "text" {
-							raw_text = "Join the game using the id."
+							raw_text = "[Localize('ocr_gui_2139')]"
 						}
 						minimumsize = { 220 0 }
 						onclick = "[JominiServerBrowserGui.JoinServerWithId]"
@@ -327,14 +327,14 @@
 
 						text_single = {
 							layoutpolicy_horizontal = expanding
-							raw_text = "Filters:"
+							raw_text = "[Localize('ocr_gui_2140')]"
 						}
 
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "pre" {
 								text_single = {
-									raw_text = "[Select_CString(JominiServerBrowserGui.IsHasPasswordFilterSet, 'Disabled', 'Enabled')],"
+									raw_text = "[Select_CString(JominiServerBrowserGui.IsHasPasswordFilterSet, Localize('ocr_gui_0222'), Localize('ocr_gui_1939'))],"
 								}
 							}
 					    blockoverride "text" {
@@ -347,7 +347,7 @@
 							layoutpolicy_horizontal = expanding
 						    blockoverride "pre" {
 								text_single = {
-									raw_text = "[Select_CString(JominiServerBrowserGui.IsSameVersionFilterSet, 'Enabled', 'Disabled')],"
+									raw_text = "[Select_CString(JominiServerBrowserGui.IsSameVersionFilterSet, Localize('ocr_gui_1939'), Localize('ocr_gui_0222'))],"
 								}
 					    }
 							blockoverride "text" {
@@ -361,7 +361,7 @@
 							visible = "[JominiMultiplayerIsCrossplayFilterAvailable]"
 						    blockoverride "pre" {
 								text_single = {
-									raw_text = "[Select_CString(JominiServerBrowserGui.IsCrossPlatformFilterSet, 'Disabled', 'Enabled')],"
+									raw_text = "[Select_CString(JominiServerBrowserGui.IsCrossPlatformFilterSet, Localize('ocr_gui_0222'), Localize('ocr_gui_1939'))],"
 								}
 					    }
 							blockoverride "text" {
@@ -400,7 +400,7 @@
 				button_text = {
 					layoutpolicy_horizontal = expanding
 				    blockoverride "text" {
-				        raw_text = "[Select_CString(GetVariableSystem.Exists('mp_sorting'), 'Hide', 'Show')] [Localize('ocr_gui_0480')]"
+				        raw_text = "[Select_CString(GetVariableSystem.Exists('mp_sorting'), Localize('ocr_gui_1999'), Localize('ocr_gui_0047'))] [Localize('ocr_gui_0480')]"
 				    }
 					onclick = "[GetVariableSystem.Toggle('mp_sorting')]"
 					shortcut = mapmode_culture_secondary
@@ -446,7 +446,7 @@
 													}
 
 													text_single = {
-														raw_text = "Join"
+														raw_text = "[Localize('ocr_gui_2141')]"
 													}
 
 													text_single = {
@@ -461,7 +461,7 @@
 													}
 
 													text_single = {
-														raw_text = "checksum: [JominiServer.GetVersion]"
+														raw_text = "[Localize('ocr_gui_2142')][JominiServer.GetVersion]"
 													}
 
 													text_single = {
@@ -1820,7 +1820,7 @@ types JominiMultiplayerLobby
 								visible = "[Not( IsPreparationLobby )]"
 								# And( LobbyView.CanControl( Character.GetPlayable ), Character.IsRuler )
 								blockoverride "text" {
-									raw_text = "Start game as [Character.GetUINameNoTooltip], [Character.GetAge] [Localize('ocr_gui_0484')]"
+									raw_text = "[Localize('ocr_gui_2143')][Character.GetUINameNoTooltip], [Character.GetAge] [Localize('ocr_gui_0484')]"
 								}
 
 								blockoverride "disabled" {
@@ -2066,7 +2066,7 @@ types JominiMultiplayerLobby
 								layoutpolicy_horizontal = expanding
 								datacontext = "[LobbyView.GetSelectedPlayable.GetCharacter.GetPlayerHeir]"
 								visible = "[Character.IsValid]"
-								raw_text = "Heir: [Character.GetUINameNoTooltip]."
+								raw_text = "[Localize('ocr_gui_2144')][Character.GetUINameNoTooltip]."
 							}
 						}
 
@@ -2351,10 +2351,10 @@ types JominiMultiplayerLobby
 			}
 			blockoverride "extra" {
 				text_single = {
-					raw_text = " game"
+					raw_text = "[Localize('ocr_gui_2145')]"
 				}
 				text_single = {
-					raw_text = " as [GetPlayer.GetFirstNameNoTooltip]"
+					raw_text = "[Localize('ocr_gui_2018')][GetPlayer.GetFirstNameNoTooltip]"
 					visible = "[GetPlayer.IsValid]"
 				}
 				dot = { }
@@ -2916,7 +2916,7 @@ types JominiMultiplayerGameTypes
 
 					text_single = {
 						visible = "[Character.GetPrimarySpouse.IsValid]"
-						raw_text = "Married."
+						raw_text = "[Localize('ocr_gui_2146')]"
 					}
 					text_single = {
 						raw_text = "[Character.GetGovernment.GetAdjectiveNoTooltip],"

@@ -137,7 +137,7 @@
 
 			text_single = {
 				layoutpolicy_horizontal = expanding
-				raw_text = "Note, the game might report that it crashed on exit."
+				raw_text = "[Localize('ocr_gui_2800')]"
 			}
 			text_single = {
 				layoutpolicy_horizontal = expanding

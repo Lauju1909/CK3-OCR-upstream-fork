@@ -211,7 +211,7 @@ window = {
 															tooltip = "[Character.GetOpinionBreakdownText( GetPlayer )]"
 														}
 														text_single = {
-															raw_text = "Intimidated."
+															raw_text = "[Localize('ocr_gui_2620')]"
 															visible = "[Character.ShouldShowDreadEffectIconFor( GetPlayer )]"
 															tooltip = "[Character.GetDreadEffectTooltipFor( GetPlayer )]"
 														}
@@ -232,7 +232,7 @@ window = {
 														tooltip = "[Character.HookTooltip]"
 
 														# layoutpolicy_horizontal = expanding
-														raw_text = "Strong hook."
+														raw_text = "[Localize('ocr_gui_2102')]"
 														# visible = "[Character.PlayerHasHooksOrHookableSecrets]"
 													}
 
@@ -254,7 +254,7 @@ window = {
 													}
 
 													text_single = {
-														raw_text = "Imprisoned."
+														raw_text = "[Localize('ocr_gui_2621')]"
 														visible = "[Character.IsImprisoned]"
 													}
 												}
@@ -887,7 +887,7 @@ types  FactionWindow
 			}
 			blockoverride "extra" {
 				text_single = {
-					raw_text = "faction."
+					raw_text = "[Localize('ocr_gui_2622')]"
 				}
 			}
 			blockoverride "disabled" {
@@ -1072,7 +1072,7 @@ types  FactionWindow
 					spacing = 5
 					text_single = {
 						align = left
-						raw_text = "[Select_CString(FactionItem.AreMembersVisible, 'Expand.', 'Collapse.')]"
+						raw_text = "[Select_CString(FactionItem.AreMembersVisible, Localize('ocr_gui_2623'), Localize('ocr_gui_2624'))]"
 					}
 				}
 				onclick = "[FactionItem.ShowHideMembersFrame]"
@@ -1126,7 +1126,7 @@ types  FactionWindow
 									tooltip = "[Character.GetOpinionBreakdownText( GetPlayer )]"
 								}
 								text_single = {
-									raw_text = "Intimidated."
+									raw_text = "[Localize('ocr_gui_2620')]"
 									visible = "[Character.ShouldShowDreadEffectIconFor( GetPlayer )]"
 									tooltip = "[Character.GetDreadEffectTooltipFor( GetPlayer )]"
 								}

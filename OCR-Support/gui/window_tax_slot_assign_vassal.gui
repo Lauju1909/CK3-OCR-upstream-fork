@@ -242,7 +242,7 @@
 									spacing = 3
 
 									text_single = {
-										raw_text = "[Localize('ocr_gui_0263')] [Character.GetFirstNamePossessiveOrMyNoTooltip] jurisdiction,"
+										raw_text = "[Localize('ocr_gui_0263')] [Character.GetFirstNamePossessiveOrMyNoTooltip][Localize('ocr_gui_2856')]"
 									}
 
 									text_single = {
@@ -389,7 +389,7 @@
 											spacing = 3
 
 											text_single = {
-												raw_text = "[TaxSlot.GetTaxedVassalsAmount] [Localize('ocr_gui_0081')] [TaxSlot.GetVassalLimit] taxpayers,"
+												raw_text = "[TaxSlot.GetTaxedVassalsAmount] [Localize('ocr_gui_0081')] [TaxSlot.GetVassalLimit][Localize('ocr_gui_2857')]"
 											}
 
 											text_single = {

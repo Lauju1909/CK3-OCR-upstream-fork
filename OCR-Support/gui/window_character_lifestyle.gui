@@ -174,7 +174,7 @@ window = {
 					shortcut = army_split_half
 
 					blockoverride "text" {
-						raw_text = "[Select_CString(GetVariableSystem.Exists('hide_foci'), 'Show', 'Hide')] [Localize('ocr_gui_0885')] [Select_CString(GetVariableSystem.Exists('hide_foci'), 'hide', 'show')] [Localize('ocr_gui_0886')]"
+						raw_text = "[Select_CString(GetVariableSystem.Exists('hide_foci'), Localize('ocr_gui_0047'), Localize('ocr_gui_1999'))] [Localize('ocr_gui_0885')] [Select_CString(GetVariableSystem.Exists('hide_foci'), Localize('ocr_gui_2294'), Localize('ocr_gui_1265'))] [Localize('ocr_gui_0886')]"
 					}
 					onclick = "[GetVariableSystem.Toggle('hide_foci')]"
 				}
@@ -464,7 +464,7 @@ window = {
 										visible = "[Isnt('focused_perk_tree')]"
 									}
 									blockoverride "text" {
-										raw_text = "[PerkGuiTree.GetName], [GetDataModelSize(PerkGuiTree.GetItems)] [Localize('ocr_gui_0889')] [CountItems] unlocked."
+										raw_text = "[PerkGuiTree.GetName], [GetDataModelSize(PerkGuiTree.GetItems)] [Localize('ocr_gui_0889')] [CountItems][Localize('ocr_gui_2367')]"
 										hbox = {
 											datamodel = "[PerkGuiTree.GetItems]"
 											name = "items"
@@ -557,7 +557,7 @@ window = {
 															visible = "[And(CharacterLifestyleWindow.CanSelectPerk( Perk.Self ), Character.GetLifestyle.IsValid)]"
 														}
 														text_single = {
-															raw_text = "Trait"
+															raw_text = "[Localize('ocr_gui_2368')]"
 															visible = "[Perk.IsFinisher]"
 														}
 													}
@@ -567,7 +567,7 @@ window = {
 													}
 													blockoverride "extra" {
 														text_single = {
-															raw_text = "Unlocked."
+															raw_text = "[Localize('ocr_gui_2369')]"
 															visible = "[Character.HasPerk( Perk.Self )]"
 														}
 
@@ -614,7 +614,7 @@ window = {
 
 														text_single = {
 															visible = "[Perk.IsFinisher]"
-															raw_text = "Finisher."
+															raw_text = "[Localize('ocr_gui_2370')]"
 														}
 
 														# text_single = {
@@ -648,7 +648,7 @@ window = {
 															visible = "[And(CharacterLifestyleWindow.CanSelectPerk( Perk.Self ), Character.GetLifestyle.IsValid)]"
 														}
 														text_single = {
-															raw_text = "trait"
+															raw_text = "[Localize('ocr_gui_2371')]"
 															visible = "[Perk.IsFinisher]"
 														}
 													}
@@ -658,7 +658,7 @@ window = {
 													}
 													blockoverride "extra" {
 														text_single = {
-															raw_text = "Unlocked."
+															raw_text = "[Localize('ocr_gui_2369')]"
 															visible = "[Character.HasPerk( Perk.Self )]"
 														}
 
@@ -684,7 +684,7 @@ window = {
 
 															text_single = {
 																visible = "[EqualTo_int32(PdxGuiWidget.AccessParent.FindChild('items').CountVisibleChildren, '(int32)0')]"
-																raw_text = "Finisher."
+																raw_text = "[Localize('ocr_gui_2370')]"
 															}
 
 															flowcontainer = {
@@ -732,7 +732,7 @@ window = {
 
 									text_single = {
 										layoutpolicy_horizontal = expanding
-										raw_text = "Tree structure:"
+										raw_text = "[Localize('ocr_gui_2372')]"
 									}
 
 									flowcontainer = {
@@ -791,7 +791,7 @@ window = {
 
 												text_single = {
 													visible = "[GreaterThan_int32(PdxGuiWidget.AccessParent.FindChild('items').CountVisibleChildren, '(int32)1')]"
-													raw_text = "[Localize('ocr_gui_0894')] [PdxGuiWidget.AccessParent.FindChild('items').CountVisibleChildren] paths after [Perk.GetName( Character.Self )]."
+													raw_text = "[Localize('ocr_gui_0894')] [PdxGuiWidget.AccessParent.FindChild('items').CountVisibleChildren][Localize('ocr_gui_2373')][Perk.GetName( Character.Self )]."
 												}
 
 												flowcontainer = {
@@ -831,7 +831,7 @@ window = {
 
 												text_single = {
 													visible = "[GreaterThan_int32(PdxGuiWidget.AccessParent.FindChild('items').CountVisibleChildren, '(int32)1')]"
-													raw_text = "The [PdxGuiWidget.AccessParent.FindChild('items').CountVisibleChildren] [Localize('ocr_gui_0895')] [Perk.GetName( Character.Self )]."
+													raw_text = "[Localize('ocr_gui_2374')][PdxGuiWidget.AccessParent.FindChild('items').CountVisibleChildren] [Localize('ocr_gui_0895')] [Perk.GetName( Character.Self )]."
 												}
 
 												flowcontainer = {
@@ -999,7 +999,7 @@ types OCR {
 		}
 
 		text_single = {
-			raw_text = "[CountItems] children."
+			raw_text = "[CountItems][Localize('ocr_gui_2375')]"
 			flowcontainer = {
 				datamodel = "[PerkGuiTree.GetConnections]"
 				name = "items"

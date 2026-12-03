@@ -303,7 +303,7 @@
 			}
 			text_single = {
 				visible = "[CourtAmenitiesWindow.IsCategoryOnCooldown( CourtAmenitiesCategoryItem.Self )]"
-				raw_text = "On cooldown."
+				raw_text = "[Localize('ocr_gui_2531')]"
 			}
 		}
 	}

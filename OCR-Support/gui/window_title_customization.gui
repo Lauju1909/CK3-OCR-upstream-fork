@@ -96,7 +96,7 @@
 							onclick = "[TitleCustomizationWindow.ToggleUsesDefiniteForm]"
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "[Select_CString(TitleCustomizationWindow.UsesDefiniteForm, 'Enabled short style', 'Short style disabled')][Localize('ocr_gui_1610')]"
+								raw_text = "[Select_CString(TitleCustomizationWindow.UsesDefiniteForm, Localize('ocr_gui_2829'), Localize('ocr_gui_2830'))][Localize('ocr_gui_1610')]"
 							}
 						}
 

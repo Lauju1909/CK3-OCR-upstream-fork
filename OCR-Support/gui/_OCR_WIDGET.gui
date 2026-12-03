@@ -74,7 +74,7 @@ window = {
 			}
 
 			button_primary = {
-				raw_text = "Prev"
+				raw_text = "[Localize('ocr_gui_1940')]"
 				onclick = "[GetScriptedGui('prev_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('page', MakeScopeFlag('rules_page')).End )]"
 			}
 
@@ -288,7 +288,7 @@ window = {
 				}
 				text_single = {
 					visible = no#"[GetVariableSystem.Exists('travel_type')]"
-					raw_text = "Tooltip shows extra information."
+					raw_text = "[Localize('ocr_gui_1941')]"
 				}
 				text_single = {
 					raw_text = "[Localize('ocr_gui_0097')]"
@@ -333,13 +333,13 @@ window = {
 		blockoverride "ocr_header" {
 			text_single = {
 				layoutpolicy_horizontal = expanding
-				raw_text = "Map grid"
+				raw_text = "[Localize('ocr_gui_1942')]"
 			}
 
 			button_text = {
 				layoutpolicy_horizontal = expanding
 				blockoverride "text" {
-					raw_text = "Set up map!"
+					raw_text = "[Localize('ocr_gui_1943')]"
 				}
 				onclick = "[GetScriptedGui('set_up_county_grid').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 			}
@@ -403,7 +403,7 @@ window = {
 			text_single = {
 				layoutpolicy_horizontal = expanding
 				visible = no
-				raw_text = "Provinces: [GetDataModelSize(GetPlayer.MakeScope.GetList('map_provinces'))]"
+				raw_text = "[Localize('ocr_gui_1944')][GetDataModelSize(GetPlayer.MakeScope.GetList('map_provinces'))]"
 			}
 
 			hbox = {
@@ -411,10 +411,10 @@ window = {
 				spacing = 3
 
 				text_single = {
-					raw_text = "[GetPlayer.MakeScope.Var('x_county_grid').GetValue] east,"
+					raw_text = "[GetPlayer.MakeScope.Var('x_county_grid').GetValue][Localize('ocr_gui_1945')]"
 				}
 				text_single = {
-					raw_text = "[GetPlayer.MakeScope.Var('y_county_grid').GetValue] north,"
+					raw_text = "[GetPlayer.MakeScope.Var('y_county_grid').GetValue][Localize('ocr_gui_1946')]"
 				}
 
 				text_single = {
@@ -437,11 +437,11 @@ window = {
 				visible = no
 
 				text_single = {
-					raw_text = "Story:"
+					raw_text = "[Localize('ocr_gui_1947')]"
 				}
 
 				text_single = {
-					raw_text = "[Story.MakeScope.Var('y').GetValue] north,"
+					raw_text = "[Story.MakeScope.Var('y').GetValue][Localize('ocr_gui_1946')]"
 				}
 
 				expand = {}
@@ -572,12 +572,12 @@ window = {
 
 					text_single = {
 						visible = "[ShowRoot('is_river', Province)]"
-						raw_text = "river,"
+						raw_text = "[Localize('ocr_gui_1948')]"
 					}
 
 					text_single = {
 						visible = "[GreaterThan_CFixedPoint( Sval('adjacent_rivers', Province), '(CFixedPoint)2')]"
-						raw_text = "Fork,"
+						raw_text = "[Localize('ocr_gui_1949')]"
 					}
 
 					text_single = {
@@ -617,7 +617,7 @@ window = {
 					}
 
 					text_single = {
-						raw_text = "[GetDataModelSize(Scope.GetProvince.MakeScope.GetList('river_parts'))] parts long,"
+						raw_text = "[GetDataModelSize(Scope.GetProvince.MakeScope.GetList('river_parts'))][Localize('ocr_gui_1950')]"
 					}
 
 				    expand = { }
@@ -627,7 +627,7 @@ window = {
 					layoutpolicy_horizontal = expanding
 					onclick = "[Toggle('hide_river_info')]"
 				    blockoverride "text" {
-				        raw_text = "[Select_CString(Is('hide_river_info'), 'Show info with Shift E', 'Hide info with E')]."
+				        raw_text = "[Select_CString(Is('hide_river_info'), Localize('ocr_gui_1951'), Localize('ocr_gui_1952'))]."
 				    }
 				}
 
@@ -684,7 +684,7 @@ window = {
 
 						text_single = {
 							layoutpolicy_horizontal = expanding
-							raw_text = "[GetDataModelSize(SEA.MakeScope.GetList('river_forks'))] forks,"
+							raw_text = "[GetDataModelSize(SEA.MakeScope.GetList('river_forks'))][Localize('ocr_gui_1953')]"
 						}
 
 						vbox = {
@@ -705,7 +705,7 @@ window = {
 
 						text_single = {
 							layoutpolicy_horizontal = expanding
-							raw_text = "[Localize('ocr_gui_0103')] [GetDataModelSize(SEA.MakeScope.GetList('river_sources'))] sources,"
+							raw_text = "[Localize('ocr_gui_0103')] [GetDataModelSize(SEA.MakeScope.GetList('river_sources'))][Localize('ocr_gui_1954')]"
 							visible = "[GreaterThan_int32(GetDataModelSize(SEA.MakeScope.GetList('river_sources')), '(int32)1')]"
 						}
 
@@ -736,7 +736,7 @@ window = {
 
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "Adjacencies:"
+					raw_text = "[Localize('ocr_gui_1955')]"
 				}
 				# seas
 				vbox = {
@@ -782,12 +782,12 @@ window = {
 								blockoverride "sea_info_pre" {
 									text_single = {
 										visible = "[GreaterThan_CFixedPoint( Sval('adjacent_rivers', Scope.GetProvince), '(CFixedPoint)2')]"
-										raw_text = "Fork,"
+										raw_text = "[Localize('ocr_gui_1949')]"
 									}
 								}
 								blockoverride "sea_info" {
 									text_single = {
-										raw_text = "[Sval('adjacent_holdings', Scope.GetProvince)] shores."
+										raw_text = "[Sval('adjacent_holdings', Scope.GetProvince)][Localize('ocr_gui_1956')]"
 									}
 								}
 							}
@@ -857,7 +857,7 @@ window = {
 
 				shortcut = mapmode_empires_secondary
 				blockoverride "text" {
-					raw_text = "[Select_CString(ShowAdd('is_in_outliner', GetPlayer, Province), 'Unpin from', 'Pin to')] [Localize('ocr_gui_0111')]"
+					raw_text = "[Select_CString(ShowAdd('is_in_outliner', GetPlayer, Province), Localize('ocr_gui_1957'), Localize('ocr_gui_1958'))] [Localize('ocr_gui_0111')]"
 				}
 				onclick = "[ClickAdd('add_province_to_outliner', GetPlayer, Province)]"
 			}

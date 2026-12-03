@@ -53,12 +53,12 @@
 				}
 
 				text_single = {
-					raw_text = "Tier [AddTextIf(TaskContract.IsEasy, 'one')][AddTextIf(TaskContract.IsMedium, 'two')][AddTextIf(TaskContract.IsHard, 'three')]"
+					raw_text = "[Localize('ocr_gui_2167')][AddTextIf(TaskContract.IsEasy, Localize('ocr_gui_2168'))][AddTextIf(TaskContract.IsMedium, Localize('ocr_gui_2169'))][AddTextIf(TaskContract.IsHard, Localize('ocr_gui_2170'))]"
 				}
 
 				text_single = {
 					visible = "[TaskContract.IsCriminal]"
-					raw_text = "criminal"
+					raw_text = "[Localize('ocr_gui_2171')]"
 				}
 
 				text_single = {
@@ -85,7 +85,7 @@
 				visible = "[Character.IsValid]"
 				using = char_click
 				blockoverride "text" {
-					raw_text = "Contractor:"
+					raw_text = "[Localize('ocr_gui_2172')]"
 				}
 				blockoverride "extra" {
 					text_single = {
@@ -121,7 +121,7 @@
 				datacontext = "[TaskContract.GetLocation]"
 				layoutpolicy_horizontal = expanding
 				blockoverride "text" {
-					raw_text = "Location:"
+					raw_text = "[Localize('ocr_gui_2854')]"
 				}
 				blockoverride "extra" {
 					text_single = {
@@ -196,7 +196,7 @@
 				shortcut = mapmode_house_secondary
 				onclick = "[Toggle('contract_request')]"
 				blockoverride "text" {
-					raw_text = "Request,"
+					raw_text = "[Localize('ocr_gui_2855')]"
 				}
 				blockoverride "extra" {
 					text_single = {

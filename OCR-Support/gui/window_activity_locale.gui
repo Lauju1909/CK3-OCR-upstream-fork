@@ -210,7 +210,7 @@
 							spacing = 3
 
 							text_single = {
-								raw_text = "[GetDataModelSize(GetAllActivityLocales)] locales,"
+								raw_text = "[GetDataModelSize(GetAllActivityLocales)][Localize('ocr_gui_2216')]"
 
 								widget = {
 									visible = "[GreaterThan_int32( PdxGuiWidget.AccessParent.FindChild('open_locales').CountVisibleChildren, '(int32)0')]"
@@ -344,13 +344,13 @@
 					shortcut = mapmode_house_secondary
 					onclick = "[Toggle('locale_desc')]"
 					blockoverride "text" {
-						raw_text = "[Select_CString(Isnt('locale_desc'), 'Hide', 'Show')] [Localize('ocr_gui_0002')]"
+						raw_text = "[Select_CString(Isnt('locale_desc'), Localize('ocr_gui_1999'), Localize('ocr_gui_0047'))] [Localize('ocr_gui_0002')]"
 					}
 				}
 
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "Quick reference:"
+					raw_text = "[Localize('ocr_gui_2217')]"
 				}
 
 				hbox_activity_progress_ocr = {
@@ -495,7 +495,7 @@
 
 						text_single = {
 							layoutpolicy_horizontal = expanding
-							raw_text = "Spectating [ActivityPhase.GetName]."
+							raw_text = "[Localize('ocr_gui_2218')][ActivityPhase.GetName]."
 							visible = "[Not(And( CharacterHasPtV, IsCharacterQualified ))]"
 						}
 
@@ -564,7 +564,7 @@
 								spacing = 3
 
 								text_single = {
-									raw_text = "Visit [GetDataModelSize(GetAllActivityLocales)] locales,"
+									raw_text = "[Localize('ocr_gui_2219')][GetDataModelSize(GetAllActivityLocales)][Localize('ocr_gui_2216')]"
 								}
 
 								# text_single = {
@@ -644,7 +644,7 @@
 								onclick = "[GetVariableSystem.Toggle( 'expand_tournament_leaderboard' )]"
 								shortcut = character_finder
 								blockoverride "text" {
-									raw_text = "[Localize('ocr_gui_0201')] [GetDataModelSize(ActivityLocaleWindow.GetCurrentPhaseGuestSubset( 'contestant' ))] contestants, C."
+									raw_text = "[Localize('ocr_gui_0201')] [GetDataModelSize(ActivityLocaleWindow.GetCurrentPhaseGuestSubset( 'contestant' ))][Localize('ocr_gui_2220')]"
 								}
 							}
 						}
@@ -795,11 +795,11 @@
 
 														text_single = {
 															visible = "[IsPlayerCompetingInPhase]"
-															raw_text = "participating."
+															raw_text = "[Localize('ocr_gui_1991')]"
 														}
 														text_single = {
 															visible = "[Not(IsPlayerCompetingInPhase)]"
-															raw_text = "spectating."
+															raw_text = "[Localize('ocr_gui_1992')]"
 														}
 
 													}
@@ -829,7 +829,7 @@
 													shortcut = "mapmode_kingdoms_secondary"
 													blockoverride "pre" {
 														text_single = {
-															raw_text = "Intent"
+															raw_text = "[Localize('ocr_gui_2206')]"
 														}
 														text_single = {
 															margin_left = -3

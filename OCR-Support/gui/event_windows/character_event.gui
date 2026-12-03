@@ -94,7 +94,7 @@ types OCR {
 					block "activity event" {
 						visible = no
 					}
-					raw_text = "Activity"
+					raw_text = "[Localize('ocr_gui_2008')]"
 				}
 
 				block "event_name" {
@@ -1772,12 +1772,12 @@ types OCR {
 			}
 
 			text_single = {
-				raw_text = "Special"
+				raw_text = "[Localize('ocr_gui_2009')]"
 				visible = "[And(EventOption.HasFlag('special'), Not(EventOption.HasFlag('dangerous')))]"
 			}
 
 			text_single = {
-				raw_text = "Dangerous"
+				raw_text = "[Localize('ocr_gui_2010')]"
 				visible = "[EventOption.HasFlag('dangerous')]"
 			}
 
@@ -1827,12 +1827,12 @@ types OCR {
 							spacing = 3
 
 							text_single = {
-								raw_text = "Gain"
+								raw_text = "[Localize('ocr_gui_2011')]"
 								visible = "[OptionEffectItem.IsGain]"
 							}
 
 							text_single = {
-								raw_text = "Lose"
+								raw_text = "[Localize('ocr_gui_2012')]"
 								visible = "[OptionEffectItem.IsLoss]"
 							}
 
@@ -1870,12 +1870,12 @@ types OCR {
 						}
 
 						text_single = {
-							raw_text = "Death!"
+							raw_text = "[Localize('ocr_gui_2013')]"
 							visible = "[OptionEffectItem.IsDeath]"
 						}
 
 						text_single = {
-							raw_text = "Scheme."
+							raw_text = "[Localize('ocr_gui_2014')]"
 							visible = "[OptionEffectItem.IsScheme]"
 							# texture = "[OptionEffectItem.GetScheme.GetIcon]"
 						}

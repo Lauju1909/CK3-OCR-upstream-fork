@@ -117,7 +117,7 @@
 								layoutpolicy_horizontal = expanding
 
 								text_single = {
-									raw_text = "Will provide:"
+									raw_text = "[Localize('ocr_gui_2126')]"
 									layoutpolicy_horizontal = expanding
 									visible = "[Not( ModifySubjectContractInteractionWindow.IsPreviewSameAsCurrent )]"
 								}
@@ -131,7 +131,7 @@
 									text_single = {
 										visible = "[ModifySubjectContractInteractionWindow.IsPreviewSameAsCurrent]"
 										layoutpolicy_horizontal = expanding
-										raw_text = "[CharacterInteractionConfirmationWindow.GetRecipient.GetFirstNameNoTooltip] provides:"
+										raw_text = "[CharacterInteractionConfirmationWindow.GetRecipient.GetFirstNameNoTooltip][Localize('ocr_gui_2127')]"
 									}
 
 									hbox = {
@@ -646,7 +646,7 @@ types OCR_Contract {
 							visible = "[And(ModifySubjectContractInteractionWindow.IsObligationLevelSelected( ModifySubjectContractInteractionWindowObligationLevelOption.Self ), Not(ModifySubjectContractInteractionWindow.IsObligationLevelEnabled( ModifySubjectContractInteractionWindowObligationLevelOption.Self )))]"
 						}
 						text_single = {
-							raw_text = "Revoke."
+							raw_text = "[Localize('ocr_gui_2128')]"
 							visible = "[ModifySubjectContractInteractionWindow.IsObligationLevelSelected( ModifySubjectContractInteractionWindowObligationLevelOption.Self )]"
 						}
 					}

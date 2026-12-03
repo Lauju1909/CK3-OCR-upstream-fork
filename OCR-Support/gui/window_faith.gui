@@ -123,7 +123,7 @@ window = {
 				visible = "[Isnt('faith_view_tabs')]"
 
 				text_single = {
-					raw_text = "Menus:"
+					raw_text = "[Localize('ocr_gui_2625')]"
 				}
 
 				button_text = {
@@ -163,7 +163,7 @@ window = {
 						}
 					}
 					blockoverride "text" {
-						raw_text = "Followers."
+						raw_text = "[Localize('ocr_gui_2626')]"
 					}
 					shortcut = "speed_3"
 					shortcut = _kp_3
@@ -174,7 +174,7 @@ window = {
 				button_text = {
 					shortcut = editor_autosave
 					blockoverride "text" {
-						raw_text = "A, Adjacent faiths."
+						raw_text = "[Localize('ocr_gui_2627')]"
 					}
 					onclick = "[GetScriptedGui('adjacent_faiths_ocr').Execute( GuiScope.SetRoot( Faith.MakeScope ).AddScope('player', GetPlayer.MakeScope).End )]"
 					onclick = "[Set('faith_view_tabs', 'adjacent faiths')]"
@@ -345,22 +345,22 @@ window = {
 							}
 
 							text_single = {
-								raw_text = "[Faith.MakeScope.ScriptValue('num_faith_sinners')] sinners,"
+								raw_text = "[Faith.MakeScope.ScriptValue('num_faith_sinners')][Localize('ocr_gui_2628')]"
 							}
 
 							text_single = {
-								raw_text = "[Faith.MakeScope.ScriptValue('num_faith_virtuous')] virtuous,"
+								raw_text = "[Faith.MakeScope.ScriptValue('num_faith_virtuous')][Localize('ocr_gui_2629')]"
 							}
 
 							text_single = {
 								visible = "[GetScriptedGui('has_excommunication').IsShown( GuiScope.SetRoot( Faith.MakeScope ).End )]"
-								raw_text = "[Faith.MakeScope.ScriptValue('num_faith_excommunicated')] excommunicated,"
+								raw_text = "[Faith.MakeScope.ScriptValue('num_faith_excommunicated')][Localize('ocr_gui_2630')]"
 							}
 						}
 
 						text_single = {
 							visible = "[Not(GetScriptedGui('faith_has_rulers').IsShown( GuiScope.SetRoot( Faith.MakeScope ).End ))]"
-							raw_text = "[Faith.MakeScope.ScriptValue('faith_followers')] followers."
+							raw_text = "[Faith.MakeScope.ScriptValue('faith_followers')][Localize('ocr_gui_2582')]"
 						}
 					}
 				}
@@ -374,7 +374,7 @@ window = {
 
 					blockoverride "extra" {
 						text_single = {
-							raw_text = "[Faith.GetAdherentNamePluralNoTooltip] hold [Faith.MakeScope.ScriptValue('faith_holders_wrong_counties')] [Localize('ocr_gui_1259')]"
+							raw_text = "[Faith.GetAdherentNamePluralNoTooltip][Localize('ocr_gui_2631')][Faith.MakeScope.ScriptValue('faith_holders_wrong_counties')] [Localize('ocr_gui_1259')]"
 						}
 						text_single = {
 							raw_text = "[Localize('ocr_gui_1162')] [Faith.MakeScope.ScriptValue('faith_holders_convert_counties')]."
@@ -391,7 +391,7 @@ window = {
 					layoutpolicy_horizontal = expanding
 					onclick = "[Set('faith_view_tabs', 'holy sites')]"
 					blockoverride "text" {
-						raw_text = "[GetDataModelSize(FaithWindow.GetHolySites)] holy sites,"
+						raw_text = "[GetDataModelSize(FaithWindow.GetHolySites)][Localize('ocr_gui_2632')]"
 					}
 					blockoverride "extra" {
 						text_single = {
@@ -423,7 +423,7 @@ window = {
 							}
 
 							text_single = {
-								raw_text = "[Faith.GetYearlyFervorChange|=+2] per year. F."
+								raw_text = "[Faith.GetYearlyFervorChange|=+2][Localize('ocr_gui_2633')]"
 								tooltip = "FERVOR_TT"
 							}
 						}
@@ -475,7 +475,7 @@ window = {
 					onclick = "[Set('faith_view_tabs', 'beliefs')]"
 					onclick = "[Set('doctrines', 'tenets')]"
 					blockoverride "text" {
-						raw_text = "Core tenets:"
+						raw_text = "[Localize('ocr_gui_2634')]"
 					}
 
 					blockoverride "extra" {
@@ -588,7 +588,7 @@ window = {
 					layoutpolicy_horizontal = expanding
 
 					text_single = {
-						raw_text = "Crimes [PdxGuiWidget.AccessParent.FindChild('crimes').CountVisibleChildren]:"
+						raw_text = "[Localize('ocr_gui_2635')][PdxGuiWidget.AccessParent.FindChild('crimes').CountVisibleChildren]:"
 					}
 
 					flowcontainer = {
@@ -660,7 +660,7 @@ window = {
 							onclick = "[ToggleFilteredCharacterInteractionMenu(Character.Self, 'interaction_category_religion')]"
 							onclick = "[Set('filtered_actions', 'yes')]"
 							blockoverride "text" {
-								raw_text = "[GetNumberOfValidInteractionsWithFilter(Character.Self, 'interaction_category_religion')] [head_of_faith|E] Interactions, Z."
+								raw_text = "[GetNumberOfValidInteractionsWithFilter(Character.Self, 'interaction_category_religion')] [head_of_faith|E][Localize('ocr_gui_2254')]"
 							}
 						}
 
@@ -775,7 +775,7 @@ window = {
 						spacing = -1
 
 						text_single = {
-							raw_text = "Links:"
+							raw_text = "[Localize('ocr_gui_2636')]"
 						}
 
 						button_text = {
@@ -783,7 +783,7 @@ window = {
 							shortcut = _kp_1
 							onclick = "[Set('doctrines', 'tenets')]"
 							blockoverride "text" {
-								raw_text = "Tenets one."
+								raw_text = "[Localize('ocr_gui_2637')]"
 							}
 						}
 						button_text = {
@@ -791,7 +791,7 @@ window = {
 							shortcut = _kp_2
 							onclick = "[Set('doctrines', 'main')]"
 							blockoverride "text" {
-								raw_text = "Main 2."
+								raw_text = "[Localize('ocr_gui_2638')]"
 							}
 						}
 						button_text = {
@@ -799,7 +799,7 @@ window = {
 							shortcut = _kp_3
 							onclick = "[Set('doctrines', 'marriage')]"
 							blockoverride "text" {
-								raw_text = "Marriage 3."
+								raw_text = "[Localize('ocr_gui_2639')]"
 							}
 						}
 						button_text = {
@@ -807,7 +807,7 @@ window = {
 							shortcut = _kp_4
 							onclick = "[Set('doctrines', 'crime')]"
 							blockoverride "text" {
-								raw_text = "Crimes 4."
+								raw_text = "[Localize('ocr_gui_2640')]"
 							}
 						}
 						button_text = {
@@ -815,7 +815,7 @@ window = {
 							shortcut = _kp_5
 							onclick = "[Set('doctrines', 'clergy')]"
 							blockoverride "text" {
-								raw_text = "Clergy 5."
+								raw_text = "[Localize('ocr_gui_2641')]"
 							}
 						}
 						button_text = {
@@ -823,7 +823,7 @@ window = {
 							shortcut = character_finder
 							onclick = "[Set('doctrines', 'special')]"
 							blockoverride "text" {
-								raw_text = "special C."
+								raw_text = "[Localize('ocr_gui_2642')]"
 							}
 						}
 
@@ -1018,7 +1018,7 @@ window = {
 						spacing = 3
 
 						text_single = {
-							raw_text = "[GetDataModelSize(FaithWindow.GetHolySites)] holy sites,"
+							raw_text = "[GetDataModelSize(FaithWindow.GetHolySites)][Localize('ocr_gui_2632')]"
 						}
 						text_single = {
 							visible = "[GetScriptedGui('all_holy_sites_held_by_faith').IsShown( GuiScope.SetRoot( Faith.MakeScope ).End )]"
@@ -1052,7 +1052,7 @@ window = {
 					button_text = {
 						shortcut = army_split_half
 						blockoverride "text" {
-							raw_text = "[Select_CString(GetVariableSystem.Exists('holy_site_effects'), 'Show', 'Hide')] [Localize('ocr_gui_1262')]"
+							raw_text = "[Select_CString(GetVariableSystem.Exists('holy_site_effects'), Localize('ocr_gui_0047'), Localize('ocr_gui_1999'))] [Localize('ocr_gui_1262')]"
 						}
 						layoutpolicy_horizontal = expanding
 						onclick = "[GetVariableSystem.Toggle('holy_site_effects')]"
@@ -1102,11 +1102,11 @@ window = {
 							onclick = "[GetScriptedGui('faith_followers').Execute( GuiScope.SetRoot( Faith.MakeScope ).AddScope('player', GetPlayer.MakeScope ).End )]"
 							blockoverride "pre" {
 								text_single = {
-									raw_text = "[GetDataModelSize(FaithWindow.GetFaith.MakeScope.GetList('followers'))] [FaithWindow.GetFaith.GetAdjectiveNoTooltip] [Select_CString(GetPlayer.MakeScope.Var('faith_followers_filter').IsSet, 'followers', 'rulers')],"
+									raw_text = "[GetDataModelSize(FaithWindow.GetFaith.MakeScope.GetList('followers'))] [FaithWindow.GetFaith.GetAdjectiveNoTooltip] [Select_CString(GetPlayer.MakeScope.Var('faith_followers_filter').IsSet, Localize('ocr_gui_2643'), Localize('ocr_gui_2644'))],"
 								}
 							}
 							blockoverride "text" {
-								raw_text = "[Localize('ocr_gui_1265')] [Select_CString(GetPlayer.MakeScope.Var('faith_followers_filter').IsSet, 'rulers only', 'all followers')], F."
+								raw_text = "[Localize('ocr_gui_1265')] [Select_CString(GetPlayer.MakeScope.Var('faith_followers_filter').IsSet, Localize('ocr_gui_2645'), Localize('ocr_gui_2646'))], F."
 							}
 						}
 					}
@@ -1232,11 +1232,11 @@ window = {
 										}
 										text_single = {
 											visible = "[EqualTo_string(GetPlayer.MakeScope.Var('faith_followers_sort').GetFlagName, 'sins')]"
-											raw_text = "[Character.MakeScope.ScriptValue('num_of_sins')] sins,"
+											raw_text = "[Character.MakeScope.ScriptValue('num_of_sins')][Localize('ocr_gui_2560')]"
 										}
 										text_single = {
 											visible = "[EqualTo_string(GetPlayer.MakeScope.Var('faith_followers_sort').GetFlagName, 'virtues')]"
-											raw_text = "[Character.MakeScope.ScriptValue('num_of_virtues')] virtues,"
+											raw_text = "[Character.MakeScope.ScriptValue('num_of_virtues')][Localize('ocr_gui_2561')]"
 										}
 										text_single = {
 											raw_text = "[Character.RealmSize] [Localize('ocr_gui_0116')]"
@@ -1274,10 +1274,10 @@ window = {
 							onclick = "[GetScriptedGui('faith_counties_ocr').Execute( GuiScope.SetRoot( Faith.MakeScope ).AddScope('player', GetPlayer.MakeScope ).End )]"
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "[GetDataModelSize(Faith.MakeScope.GetList('faith_counties'))] [Localize('ocr_gui_0693')][AddTextIf(GetPlayer.MakeScope.Var('faith_counties_filter').IsSet, ' held by non-believers')]."
+									raw_text = "[GetDataModelSize(Faith.MakeScope.GetList('faith_counties'))] [Localize('ocr_gui_0693')][AddTextIf(GetPlayer.MakeScope.Var('faith_counties_filter').IsSet, Localize('ocr_gui_2647'))]."
 								}
 								text_single = {
-									raw_text = "[Localize('ocr_gui_0047')] [Select_CString(GetPlayer.MakeScope.Var('faith_counties_filter').IsSet, 'all', 'held by non-believers')] F,"
+									raw_text = "[Localize('ocr_gui_0047')] [Select_CString(GetPlayer.MakeScope.Var('faith_counties_filter').IsSet, Localize('ocr_gui_0955'), Localize('ocr_gui_2648'))] F,"
 								}
 							}
 						}
@@ -1448,7 +1448,7 @@ window = {
 				# }
 
 				text_single = {
-					raw_text = "[GetDataModelSize(ReligionWindow.GetFaiths)] [AddTextIf(ReligionWindow.ShowOnlyReligionFaiths, ReligionWindow.GetReligion.GetAdjectiveNoTooltip)][AddTextIf(ReligionWindow.ShowOnlyReligionFaiths, ' ')]faiths."
+					raw_text = "[GetDataModelSize(ReligionWindow.GetFaiths)] [AddTextIf(ReligionWindow.ShowOnlyReligionFaiths, ReligionWindow.GetReligion.GetAdjectiveNoTooltip)][AddTextIf(ReligionWindow.ShowOnlyReligionFaiths, ' ')][Localize('ocr_gui_2649')]"
 				}
 
 				expand = {}
@@ -1461,7 +1461,7 @@ window = {
 				name = "tabs"
 
 				text_single = {
-					raw_text = "Menus:"
+					raw_text = "[Localize('ocr_gui_2625')]"
 				}
 
 				button_text = {
@@ -1516,7 +1516,7 @@ window = {
 						}
 					}
 					blockoverride "text" {
-						raw_text = "Followers."
+						raw_text = "[Localize('ocr_gui_2626')]"
 					}
 					shortcut = "speed_4"
 					shortcut = _kp_4
@@ -1538,7 +1538,7 @@ window = {
 					layoutpolicy_horizontal = expanding
 					button_text = {
 						blockoverride "text" {
-							raw_text = "[Select_CString(ReligionWindow.ShowOnlyReligionFaiths, 'Show all existing faiths', 'Show only fiaths of this religion')]."
+							raw_text = "[Select_CString(ReligionWindow.ShowOnlyReligionFaiths, Localize('ocr_gui_2650'), Localize('ocr_gui_2651'))]."
 						}
 						onclick = "[ReligionWindow.OnShowOnlyReligionFaiths]"
 					}
@@ -1885,7 +1885,7 @@ types OCR {
 									raw_text = "[HolySite.GetBarony.GetHolder.GetTopLiege.GetPrimaryTitle.GetNameNoTierNoTooltip],"
 								}
 								text_single = {
-									raw_text = "[HolySite.GetBarony.GetHolder.GetTopLiege.GetMilitaryStrengthText] strong."
+									raw_text = "[HolySite.GetBarony.GetHolder.GetTopLiege.GetMilitaryStrengthText][Localize('ocr_gui_2652')]"
 								}
 							}
 						}
@@ -1916,7 +1916,7 @@ types OCR {
 
 								blockoverride "pre" {
 									text_single = {
-										raw_text = "Holder: "
+										raw_text = "[Localize('ocr_gui_2653')]"
 									}
 								}
 							}
@@ -1936,7 +1936,7 @@ types OCR {
 					text_multi_wide = {
 						visible = "[Isnt('holy_site_effects')]"
 						layoutpolicy_horizontal = expanding
-						raw_text = "[AddTextIf(Not(GuiHolySiteItem.IsHeldByFaith), 'Inactive ')][Localize('ocr_gui_1272')] [HolySite.GetEffectDesc( GuiHolySiteItem.GetFaith )]"
+						raw_text = "[AddTextIf(Not(GuiHolySiteItem.IsHeldByFaith), Localize('ocr_gui_2654'))][Localize('ocr_gui_1272')] [HolySite.GetEffectDesc( GuiHolySiteItem.GetFaith )]"
 					}
 				}
 			}

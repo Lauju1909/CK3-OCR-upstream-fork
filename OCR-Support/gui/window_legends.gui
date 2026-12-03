@@ -277,7 +277,7 @@
 
 							blockoverride "label"
 							{
-								raw_text = "[GetDataModelSize(LegendsWindow.GetLibraryLegends)] legends"
+								raw_text = "[GetDataModelSize(LegendsWindow.GetLibraryLegends)][Localize('ocr_gui_2735')]"
 							}
 							blockoverride "not_empty" {
 								visible = "[DataModelHasItems( LegendsWindow.GetLibraryLegends )]"
@@ -291,7 +291,7 @@
 							}
 							blockoverride "date" {
 								text_single = {
-									raw_text = "Spread during"
+									raw_text = "[Localize('ocr_gui_2736')]"
 								}
 								text_single = {
 									raw_text = "LEGEND_DURATION_COMPLETED"
@@ -445,7 +445,7 @@ types OCRLegends
 			# visible = no
 
 			text_single = {
-				raw_text = "[GetDataModelSize(Legend.MakeScope.GetList('legend_baronies'))] baronies:"
+				raw_text = "[GetDataModelSize(Legend.MakeScope.GetList('legend_baronies'))][Localize('ocr_gui_2737')]"
 			}
 
 			datamodel = "[Legend.MakeScope.GetList('legend_baronies')]"
@@ -494,7 +494,7 @@ types OCRLegends
 			tooltip = "game_concept_promoted_legend_desc"
 			text_single = {
 				name = "spread"
-				raw_text = "Spread in "
+				raw_text = "[Localize('ocr_gui_2738')]"
 			}
 
 			text_single = {
@@ -576,15 +576,15 @@ types OCRLegends
 
 			text_single = {
 				visible = "[Legend.HasQuality( 'famed' )]"
-				raw_text = "1st"
+				raw_text = "[Localize('ocr_gui_2739')]"
 			}
 			text_single = {
 				visible = "[Legend.HasQuality( 'illustrious' )]"
-				raw_text = "2nd"
+				raw_text = "[Localize('ocr_gui_2740')]"
 			}
 			text_single = {
 				visible = "[Legend.HasQuality( 'mythical' )]"
-				raw_text = "3rd"
+				raw_text = "[Localize('ocr_gui_2741')]"
 			}
 
 			text_single = {
@@ -603,7 +603,7 @@ types OCRLegends
 			using = char_click
 			blockoverride "extra" {
 				text_single = {
-					raw_text = "[Character.GetUINameNoTooltip|U] [CharAreIs(Character)] the [legend_protagonist|e]."
+					raw_text = "[Character.GetUINameNoTooltip|U] [CharAreIs(Character)][Localize('ocr_gui_2732')][legend_protagonist|e]."
 				}
 			}
 		}
@@ -615,7 +615,7 @@ types OCRLegends
 			using = char_click
 			blockoverride "extra" {
 				text_single = {
-					raw_text = "[Character.GetUINameNoTooltip|U] [CharAreIs(Character)] the [legend_protagonist|e][AddTextIf(ObjectsEqual(Legend.GetOwner, Legend.GetProtagonist), ' and owner')]."
+					raw_text = "[Character.GetUINameNoTooltip|U] [CharAreIs(Character)][Localize('ocr_gui_2732')][legend_protagonist|e][AddTextIf(ObjectsEqual(Legend.GetOwner, Legend.GetProtagonist), Localize('ocr_gui_2742'))]."
 				}
 			}
 		}
@@ -675,7 +675,7 @@ types OCRLegends
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						raw_text = "[GetDataModelSize(LegendItem.GetModifiers)] legend modifiers."
+						raw_text = "[GetDataModelSize(LegendItem.GetModifiers)][Localize('ocr_gui_2743')]"
 					}
 
 					vbox = {
@@ -1038,15 +1038,15 @@ types OCRSeeds
 
 			text_single = {
 				visible = "[LegendSeed.HasQuality( 'famed' )]"
-				raw_text = "1st"
+				raw_text = "[Localize('ocr_gui_2739')]"
 			}
 			text_single = {
 				visible = "[LegendSeed.HasQuality( 'illustrious' )]"
-				raw_text = "2nd"
+				raw_text = "[Localize('ocr_gui_2740')]"
 			}
 			text_single = {
 				visible = "[LegendSeed.HasQuality( 'mythical' )]"
-				raw_text = "3rd"
+				raw_text = "[Localize('ocr_gui_2741')]"
 			}
 
 			text_single = {
@@ -1107,7 +1107,7 @@ types OCRSeeds
 		# 	visible = "[Not(Character.CanCreateLegend( LegendSeed.Self ))]"
 		# }
 		blockoverride "text" {
-			raw_text = "[Select_CString( Character.CanCreateLegend( LegendSeed.Self ), 'Create', 'Preview')]"
+			raw_text = "[Select_CString( Character.CanCreateLegend( LegendSeed.Self ), Localize('ocr_gui_2323'), Localize('ocr_gui_2744'))]"
 		}
 		# enabled = "[Character.CanCreateLegend( LegendSeed.Self )]"
 
@@ -1127,7 +1127,7 @@ types OCRSeeds
 		# enabled = "[Character.CanCreateTriggeredLegend( TriggeredLegendSeed.Self )]"
 
 		blockoverride "text" {
-			raw_text = "[Select_CString( Character.CanCreateTriggeredLegend( TriggeredLegendSeed.Self ), 'Create', 'Preview')]"
+			raw_text = "[Select_CString( Character.CanCreateTriggeredLegend( TriggeredLegendSeed.Self ), Localize('ocr_gui_2323'), Localize('ocr_gui_2744'))]"
 		}
 
 		tooltip = "CREATE_TRIGGERED_LEGEND_TOOLTIP"

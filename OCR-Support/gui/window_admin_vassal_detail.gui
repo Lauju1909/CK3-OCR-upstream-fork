@@ -71,7 +71,7 @@
 					spacing = 3
 
 					text_single = {
-						raw_text = "Borders"
+						raw_text = "[Localize('ocr_gui_2252')]"
 					}
 
 					datamodel = "[DataModelFirst(Title.MakeScope.GetList('bordering_realms'), Min_int32('(int32)2', GetDataModelSize(Title.MakeScope.GetList('bordering_realms'))))]"
@@ -234,7 +234,7 @@
 					button_text = {
 						using = title_click
 						blockoverride "text" {
-							raw_text = "[Character.GetTitleAsNameNoTooltip] holds [GuiScope.SetRoot( Title.MakeScope ).AddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title')] [Localize('ocr_gui_0081')] [Title.MakeScope.ScriptValue('counties_in_title')] [Localize('ocr_gui_0616')]"
+							raw_text = "[Character.GetTitleAsNameNoTooltip][Localize('ocr_gui_2253')][GuiScope.SetRoot( Title.MakeScope ).AddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title')] [Localize('ocr_gui_0081')] [Title.MakeScope.ScriptValue('counties_in_title')] [Localize('ocr_gui_0616')]"
 						}
 					}
 
@@ -346,7 +346,7 @@
 						shortcut = decrease_speed_2
 						onclick = "[Set('filtered_actions', 'yes')]"
 						blockoverride "text" {
-							raw_text = "[GetNumberOfValidInteractionsWithFilter(Character.Self, 'admin_governor')] [Character.Custom('GetGovernorConceptNoTooltip')] Interactions, Z."
+							raw_text = "[GetNumberOfValidInteractionsWithFilter(Character.Self, 'admin_governor')] [Character.Custom('GetGovernorConceptNoTooltip')][Localize('ocr_gui_2254')]"
 						}
 						visible = "[And( Not(Character.IsLocalPlayer), Not( Character.IsIndependentRuler ))]"
 
@@ -442,7 +442,7 @@
 
 						text_single = {
 							visible = "[Not(Character.HasTraitByKey('governor'))]"
-							raw_text = "[Localize('ocr_gui_0621')] [GetTrait('governor').GetName(Character.Self)] trait."
+							raw_text = "[Localize('ocr_gui_0621')] [GetTrait('governor').GetName(Character.Self)][Localize('ocr_gui_2255')]"
 						}
 					}
 
@@ -490,7 +490,7 @@
 
 							text_single = {
 								visible = "[GreaterThan_CFixedPoint(SubjectContract.GetTaxRatioForLiege, '(CFixedPoint)0')]"
-								raw_text = "[Localize('ocr_gui_0199')] [Divide_CFixedPoint(AdminVassalDetailView.GetTaxContribution, SubjectContract.GetTaxRatioForLiege)|1] max"
+								raw_text = "[Localize('ocr_gui_0199')] [Divide_CFixedPoint(AdminVassalDetailView.GetTaxContribution, SubjectContract.GetTaxRatioForLiege)|1][Localize('ocr_gui_2256')]"
 							}
 
 							dot_l = {}
@@ -514,7 +514,7 @@
 
 							text_single = {
 								visible = "[GreaterThan_CFixedPoint(SubjectContract.GetLevyRatioForLiege, '(CFixedPoint)0')]"
-								raw_text = "[Localize('ocr_gui_0199')] [Divide_CFixedPoint(AdminVassalDetailView.GetLevyContribution, SubjectContract.GetLevyRatioForLiege)|0] max"
+								raw_text = "[Localize('ocr_gui_0199')] [Divide_CFixedPoint(AdminVassalDetailView.GetLevyContribution, SubjectContract.GetLevyRatioForLiege)|0][Localize('ocr_gui_2256')]"
 							}
 
 							dot_l = {}
@@ -1168,7 +1168,7 @@ types OCR
 		blockoverride "extra" {
 			text_single = {
 				block "show_button" {}
-				raw_text = "[Select_CString(DynastyHouse.GetHeadOfHouse.IsLocalPlayer, 'click to change', 'click for details')]."
+				raw_text = "[Select_CString(DynastyHouse.GetHeadOfHouse.IsLocalPlayer, Localize('ocr_gui_1141'), Localize('ocr_gui_2257'))]."
 			}
 		}
 	}

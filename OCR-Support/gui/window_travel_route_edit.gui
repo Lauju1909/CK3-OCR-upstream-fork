@@ -138,7 +138,7 @@
 				text_single = {
 					visible = "[Isnt('adding_poi_here')]"
 					layoutpolicy_horizontal = expanding
-					raw_text = "[GetDataModelSize(TravelPlanData.GetDestinations)] destinations:"
+					raw_text = "[GetDataModelSize(TravelPlanData.GetDestinations)][Localize('ocr_gui_2896')]"
 				}
 
 				item = {
@@ -156,7 +156,7 @@
 							text_single = {
 								visible = "[Not(TravelRouteEditWindow.IsSelectingProvince)]"
 								layoutpolicy_horizontal = expanding
-								raw_text = "[GetDataModelSize(TravelPlanDestination.GetWaypoints)] Detours:"
+								raw_text = "[GetDataModelSize(TravelPlanDestination.GetWaypoints)][Localize('ocr_gui_2897')]"
 							}
 
 							item = {
@@ -608,7 +608,7 @@ types OCR
 				}
 				text_single = {
 					visible = "[ObjectsEqual(Scope.GetProvince, TravelPlanWaypoint.GetProvince)]"
-					raw_text = "Same place."
+					raw_text = "[Localize('ocr_gui_2898')]"
 				}
 			}
 		}

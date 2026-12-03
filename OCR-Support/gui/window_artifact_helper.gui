@@ -81,7 +81,7 @@ type artifact_test_helper_window = window {
 
 			vbox = {
 				button_standard = {
-					raw_text = "Create"
+					raw_text = "[Localize('ocr_gui_2323')]"
 					onclick = "[ArtifactHelperWindow.CreateArtifact]"
 					enabled = "[ArtifactHelperWindow.CanCreate]"
 					raw_tooltip = "Create new artifact with selected properties. All options must be selected"
@@ -130,7 +130,7 @@ type artifact_test_helper_window = window {
 
 			button_tab = {
 				layoutpolicy_horizontal = expanding
-				raw_text = "Visual Type"
+				raw_text = "[Localize('ocr_gui_2324')]"
 				raw_tooltip = "Show entities available for currently selected visual type"
 				onclick = "[ArtifactHelperWindow.SetEntitiesCategory( 'visual_type' )]"
 				down = "[ArtifactHelperWindow.IsEntitiesCategory( 'visual_type' )]"
@@ -180,7 +180,7 @@ type artifact_test_helper_window = window {
 				maximumsize = { 220 -1 }
 
 				text_single = {
-					raw_text = "Visual type"
+					raw_text = "[Localize('ocr_gui_2325')]"
 				}
 
 				scrollbox = {
@@ -212,7 +212,7 @@ type artifact_test_helper_window = window {
 				layoutpolicy_vertical = expanding
 
 				text_single = {
-					raw_text = "Entity"
+					raw_text = "[Localize('ocr_gui_2326')]"
 				}
 
 				scrollbox = {

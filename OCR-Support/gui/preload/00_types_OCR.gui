@@ -545,7 +545,7 @@ types OcrSharedTypes {
 			onrightclick = "[DefaultOnCharacterRightClick(Character.GetID)]"
 		}
 		blockoverride "text" {
-			raw_text = "[Select_CString(Not(Character.IsLocalPlayer), Character.GetPrimaryTitle.GetNameNoTierNoTooltip, 'you')][AddTextIf(Not(Character.IsLocalPlayer),', ')][AddTextIf(Not(Character.IsLocalPlayer), Character.GetTitleAsNameNoTooltip)][AddTextIf(Not(Character.IsLocalPlayer),' ')][AddTextIf(Not(Character.IsLocalPlayer), Character.GetFirstNameNoTooltip)]."
+			raw_text = "[Select_CString(Not(Character.IsLocalPlayer), Character.GetPrimaryTitle.GetNameNoTierNoTooltip, Localize('ocr_gui_2147'))][AddTextIf(Not(Character.IsLocalPlayer),', ')][AddTextIf(Not(Character.IsLocalPlayer), Character.GetTitleAsNameNoTooltip)][AddTextIf(Not(Character.IsLocalPlayer),' ')][AddTextIf(Not(Character.IsLocalPlayer), Character.GetFirstNameNoTooltip)]."
 			block "width" {
 				max_width = 450
 			}
@@ -694,7 +694,7 @@ types OcrSharedTypes {
 		}
 
 		text_single = {
-			raw_text = "Autohotkey shortcuts:"
+			raw_text = "[Localize('ocr_gui_2148')]"
 		}
 		text_single = {
 			raw_text = "[Localize('ocr_gui_1843')]"
@@ -730,7 +730,7 @@ types OcrSharedTypes {
 			raw_text = "[Localize('ocr_gui_1853')]"
 		}
 		text_single = {
-			raw_text = "i, Inventory."
+			raw_text = "[Localize('ocr_gui_2149')]"
 		}
 		text_single = {
 			raw_text = "[Localize('ocr_gui_1854')]"
@@ -895,7 +895,7 @@ types OcrSharedTypes {
 		button_text = {
 			shortcut = character_window
 			blockoverride "text" {
-				raw_text = "F one"
+				raw_text = "[Localize('ocr_gui_2150')]"
 			}
 			visible = "[IsIndex('(int32)0')]"
 			block "click" { }
@@ -927,7 +927,7 @@ types OcrSharedTypes {
 		button_text = {
 			shortcut = court_window
 			blockoverride "text" {
-				raw_text = "F five"
+				raw_text = "[Localize('ocr_gui_2022')]"
 			}
 			visible = "[IsIndex('(int32)4')]"
 			block "click" { }
@@ -951,7 +951,7 @@ types OcrSharedTypes {
 		button_text = {
 			shortcut = decision_window
 			blockoverride "text" {
-				raw_text = "F eight"
+				raw_text = "[Localize('ocr_gui_2151')]"
 			}
 			visible = "[IsIndex('(int32)7')]"
 			block "click" { }
@@ -967,7 +967,7 @@ types OcrSharedTypes {
 		button_text = {
 			shortcut = encyclopedia
 			blockoverride "text" {
-				raw_text = "F ten"
+				raw_text = "[Localize('ocr_gui_2152')]"
 			}
 			visible = "[IsIndex('(int32)9')]"
 			block "click" { }

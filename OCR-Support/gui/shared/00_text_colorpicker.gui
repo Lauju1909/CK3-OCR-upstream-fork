@@ -95,19 +95,19 @@ types OCR
         }
 
         check_color = {
-          blockoverride "text" { raw_text = "hue" }
+          blockoverride "text" { raw_text = "[Localize('ocr_gui_2173')]" }
           name = "radio_color_hue"
         }
         check_color = {
-          blockoverride "text" { raw_text = "green" }
+          blockoverride "text" { raw_text = "[Localize('ocr_gui_2174')]" }
           name = "radio_color_green"
         }
         check_color = {
-          blockoverride "text" { raw_text = "red" }
+          blockoverride "text" { raw_text = "[Localize('ocr_gui_2175')]" }
           name = "radio_color_red"
         }
         check_color = {
-          blockoverride "text" { raw_text = "blue" }
+          blockoverride "text" { raw_text = "[Localize('ocr_gui_2176')]" }
           name = "radio_color_blue"
         }
         check_color = {
@@ -115,38 +115,38 @@ types OCR
           name = "radio_color_alpha"
         }
         check_color = {
-          blockoverride "text" { raw_text = "value" }
+          blockoverride "text" { raw_text = "[Localize('ocr_gui_2177')]" }
           name = "radio_color_value"
         }
         check_color = {
-          blockoverride "text" { raw_text = "saturation" }
+          blockoverride "text" { raw_text = "[Localize('ocr_gui_2178')]" }
           name = "radio_color_saturation"
         }
         text_colorbox = {
           blockoverride "text" {
-            raw_text = "hue"
+            raw_text = "[Localize('ocr_gui_2173')]"
           }
           name = "editbox_color_hue"
         }
         text_colorbox = {
           name = "editbox_color_saturation"
-					blockoverride "text" { raw_text = "saturation" }
+					blockoverride "text" { raw_text = "[Localize('ocr_gui_2178')]" }
         }
         text_colorbox = {
           name = "editbox_color_value"
-					blockoverride "text" { raw_text = "value" }
+					blockoverride "text" { raw_text = "[Localize('ocr_gui_2177')]" }
         }
         text_colorbox = {
           name = "editbox_color_red"
-					blockoverride "text" { raw_text = "red" }
+					blockoverride "text" { raw_text = "[Localize('ocr_gui_2175')]" }
         }
         text_colorbox = {
           name = "editbox_color_green"
-					blockoverride "text" { raw_text = "green" }
+					blockoverride "text" { raw_text = "[Localize('ocr_gui_2174')]" }
         }
         text_colorbox = {
           name = "editbox_color_blue"
-					blockoverride "text" { raw_text = "blue" }
+					blockoverride "text" { raw_text = "[Localize('ocr_gui_2176')]" }
         }
         text_colorbox = {
           name = "editbox_color_alpha"

@@ -86,7 +86,7 @@
 							}
 							text_single = {
 								visible = "[IsIndexFirst]"
-								raw_text = "contribution"
+								raw_text = "[Localize('ocr_gui_2705')]"
 							}
 							comma = {}
 						}

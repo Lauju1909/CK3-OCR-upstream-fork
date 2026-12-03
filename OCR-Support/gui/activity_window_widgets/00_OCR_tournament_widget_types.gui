@@ -15,7 +15,7 @@ types OCR
 			}
 			text_single = {
 				visible = "[And(Not( GreaterThan_CFixedPoint( GetCharacterPtV, '(CFixedPoint)0') ), Activity.IsCurrentPhaseActive)]"
-				raw_text = "Knocked out,"
+				raw_text = "[Localize('ocr_gui_1980')]"
 			}
 			text_single = {
 				# visible = "[Character.IsLocalPlayer]"
@@ -120,7 +120,7 @@ types OCR
 
 			text_single = {
 				layoutpolicy_horizontal = expanding
-				raw_text = "[PdxGuiWidget.FindChild('not_qualified').CountVisibleChildren] won't qualify:"
+				raw_text = "[PdxGuiWidget.FindChild('not_qualified').CountVisibleChildren][Localize('ocr_gui_1981')]"
 
 				vbox = {
 					name = "not_qualified"

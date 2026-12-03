@@ -24,7 +24,7 @@
 
 				text_single = {
 					visible = "[Is('focused_album')]"
-					raw_text = "[Get('focused_album')], [GetDataModelSize(MusicPlayer.AccessTracksFromSelectedCategory)] tracks."
+					raw_text = "[Get('focused_album')], [GetDataModelSize(MusicPlayer.AccessTracksFromSelectedCategory)][Localize('ocr_gui_2132')]"
 				}
 
 				expand = {}
@@ -33,7 +33,7 @@
 			text_single = {
 				layoutpolicy_horizontal = expanding
 				visible = "[MusicPlayer.IsPlayingTrackSelectable]"
-				raw_text = "[AddTextIf(MusicPlayer.IsPlaying, 'Playing: ')][MusicPlayer.GetPlayingTrackName]."
+				raw_text = "[AddTextIf(MusicPlayer.IsPlaying, Localize('ocr_gui_2133'))][MusicPlayer.GetPlayingTrackName]."
 			}
 
 			flowcontainer = {
@@ -155,7 +155,7 @@
 							}
 							text_single = {
 								visible = "[IsIndexFirst]"
-								raw_text = "tracks"
+								raw_text = "[Localize('ocr_gui_2134')]"
 							}
 
 							dot_l = {}
@@ -198,7 +198,7 @@
 							}
 							text_single = {
 								visible = "[MusicTrack.IsPlaying]"
-								raw_text = "playing,"
+								raw_text = "[Localize('ocr_gui_2135')]"
 							}
 						}
 					}

@@ -99,7 +99,7 @@
 
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "Existing saves:"
+					raw_text = "[Localize('ocr_gui_2835')]"
 				}
 
 				scrollbox = {
