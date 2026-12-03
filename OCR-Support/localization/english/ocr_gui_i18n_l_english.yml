@@ -1981,3 +1981,7 @@
  ocr_gui_hidden:0 "Hidden"
  ocr_gui_visible:0 "Visible"
  ocr_gui_randomize:0 "Randomize:"
+ ocr_gui_max_reached:0 " Maximum reached."
+ ocr_gui_leader:0 "Leader,"
+ ocr_gui_hide_lower:0 "hide"
+ ocr_gui_show_lower:0 "show"

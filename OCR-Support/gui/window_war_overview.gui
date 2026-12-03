@@ -1,4 +1,4 @@
-﻿### WAR OVERVIEW WINDOW
+### WAR OVERVIEW WINDOW
 window = {
 	gfxtype = windowgfx
 	name = "war_overview_window"
@@ -321,7 +321,7 @@ window = {
 				}
 
 				text_single = {
-					raw_text = "[WarOverviewWindow.GetBattlesWarScore] [Localize('ocr_gui_1758')][AddTextIf(WarOverviewWindow.IsBattlesWarScoreCapped, ' Maximum reached.')]"
+					raw_text = "[WarOverviewWindow.GetBattlesWarScore] [Localize('ocr_gui_1758')][AddLocalizationIf(WarOverviewWindow.IsBattlesWarScoreCapped, 'ocr_gui_max_reached')]"
 					tooltip = "[WarOverviewWindow.GetBattlesWarScoreTooltip]"
 				}
 
@@ -360,7 +360,7 @@ window = {
 						blockoverride "pre" {
 							text_single = {
 								margin_right = 3
-								raw_text = "Leader,"
+								raw_text = "[Localize('ocr_gui_leader')]"
 							}
 						}
 						blockoverride "width" {
@@ -375,7 +375,7 @@ window = {
 				button_text = {
 					visible = "[DataModelHasItems(WarOverviewWindow.GetLeftSideParticipantItems)]"
 					blockoverride "text" {
-						raw_text = "[GetDataModelSize(WarOverviewWindow.GetLeftSideParticipantItems)] [Localize('ocr_gui_1762')] [Select_CString(GetVariableSystem.Exists('left_allies'), 'hide', 'show')]."
+						raw_text = "[GetDataModelSize(WarOverviewWindow.GetLeftSideParticipantItems)] [Localize('ocr_gui_1762')] [SelectLocalization(GetVariableSystem.Exists('left_allies'), 'ocr_gui_hide_lower', 'ocr_gui_show_lower')]."
 					}
 					onclick = "[GetVariableSystem.Toggle( 'left_allies' )]"
 				}
@@ -417,7 +417,7 @@ window = {
 						blockoverride "pre" {
 							text_single = {
 								margin_right = 3
-								raw_text = "Leader,"
+								raw_text = "[Localize('ocr_gui_leader')]"
 							}
 						}
 						blockoverride "width" {
@@ -432,7 +432,7 @@ window = {
 				button_text = {
 					visible = "[DataModelHasItems(WarOverviewWindow.GetRightSideParticipantItems)]"
 					blockoverride "text" {
-						raw_text = "[GetDataModelSize(WarOverviewWindow.GetRightSideParticipantItems)] [Localize('ocr_gui_1762')] [Select_CString(GetVariableSystem.Exists('right_allies'), 'hide', 'show')]."
+						raw_text = "[GetDataModelSize(WarOverviewWindow.GetRightSideParticipantItems)] [Localize('ocr_gui_1762')] [SelectLocalization(GetVariableSystem.Exists('right_allies'), 'ocr_gui_hide_lower', 'ocr_gui_show_lower')]."
 					}
 					onclick = "[GetVariableSystem.Toggle( 'right_allies' )]"
 				}
