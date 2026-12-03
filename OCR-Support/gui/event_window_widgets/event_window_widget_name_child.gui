@@ -1,4 +1,4 @@
-﻿# Event window widget to rename a child (intended to be used at birth)
+# Event window widget to rename a child (intended to be used at birth)
 # Required controller: name_character
 
 vbox = {
@@ -89,7 +89,7 @@ vbox = {
 		# layoutpolicy_horizontal = expanding
 		direction = vertical
 		text_single = {
-			raw_text = "Randomize:"
+			raw_text = "[Localize('ocr_gui_randomize')]"
 			align = left
 		}
 

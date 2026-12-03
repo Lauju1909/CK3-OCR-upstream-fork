@@ -1980,3 +1980,4 @@
  ocr_gui_hotkeys_c:0 "hotkeys, C."
  ocr_gui_hidden:0 "Hidden"
  ocr_gui_visible:0 "Visible"
+ ocr_gui_randomize:0 "Randomize:"

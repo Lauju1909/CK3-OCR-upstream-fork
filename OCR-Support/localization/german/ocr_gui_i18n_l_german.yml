@@ -1809,7 +1809,7 @@
  ocr_gui_1808:0 "Critical Anspannung gain."
  ocr_gui_1809:0 "Letter von"
  ocr_gui_1810:0 "Siehe Tooltip für explanation."
- ocr_gui_1811:0 "text field unten."
+ ocr_gui_1811:0 "Textfeld unten."
  ocr_gui_1812:0 "Chance ist"
  ocr_gui_1813:0 "Success chance ist"
  ocr_gui_1814:0 "Kategorien. Schließen, Escape."
@@ -1980,3 +1980,4 @@
  ocr_gui_hotkeys_c:0 "Tastenkürzel, C."
  ocr_gui_hidden:0 "Ausgeblendet"
  ocr_gui_visible:0 "Sichtbar"
+ ocr_gui_randomize:0 "Zufälliger Name:"
