@@ -660,7 +660,7 @@ window = {
 								text_single = {
 									layoutpolicy_horizontal = expanding
 									visible = "[Army.IsControlledByCompanionAI]"
-									raw_text = "Intent: [Army.GetAIOrderDesc]"
+									raw_text = "[Localize('ocr_gui_intent')] [Army.GetAIOrderDesc]"
 								}
 
 								# siege
@@ -3848,7 +3848,7 @@ window = {
 												visible = "[GetVariableSystem.Exists('hide_army_hotkeys')]"
 												layoutpolicy_horizontal = expanding
 												blockoverride "text" {
-													raw_text = "[Select_CString(GetVariableSystem.Exists('hide_army_hotkeys'), 'Show', 'Hide')] hotkeys, C."
+													raw_text = "[SelectLocalization(GetVariableSystem.Exists('hide_army_hotkeys'), 'ocr_gui_show', 'ocr_gui_hide')] [Localize('ocr_gui_hotkeys_c')]"
 												}
 												shortcut = character_finder
 												onclick = "[GetVariableSystem.Toggle('hide_army_hotkeys')]"
@@ -3894,7 +3894,7 @@ window = {
 											button_text = {
 												layoutpolicy_horizontal = expanding
 												blockoverride "text" {
-													raw_text = "[Select_CString(GetVariableSystem.Exists('hide_army_info'), 'Show', 'Hide')] header, H."
+													raw_text = "[SelectLocalization(GetVariableSystem.Exists('hide_army_info'), 'ocr_gui_show', 'ocr_gui_hide')] [Localize('ocr_gui_header_h')]"
 												}
 												shortcut = army_create_new
 												onclick = "[GetVariableSystem.Toggle('hide_army_info')]"
@@ -3903,7 +3903,7 @@ window = {
 											button_text = {
 												layoutpolicy_horizontal = expanding
 												blockoverride "text" {
-													raw_text = "[Select_CString(GetVariableSystem.Exists('hide_army_hotkeys'), 'Show', 'Hide')] hotkeys, C."
+													raw_text = "[SelectLocalization(GetVariableSystem.Exists('hide_army_hotkeys'), 'ocr_gui_show', 'ocr_gui_hide')] [Localize('ocr_gui_hotkeys_c')]"
 												}
 												shortcut = character_finder
 												onclick = "[GetVariableSystem.Toggle('hide_army_hotkeys')]"
@@ -4446,7 +4446,7 @@ types FortTypes {
 					# visible = "[Not(ObjectsEqual(Army.GetLocation.GetID, Province.GetID))]"
 					visible = "[GetScriptedGui('adjacent_to_ally').IsShown( GuiScope.SetRoot( Province.MakeScope ).AddScope('me', GetPlayer.MakeScope).End )]"
 					text_single = {
-						raw_text = "exposed,"
+						raw_text = "[Localize('ocr_gui_exposed')]"
 						raw_tooltip = "Exposed means this county borders a friendly or neutral county, so it is safe to enter it. Otherwise, you would lose a portion of your army by walking across a hostile county."
 					}
 				}
@@ -4473,7 +4473,7 @@ types FortTypes {
 			}
 
 			text_single = {
-				raw_text = "Riverside,"
+				raw_text = "[Localize('ocr_gui_riverside')]"
 				visible = "[GetScriptedGui('is_riverside_county').IsShown( GuiScope.SetRoot( Province.GetCounty.GetTitle.MakeScope ).End )]"
 			}
 

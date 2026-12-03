@@ -1973,3 +1973,8 @@
  ocr_gui_they_lost:0 "they lost"
  ocr_gui_survived:0 "Survived:"
  ocr_gui_minimize_esc:0 "Minimize, Escape."
+ ocr_gui_intent:0 "Intent:"
+ ocr_gui_exposed:0 "exposed,"
+ ocr_gui_riverside:0 "Riverside,"
+ ocr_gui_header_h:0 "header, H."
+ ocr_gui_hotkeys_c:0 "hotkeys, C."
