@@ -1,122 +1,165 @@
 ﻿origin_distance = {
-    value = "squared_distance(scope:origin)"
+    if = {
+        limit = {
+            exists = this
+            exists = scope:origin
+        }
+        value = "squared_distance(scope:origin)"
+    }
+    else = {
+        value = 0
+    }
 }
 
 prev_distance = {
-    value = "squared_distance(prev)"
+    if = {
+        limit = {
+            exists = this
+            exists = prev
+        }
+        value = "squared_distance(prev)"
+    }
+    else = {
+        value = 0
+    }
 }
 
 sq_origin_distance = {
     if = {
         limit = {
-            save_temporary_scope_value_as = {
-                name = distance
-                value = origin_distance
-            }
-        }
-    }
-    if = {
-        limit = {
-            scope:distance > 0
+            exists = this
+            exists = scope:origin
         }
         if = {
             limit = {
                 save_temporary_scope_value_as = {
-                    name = sq_distance_1
-                    value = {
-                        value = scope:distance
-                        divide = {
+                    name = distance
+                    value = origin_distance
+                }
+            }
+        }
+        if = {
+            limit = {
+                exists = scope:distance
+                scope:distance > 0
+            }
+            if = {
+                limit = {
+                    save_temporary_scope_value_as = {
+                        name = sq_distance_1
+                        value = {
                             value = scope:distance
-                            divide = 300
+                            divide = {
+                                value = scope:distance
+                                divide = 300
+                            }
+                        }
+                    }
+                }
+            }
+            if = {
+                limit = {
+                    save_temporary_scope_value_as = {
+                        name = sq_distance_2
+                        value = {
+                            value = scope:distance
+                            divide = scope:sq_distance_1
+                            add = scope:sq_distance_1
+                            divide = 2
+                        }
+                    }
+                }
+            }
+            if = {
+                limit = {
+                    save_temporary_scope_value_as = {
+                        name = sq_distance_3
+                        value = {
+                            value = scope:distance
+                            divide = scope:sq_distance_2
+                            add = scope:sq_distance_2
+                            divide = 2
+                        }
+                    }
+                }
+            }
+            if = {
+                limit = {
+                    save_temporary_scope_value_as = {
+                        name = sq_distance_4
+                        value = {
+                            value = scope:distance
+                            divide = scope:sq_distance_3
+                            add = scope:sq_distance_3
+                            divide = 2
+                        }
+                    }
+                }
+            }
+            if = {
+                limit = {
+                    save_temporary_scope_value_as = {
+                        name = sq_distance_5
+                        value = {
+                            value = scope:distance
+                            divide = scope:sq_distance_4
+                            add = scope:sq_distance_4
+                            divide = 2
+                        }
+                    }
+                }
+            }
+            if = {
+                limit = {
+                    save_temporary_scope_value_as = {
+                        name = sq_distance_6
+                        value = {
+                            value = scope:distance
+                            divide = scope:sq_distance_5
+                            add = scope:sq_distance_5
+                            divide = 2
                         }
                     }
                 }
             }
         }
-        if = {
-            limit = {
-                save_temporary_scope_value_as = {
-                    name = sq_distance_2
-                    value = {
-                        value = scope:distance
-                        divide = scope:sq_distance_1
-                        add = scope:sq_distance_1
-                        divide = 2
+        else = {
+            if = {
+                limit = {
+                    save_temporary_scope_value_as = {
+                        name = sq_distance_6
+                        value = 0.1
                     }
                 }
             }
         }
         if = {
-            limit = {
-                save_temporary_scope_value_as = {
-                    name = sq_distance_3
-                    value = {
-                        value = scope:distance
-                        divide = scope:sq_distance_2
-                        add = scope:sq_distance_2
-                        divide = 2
-                    }
-                }
-            }
+            limit = { exists = scope:sq_distance_6 }
+            value = scope:sq_distance_6
+            divide = 2.5 # approximate travel speed
+            multiply = 10
+            ceiling = yes
+            divide = 10
         }
-        if = {
-            limit = {
-                save_temporary_scope_value_as = {
-                    name = sq_distance_4
-                    value = {
-                        value = scope:distance
-                        divide = scope:sq_distance_3
-                        add = scope:sq_distance_3
-                        divide = 2
-                    }
-                }
-            }
-        }
-        if = {
-            limit = {
-                save_temporary_scope_value_as = {
-                    name = sq_distance_5
-                    value = {
-                        value = scope:distance
-                        divide = scope:sq_distance_4
-                        add = scope:sq_distance_4
-                        divide = 2
-                    }
-                }
-            }
-        }
-        if = {
-            limit = {
-                save_temporary_scope_value_as = {
-                    name = sq_distance_6
-                    value = {
-                        value = scope:distance
-                        divide = scope:sq_distance_5
-                        add = scope:sq_distance_5
-                        divide = 2
-                    }
-                }
-            }
+        else = {
+            value = 0
         }
     }
     else = {
-        if = {
-            limit = {
-                save_temporary_scope_value_as = {
-                    name = sq_distance_6
-                    value = 0.1
-                }
-            }
-        }
+        value = 0
     }
-    value = scope:sq_distance_6
-    divide = 2.5 # approximate travel speed
-    multiply = 10
-    ceiling = yes
-    divide = 10
 }
 
 half_of_distance_to_target = {
-    value = "scope:target.squared_distance(prev)"
-    divide = 2
+    if = {
+        limit = {
+            exists = scope:target
+            exists = prev
+        }
+        value = "scope:target.squared_distance(prev)"
+        divide = 2
+    }
+    else = {
+        value = 0
+    }
 }
