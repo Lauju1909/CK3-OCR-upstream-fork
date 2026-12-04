@@ -2175,7 +2175,7 @@ icon = {
 			}
 
 			container = {
-				visible = "[Not(Or(Or(IsLeftWindowOpen, IsRightWindowOpen), IsBottomLeftWindowOpen))]"
+				visible = "[And( Not(Or(Or(IsLeftWindowOpen, IsRightWindowOpen), IsBottomLeftWindowOpen)), And( Not(GetVariableSystem.Exists('hide_alerts')), Not(GetVariableSystem.Exists('suggestions')) ) )]"
 				button = {
 					shortcut = speed_1
 					shortcut = _kp_1

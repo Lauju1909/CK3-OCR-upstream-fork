@@ -101,7 +101,7 @@ types Notifications {
             name = "action_icon"
             parentanchor = center
 
-            size = { 0 0 }
+            size = { 700 25 }
             framesize = { 144 144 }
             filter_mouse = right
 
@@ -123,10 +123,12 @@ types Notifications {
             flowcontainer = {
               ignoreinvisible = yes
               resizeparent = yes
+              alwaystransparent = yes
 
               widget = {
                 scissor = yes
                 size = { 700 25 }
+                alwaystransparent = yes
                 visible = "[Not(GetVariableSystem.Exists('hide_alert_desc'))]"
 
                 text_single = {
@@ -152,7 +154,6 @@ types Notifications {
               next = e
               position_y = 0
               duration = 0.2
-              size = { 1 1 }
               using = Animation_Curve_Default
               trigger_when = "[DiplomaticItem.IsAdding]"
               on_start = "[DiplomaticItem.StartAnimation]"
@@ -167,7 +168,6 @@ types Notifications {
               next = f
               # position_y = 60
               duration = 0.45
-              size = { 1 1 }
               using = Animation_Curve_Default
             }
 
@@ -177,7 +177,6 @@ types Notifications {
               position_y = 0
               duration = 0.25
 
-              size = { 1 1 }
               # bezier = { 0.43 0 0.2 2.2 }
               on_finish = "[DiplomaticItem.AddingFinished]"
               on_finish = "[DiplomaticItem.EndAnimation]"
@@ -187,7 +186,6 @@ types Notifications {
             state = {
               name = "already_added"
               duration = 0
-              size = { 1 1 }
               trigger_when = "[DiplomaticItem.IsAdded]"
             }
 
@@ -275,7 +273,6 @@ types Notifications {
             onclick = "[GUIAlertItem.OnClick]"
             onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
             onclick = "[Clear('hide_tutorial')]"
-            onclick = "[Clear('hide_tutorial')]"
           }
           button = {
             visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)1' ) )]"
@@ -283,7 +280,6 @@ types Notifications {
             shortcut = _kp_2
             onclick = "[GUIAlertItem.OnClick]"
             onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
-            onclick = "[Clear('hide_tutorial')]"
             onclick = "[Clear('hide_tutorial')]"
           }
           button = {
@@ -293,7 +289,6 @@ types Notifications {
             onclick = "[GUIAlertItem.OnClick]"
             onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
             onclick = "[Clear('hide_tutorial')]"
-            onclick = "[Clear('hide_tutorial')]"
           }
           button = {
             visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)3' ) )]"
@@ -301,7 +296,6 @@ types Notifications {
             shortcut = _kp_4
             onclick = "[GUIAlertItem.OnClick]"
             onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
-            onclick = "[Clear('hide_tutorial')]"
             onclick = "[Clear('hide_tutorial')]"
           }
           button = {
@@ -311,7 +305,6 @@ types Notifications {
             onclick = "[GUIAlertItem.OnClick]"
             onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
             onclick = "[Clear('hide_tutorial')]"
-            onclick = "[Clear('hide_tutorial')]"
           }
           button = {
             visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)5' ) )]"
@@ -319,7 +312,6 @@ types Notifications {
             shortcut = _kp_6
             onclick = "[GUIAlertItem.OnClick]"
             onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
-            onclick = "[Clear('hide_tutorial')]"
             onclick = "[Clear('hide_tutorial')]"
           }
           button = {
@@ -329,7 +321,6 @@ types Notifications {
             onclick = "[GUIAlertItem.OnClick]"
             onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
             onclick = "[Clear('hide_tutorial')]"
-            onclick = "[Clear('hide_tutorial')]"
           }
           button = {
             visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)7' ) )]"
@@ -337,7 +328,6 @@ types Notifications {
             shortcut = _kp_8
             onclick = "[GUIAlertItem.OnClick]"
             onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
-            onclick = "[Clear('hide_tutorial')]"
             onclick = "[Clear('hide_tutorial')]"
           }
           button = {
@@ -347,7 +337,6 @@ types Notifications {
             onclick = "[GUIAlertItem.OnClick]"
             onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
             onclick = "[Clear('hide_tutorial')]"
-            onclick = "[Clear('hide_tutorial')]"
           }
           button = {
             visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)9' ) )]"
@@ -356,18 +345,16 @@ types Notifications {
             onclick = "[GUIAlertItem.OnClick]"
             onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
             onclick = "[Clear('hide_tutorial')]"
-            onclick = "[Clear('hide_tutorial')]"
           }
 
           button = {
             name = "action_icon"
             parentanchor = center
             framesize = { 144 144 }
-            size = { 60 60 }
+            size = { 600 24 }
 
             onclick = "[GUIAlertItem.OnClick]"
             onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
-            onclick = "[Clear('hide_tutorial')]"
             onclick = "[Clear('hide_tutorial')]"
             # onclick = "[GetVariableSystem.Set('hide_alerts', 'yes')]"
             onrightclick = "[GUIAlertItem.OnRightClick]"
@@ -383,7 +370,6 @@ types Notifications {
               next = e
               position_y = 0
               duration = 0.45
-              size = { 1 1 }
               using = Animation_Curve_Default
               trigger_when = "[GUIAlertItem.IsAdding]"
               on_start = "[GUIAlertItem.StartAnimation]"
@@ -395,7 +381,6 @@ types Notifications {
               next = f
               # position_y = 60
               duration = 0.45
-              size = { 1 1 }
               using = Animation_Curve_Default
             }
 
@@ -404,7 +389,6 @@ types Notifications {
               next = a
               position_y = 0
               duration = 0.45
-              size = { 1 1 }
               # bezier = { 0.43 0 0.2 2.2 }
               on_finish = "[GUIAlertItem.AddingFinished]"
               on_finish = "[GUIAlertItem.EndAnimation]"
@@ -416,7 +400,6 @@ types Notifications {
               next = b
               duration = 0
               delay = 10
-              size = { 1 1 }
               position_y = 0
               on_start = "[GUIAlertItem.StartAnimation]"
               on_finish = "[GUIAlertItem.AddingFinished]"
@@ -428,7 +411,6 @@ types Notifications {
               name = b
               next = c
               duration = 0.3
-              size = { 78 78 }
               # scale = 1.6
               bezier = { 0 1.6 0.7 1.8 }
               # position_y = 50
@@ -442,7 +424,6 @@ types Notifications {
               name = c
               next = d
               duration = 0.2
-              size = { 1 1 }
               # scale = 0.8
               position_y = 0
               on_start = "[GUIAlertItem.StartAnimation]"
@@ -455,7 +436,6 @@ types Notifications {
               name = d
               duration = 0.2
               # scale = 0.9
-              size = { 1 1 }
               position_y = 0
               on_start = "[GUIAlertItem.StartAnimation]"
               on_finish = "[GUIAlertItem.AddingFinished]"
@@ -466,7 +446,6 @@ types Notifications {
             state = {
               name = "already_added"
               duration = 0
-              size = { 1 1 }
               # scale = 0.9
               trigger_when = "[GUIAlertItem.IsAdded]"
             }
@@ -494,6 +473,7 @@ types Notifications {
               widget = {
                 size = { 600 24 }
                 scissor = yes
+                alwaystransparent = yes
 
                 text_single = {
                   raw_text = "[Add_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)1' )], [GUIAlertItem.GetTooltip]"
