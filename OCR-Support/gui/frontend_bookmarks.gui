@@ -4978,12 +4978,41 @@ types GameSetupTypes
 
 					vbox = {
 						layoutpolicy_horizontal = expanding
-						button_primary_text = {
+						spacing = 5
+
+						vbox = {
 							layoutpolicy_horizontal = expanding
-							blockoverride "text" {
-								text = "GAMESETUP_TUTORIAL_PROMPT_PLAY_TUTORIAL"
+							spacing = 5
+							datamodel = "[GameSetup.GetTutorialCharacters]"
+
+							item = {
+								vbox = {
+									datacontext = "[BookmarkCharacter.GetBookmark]"
+									visible = "[Bookmark.HasRequiredDLC]"
+									layoutpolicy_horizontal = expanding
+									spacing = 2
+
+									button_primary_text = {
+										layoutpolicy_horizontal = expanding
+										onclick = "[GameSetup.OnPlayTutorial( BookmarkCharacter.Self )]"
+										blockoverride "text" {
+											raw_text = "[IndexNumber], [Localize('GAMESETUP_TUTORIAL_PROMPT_PLAY_TUTORIAL')]: [BookmarkCharacter.GetName]."
+										}
+										shortcuts_list = {
+											blockoverride "confirm shortcut" {
+												visible = yes
+											}
+											blockoverride "click" {
+												onclick = "[GameSetup.OnPlayTutorial( BookmarkCharacter.Self )]"
+											}
+										}
+									}
+
+									text_multi_wide = {
+										text = "GAMESETUP_TUTORIAL_PROMPT_ABOUT_RULER"
+									}
+								}
 							}
-							onclick = "[GameSetup.OnPlayTutorial]"
 						}
 
 						button_text = {
