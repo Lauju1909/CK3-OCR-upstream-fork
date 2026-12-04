@@ -29,7 +29,7 @@ template ActualTooltipFocus {
 			texture = "gfx/interface/colors/black.dds"
 			# alpha = 0.9
 			margin = { 1920 1080 }
-			visible = "[Not(GetVariableSystem.Exists('tooltip_focus'))]"
+			visible = "[And(Not(GetVariableSystem.Exists('tooltip_focus')), Not(GetVariableSystem.Exists('ocr_hide_all_tooltips')))]"
 		}
 	}
 }
@@ -72,6 +72,19 @@ template GeneralTooltipSetup
 {
 	filter_mouse = all
 	# using = hide_tooltips
+
+	state = {
+		name = ocr_hide_all_tooltips_on
+		trigger_when = "[GetVariableSystem.Exists('ocr_hide_all_tooltips')]"
+		alpha = 0
+		position = { 10000 0 }
+	}
+	state = {
+		name = ocr_hide_all_tooltips_off
+		trigger_when = "[Not(GetVariableSystem.Exists('ocr_hide_all_tooltips'))]"
+		alpha = 1
+		position = { 0 0 }
+	}
 
 	button = {
 		size = { 0 0 } # Intentional zero size
@@ -248,6 +261,7 @@ template DefaultTooltipWidget {
 	using = TooltipSound
 	container = {
 		using = GeneralTooltipSetup
+		visible = "[Not(GetVariableSystem.Exists('ocr_hide_all_tooltips'))]"
 		alwaystransparent = no
 		ignoreinvisible = yes
 
@@ -296,6 +310,7 @@ template DefaultTooltipWidget {
 template TooltipWithFakeShortcut {
 	container = {
 		using = GeneralTooltipSetup
+		visible = "[Not(GetVariableSystem.Exists('ocr_hide_all_tooltips'))]"
 		alwaystransparent = no
 		ignoreinvisible = yes
 

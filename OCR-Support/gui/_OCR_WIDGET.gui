@@ -160,7 +160,14 @@ window = {
 	button = {
 		visible = "[InReleaseMode]"
 		onclick = "[GetVariableSystem.Toggle('hide_tooltips')]"
+		onclick = "[GetVariableSystem.Toggle('ocr_hide_all_tooltips')]"
+		onclick = "[CloseAllTooltips]"
 		shortcut = undo
+	}
+
+	button = {
+		onclick = "[GetVariableSystem.Toggle('ocr_hide_all_tooltips')]"
+		onclick = "[CloseAllTooltips]"
 		shortcut = _ctrl_t
 	}
 
