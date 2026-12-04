@@ -275,6 +275,7 @@ types Notifications {
             onclick = "[GUIAlertItem.OnClick]"
             onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
             onclick = "[Clear('hide_tutorial')]"
+            onclick = "[Clear('hide_tutorial')]"
           }
           button = {
             visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)1' ) )]"
@@ -282,6 +283,7 @@ types Notifications {
             shortcut = _kp_2
             onclick = "[GUIAlertItem.OnClick]"
             onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
+            onclick = "[Clear('hide_tutorial')]"
             onclick = "[Clear('hide_tutorial')]"
           }
           button = {
@@ -291,6 +293,7 @@ types Notifications {
             onclick = "[GUIAlertItem.OnClick]"
             onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
             onclick = "[Clear('hide_tutorial')]"
+            onclick = "[Clear('hide_tutorial')]"
           }
           button = {
             visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)3' ) )]"
@@ -298,6 +301,7 @@ types Notifications {
             shortcut = _kp_4
             onclick = "[GUIAlertItem.OnClick]"
             onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
+            onclick = "[Clear('hide_tutorial')]"
             onclick = "[Clear('hide_tutorial')]"
           }
           button = {
@@ -307,6 +311,7 @@ types Notifications {
             onclick = "[GUIAlertItem.OnClick]"
             onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
             onclick = "[Clear('hide_tutorial')]"
+            onclick = "[Clear('hide_tutorial')]"
           }
           button = {
             visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)5' ) )]"
@@ -314,6 +319,7 @@ types Notifications {
             shortcut = _kp_6
             onclick = "[GUIAlertItem.OnClick]"
             onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
+            onclick = "[Clear('hide_tutorial')]"
             onclick = "[Clear('hide_tutorial')]"
           }
           button = {
@@ -323,6 +329,7 @@ types Notifications {
             onclick = "[GUIAlertItem.OnClick]"
             onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
             onclick = "[Clear('hide_tutorial')]"
+            onclick = "[Clear('hide_tutorial')]"
           }
           button = {
             visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)7' ) )]"
@@ -330,6 +337,7 @@ types Notifications {
             shortcut = _kp_8
             onclick = "[GUIAlertItem.OnClick]"
             onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
+            onclick = "[Clear('hide_tutorial')]"
             onclick = "[Clear('hide_tutorial')]"
           }
           button = {
@@ -339,6 +347,7 @@ types Notifications {
             onclick = "[GUIAlertItem.OnClick]"
             onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
             onclick = "[Clear('hide_tutorial')]"
+            onclick = "[Clear('hide_tutorial')]"
           }
           button = {
             visible = "[And( GetVariableSystem.Exists('hide_alerts'), EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)9' ) )]"
@@ -346,6 +355,7 @@ types Notifications {
             shortcut = _kp_0
             onclick = "[GUIAlertItem.OnClick]"
             onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
+            onclick = "[Clear('hide_tutorial')]"
             onclick = "[Clear('hide_tutorial')]"
           }
 
@@ -357,6 +367,7 @@ types Notifications {
 
             onclick = "[GUIAlertItem.OnClick]"
             onclick = "[GetVariableSystem.Toggle('hide_alerts')]"
+            onclick = "[Clear('hide_tutorial')]"
             onclick = "[Clear('hide_tutorial')]"
             # onclick = "[GetVariableSystem.Set('hide_alerts', 'yes')]"
             onrightclick = "[GUIAlertItem.OnRightClick]"

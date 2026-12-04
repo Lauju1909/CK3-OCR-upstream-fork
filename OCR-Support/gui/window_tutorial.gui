@@ -532,6 +532,11 @@ window = {
 	layer = tutorial
 	visible = "[And( Tutorial.ShouldBeVisible, Not(IsGameViewOpen('barbershop')) )]" # hide the widget itself so as to avoid short single-frame glitches when hiding/showing the window
 
+	state = {
+		name = _show
+		on_start = "[Clear('hide_tutorial')]"
+	}
+
 	tutorial_window = {
 		visible = "[Not(GetVariableSystem.Exists('hide_tutorial'))]"
 	}
