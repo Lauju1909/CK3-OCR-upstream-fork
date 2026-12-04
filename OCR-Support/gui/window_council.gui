@@ -268,6 +268,67 @@ window = {
 						datacontext = "[CouncilWindow.GetCouncillor('councillor_court_chaplain')]"
 					}
 
+					# Celestial Ministry (All Under Heaven) additional 4 ministries
+					council_line_item_ocr = {
+						visible = "[HasAccessToMinistry( CouncilWindow.GetCharacter )]"
+						blockoverride "pre" {
+							text_single = {
+								raw_text = "6."
+							}
+						}
+						blockoverride "button" {
+							shortcut = menu_6
+							shortcut = _kp_6
+							onclick = "[GetVariableSystem.Set('council_focus', 'grand_marshal')]"
+						}
+						datacontext = "[CouncilWindow.GetCouncillor('minister_grand_marshal')]"
+					}
+
+					council_line_item_ocr = {
+						visible = "[HasAccessToMinistry( CouncilWindow.GetCharacter )]"
+						blockoverride "pre" {
+							text_single = {
+								raw_text = "7."
+							}
+						}
+						blockoverride "button" {
+							shortcut = menu_7
+							shortcut = _kp_7
+							onclick = "[GetVariableSystem.Set('council_focus', 'personnel')]"
+						}
+						datacontext = "[CouncilWindow.GetCouncillor('minister_personnel')]"
+					}
+
+					council_line_item_ocr = {
+						visible = "[HasAccessToMinistry( CouncilWindow.GetCharacter )]"
+						blockoverride "pre" {
+							text_single = {
+								raw_text = "8."
+							}
+						}
+						blockoverride "button" {
+							shortcut = menu_8
+							shortcut = _kp_8
+							onclick = "[GetVariableSystem.Set('council_focus', 'justice')]"
+						}
+						datacontext = "[CouncilWindow.GetCouncillor('minister_justice')]"
+					}
+
+					council_line_item_ocr = {
+						visible = "[HasAccessToMinistry( CouncilWindow.GetCharacter )]"
+						blockoverride "pre" {
+							text_single = {
+								raw_text = "9."
+							}
+						}
+						blockoverride "button" {
+							shortcut = menu_9
+							shortcut = _kp_9
+							onclick = "[GetVariableSystem.Set('council_focus', 'works')]"
+						}
+						datacontext = "[CouncilWindow.GetCouncillor('minister_works')]"
+					}
+
 					#TODO kurultai council
 
 					vbox = {
@@ -391,6 +452,30 @@ window = {
 						shortcut = speed_5
 						shortcut = _kp_5
 						onclick = "[GetVariableSystem.Set('council_focus', 'priest')]"
+					}
+					button = {
+						visible = "[HasAccessToMinistry( CouncilWindow.GetCharacter )]"
+						shortcut = menu_6
+						shortcut = _kp_6
+						onclick = "[GetVariableSystem.Set('council_focus', 'grand_marshal')]"
+					}
+					button = {
+						visible = "[HasAccessToMinistry( CouncilWindow.GetCharacter )]"
+						shortcut = menu_7
+						shortcut = _kp_7
+						onclick = "[GetVariableSystem.Set('council_focus', 'personnel')]"
+					}
+					button = {
+						visible = "[HasAccessToMinistry( CouncilWindow.GetCharacter )]"
+						shortcut = menu_8
+						shortcut = _kp_8
+						onclick = "[GetVariableSystem.Set('council_focus', 'justice')]"
+					}
+					button = {
+						visible = "[HasAccessToMinistry( CouncilWindow.GetCharacter )]"
+						shortcut = menu_9
+						shortcut = _kp_9
+						onclick = "[GetVariableSystem.Set('council_focus', 'works')]"
 					}
 
 					vbox_agot_council_items_hotkeys = { }
@@ -2777,6 +2862,46 @@ types OCR {
 				datacontext = "[ActiveCouncilTask.GetPositionType]"
 				datacontext = "[ActiveCouncilTask.GetCouncillor]"
 				visible = "[GetVariableSystem.HasValue('council_focus', 'spymaster')]"
+			}
+
+			widget_councillor_item_ocr = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				datacontext = "[CouncilWindow.GetCouncillor('minister_grand_marshal')]"
+				datacontext = "[GuiCouncilPosition.GetActiveCouncilTask]"
+				datacontext = "[ActiveCouncilTask.GetPositionType]"
+				datacontext = "[ActiveCouncilTask.GetCouncillor]"
+				visible = "[And( HasAccessToMinistry( CouncilWindow.GetCharacter ), GetVariableSystem.HasValue('council_focus', 'grand_marshal') )]"
+			}
+
+			widget_councillor_item_ocr = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				datacontext = "[CouncilWindow.GetCouncillor('minister_personnel')]"
+				datacontext = "[GuiCouncilPosition.GetActiveCouncilTask]"
+				datacontext = "[ActiveCouncilTask.GetPositionType]"
+				datacontext = "[ActiveCouncilTask.GetCouncillor]"
+				visible = "[And( HasAccessToMinistry( CouncilWindow.GetCharacter ), GetVariableSystem.HasValue('council_focus', 'personnel') )]"
+			}
+
+			widget_councillor_item_ocr = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				datacontext = "[CouncilWindow.GetCouncillor('minister_justice')]"
+				datacontext = "[GuiCouncilPosition.GetActiveCouncilTask]"
+				datacontext = "[ActiveCouncilTask.GetPositionType]"
+				datacontext = "[ActiveCouncilTask.GetCouncillor]"
+				visible = "[And( HasAccessToMinistry( CouncilWindow.GetCharacter ), GetVariableSystem.HasValue('council_focus', 'justice') )]"
+			}
+
+			widget_councillor_item_ocr = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				datacontext = "[CouncilWindow.GetCouncillor('minister_works')]"
+				datacontext = "[GuiCouncilPosition.GetActiveCouncilTask]"
+				datacontext = "[ActiveCouncilTask.GetPositionType]"
+				datacontext = "[ActiveCouncilTask.GetCouncillor]"
+				visible = "[And( HasAccessToMinistry( CouncilWindow.GetCharacter ), GetVariableSystem.HasValue('council_focus', 'works') )]"
 			}
 
 			vbox_agot_council_items = { }

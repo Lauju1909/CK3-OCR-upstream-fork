@@ -485,7 +485,7 @@
 								}
 
 								text_single = {
-									text = "BOOKMARK_CHARACTER_TITLE"
+									text = "[BookmarkCharacter.GetTitleName]"
 									visible = "[Not( Or( Or( BookmarkCharacter.GetGovernmentType.IsType( 'landless_adventurer_government' ), BookmarkCharacter.GetGovernmentType.IsType( 'administrative_government' ) ), BookmarkCharacter.GetGovernmentType.IsType( 'nomad_government' ) ) )]"
 								}
 
@@ -4782,7 +4782,7 @@ types BookmarkPortraits
 								}
 
 								text_single = {
-									text = "BOOKMARK_CHARACTER_TITLE"
+									text = "[BookmarkCharacter.GetTitleName]"
 									default_format = "#light_background"
 									visible = "[Not( Or( BookmarkCharacter.GetGovernmentType.IsType( 'landless_adventurer_government' ), BookmarkCharacter.GetGovernmentType.IsType( 'administrative_government' ) ) )]"
 								}

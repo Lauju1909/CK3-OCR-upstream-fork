@@ -1815,7 +1815,12 @@ window = {
 									layoutpolicy_horizontal = expanding
 									blockoverride "pre" {
 										text_single = {
+											visible = "[Or( Or( DataModelHasItems(Army.GetLocation.MakeScope.GetList('adjacent_rivers')), DataModelHasItems(Army.GetLocation.MakeScope.GetList('adjacent_seas')) ), DataModelHasItems(Army.GetLocation.MakeScope.GetList('adjacent_holdings')) )]"
 											raw_text = "[Localize('ocr_gui_0689')]"
+										}
+										text_single = {
+											visible = "[Not( Or( Or( DataModelHasItems(Army.GetLocation.MakeScope.GetList('adjacent_rivers')), DataModelHasItems(Army.GetLocation.MakeScope.GetList('adjacent_seas')) ), DataModelHasItems(Army.GetLocation.MakeScope.GetList('adjacent_holdings')) ) )]"
+											raw_text = "[Localize('ocr_gui_adjacent_load')]"
 										}
 
 										text_single = {

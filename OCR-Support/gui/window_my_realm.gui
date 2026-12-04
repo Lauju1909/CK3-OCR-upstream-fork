@@ -1040,7 +1040,7 @@ window = {
 															datacontext = "[CountyGroup.AccessBreakdowns]"
 															space = 3
 															text_single = {
-																raw_text = "game_concept_development"
+																raw_text = "[Localize('game_concept_development')]"
 															}
 															text_single = {
 																name = "development"
@@ -1166,7 +1166,7 @@ window = {
 																		}
 
 																		text_single = {
-																			raw_text = "[HoldingItem.GetHolding.GetConstructionProgress|%0]."
+																			raw_text = "[HoldingItem.GetHolding.GetConstructionProgress|0]%."
 																		}
 																		visible = "[HoldingItem.GetHolding.IsConstructionInProgress]"
 																	}
@@ -1206,7 +1206,7 @@ window = {
 																		}
 																		text_single = {
 																			visible = "[HoldingItem.GetHolding.IsConstructionInProgress]"
-																			raw_text = "[Localize('ocr_gui_1481')] [HoldingItem.GetHolding.GetConstructionProgress|%0]."
+																			raw_text = "[Localize('ocr_gui_1481')] [HoldingItem.GetHolding.GetConstructionProgress|0]%."
 																		}
 																	}
 																	datacontext = "[HoldingItem.GetHolding]"

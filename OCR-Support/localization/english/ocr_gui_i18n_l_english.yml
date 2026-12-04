@@ -2986,3 +2986,4 @@
  ocr_gui_2902:0 "2, Demand a hostage."
  ocr_gui_diarchy_prefix:0 "Show "
  ocr_gui_diarchy_suffix:0 ""
+ ocr_gui_adjacent_load:0 "Show adjacent provinces"
