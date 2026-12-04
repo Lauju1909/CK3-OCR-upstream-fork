@@ -2984,3 +2984,5 @@
  ocr_gui_2900:0 " Gründe, "
  ocr_gui_2901:0 "1, Geisel anbieten."
  ocr_gui_2902:0 "2, Geisel fordern."
+ ocr_gui_diarchy_prefix:0 ""
+ ocr_gui_diarchy_suffix:0 " anzeigen"

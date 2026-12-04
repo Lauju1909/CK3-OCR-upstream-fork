@@ -2984,3 +2984,5 @@
  ocr_gui_2900:0 " reasons, "
  ocr_gui_2901:0 "1, Offer a hostage."
  ocr_gui_2902:0 "2, Demand a hostage."
+ ocr_gui_diarchy_prefix:0 "Show "
+ ocr_gui_diarchy_suffix:0 ""

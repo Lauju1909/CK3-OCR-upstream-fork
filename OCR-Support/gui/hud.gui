@@ -2715,7 +2715,7 @@ widget = {
 					button_text = {
 						datacontext = "[GetPlayer]"
 						blockoverride "text" {
-								raw_text = "[Localize('ocr_gui_0201')] [Character.GetDiarchyTypeName][Localize('ocr_gui_shift_g')]"
+								raw_text = "[Localize('ocr_gui_diarchy_prefix')][Character.GetDiarchyTypeName][Localize('ocr_gui_diarchy_suffix')][Localize('ocr_gui_shift_g')]"
 						}
 						shortcut = zoom_out
 						shortcut = map_mode_mandala
