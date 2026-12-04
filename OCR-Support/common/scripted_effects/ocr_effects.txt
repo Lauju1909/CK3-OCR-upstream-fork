@@ -437,6 +437,16 @@ create_region_lists = {
   create_region_list = { REGION = world_tibet }
   create_region_list = { REGION = world_himalaya }
   create_region_list = { REGION = world_burma }
+  create_region_list = { REGION = world_asia }
+  create_region_list = { REGION = world_asia_east }
+  create_region_list = { REGION = world_asia_china }
+  create_region_list = { REGION = world_asia_japan }
+  create_region_list = { REGION = world_asia_korea }
+  create_region_list = { REGION = world_asia_sakhalin_hokkaido }
+  create_region_list = { REGION = world_asia_north_east }
+  create_region_list = { REGION = world_asia_southeast }
+  create_region_list = { REGION = world_asia_southeast_mainland }
+  create_region_list = { REGION = world_asia_southeast_islands }
   create_region_list = { REGION = world_steppe }
   create_region_list = { REGION = world_europe }
   create_region_list = { REGION = world_middle_east }
@@ -479,6 +489,16 @@ is_in_region_count = {
       if = { limit = { geographical_region = world_tibet } add = 1 }
       if = { limit = { geographical_region = world_himalaya } add = 1 }
       if = { limit = { geographical_region = world_burma } add = 1 }
+      if = { limit = { geographical_region = world_asia } add = 1 }
+      if = { limit = { geographical_region = world_asia_east } add = 1 }
+      if = { limit = { geographical_region = world_asia_china } add = 1 }
+      if = { limit = { geographical_region = world_asia_japan } add = 1 }
+      if = { limit = { geographical_region = world_asia_korea } add = 1 }
+      if = { limit = { geographical_region = world_asia_sakhalin_hokkaido } add = 1 }
+      if = { limit = { geographical_region = world_asia_north_east } add = 1 }
+      if = { limit = { geographical_region = world_asia_southeast } add = 1 }
+      if = { limit = { geographical_region = world_asia_southeast_mainland } add = 1 }
+      if = { limit = { geographical_region = world_asia_southeast_islands } add = 1 }
       if = { limit = { geographical_region = custom_arakan_mountains } add = 1 }
       if = { limit = { geographical_region = world_steppe } add = 1 }
       if = { limit = { geographical_region = world_europe } add = 1 }

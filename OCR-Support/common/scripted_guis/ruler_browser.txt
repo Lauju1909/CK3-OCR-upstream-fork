@@ -44,6 +44,17 @@
 		add_playable_rulers = { x = world_tibet }
 
 		add_playable_rulers = { x = world_burma }
+
+		add_playable_rulers = { x = world_asia }
+		add_playable_rulers = { x = world_asia_east }
+		add_playable_rulers = { x = world_asia_china }
+		add_playable_rulers = { x = world_asia_japan }
+		add_playable_rulers = { x = world_asia_korea }
+		add_playable_rulers = { x = world_asia_sakhalin_hokkaido }
+		add_playable_rulers = { x = world_asia_north_east }
+		add_playable_rulers = { x = world_asia_southeast }
+		add_playable_rulers = { x = world_asia_southeast_mainland }
+		add_playable_rulers = { x = world_asia_southeast_islands }
 	}
 }
 
@@ -93,5 +104,16 @@ all_rulers = {
 		add_landed_rulers = { x = world_tibet }
 
 		add_landed_rulers = { x = world_burma }
+
+		add_landed_rulers = { x = world_asia }
+		add_landed_rulers = { x = world_asia_east }
+		add_landed_rulers = { x = world_asia_china }
+		add_landed_rulers = { x = world_asia_japan }
+		add_landed_rulers = { x = world_asia_korea }
+		add_landed_rulers = { x = world_asia_sakhalin_hokkaido }
+		add_landed_rulers = { x = world_asia_north_east }
+		add_landed_rulers = { x = world_asia_southeast }
+		add_landed_rulers = { x = world_asia_southeast_mainland }
+		add_landed_rulers = { x = world_asia_southeast_islands }
 	}
 }

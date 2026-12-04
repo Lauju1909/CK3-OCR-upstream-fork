@@ -16,8 +16,17 @@
 
 margin_factor = 0.2
 x_difference = {
-	value = var:pos_x
-	subtract = scope:origin.var:pos_x
+	if = {
+		limit = {
+			exists = var:pos_x
+			exists = scope:origin.var:pos_x
+		}
+		value = var:pos_x
+		subtract = scope:origin.var:pos_x
+	}
+	else = {
+		value = 0
+	}
 }
 x_difference_abs = {
 	value = x_difference
@@ -30,8 +39,17 @@ x_difference_margin = {
 }
 
 y_difference = {
-	value = var:pos_y
-	subtract = scope:origin.var:pos_y
+	if = {
+		limit = {
+			exists = var:pos_y
+			exists = scope:origin.var:pos_y
+		}
+		value = var:pos_y
+		subtract = scope:origin.var:pos_y
+	}
+	else = {
+		value = 0
+	}
 }
 y_difference_abs = {
 	value = y_difference
@@ -186,47 +204,83 @@ square_root_of_distance_0 = {
 }
 
 square_root_of_distance_1 = {
-	value = squared_province_distance
-	divide = square_root_of_distance_0
-	add = square_root_of_distance_0
-	divide = 2
+	if = {
+		limit = { squared_province_distance > 0 }
+		value = squared_province_distance
+		divide = square_root_of_distance_0
+		add = square_root_of_distance_0
+		divide = 2
+	}
+	else = {
+		value = 0
+	}
 }
 
 square_root_of_distance_2 = {
-	value = squared_province_distance
-	divide = square_root_of_distance_1
-	add = square_root_of_distance_1
-	divide = 2
+	if = {
+		limit = { squared_province_distance > 0 }
+		value = squared_province_distance
+		divide = square_root_of_distance_1
+		add = square_root_of_distance_1
+		divide = 2
+	}
+	else = {
+		value = 0
+	}
 }
 
 square_root_of_distance_3 = {
-	value = squared_province_distance
-	divide = square_root_of_distance_2
-	add = square_root_of_distance_2
-	divide = 2
+	if = {
+		limit = { squared_province_distance > 0 }
+		value = squared_province_distance
+		divide = square_root_of_distance_2
+		add = square_root_of_distance_2
+		divide = 2
+	}
+	else = {
+		value = 0
+	}
 }
 
 square_root_of_distance_3_months = {
-	value = squared_province_distance
-	divide = square_root_of_distance_2
-	add = square_root_of_distance_2
-	divide = 2
-	divide = 31
+	if = {
+		limit = { squared_province_distance > 0 }
+		value = squared_province_distance
+		divide = square_root_of_distance_2
+		add = square_root_of_distance_2
+		divide = 2
+		divide = 31
+	}
+	else = {
+		value = 0
+	}
 }
 
 square_root_of_distance_4 = {
-	value = squared_province_distance
-	divide = square_root_of_distance_3
-	add = square_root_of_distance_3
-	divide = 2
+	if = {
+		limit = { squared_province_distance > 0 }
+		value = squared_province_distance
+		divide = square_root_of_distance_3
+		add = square_root_of_distance_3
+		divide = 2
+	}
+	else = {
+		value = 0
+	}
 }
 
 province_distance = {
-	value = squared_province_distance
-	divide = square_root_of_distance_4
-	add = square_root_of_distance_4
-	divide = 2
-	ceiling = yes
+	if = {
+		limit = { squared_province_distance > 0 }
+		value = squared_province_distance
+		divide = square_root_of_distance_4
+		add = square_root_of_distance_4
+		divide = 2
+		ceiling = yes
+	}
+	else = {
+		value = 0
+	}
 }
 
 distance_in_months = {
@@ -241,8 +295,9 @@ direction_from_province = {
 	value = 0
 	if = {
 		limit = {
+			exists = scope:second
 			save_temporary_scope_as = origin
 		}
+		add = scope:second.direction_svalue
 	}
-	add = scope:second.direction_svalue
 }
