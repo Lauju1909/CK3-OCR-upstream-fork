@@ -47,23 +47,24 @@ For reliable NVDA OCR, the game must run at **100% UI scaling** and low graphics
 The AutoHotkey script lets you dismiss tooltips, click OCR results, and move armies quickly.
 1. Download the scripts from:
    https://github.com/Lauju1909/CK3-OCR-upstream-fork/releases
-2. Choose the script matching your keyboard layout:
+2. Choose the script or standalone EXE matching your keyboard layout:
+   * **German / QWERTZ (Standalone EXE — no AutoHotkey installation required!):** [CK3-OCR-AHK-German.exe](https://github.com/Lauju1909/CK3-OCR/raw/main/CK3-OCR-AHK-German.exe) (or source `AHK Script German.ahk`)
    * **English / QWERTY:** `AHK script.ahk` (or `AutoHotkey.exe`)
-   * **German / QWERTZ:** `AHK Script German.ahk`
    * **Spanish:** `AHK Script Spanish.ahk` (or `AutoHotkey Spanish.exe`)
-3. Run the script before launching CK3 (it is only active while `ck3.exe` is in focus).
+3. Run the EXE/script before launching CK3 (it is only active while `ck3.exe` is in focus; close any older `Autohotkey.exe` first).
 4. **NVDA Key:** The script defaults to `Insert`. If you use Caps Lock or Numpad Insert as your NVDA key, press `Ctrl + Caps Lock` or `Ctrl + Numpad Insert` while CK3 is running.
 
-## 5. Essential Hotkeys (QWERTY)
+## 5. Essential Hotkeys (QWERTY & In-Game)
 * **` (Grave / backtick, left of 1):** Exit OCR result and rescan screen
 * **`/` (Forward slash):** Left-click current OCR item + rescan
 * **`Ctrl + /`:** Ctrl-click current OCR item + rescan (e.g. raise armies without splitting)
 * **`Shift + /`:** Move mouse to item to open its tooltip + rescan
 * **`\` (Backslash):** Right-click current OCR item + rescan
-* **`Ctrl + D`:** Dismiss tooltip (moves mouse away)
-* **`Ctrl + Shift + D`:** Dismiss tooltip + rescan
-* **`Ctrl + 2`:** Right-click center of screen (move selected army)
-* **`Shift + 3`:** Shift + right-click center of screen (add army waypoint)
+* **`Ctrl + T` / `Ctrl + Z` (In-Game):** Toggle **all** tooltips on/off globally (including the black fullscreen focus overlay)
+* **`Ctrl + D` / `Ctrl + Shift + D`:** Dismiss tooltip (moves mouse away) / dismiss + rescan
+* **`Shift + Space`:** Pause / unpause game (NVDA-safe)
+* **`Shift + A` / `Shift + G` / `Shift + H`:** Alerts & advice (`1–9/0`, Enter, Space) / Diarchy / Menus & Shortcuts
+* **Army Control:** `U` (select first army), `2` (all enemies & allies with totals), `3` (all hostile forts & war targets to siege), `E` / `F` (closest enemy / fort) followed by **`Ctrl + 2`** (right-click center to march) or **`Shift + 3`** (add waypoint)
 * **`Shift + F11`:** Toggle OCR text mode on/off
 * **`Shift + F12`:** Toggle AutoHotkey confirmation sounds
 * **Numpad `0–9`:** Works alongside regular `0–9` keys for menus, speed, filters, and sorting
@@ -107,23 +108,30 @@ Für zuverlässiges NVDA-OCR benötigt das Spiel **100 % UI-Skalierung** und red
    ```
    *(Die Sprache ist darin bereits auf Deutsch `l_german` eingestellt.)*
 
-## 4. Deutsches AutoHotkey-Skript starten (Wichtig!)
-1. Installiere einmalig [AutoHotkey v1.1](https://www.autohotkey.com/).
-2. Lade **`AHK Script German.ahk`** von GitHub herunter und lege es griffbereit ab (z. B. auf dem Desktop).
-3. Starte `AHK Script German.ahk` vor dem Spielen per Doppelklick (es ist nur aktiv, solange CK3 im Vordergrund läuft).
+## 4. Fertige deutsche AutoHotkey-EXE starten (Wichtig!)
+Du musst AutoHotkey **nicht** extra installieren — nutze einfach unsere fertige EXE:
+1. Lade [**CK3-OCR-AHK-German.exe**](https://github.com/Lauju1909/CK3-OCR/raw/main/CK3-OCR-AHK-German.exe) herunter und lege sie griffbereit ab (z. B. im Downloads-Ordner oder auf dem Desktop).
+   *(Alternativ liegt auch der Quellcode `AHK Script German.ahk` für AutoHotkey v1.1 im Repository.)*
+2. Falls noch eine ältere `Autohotkey.exe` läuft, beende diese vorher kurz im Infobereich oder Taskmanager.
+3. Starte `CK3-OCR-AHK-German.exe` vor dem Spielen per Doppelklick (sie ist nur aktiv, solange CK3 im Vordergrund läuft).
 4. **NVDA-Taste einstellen:** Standard ist `Einfg`. Wenn du Feststelltaste oder Num-Einfg als NVDA-Taste nutzt, drücke im Spiel `Strg + Feststelltaste` oder `Strg + Num-Einfg`.
 
-## 5. Wichtigste Tastenkürzel (Deutsches QWERTZ-Skript)
+## 5. Wichtigste Tastenkürzel (Deutsches QWERTZ-Skript & Spiel)
 * **`^` (Taste links neben `1`):** OCR-Ansicht schließen und Bildschirm neu scannen
 * **`-` (Taste neben rechter Umschalttaste):** Linksklick + neu scannen
 * **`Strg + -`:** Strg-Klick + neu scannen (z. B. Armeen ohne Aufteilung ausheben)
 * **`Umschalt + -`:** Maus auf Objekt bewegen (Tooltip öffnen) + neu scannen
 * **`#` (Taste neben Enter):** Rechtsklick + neu scannen
-* **`Alt + -`:** Armee in **einem Schritt** an das gewählte Ziel im Armeefenster schicken
-* **`Alt + #`:** Marsch-Wegpunkt in **einem Schritt** hinzufügen
-* **`Strg + D`:** Tooltip schließen (Maus wegbewegen)
-* **`Strg + Umschalt + D`:** Tooltip schließen + neu scannen
-* **`Strg + 2`:** Rechtsklick in die Bildschirmmitte (Armee bewegen)
+* **`Strg + T` oder `Strg + Z` (im Spiel):** **Alle Tooltips** (inkl. schwarzem Vollbild-Hintergrund) sofort aus-/einblenden
+* **`Strg + D` / `Strg + Umschalt + D`:** Tooltip schließen (Maus wegbewegen) / schließen + neu scannen
+* **`Umschalt + Leertaste`:** Spiel pausieren / fortsetzen (NVDA-sicher)
+* **`Umschalt + A` / `Umschalt + G` / `Umschalt + H`:** Warnungen & Ratschläge (`1–9/0`, Enter, Leertaste) / Regentschaft / Menüs & Tastenkürzel
+* **Armee- & Kriegssteuerung:**
+  * **`U`:** Erste Armee auswählen
+  * **`Taste 2`:** Alle Armeen (Feinde & Verbündete mit Gesamtzahlen) anzeigen
+  * **`Taste 3`:** Alle feindlichen Festungen & Kriegsziele zum Erobern anzeigen
+  * **`E`** (nächstgelegener Feind) oder **`F`** (nächstgelegene Festung) → danach **`Strg + 2`** drücken (Rechtsklick in Bildschirmmitte — Armee marschiert sofort los!) bzw. **`Umschalt + 3`** (Wegpunkt)
+  * **`Alt + -`** direkt auf einer Stadt oder Armee in einer Liste: Armee in **einem Schritt** hinmarschieren lassen (`Alt + #` für Marsch-Wegpunkt)
 * **`Umschalt + F11`:** OCR-Textmodus ein-/ausschalten
 * **`Umschalt + F12`:** Bestätigungstöne ein-/ausschalten
 * **Ziffernblock `0–9`:** Funktioniert genau wie die normalen Tasten `0–9` für Menüs, Spielgeschwindigkeit, Filter und Sortierung
