@@ -2623,6 +2623,11 @@ window = {
 										layoutpolicy_horizontal = expanding
 										visible = "[GetVariableSystem.HasValue('army_tabs', 'armies')]"
 
+										text_single = {
+											layoutpolicy_horizontal = expanding
+											raw_text = "[Localize('ocr_gui_0672')] [GetPlayer.MakeScope.ScriptValue('enemies_total')]. [Localize('ocr_gui_0674')] [Val('allies_total')]. [Localize('ocr_gui_army_march_hint')]"
+										}
+
 										battles_categories = { }
 
 										vbox = {
@@ -2802,6 +2807,11 @@ window = {
 											alwaystransparent = no
 											background = { using = Background_Area_Border_Solid margin = { 20 20 } }
 											spacing = 5
+
+											text_single = {
+												layoutpolicy_horizontal = expanding
+												raw_text = "[Localize('ocr_gui_0680')] [GetDataModelSize(GetPlayer.MakeScope.GetList('captured_war_targets'))] [Localize('ocr_gui_0081')] [GetDataModelSize(GetPlayer.MakeScope.GetList('war_targets'))] [Localize('ocr_gui_0681')] [Localize('ocr_gui_army_targets_hint')]"
+											}
 
 
 											# text_single = {
