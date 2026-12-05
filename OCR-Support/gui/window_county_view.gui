@@ -2018,9 +2018,69 @@ window = {
 									ignoreinvisible = yes
 									direction = vertical
 
-									# Upgrade buildings
+									# CK3 1.21+ / Silk & Silver Districts
 									flowcontainer = {
-										visible = "[Not(HoldingView.GetHolding.GetType.HasParameter('no_buildings'))]"
+										name = "districts_grid_ocr"
+										visible = "[Or( DataModelHasItems(HoldingView.GetDistricts), HoldingView.HasAnySpecialDistrictSlot )]"
+										ignoreinvisible = yes
+										direction = vertical
+										spacing = 2
+
+										text_single = {
+											raw_text = "[Localize('ocr_gui_districts_header')]"
+										}
+
+										widget_district_text_ocr = {
+											visible = "[Not(HoldingView.GetHolding.GetType.HasParameter('no_buildings'))]"
+											datacontext = "[HoldingView.GetGUIHoldingDistrict]"
+										}
+
+										flowcontainer = {
+											visible = "[Not(HoldingView.GetHolding.GetType.HasParameter('no_buildings'))]"
+											datamodel = "[HoldingView.GetDistricts]"
+											ignoreinvisible = yes
+											direction = vertical
+											spacing = 2
+
+											item = {
+												widget_district_text_ocr = {}
+											}
+										}
+
+										widget_district_text_ocr = {
+											visible = "[HoldingView.HasResourceDistrictSlot]"
+											datacontext = "[HoldingView.GetGUIResourceDistrict]"
+										}
+
+										widget_district_text_ocr = {
+											visible = "[And( HoldingView.HasTradePostDistrictSlot, Or( GetPlayer.CanOwnTradePosts, HoldingView.GetHolding.HasConstructedTradePost ) )]"
+											datacontext = "[HoldingView.GetGUITradePostDistrict]"
+										}
+
+										widget_district_text_ocr = {
+											visible = "[HoldingView.HasDuchyCapitalDistrictSlot]"
+											datacontext = "[HoldingView.GetGUIDuchyCapitalDistrict]"
+										}
+
+										widget_district_text_ocr = {
+											visible = "[HoldingView.HasSpecialDistrictSlot]"
+											datacontext = "[HoldingView.GetGUISpecialDistrict]"
+										}
+
+										widget_district_text_ocr = {
+											visible = "[HoldingView.HasGreatDistrictSlot]"
+											datacontext = "[HoldingView.GetGUIGreatDistrict]"
+										}
+
+										widget_district_text_ocr = {
+											visible = "[HoldingView.HasEntrepotDistrictSlot]"
+											datacontext = "[HoldingView.GetGUIEntrepotDistrict]"
+										}
+									}
+
+									# Upgrade buildings (legacy fallback)
+									flowcontainer = {
+										visible = "[And( Not(HoldingView.GetHolding.GetType.HasParameter('no_buildings')), IsDataModelEmpty(HoldingView.GetDistricts) )]"
 										name = "buildings_grid"
 										datamodel = "[HoldingView.GetBuildings]"
 										ignoreinvisible = yes
@@ -3806,6 +3866,7 @@ window = {
 
 				blockoverride "button_close"
 				{
+					onclick = "[HoldingView.CloseTracksView]"
 					onclick = "[HoldingView.CloseSubwindows]"
 				}
 			}
@@ -3813,6 +3874,66 @@ window = {
 		blockoverride "ocr_content" {
 			vbox = {
 				layoutpolicy_horizontal = expanding
+
+				# CK3 1.21+ / Silk & Silver: Select / Construct New District
+				vbox = {
+					visible = "[Or( HoldingView.IsSelectingNewDistrict, HoldingView.IsReplacingDistrict )]"
+					layoutpolicy_horizontal = expanding
+					spacing = 3
+
+					text_single = {
+						layoutpolicy_horizontal = expanding
+						raw_text = "[GetDataModelSize(HoldingView.GetPotentialDistricts)] [Localize('ocr_gui_district_select_new')]"
+					}
+
+					vbox = {
+						layoutpolicy_horizontal = expanding
+						datamodel = "[HoldingView.GetPotentialDistricts]"
+						datacontext = "[HoldingView.GetProvince]"
+						spacing = 3
+
+						item = {
+							button_text = {
+								layoutpolicy_horizontal = expanding
+								enabled = "[GUIPotentialDistrictItem.CanConstruct]"
+								onclick = "[GUIPotentialDistrictItem.Queue]"
+								tooltip = "[GUIPotentialDistrictItem.GetTooltip( GetPlayer.Self )]"
+								blockoverride "text" {
+									raw_text = "[GUIPotentialDistrictItem.GetDistrictType.CalcTriggeredNameNoTooltip( HoldingView.GetProvince )]."
+								}
+							}
+						}
+					}
+				}
+
+				# CK3 1.21+ / Silk & Silver: View Buildings inside selected District
+				vbox = {
+					visible = "[And( Not( HoldingView.IsViewingNewDistrict ), DataModelHasItems(HoldingView.GetBuildingItems) )]"
+					layoutpolicy_horizontal = expanding
+					spacing = 3
+
+					text_single = {
+						layoutpolicy_horizontal = expanding
+						raw_text = "[HoldingView.GetViewedDistrictType.CalcTriggeredNameNoTooltip( HoldingView.GetProvince )]. [Localize('ocr_gui_district_slots')] [HoldingView.CalcNumOccupiedBuildSlots]/[HoldingView.EstimateTotalNumAvailableBuildSlots]."
+					}
+
+					text_single = {
+						layoutpolicy_horizontal = expanding
+						raw_text = "[Localize('ocr_gui_district_buildings_in')]"
+					}
+
+					vbox = {
+						layoutpolicy_horizontal = expanding
+						datamodel = "[HoldingView.GetBuildingItems]"
+						spacing = 2
+
+						item = {
+							widget_building_text = {
+								blockoverride "special" { }
+							}
+						}
+					}
+				}
 
 				vbox = {
 					layoutpolicy_horizontal = expanding
@@ -4691,6 +4812,61 @@ window = {
 ######################################################
 
 types OCR {
+
+	type widget_district_text_ocr = button {
+		size = { @building_width 22 }
+		allow_outside = yes
+		onclick = "[GUIDistrictItem.OnClick]"
+		down = "[GUIDistrictItem.IsHighlighted]"
+		enabled = "[Or( Not( GUIDistrictItem.IsEmptySlot ), GUIDistrictItem.IsDistrictButtonEnabled )]"
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			spacing = 5
+
+			text_single = {
+				visible = "[GUIDistrictItem.HasDistrict]"
+				raw_text = "[GUIDistrictItem.GetCurrentOrConstrucingDistrict.CalcTriggeredNameNoTooltip( HoldingView.GetProvince )]."
+			}
+
+			text_single = {
+				visible = "[GUIDistrictItem.HasDistrict]"
+				raw_text = "[GUIDistrictItem.GetNumberOfBuildings] [Localize('ocr_gui_district_buildings')] [GUIDistrictItem.GetNumberOfFreeBuildingSlots] [Localize('ocr_gui_district_free_slots')]"
+			}
+
+			text_single = {
+				visible = "[GUIDistrictItem.IsEmptySlot]"
+				raw_text = "[Localize('ocr_gui_district_empty')]"
+			}
+
+			text_single = {
+				visible = "[And( GUIDistrictItem.IsEmptySlot, GUIDistrictItem.CanConstructAnyDistrictImmediately )]"
+				raw_text = "[Localize('ocr_gui_district_can_build')]"
+			}
+
+			text_single = {
+				visible = "[Or( GUIDistrictItem.IsConstructing, GUIDistrictItem.IsConstructingBuilding )]"
+				raw_text = "[Localize('ocr_gui_1037')] [GUIDistrictItem.GetConstructingProgress|0]%."
+			}
+
+			text_single = {
+				visible = "[GUIDistrictItem.HasImmediatelyUpgradableBuilding]"
+				raw_text = "[Localize('ocr_gui_district_upgradable')]"
+			}
+
+			text_single = {
+				visible = "[GUIDistrictItem.IsDistrictRuined]"
+				raw_text = "[Localize('ocr_gui_district_ruined')]"
+			}
+
+			text_single = {
+				visible = "[Or( GUIDistrictItem.IsDistrictDisabled, GUIDistrictItem.IsDistrictInactive )]"
+				raw_text = "[Localize('ocr_gui_district_disabled')]"
+			}
+
+			expand = {}
+		}
+	}
 
 	type widget_building_text = button {
 		size = { @building_width 20 }
