@@ -48,7 +48,7 @@ The AutoHotkey script lets you dismiss tooltips, click OCR results, and move arm
 1. Download the scripts from:
    https://github.com/Lauju1909/CK3-OCR-upstream-fork/releases
 2. Choose the script or standalone EXE matching your keyboard layout:
-   * **German / QWERTZ (Standalone EXE — no AutoHotkey installation required!):** [CK3-OCR-AHK-German.exe](https://github.com/Lauju1909/CK3-OCR/raw/main/CK3-OCR-AHK-German.exe) (or source `AHK Script German.ahk`)
+   * **German / QWERTZ (Standalone EXE — no AutoHotkey installation required!):** [CK3-OCR-AHK-German.exe](https://github.com/Lauju1909/CK3-OCR-upstream-fork/raw/main/CK3-OCR-AHK-German.exe) (or source `AHK Script German.ahk`)
    * **English / QWERTY:** `AHK script.ahk` (or `AutoHotkey.exe`)
    * **Spanish:** `AHK Script Spanish.ahk` (or `AutoHotkey Spanish.exe`)
 3. Run the EXE/script before launching CK3 (it is only active while `ck3.exe` is in focus; close any older `Autohotkey.exe` first).
@@ -110,7 +110,7 @@ Für zuverlässiges NVDA-OCR benötigt das Spiel **100 % UI-Skalierung** und red
 
 ## 4. Fertige deutsche AutoHotkey-EXE starten (Wichtig!)
 Du musst AutoHotkey **nicht** extra installieren — nutze einfach unsere fertige EXE:
-1. Lade [**CK3-OCR-AHK-German.exe**](https://github.com/Lauju1909/CK3-OCR/raw/main/CK3-OCR-AHK-German.exe) herunter und lege sie griffbereit ab (z. B. im Downloads-Ordner oder auf dem Desktop).
+1. Lade [**CK3-OCR-AHK-German.exe**](https://github.com/Lauju1909/CK3-OCR-upstream-fork/raw/main/CK3-OCR-AHK-German.exe) herunter und lege sie griffbereit ab (z. B. im Downloads-Ordner oder auf dem Desktop).
    *(Alternativ liegt auch der Quellcode `AHK Script German.ahk` für AutoHotkey v1.1 im Repository.)*
 2. Falls noch eine ältere `Autohotkey.exe` läuft, beende diese vorher kurz im Infobereich oder Taskmanager.
 3. Starte `CK3-OCR-AHK-German.exe` vor dem Spielen per Doppelklick (sie ist nur aktiv, solange CK3 im Vordergrund läuft).

@@ -14,7 +14,7 @@ Community continuation and bilingual (English & German) fork of **Agamidae's** o
 
 * **Full Website & Installation Guide:** [lauju1909.github.io/CK3-OCR-upstream-fork](https://lauju1909.github.io/CK3-OCR-upstream-fork/)
 * **Steam Workshop:** [OCR Support (1.21+ / EN & DE)](https://steamcommunity.com/sharedfiles/filedetails/?id=3849216115)
-* **Direct Download – Standalone German AutoHotkey EXE (no AHK install needed):** [CK3-OCR-AHK-German.exe](https://github.com/Lauju1909/CK3-OCR/raw/main/CK3-OCR-AHK-German.exe)
+* **Direct Download – Standalone German AutoHotkey EXE (no AHK install needed):** [CK3-OCR-AHK-German.exe](https://github.com/Lauju1909/CK3-OCR-upstream-fork/raw/main/CK3-OCR-AHK-German.exe)
 * **GitHub Releases (ZIP, AutoHotkey scripts, `pdx_settings.txt`):** [GitHub Releases](https://github.com/Lauju1909/CK3-OCR-upstream-fork/releases)
 * **Original Mod & Credits:** [Agamidae/CK3-OCR](https://github.com/Agamidae/CK3-OCR) — All credit for the original mod and concept belongs to **Agamidae**. If Agamidae updates the original mod for 1.21+, please support and use the original.
 
@@ -33,7 +33,7 @@ For the full setup guide (including NVDA, `pdx_settings.txt`, and AutoHotkey hot
 4. **Enable in Paradox Launcher:** Open the Paradox Launcher, go to **Playsets**, add/enable **OCR Support (1.21+ / EN & DE)**, and disable the older original OCR Support mod if you were subscribed to it.
 5. **Optional – Recommended Settings:** Copy `pdx_settings.txt` into `Documents\Paradox Interactive\Crusader Kings III\` (sets UI scaling to 100% and lowers graphics for fast, reliable OCR; if you play in English, change `value="l_german"` to `value="l_english"` or switch language in the launcher).
 6. **AutoHotkey Script / Standalone EXE:**
-   * **German QWERTZ (Recommended, no install required):** Download and double-click [**CK3-OCR-AHK-German.exe**](https://github.com/Lauju1909/CK3-OCR/raw/main/CK3-OCR-AHK-German.exe) (or run `AHK Script German.ahk` with AutoHotkey v1.1).
+   * **German QWERTZ (Recommended, no install required):** Download and double-click [**CK3-OCR-AHK-German.exe**](https://github.com/Lauju1909/CK3-OCR-upstream-fork/raw/main/CK3-OCR-AHK-German.exe) (or run `AHK Script German.ahk` with AutoHotkey v1.1).
    * **English QWERTY:** Run `AHK script.ahk` (or `AutoHotkey.exe`).
 
 ### Key Shortcuts & New Features in 1.21+
@@ -59,7 +59,7 @@ Weiterführung und zweisprachige (Englisch & Deutsch) Version der Original-Mod [
 
 * **Vollständige Website & Anleitung:** [lauju1909.github.io/CK3-OCR-upstream-fork](https://lauju1909.github.io/CK3-OCR-upstream-fork/)
 * **Steam Workshop:** [OCR Support (1.21+ / EN & DE)](https://steamcommunity.com/sharedfiles/filedetails/?id=3849216115)
-* **Direkt-Download – Fertige deutsche AutoHotkey-EXE (ohne Installation!):** [CK3-OCR-AHK-German.exe](https://github.com/Lauju1909/CK3-OCR/raw/main/CK3-OCR-AHK-German.exe)
+* **Direkt-Download – Fertige deutsche AutoHotkey-EXE (ohne Installation!):** [CK3-OCR-AHK-German.exe](https://github.com/Lauju1909/CK3-OCR-upstream-fork/raw/main/CK3-OCR-AHK-German.exe)
 * **GitHub Releases (ZIP, AutoHotkey-Skripte, `pdx_settings.txt`):** [GitHub Releases](https://github.com/Lauju1909/CK3-OCR-upstream-fork/releases)
 * **Original-Mod & Credits:** [Agamidae/CK3-OCR](https://github.com/Agamidae/CK3-OCR) — Alle Verdienste für die Original-Mod und das Konzept gebühren **Agamidae**.
 
@@ -78,7 +78,7 @@ Die vollständige Anleitung (inkl. NVDA, `pdx_settings.txt` und aller AutoHotkey
 4. **Im Paradox-Launcher aktivieren:** Öffne den Paradox-Launcher, gehe zu **Playsets**, aktiviere **OCR Support (1.21+ / EN & DE)** und deaktiviere die ältere Original-Mod, falls diese noch abonniert ist.
 5. **Optional – Empfohlene Einstellungen:** Kopiere `pdx_settings.txt` nach `Dokumente\Paradox Interactive\Crusader Kings III\` (setzt die Sprache auf Deutsch, die UI-Skalierung auf 100 % und reduziert die Grafik für schnelles, zuverlässiges OCR).
 6. **Fertige deutsche AutoHotkey-EXE starten (kein AutoHotkey nötig!):**
-   * Lade [**CK3-OCR-AHK-German.exe**](https://github.com/Lauju1909/CK3-OCR/raw/main/CK3-OCR-AHK-German.exe) herunter und starte sie vor dem Spielen einfach per Doppelklick! *(Falls du noch eine ältere `Autohotkey.exe` laufen hast, beende diese vorher.)*
+   * Lade [**CK3-OCR-AHK-German.exe**](https://github.com/Lauju1909/CK3-OCR-upstream-fork/raw/main/CK3-OCR-AHK-German.exe) herunter und starte sie vor dem Spielen einfach per Doppelklick! *(Falls du noch eine ältere `Autohotkey.exe` laufen hast, beende diese vorher.)*
    * Alternativ kannst du auch den Quellcode `AHK Script German.ahk` mit [AutoHotkey v1.1](https://www.autohotkey.com/) starten.
 
 ### Wichtigste Neuerungen & Tastenkürzel (1.21+)
