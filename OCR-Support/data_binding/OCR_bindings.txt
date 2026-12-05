@@ -99,7 +99,7 @@ macro = {
 
 macro = {
 	definition = "DaysTo(ORIGIN, PROVINCE)"
-	replace_with = "Select_CString( GreaterThan_CFixedPoint( GuiScope.SetRoot(PROVINCE.MakeScope).AddScope('origin', ORIGIN.MakeScope).ScriptValue('origin_distance'), '(CFixedPoint)25000'), 'months', 'days')"
+	replace_with = "SelectLocalization( GreaterThan_CFixedPoint( GuiScope.SetRoot(PROVINCE.MakeScope).AddScope('origin', ORIGIN.MakeScope).ScriptValue('origin_distance'), '(CFixedPoint)25000'), 'ocr_gui_months_unit', 'ocr_gui_days_unit')"
 }
 
 macro = {

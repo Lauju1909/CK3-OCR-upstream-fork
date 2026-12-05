@@ -2989,3 +2989,5 @@
  ocr_gui_adjacent_load:0 "Show adjacent provinces"
  ocr_gui_army_march_hint:0 "To march: Alt + Minus on any army or town (or click + right-click)."
  ocr_gui_army_targets_hint:0 "Select a town to siege: Alt + Minus to march there, Alt + Hash for waypoint."
+ ocr_gui_days_unit:0 "days"
+ ocr_gui_months_unit:0 "months"

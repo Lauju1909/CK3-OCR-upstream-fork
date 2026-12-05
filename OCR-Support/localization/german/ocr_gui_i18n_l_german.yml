@@ -2989,3 +2989,5 @@
  ocr_gui_adjacent_load:0 "Angrenzende Provinzen anzeigen"
  ocr_gui_army_march_hint:0 "Hinmarschieren: Alt + Minus auf einer Armee oder Stadt (oder Klick + Rechtsklick)."
  ocr_gui_army_targets_hint:0 "Stadt zum Erobern wählen: Alt + Minus zum Hinmarschieren, Alt + Raute für Wegpunkt."
+ ocr_gui_days_unit:0 "Tage"
+ ocr_gui_months_unit:0 "Monate"
