@@ -285,8 +285,10 @@ mousemove, % ScaleX("1919"), 0, 0
 return
 
 ; Alt + - : Armee in EINEM Schritt zum ausgewählten Ort im Armeefenster schicken
-; (klickt das Ziel an -> wartet auf Kameraschwenk -> Rechtsklick in Bildschirmmitte -> OCR-Scan)
+; (wartet bis Alt losgelassen ist -> klickt das Ziel an -> wartet auf Kameraschwenk -> Rechtsklick in Bildschirmmitte -> OCR-Scan)
 !-::
+KeyWait, Alt
+SendInput, {Alt up}
 RouteMouse()
 Sleep, 50
 Click
@@ -307,6 +309,8 @@ return
 
 ; Alt + # : Marsch-Wegpunkt in EINEM Schritt zum ausgewählten Ort hinzufügen (Umschalt + Rechtsklick)
 !SC02B::
+KeyWait, Alt
+SendInput, {Alt up}
 RouteMouse()
 Sleep, 50
 Click
