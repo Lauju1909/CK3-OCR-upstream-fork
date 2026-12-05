@@ -3002,3 +3002,7 @@
  ocr_gui_district_select_new:0 "Neuen Bezirk bauen (Klicken zum Starten):"
  ocr_gui_district_slots:0 "Bauplätze:"
  ocr_gui_district_buildings_in:0 "Gebäude in diesem Bezirk:"
+ ocr_gui_gp_mandatory:0 "Verpflichtende Beiträge (Klicken zum Auswählen):"
+ ocr_gui_gp_optional:0 "Wahlweise Beiträge (Klicken zum Auswählen):"
+ ocr_gui_gp_funded_by:0 "Bezahlt von"
+ ocr_gui_gp_selected_cost:0 "Ausgewählte Gesamtkosten:"

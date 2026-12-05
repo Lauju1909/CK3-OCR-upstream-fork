@@ -1,0 +1,177 @@
+window = {
+	name = "great_project"
+	widgetid = "great_project"
+	using = base_ocr_window
+	layer = middle
+	datacontext = "[GreatProjectWindow.GetProject]"
+
+	state = {
+		name = _show
+		using = Sound_WindowShow_Standard
+	}
+
+	state = {
+		name = _hide
+		using = Sound_WindowHide_Standard
+	}
+
+	window_ocr = {
+		blockoverride "ocr_header" {
+			header_text = {
+				layoutpolicy_horizontal = expanding
+
+				blockoverride "header_text" {
+					raw_text = "[GreatProject.GetNameNoTooltip]."
+				}
+
+				blockoverride "button_close" {
+					onclick = "[GreatProjectWindow.Close]"
+					using = close_window_ocr
+				}
+			}
+		}
+
+		blockoverride "ocr_content" {
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 6
+
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					datacontext = "[GreatProject.GetLocation]"
+					visible = "[Province.IsValid]"
+					raw_text = "[Province.GetNameNoTooltip]."
+				}
+
+				text_multi_wide = {
+					layoutpolicy_horizontal = expanding
+					text = "[GreatProject.GetProjectCompletedEffectsDescription]"
+				}
+
+				# Mandatory Contributions
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					visible = "[DataModelHasItems( GreatProjectWindow.AccessMandatoryContributions )]"
+					raw_text = "[Localize('ocr_gui_gp_mandatory')]"
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					datamodel = "[GreatProjectWindow.AccessMandatoryContributions]"
+					spacing = 3
+
+					item = {
+						vbox = {
+							layoutpolicy_horizontal = expanding
+							visible = "[ContributionItem.IsShown]"
+
+							button_checked_text = {
+								layoutpolicy_horizontal = expanding
+								visible = "[Not( ContributionItem.GetContributor.IsValid )]"
+								enabled = "[ContributionItem.IsContributionFundable( GetPlayer )]"
+								onclick = "[ContributionItem.ToggleSelection]"
+								tooltip = "[SelectLocalization( ContributionItem.IsContributionFundable( GetPlayer ), ContributionItem.GetPreviewTooltip, 'GREAT_PROJECT_CONTRIBUTION_UNAVAILABLE_TT' )]"
+
+								blockoverride "visible" {
+									visible = "[ContributionItem.IsSelected]"
+								}
+
+								blockoverride "text" {
+									raw_text = "[ContributionItem.GetName], [ContributionItem.GetContributionCost( GetPlayer )]."
+								}
+							}
+
+							text_single = {
+								layoutpolicy_horizontal = expanding
+								visible = "[ContributionItem.GetContributor.IsValid]"
+								raw_text = "[ContributionItem.GetName]: [Localize('ocr_gui_gp_funded_by')] [ContributionItem.GetContributor.GetUINameNoTooltip]."
+							}
+						}
+					}
+				}
+
+				# Optional Contributions
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					visible = "[DataModelHasItems( GreatProjectWindow.AccessOptionalContributions )]"
+					raw_text = "[Localize('ocr_gui_gp_optional')]"
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					datamodel = "[GreatProjectWindow.AccessOptionalContributions]"
+					spacing = 3
+
+					item = {
+						vbox = {
+							layoutpolicy_horizontal = expanding
+							visible = "[ContributionItem.IsShown]"
+
+							button_checked_text = {
+								layoutpolicy_horizontal = expanding
+								visible = "[Not( ContributionItem.GetContributor.IsValid )]"
+								enabled = "[ContributionItem.IsContributionFundable( GetPlayer )]"
+								onclick = "[ContributionItem.ToggleSelection]"
+								tooltip = "[SelectLocalization( ContributionItem.IsContributionFundable( GetPlayer ), ContributionItem.GetPreviewTooltip, 'GREAT_PROJECT_CONTRIBUTION_UNAVAILABLE_TT' )]"
+
+								blockoverride "visible" {
+									visible = "[ContributionItem.IsSelected]"
+								}
+
+								blockoverride "text" {
+									raw_text = "[ContributionItem.GetName], [ContributionItem.GetContributionCost( GetPlayer )]."
+								}
+							}
+
+							text_single = {
+								layoutpolicy_horizontal = expanding
+								visible = "[ContributionItem.GetContributor.IsValid]"
+								raw_text = "[ContributionItem.GetName]: [Localize('ocr_gui_gp_funded_by')] [ContributionItem.GetContributor.GetUINameNoTooltip]."
+							}
+						}
+					}
+				}
+
+				# Selected total & Fund button
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					visible = "[GreatProjectWindow.HasSelectedContributions]"
+					raw_text = "[Localize('ocr_gui_gp_selected_cost')] [GreatProjectWindow.GetSelectedContributionsCost( GetPlayer )]."
+				}
+
+				button_primary_text = {
+					layoutpolicy_horizontal = expanding
+					visible = "[GreatProjectWindow.CanContributeToGreatProject( GetPlayer )]"
+					enabled = "[And( GreatProjectWindow.HasSelectedContributions, GreatProjectWindow.CanAffordSelectedContributions( GetPlayer ) )]"
+					onclick = "[GreatProjectWindow.FundContributions( GetPlayer )]"
+					tooltip = "[GreatProjectWindow.GetCannotAffordDescription( GetPlayer )]"
+					shortcut = confirm
+
+					blockoverride "text" {
+						text = "[SelectLocalization( GreatProjectWindow.CanStartProjectWithSelectedContributions, 'GREAT_PROJECT_FUND_CONTRIBUTIONS_START', 'GREAT_PROJECT_FUND_CONTRIBUTIONS' )]"
+					}
+				}
+
+				button_text = {
+					layoutpolicy_horizontal = expanding
+					visible = "[And( Not( GreatProjectWindow.HasSelectedContributions ), GreatProjectWindow.CanCancelGreatProject( GetPlayer ) )]"
+					onclick = "[GreatProjectWindow.ShowCancelGreatProjectConfirmation]"
+
+					blockoverride "text" {
+						text = "GREAT_PROJECT_CANCEL_PROJECT"
+					}
+				}
+
+				button_text = {
+					layoutpolicy_horizontal = expanding
+					onclick = "[GreatProjectWindow.Close]"
+					using = close_window_ocr
+
+					blockoverride "text" {
+						raw_text = "[Localize('ocr_gui_0097')]"
+					}
+				}
+			}
+		}
+	}
+}

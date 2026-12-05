@@ -3002,3 +3002,7 @@
  ocr_gui_district_select_new:0 "Construct new district (click to build):"
  ocr_gui_district_slots:0 "Build slots:"
  ocr_gui_district_buildings_in:0 "Buildings in this district:"
+ ocr_gui_gp_mandatory:0 "Mandatory contributions (click to select):"
+ ocr_gui_gp_optional:0 "Optional contributions (click to select):"
+ ocr_gui_gp_funded_by:0 "Funded by"
+ ocr_gui_gp_selected_cost:0 "Selected total cost:"
