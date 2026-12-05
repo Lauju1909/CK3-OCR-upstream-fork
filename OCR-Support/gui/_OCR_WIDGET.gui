@@ -111,8 +111,6 @@ window = {
 			onclick = "[GetVariableSystem.Clear('tooltip_focus')]"
 			onclick = "[GetVariableSystem.Clear('hide_tooltips')]"
 			shortcut = "screenshot_map"
-			datacontext = "[GetPlayer.GetCapitalLocation.GetCounty.GetTitle]"
-			onclick = "[DefaultOnCoatOfArmsRightClick(Title.GetID)]"
 			onclick = "[SetMapMode('realms')]"
 		}
 	}

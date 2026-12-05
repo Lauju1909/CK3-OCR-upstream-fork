@@ -2,8 +2,9 @@ window = {
 	name = "fullscreen_event"
 	using = base_ocr_window
 
-	layer = events
-	datacontext = "[EventWindow.AccessEventWindowData]"
+	layer = top
+	datacontext = "[SplashWindow.GetSplashItem]"
+	datacontext = "[SplashItem.GetEventData]"
 
 	state = {
 		name = _show

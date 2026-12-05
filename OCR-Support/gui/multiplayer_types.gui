@@ -3659,6 +3659,43 @@ types JominiMultiplayerGameTypes
 				datamodel = "[GetGlobalList('world_burma')]"
 			}
 
+			### East, Northeast & Southeast Asia (All Under Heaven) ###
+
+			region_list = {
+				visible = "[GetVariableSystem.HasValue('region', 'world_asia_china')]"
+				datamodel = "[GetGlobalList('world_asia_china')]"
+			}
+
+			region_list = {
+				visible = "[GetVariableSystem.HasValue('region', 'world_asia_japan')]"
+				datamodel = "[GetGlobalList('world_asia_japan')]"
+			}
+
+			region_list = {
+				visible = "[GetVariableSystem.HasValue('region', 'world_asia_korea')]"
+				datamodel = "[GetGlobalList('world_asia_korea')]"
+			}
+
+			region_list = {
+				visible = "[GetVariableSystem.HasValue('region', 'world_asia_north_east')]"
+				datamodel = "[GetGlobalList('world_asia_north_east')]"
+			}
+
+			region_list = {
+				visible = "[GetVariableSystem.HasValue('region', 'world_asia_southeast_mainland')]"
+				datamodel = "[GetGlobalList('world_asia_southeast_mainland')]"
+			}
+
+			region_list = {
+				visible = "[GetVariableSystem.HasValue('region', 'world_asia_southeast_islands')]"
+				datamodel = "[GetGlobalList('world_asia_southeast_islands')]"
+			}
+
+			region_list = {
+				visible = "[GetVariableSystem.HasValue('region', 'world_asia_sakhalin_hokkaido')]"
+				datamodel = "[GetGlobalList('world_asia_sakhalin_hokkaido')]"
+			}
+
 		}
 
 		expand = { }
