@@ -1,3 +1,4 @@
+#SingleInstance Force
 ; AutoHotkey-Skript für CK3-OCR (Deutsche QWERTZ-Tastatur)
 ; Basierend auf Agamidae/CK3-OCR
 ;
