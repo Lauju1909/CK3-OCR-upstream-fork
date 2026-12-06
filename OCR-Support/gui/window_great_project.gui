@@ -21,7 +21,7 @@ window = {
 				layoutpolicy_horizontal = expanding
 
 				blockoverride "header_text" {
-					raw_text = "[GreatProject.GetNameNoTooltip]."
+					raw_text = "[GreatProject.GetNameNoTooltip]"
 				}
 
 				blockoverride "button_close" {
@@ -65,19 +65,19 @@ window = {
 							layoutpolicy_horizontal = expanding
 							visible = "[ContributionItem.IsShown]"
 
-							button_checked_text = {
+							button_text = {
 								layoutpolicy_horizontal = expanding
 								visible = "[Not( ContributionItem.GetContributor.IsValid )]"
 								enabled = "[ContributionItem.IsContributionFundable( GetPlayer )]"
 								onclick = "[ContributionItem.ToggleSelection]"
 								tooltip = "[SelectLocalization( ContributionItem.IsContributionFundable( GetPlayer ), ContributionItem.GetPreviewTooltip, 'GREAT_PROJECT_CONTRIBUTION_UNAVAILABLE_TT' )]"
 
-								blockoverride "visible" {
-									visible = "[ContributionItem.IsSelected]"
+								blockoverride "text" {
+									raw_text = "[SelectLocalization( ContributionItem.IsSelected, 'ocr_gui_gp_selected', 'ocr_gui_gp_unselected' )], [ContributionItem.GetName], [ContributionItem.GetContributionCost( GetPlayer )]."
 								}
 
-								blockoverride "text" {
-									raw_text = "[ContributionItem.GetName], [ContributionItem.GetContributionCost( GetPlayer )]."
+								blockoverride "disabled" {
+									visible = "[Not( ContributionItem.IsContributionFundable( GetPlayer ) )]"
 								}
 							}
 
@@ -107,19 +107,19 @@ window = {
 							layoutpolicy_horizontal = expanding
 							visible = "[ContributionItem.IsShown]"
 
-							button_checked_text = {
+							button_text = {
 								layoutpolicy_horizontal = expanding
 								visible = "[Not( ContributionItem.GetContributor.IsValid )]"
 								enabled = "[ContributionItem.IsContributionFundable( GetPlayer )]"
 								onclick = "[ContributionItem.ToggleSelection]"
 								tooltip = "[SelectLocalization( ContributionItem.IsContributionFundable( GetPlayer ), ContributionItem.GetPreviewTooltip, 'GREAT_PROJECT_CONTRIBUTION_UNAVAILABLE_TT' )]"
 
-								blockoverride "visible" {
-									visible = "[ContributionItem.IsSelected]"
+								blockoverride "text" {
+									raw_text = "[SelectLocalization( ContributionItem.IsSelected, 'ocr_gui_gp_selected', 'ocr_gui_gp_unselected' )], [ContributionItem.GetName], [ContributionItem.GetContributionCost( GetPlayer )]."
 								}
 
-								blockoverride "text" {
-									raw_text = "[ContributionItem.GetName], [ContributionItem.GetContributionCost( GetPlayer )]."
+								blockoverride "disabled" {
+									visible = "[Not( ContributionItem.IsContributionFundable( GetPlayer ) )]"
 								}
 							}
 
@@ -149,6 +149,14 @@ window = {
 
 					blockoverride "text" {
 						text = "[SelectLocalization( GreatProjectWindow.CanStartProjectWithSelectedContributions, 'GREAT_PROJECT_FUND_CONTRIBUTIONS_START', 'GREAT_PROJECT_FUND_CONTRIBUTIONS' )]"
+					}
+
+					blockoverride "disabled" {
+						visible = "[Not( And( GreatProjectWindow.HasSelectedContributions, GreatProjectWindow.CanAffordSelectedContributions( GetPlayer ) ) )]"
+					}
+
+					blockoverride "hotkey" {
+						visible = "[And( GreatProjectWindow.HasSelectedContributions, GreatProjectWindow.CanAffordSelectedContributions( GetPlayer ) )]"
 					}
 				}
 

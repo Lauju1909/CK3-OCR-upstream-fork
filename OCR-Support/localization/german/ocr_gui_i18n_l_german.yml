@@ -3006,3 +3006,5 @@
  ocr_gui_gp_optional:0 "Wahlweise Beiträge (Klicken zum Auswählen):"
  ocr_gui_gp_funded_by:0 "Bezahlt von"
  ocr_gui_gp_selected_cost:0 "Ausgewählte Gesamtkosten:"
+ ocr_gui_gp_selected:0 "Ausgewählt"
+ ocr_gui_gp_unselected:0 "Nicht ausgewählt"
