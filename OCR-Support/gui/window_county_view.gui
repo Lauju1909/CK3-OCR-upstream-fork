@@ -3940,7 +3940,7 @@ window = {
 
 					## New Building
 					vbox = {
-						visible = "[Not(HoldingView.IsSelectingBuildingToConstruct)]"
+						visible = "[Or( HoldingView.IsSelectingNewBuilding, HoldingView.IsReplacingBuilding )]"
 						layoutpolicy_horizontal = expanding
 
 						building_in_vassal_warning_hbox = { }
@@ -3971,7 +3971,7 @@ window = {
 							layoutpolicy_horizontal = expanding
 
 							vbox = {
-								visible = "[Not(HoldingView.IsSelectingBuildingToConstruct)]"
+								visible = "[Or( HoldingView.IsSelectingNewBuilding, HoldingView.IsReplacingBuilding )]"
 								layoutpolicy_horizontal = expanding
 								name = "tracks_grid"
 								datamodel = "[HoldingView.GetPotentialBuildings]"
@@ -3992,7 +3992,7 @@ window = {
 										button_select_building_ocr = {
 											visible = "[Not(EqualTo_string(HoldingView.GetTracksViewPrompt, Localize('REPLACE_BUILDING_PROMPT')))]"
 											blockoverride "click" {
-												onclick = "[GUIPotentialBuildingItem.ShowDetails]"
+												onclick = "[GUIPotentialItem.ShowDetails]"
 											}
 											blockoverride "preview" {
 												raw_text = "[Localize('ocr_gui_2507')]"
@@ -4002,8 +4002,8 @@ window = {
 										button_select_building_ocr = {
 											visible = "[EqualTo_string(HoldingView.GetTracksViewPrompt, Localize('REPLACE_BUILDING_PROMPT'))]"
 											blockoverride "click" {
-												enabled = "[GUIPotentialBuildingItem.CanConstruct]"
-												onclick = "[GUIPotentialBuildingItem.Construct]"
+												enabled = "[GUIPotentialItem.CanConstruct]"
+												onclick = "[GUIPotentialItem.Construct]"
 											}
 											blockoverride "preview" {
 												raw_text = "[Localize('ocr_gui_2508')]"
@@ -4025,7 +4025,7 @@ window = {
 
 													text_label_left = {
 														layoutpolicy_horizontal = expanding
-														datacontext = "[GUIPotentialBuildingItem.GetBuilding]"
+														datacontext = "[GUIPotentialItem.GetBuilding]"
 														text = CV_BUILDING_LEVEL_AND_NAME
 														autoresize = no
 													}
@@ -4037,7 +4037,7 @@ window = {
 													autoresize = yes
 													max_width = 330
 													min_width = 330
-													text = "[GUIPotentialBuildingItem.GetBuilding.GetEffectDescriptionAtProvince( Character.Self, Province.Self )]"
+													text = "[GUIPotentialItem.GetBuilding.GetEffectDescriptionAtProvinceWithoutNeedsOrMarketEffect( Character.Self, Province.Self )]"
 													margin = { 15 10 }
 
 													background = {
@@ -4051,7 +4051,7 @@ window = {
 												layoutpolicy_vertical = expanding
 												margin = {5 0}
 												margin_top = 30
-												text = "[GUIPotentialBuildingItem.GetBuilding.GetTypeDescription]"
+												text = "[GUIPotentialItem.GetBuilding.GetTypeDescription]"
 												default_format = "#F"
 												autoresize = yes
 												max_width = 280
@@ -4067,7 +4067,7 @@ window = {
 					vbox = {
 						layoutpolicy_horizontal = expanding
 						vbox = {
-							visible = "[HoldingView.IsSelectingBuildingToConstruct]"
+							visible = "[HoldingView.IsSelectingConstruction]"
 							layoutpolicy_horizontal = expanding
 							alwaystransparent = no
 
@@ -4294,7 +4294,7 @@ window = {
 
 										text_single = {
 											layoutpolicy_horizontal = expanding
-											raw_text = "[Localize('ocr_gui_1106')] [Building.GetNameNoTooltip]."
+											raw_text = "[Localize('ocr_gui_1106')] [GUITrackItem.GetNextBuilding.GetNameNoTooltip]."
 										}
 
 										hbox = {
@@ -4306,7 +4306,7 @@ window = {
 												autoresize = yes
 												max_width = 700
 												min_width = 330
-												raw_text = "[Localize('ocr_gui_1107')] [Building.GetEffectDescriptionAtProvince( Character.Self, HoldingView.GetProvince)]"
+												raw_text = "[Localize('ocr_gui_1107')] [GUITrackItem.GetNextBuilding.GetEffectDescriptionAtProvinceWithoutNeedsOrMarketEffect( Character.Self, HoldingView.GetProvince )]"
 											}
 
 											expand = {}
@@ -4321,7 +4321,7 @@ window = {
 												autoresize = yes
 												max_width = 700
 												min_width = 330
-												raw_text = "[Building.GetDescription]."
+												raw_text = "[GUITrackItem.GetNextBuilding.GetDescription]."
 											}
 
 											expand = {}
@@ -4435,7 +4435,7 @@ window = {
 											}
 
 											text_single = {
-												raw_text = "[Building.GetNameNoTooltip]"
+												raw_text = "[GUITrackItem.GetSelectedBuilding.GetNameNoTooltip]."
 											}
 
 											expand = { }
@@ -4450,7 +4450,7 @@ window = {
 												autoresize = yes
 												max_width = 700
 												min_width = 330
-												raw_text = "[Localize('ocr_gui_1107')] [Building.GetEffectDescriptionAtProvince( Character.Self, HoldingView.GetProvince)]"
+												raw_text = "[Localize('ocr_gui_1107')] [GUITrackItem.GetSelectedBuilding.GetEffectDescriptionAtProvinceWithoutNeedsOrMarketEffect( Character.Self, HoldingView.GetProvince )]"
 											}
 
 											expand = {}
@@ -4465,7 +4465,7 @@ window = {
 												autoresize = yes
 												max_width = 700
 												min_width = 330
-												raw_text = "[Building.GetDescription]."
+												raw_text = "[GUITrackItem.GetSelectedBuilding.GetDescription]."
 											}
 
 											expand = {}
@@ -4882,21 +4882,21 @@ types OCR {
 
 				text_single = {
 					raw_text = "[Localize('ocr_gui_2513')]"
-					visible = "[GUIBuildingItem.CanUpgrade]"
+					visible = "[And(GUIBuildingItem.HasBuilding, GUIBuildingItem.CanUpgrade)]"
 				}
 
 				text_single = {
 					raw_text = "[Localize('ocr_gui_2514')]"
-					visible = "[And(Not(GUIBuildingItem.IsBuildNewIconShown), Not(GUIBuildingItem.HasLevel))]"
+					visible = "[And(Not(GUIBuildingItem.IsBuildNewIconShown), Not(GUIBuildingItem.HasBuilding))]"
 				}
 
 				text_single = {
 					text = "[GUIBuildingItem.GetCurrentOrConstrucingBuilding.GetNameNoTooltip]"
-					visible = "[GUIBuildingItem.HasLevel]"
+					visible = "[GUIBuildingItem.HasBuilding]"
 				}
 
 				text_single = {
-					visible = "[GUIBuildingItem.HasLevel]"
+					visible = "[GUIBuildingItem.HasBuilding]"
 					raw_text = "[GUIBuildingItem.GetCurrentOrConstrucingBuilding.GetLevel]."
 				}
 
@@ -4908,7 +4908,7 @@ types OCR {
 				block "normal" {
 					text_single = {
 						raw_text = "[Localize('ocr_gui_1112')]"
-						visible = "[And(And(GUIBuildingItem.IsBuildNewIconShown, GUIBuildingItem.IsBuildingButtonEnabled), Not(GUIBuildingItem.HasLevel))]"
+						visible = "[And(Not(GUIBuildingItem.HasBuilding), GUIBuildingItem.IsBuildingButtonEnabled)]"
 
 						button = {
 							onclick = "[GUIBuildingItem.OnClick]"
@@ -4920,7 +4920,7 @@ types OCR {
 				block "special" {
 					text_single = {
 						raw_text = "[Localize('ocr_gui_1113')]"
-						visible = "[And(And(GUIBuildingItem.IsBuildNewIconShown, GUIBuildingItem.IsBuildingButtonEnabled), Not(GUIBuildingItem.HasLevel))]"
+						visible = "[And(Not(GUIBuildingItem.HasBuilding), GUIBuildingItem.IsBuildingButtonEnabled)]"
 					}
 				}
 
@@ -4936,7 +4936,7 @@ types OCR {
 				}
 
 				text_single = {
-					visible = "[GUIBuildingItem.HasLevel]"
+					visible = "[GUIBuildingItem.HasBuilding]"
 					raw_text = "Tooltip."
 					tooltip = "[GUIBuildingItem.GetTooltip]"
 				}
@@ -5652,7 +5652,7 @@ types CountyViewTypes
 {
 	type button_select_building_ocr = button_text {
 		layoutpolicy_horizontal = expanding
-		tooltip = "[GUIPotentialBuildingItem.GetTooltip]"
+		tooltip = "[GUIPotentialItem.GetTooltip]"
 		block "click" {
 		}
 		blockoverride "num" {
@@ -5665,11 +5665,11 @@ types CountyViewTypes
 
 			text_single = {
 				margin_left = -3
-				raw_text = "[GUIPotentialBuildingItem.GetBuilding.GetTypeName]."
+				raw_text = "[GUIPotentialItem.GetBuilding.GetTypeName]."
 			}
 
 			text_single = {
-				visible = "[Not(GUIPotentialBuildingItem.CanConstruct)]"
+				visible = "[Not(GUIPotentialItem.CanConstruct)]"
 				raw_text = "[Localize('ocr_gui_0461')]"
 			}
 
@@ -5688,8 +5688,8 @@ types CountyViewTypes
 					flowcontainer = {
 						ignoreinvisible = yes
 						spacing = 3
-						datacontext = "[GUIPotentialBuildingItem.GetGoldCost]"
-						visible = "[GUIPotentialBuildingItem.HasGoldCost]"
+						datacontext = "[GUIPotentialItem.GetGoldCost]"
+						visible = "[GUIPotentialItem.HasGoldCost]"
 
 						text_single = {
 							# layoutpolicy_horizontal = expanding
@@ -5710,8 +5710,8 @@ types CountyViewTypes
 					flowcontainer = {
 						ignoreinvisible = yes
 						spacing = 3
-						datacontext = "[GUIPotentialBuildingItem.GetPrestigeCost]"
-						visible = "[GUIPotentialBuildingItem.HasPrestigeCost]"
+						datacontext = "[GUIPotentialItem.GetPrestigeCost]"
+						visible = "[GUIPotentialItem.HasPrestigeCost]"
 
 						text_single = {
 							raw_text = "[ValueBreakdown.GetValue],"
@@ -5731,8 +5731,8 @@ types CountyViewTypes
 
 					flowcontainer = {
 						ignoreinvisible = yes
-						datacontext = "[GUIPotentialBuildingItem.GetPietyCost]"
-						visible = "[GUIPotentialBuildingItem.HasPietyCost]"
+						datacontext = "[GUIPotentialItem.GetPietyCost]"
+						visible = "[GUIPotentialItem.HasPietyCost]"
 						spacing = 3
 
 						text_single = {
@@ -5752,7 +5752,7 @@ types CountyViewTypes
 				}
 
 				text_single = {
-					datacontext = "[GUIPotentialBuildingItem.GetConstructionTime]"
+					datacontext = "[GUIPotentialItem.GetConstructionTime]"
 					raw_text = "[Localize('ocr_gui_2522')][ValueBreakdown.GetValue]."
 					tooltip_visible = "[ValueBreakdown.HasTooltip]"
 
