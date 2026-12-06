@@ -189,7 +189,7 @@
 															raw_text = "[Faith.GetReligion.GetAdjectiveNoTooltip] [Localize('ocr_gui_1561')]"
 														}
 													}
-													enabled = "[Not( ObjectsEqual( Faith.Self, RulerDesignerWindow.GetFaith ) )]"
+													enabled = "[Not( ObjectsEqual( Faith.Self, RulerDesignerWindow.GetRite.GetFaith ) )]"
 													tooltip_visible = "[GetVariableSystem.Exists('show_designer_tooltips')]"
 													tooltipwidget = { faith_tooltip_ruler_designer = { } }
 													using = Button_Select_Faith
@@ -547,7 +547,8 @@
 
 							button_text = {
 								layoutpolicy_horizontal = expanding
-								datacontext = "[RulerDesignerWindow.GetFaith]"
+								datacontext = "[RulerDesignerWindow.GetRite]"
+								datacontext = "[Rite.GetFaith]"
 								blockoverride "text" {
 									raw_text = "[Localize('ocr_gui_1566')] [Faith.GetNameNoTooltip], [Faith.GetReligion.GetNameNoTooltip]."
 									align = left
@@ -606,7 +607,8 @@
 								button_text = {
 									layoutpolicy_horizontal = expanding
 									name = "random_faith_name"
-									datacontext = "[RulerDesignerWindow.GetFaith]"
+									datacontext = "[RulerDesignerWindow.GetRite]"
+									datacontext = "[Rite.GetFaith]"
 									visible = "[Faith.HasReservedNames( RulerDesignerWindow.IsFemale )]"
 									blockoverride "text" {
 										raw_text = "[Localize('ocr_gui_2818')][Faith.GetAdjectiveNoTooltip][Localize('ocr_gui_2819')]"
@@ -868,10 +870,11 @@
 
 														button_text = {
 															blockoverride "text" {
-																raw_text = "[Trait.GetNameNoTooltip(GetPlayer)]"
+																raw_text = "[Trait.GetNameNoTooltip( Character.Self )]"
 															}
 															datacontext = "[TraitSlot.GetTrait]"
-															datacontext = "[RulerDesignerWindow.GetFaith]"
+															datacontext = "[RulerDesignerWindow.GetRite]"
+															datacontext = "[Rite.GetFaith]"
 
 
 															onclick = "[TraitSlot.StartEditing]"
@@ -2829,7 +2832,7 @@ types ruler_designer_types
 		item = {
 			button_text = {
 				layoutpolicy_horizontal = expanding
-				datacontext = "[RulerDesignerWindow.GetFaith]"
+				datacontext = "[RulerDesignerWindow.GetRite]"
 		    blockoverride "text" {
 					raw_text = "[Select_CString(GetVariableSystem.Exists('show_designer_tooltips'), Trait.GetName( Character.Self ), Trait.GetNameNoTooltip( Character.Self ))],"
 		    }
@@ -2885,7 +2888,7 @@ types ruler_designer_types
 
 		blockoverride "faith_context"
 		{
-			datacontext = "[RulerDesignerWindow.GetFaith]"
+			datacontext = "[RulerDesignerWindow.GetRite]"
 		}
 
 		block "button_trait_onclick"
@@ -2969,14 +2972,14 @@ types ruler_designer_types
 
 							button_text = {
 								blockoverride "text" {
-									raw_text = "[Trait.GetNameNoTooltip(GetPlayer)][AddTextIf(Faith.IsTraitVirtue( Trait.Self ), Localize('ocr_gui_2115'))][AddTextIf(Faith.IsTraitSin( Trait.Self ), Localize('ocr_gui_2116'))]."
+									raw_text = "[Trait.GetNameNoTooltip( Character.Self )][AddTextIf(Rite.IsTraitVirtue( Trait.Self ), Localize('ocr_gui_2115'))][AddTextIf(Rite.IsTraitSin( Trait.Self ), Localize('ocr_gui_2116'))]."
 								}
 								datacontext = "[TraitSlot.GetTrait]"
-								datacontext = "[RulerDesignerWindow.GetFaith]"
+								datacontext = "[RulerDesignerWindow.GetRite]"
 
 
 								onclick = "[TraitSlot.StartEditing]"
-								onclick = "[Set('replacing_trait', Trait.GetNameNoTooltip(GetPlayer))]"
+								onclick = "[Set('replacing_trait', Trait.GetNameNoTooltip( Character.Self ))]"
 								onclick = "[VariableSystem.Toggle( 'trait_select_window_replace' )]"
 								onrightclick = "[TraitSlotArray.RemoveTrait( TraitSlot.Self )]"
 
@@ -3234,7 +3237,7 @@ types ruler_designer_types
 	type filter_trait = button {
 		button_text = {
 			resizeparent = yes
-			datacontext = "[RulerDesignerWindow.GetFaith]"
+			datacontext = "[RulerDesignerWindow.GetRite]"
 			blockoverride "text" {
 				raw_text = "[Select_CString(GetVariableSystem.Exists('show_designer_tooltips'), Trait.GetName( Character.Self ), Trait.GetNameNoTooltip( Character.Self ))],"
 				# tooltip_visible = "[]"
