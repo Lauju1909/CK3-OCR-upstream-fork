@@ -253,7 +253,7 @@
 					button_text = {
 						visible = "[Not(Character.IsLocalPlayer)]"
 						using = char_click
-						shortcut = army_create_new
+						shortcut = _h
 						blockoverride "pre" {
 							text_single = {
 								raw_text = "[Localize('ocr_gui_0370')]"

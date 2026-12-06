@@ -153,7 +153,7 @@ window = {
 
 			button_text = {
 				onclick = "[Click('hide_map')]"
-				shortcut = army_create_new
+				shortcut = _h
 				visible = "[GetPlayer.IsValid]"
 
 				blockoverride "text" {
@@ -609,7 +609,7 @@ window = {
 				blockoverride "text" {
 					raw_text = "[Localize('ocr_gui_0178')]"
 				}
-				shortcut = army_create_new
+				shortcut = _h
 				onclick = "[GetVariableSystem.Set('escape_menu', 'hotkeys')]"
 			}
 

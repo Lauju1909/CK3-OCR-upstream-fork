@@ -633,7 +633,7 @@ window = {
 						layoutpolicy_horizontal = expanding
 
 						char_name = {
-							shortcut = army_create_new
+							shortcut = _h
 							blockoverride "pre" {
 								text_single = {
 									raw_text = "RELIGIOUS_HEAD"

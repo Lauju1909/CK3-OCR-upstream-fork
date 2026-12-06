@@ -116,7 +116,7 @@
 							blockoverride "text" {
 								raw_text = "[Select_CString( GetVariableSystem.Exists('barber_head'), Localize('ocr_gui_2327'), Localize('ocr_gui_2328'))][Localize('ocr_gui_0821')]"
 							}
-							shortcut = army_create_new
+							shortcut = _h
 							onclick = "[GetVariableSystem.Toggle('barber_head')]"
 						}
 
@@ -284,7 +284,7 @@
 				blockoverride "text" {
 					raw_text = "[Select_CString( GetVariableSystem.Exists('barber_head'), Localize('ocr_gui_2327'), Localize('ocr_gui_2328'))][Localize('ocr_gui_0821')]"
 				}
-				shortcut = army_create_new
+				shortcut = _h
 				onclick = "[GetVariableSystem.Toggle('barber_head')]"
 			}
 

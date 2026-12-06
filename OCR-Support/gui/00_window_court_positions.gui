@@ -885,7 +885,7 @@
 					button_text = {
 						visible = "[Isnt('focus_court_position')]"
 						layoutpolicy_horizontal = expanding
-						shortcut = army_create_new
+						shortcut = _h
 						onclick = "[Toggle('hired_positions')]"
 						blockoverride "text" {
 							raw_text = "[GetDataModelSize(GetPlayer.GetEmployedCourtPositions)][Localize('ocr_gui_1931')][Collapse('hired_positions')] H."

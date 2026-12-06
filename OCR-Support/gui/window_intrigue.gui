@@ -1198,7 +1198,7 @@ types OCR
 				}
 			}
 			block "hotkey" {
-				shortcut = army_create_new
+				shortcut = _h
 			}
 
 			block "empty_slot"

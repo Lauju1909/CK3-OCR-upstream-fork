@@ -1350,9 +1350,9 @@ types OCR {
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							datacontext = "[Character.GetHouse]"
-							onclick = "[OpenGameViewData('dynasty_house_view', Character.GetHouse.GetID)]"
+							onclick = "[DefaultOnHouseCoatOfArmsClick(DynastyHouse.GetID)]"
 							enabled = "[DynastyHouse.IsValid]"
-							shortcut = "army_create_new"
+							shortcut = "_h"
 
 							blockoverride "extra" {
 								spacing = 3

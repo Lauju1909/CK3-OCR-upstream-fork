@@ -373,7 +373,7 @@ window = {
 
 						button_text = {
 							layoutpolicy_horizontal = expanding
-							shortcut = army_create_new
+							shortcut = _h
 							blockoverride "disabled" {
 								visible = "[Not( GetPlayer.GetCulture.CanHybridize( Culture.Self ) )]"
 							}
@@ -514,7 +514,7 @@ window = {
 						visible = "[Or(GetPlayer.MakeScope.Var('heritage_filter').IsSet, GreaterThan_CFixedPoint(Culture.MakeScope.ScriptValue('same_heritage_cultures'), '(CFixedPoint)0'))]"
 						onclick = "[Click('heritage_filter')]"
 						onclick = "[ClickAdd('culture_list', GetPlayer, Culture)]"
-						shortcut = army_create_new
+						shortcut = _h
 
 						blockoverride "visible" {
 							visible = "[Not(GetPlayer.MakeScope.Var('heritage_filter').IsSet)]"

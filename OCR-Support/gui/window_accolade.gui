@@ -296,7 +296,7 @@ window = {
 									raw_text = "H."
 								}
 							}
-							shortcut = army_create_new
+							shortcut = _h
 							onclick = "[AccoladeView.ToggleHistory]"
 						}
 
@@ -1120,7 +1120,7 @@ window = {
 					}
 
 					button = {
-						shortcut = army_create_new
+						shortcut = _h
 						using = close_window_ocr
 						onclick = "[AccoladeView.ToggleHistory]"
 					}

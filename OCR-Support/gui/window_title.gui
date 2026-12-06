@@ -794,7 +794,7 @@ window = {
 							}
 
 							button_text = {
-								shortcut = army_create_new
+								shortcut = _h
 								blockoverride "text" {
 									raw_text = "[Localize('ocr_gui_0201')] [Localize('TITLE_HISTORY')], H."
 								}

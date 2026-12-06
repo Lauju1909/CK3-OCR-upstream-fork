@@ -1131,7 +1131,7 @@ types OCR {
 					button_text = {
 						onclick = "[CustomMessageWindow.AddYears( '(int32)1' )]"
 						onrightclick = "[CustomMessageWindow.AddYears( '(int32)5' )]"
-						shortcut = army_create_new
+						shortcut = _h
 						blockoverride "extra" {
 							text_single = {
 								raw_text = "MESSAGE_SETTINGS_WINDOW_CUSTOM_MESSAGE_YEAR"

@@ -153,7 +153,7 @@
 
 						button_text = {
 							layoutpolicy_horizontal = expanding
-							shortcut = army_create_new
+							shortcut = _h
 							datacontext = "[Activity.GetCurrentPhase]"
 							datacontext = "[Activity.GetCurrentPhase.GetPhase]"
 							name = "charioteers"

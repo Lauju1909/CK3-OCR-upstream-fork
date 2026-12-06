@@ -687,7 +687,7 @@ window = {
 									layoutpolicy_horizontal = expanding
 									button_text = {
 										layoutpolicy_horizontal = expanding
-										shortcut = army_create_new
+										shortcut = _h
 										onclick = "[GetVariableSystem.SetOrToggle( 'dynasty_view_expand', 'houses' )]"
 										tooltip = "DYNASTY_VIEW_HOUSES_TT"
 

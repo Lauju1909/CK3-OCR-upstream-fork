@@ -1,4 +1,4 @@
-window = {
+﻿window = {
 	name = "government_administration_window"
 	widgetid = "government_administration_window"
 	visible = "[And( IsGameViewOpen('government_administration'), IsDefaultGUIMode )]"
@@ -27,7 +27,7 @@ window = {
 			header_text = {
 				layoutpolicy_horizontal = expanding
 				blockoverride "header_text" {
-					raw_text = "ADMINISTRATIVE_GOVERNMENT_HEADER"
+					text = "ADMINISTRATIVE_GOVERNMENT_HEADER"
 				}
 				blockoverride "dot" {
 					visible = no
@@ -78,7 +78,7 @@ window = {
 							raw_text = "[Localize('ocr_gui_0083')] [Title.GetStateFaith.GetNameNoTooltip],"
 						}
 						text_single = {
-							raw_text = "bav_counties_of_wrong_faith"
+							text = "bav_counties_of_wrong_faith"
 						}
 						comma = {}
 						text_single = {
@@ -108,6 +108,15 @@ window = {
 					}
 
 					onclick = "[ToggleFilteredCharacterInteractionMenu(Character.Self, 'admin_liege')]"
+				}
+
+				button_text = {
+					shortcut = _y
+					visible = "[GetPlayer.GetHouse.IsValid]"
+					onclick = "[Set('admin_tab', 'your_family')]"
+					blockoverride "text" {
+						raw_text = "[Localize('administraction_tab_family')], Y."
+					}
 				}
 
 				button_text = {
@@ -167,7 +176,7 @@ window = {
 					spacing = 3
 
 					button_checked_text = {
-						shortcut = army_create_new
+						shortcut = _h
 						onclick = "[GovernmentAdministrationWindow.ToggleGroupByHouse]"
 						blockoverride "visible"
 						{
@@ -392,8 +401,8 @@ window = {
 
 										item = {
 											widget_theme_item_ocr = {
-												datacontext = "[AdministrativeThemeItem.GetTitle]"
-												visible = "[AdministrativeThemeItem.ShouldShowTitle]"
+												datacontext = "[AdministrativeTitleItem.GetTitle]"
+												visible = "[AdministrativeTitleItem.ShouldShowTitle]"
 											}
 										}
 									}
@@ -454,8 +463,8 @@ window = {
 												blockoverride "admin_index" {
 													raw_text = "[IndexNumber],"
 												}
-												datacontext = "[AdministrativeThemeItem.GetTitle]"
-												visible = "[AdministrativeThemeItem.ShouldShowTitle]"
+												datacontext = "[AdministrativeTitleItem.GetTitle]"
+												visible = "[AdministrativeTitleItem.ShouldShowTitle]"
 											}
 										}
 									}
@@ -526,8 +535,8 @@ window = {
 
 										item = {
 											widget_theme_item_ocr = {
-												datacontext = "[AdministrativeThemeItem.GetTitle]"
-												visible = "[AdministrativeThemeItem.ShouldShowTitle]"
+												datacontext = "[AdministrativeTitleItem.GetTitle]"
+												visible = "[AdministrativeTitleItem.ShouldShowTitle]"
 											}
 										}
 									}
@@ -588,8 +597,8 @@ window = {
 												blockoverride "admin_index" {
 													raw_text = "[IndexNumber],"
 												}
-												datacontext = "[AdministrativeThemeItem.GetTitle]"
-												visible = "[AdministrativeThemeItem.ShouldShowTitle]"
+												datacontext = "[AdministrativeTitleItem.GetTitle]"
+												visible = "[AdministrativeTitleItem.ShouldShowTitle]"
 											}
 										}
 									}
@@ -606,8 +615,8 @@ window = {
 								item = {
 									vbox = {
 										layoutpolicy_horizontal = expanding
-										datacontext = "[AdministrativeThemeItem.GetTitle]"
-										visible = "[And(AdministrativeThemeItem.ShouldShowTitle, GetScriptedGui('is_imperial_theme').IsShown( GuiScope.SetRoot( Title.MakeScope ).End ))]"
+										datacontext = "[AdministrativeTitleItem.GetTitle]"
+										visible = "[And(AdministrativeTitleItem.ShouldShowTitle, GetScriptedGui('is_imperial_theme').IsShown( GuiScope.SetRoot( Title.MakeScope ).End ))]"
 										button_text = {
 											layoutpolicy_horizontal = expanding
 											onclick = "[Toggle('imperial_theme')]"
@@ -910,8 +919,9 @@ window = {
 
 	window_ocr = {
 		name = "featured_house_members_window"
-		datacontext = "[GovernmentAdministrationWindow.GetFeaturedHouse]"
-		datacontext = "[GovernmentAdministrationWindow.GetHouseMembersList]"
+		datacontext = "[GovernmentAdministrationWindow.GetPlayerHouse]"
+		datacontext = "[GovernmentAdministrationWindow.AccessProminentHouseMemberList]"
+		datacontext = "[GovernmentAdministrationWindow.AccessProminentHouseMemberCharacterList]"
 		datacontext = "[GetPlayer.MakeScope.Var('noble_house_members_page')]"
 		datacontext = "[GetScriptedGui('reset_noble_house_members_page')]"
 		state = {
@@ -925,17 +935,17 @@ window = {
 			on_finish = "[CharacterSelectionList.OnToggleFilters]"
 		}
 		blockoverride "show_window" {
-			visible = "[And(DynastyHouse.IsValid, Isnt('ocr'))]"
+			visible = "[And(And(Has('admin_tab', 'your_family'), DynastyHouse.IsValid), Isnt('ocr'))]"
 		}
 		blockoverride "ocr_header" {
 			datacontext = "[DynastyHouse.GetHeadOfHouse]"
 
 			button_text = {
-				shortcut = army_create_new
+				shortcut = _h
 				layoutpolicy_horizontal = expanding
-				onclick = "[OpenGameViewData('dynasty_house_view', Character.GetHouse.GetID)]"
+				onclick = "[DefaultOnHouseCoatOfArmsClick(DynastyHouse.GetID)]"
 				blockoverride "text" {
-					raw_text = "ADMINISTRATIVE_GOVERNMENT_HOUSE_WITH_NAME"
+					text = "ADMINISTRATIVE_GOVERNMENT_HOUSE_WITH_NAME"
 				}
 				blockoverride "extra" {
 					comma = {}
@@ -947,7 +957,7 @@ window = {
 
 			button = {
 				using = close_window_ocr
-				onclick = "[GovernmentAdministrationWindow.ClearFeaturedHouse]"
+				onclick = "[Clear('admin_tab')]"
 			}
 
 			vbox = {
@@ -993,7 +1003,7 @@ window = {
 					}
 				}
 				blockoverride "text" {
-					raw_text = "ADMIN_WINDOW_MEMBERS_OF_HOUSE_TITLE"
+					text = "ADMIN_WINDOW_PROMINENT_MEMBERS"
 				}
 				blockoverride "extra" {
 					comma = {}
@@ -1259,8 +1269,8 @@ types OCR
 			ignoreinvisible = yes
 			item = {
 				widget_theme_item = {
-					datacontext = "[AdministrativeThemeItem.GetTitle]"
-					visible = "[AdministrativeThemeItem.ShouldShowTitle]"
+					datacontext = "[AdministrativeTitleItem.GetTitle]"
+					visible = "[AdministrativeTitleItem.ShouldShowTitle]"
 				}
 			}
 		}
@@ -1763,11 +1773,6 @@ types OCR
 				flowcontainer = {
 					ignoreinvisible = yes
 					spacing = 3
-					tooltipwidget = {
-						widget_value_breakdown_tooltip = {
-							datacontext = "[GovernmentAdministrationWindow.GetInvestmentCapTooltip( Character.Self )]"
-						}
-					}
 
 					text_single = {
 						raw_text = "[Character.GetInvestmentCap]"
@@ -1996,10 +2001,9 @@ types OCR
 	type button_family_group_item_ocr = button
 	{
 		size = { 600 70 }
-		datacontext = "[AdminHouseItem.GetHouse]"
+		datacontext = "[AdminFamilyItem.GetHouse]"
 		datacontext = "[DynastyHouse.GetHeadOfHouse]"
-		onclick = "[GovernmentAdministrationWindow.SelectFeaturedHouse( DynastyHouse.Self )]"
-		datacontext = "[DynastyHouse.GetHeadOfHouse]"
+		onclick = "[DefaultOnHouseCoatOfArmsClick(DynastyHouse.GetID)]"
 
 		flowcontainer = {
 			ignoreinvisible = yes
@@ -2020,14 +2024,14 @@ types OCR
 					raw_text = "[DynastyHouse.GetHousePower][Localize('ocr_gui_2682')]"
 					tooltipwidget = {
 						widget_value_breakdown_tooltip = {
-							datacontext = "[GovernmentAdministrationWindow.GetHousePowerTooltip( DynastyHouse.Self )]"
+							datacontext = "[DynastyHouse.GetHousePowerBreakdown]"
 						}
 					}
 				}
 
 				text_single = {
 					max_width = 350
-					raw_text = "ADMINISTRATIVE_GOVERNMENT_HOUSE_WITH_NAME"
+					text = "ADMINISTRATIVE_GOVERNMENT_HOUSE_WITH_NAME"
 				}
 
 				comma = {}
@@ -3428,8 +3432,8 @@ types GovernmentAdministrationThemes
 
 				item = {
 					widget_theme_item_bav = {
-						datacontext = "[AdministrativeThemeItem.GetTitle]"
-						visible = "[AdministrativeThemeItem.ShouldShowTitle]"
+						datacontext = "[AdministrativeTitleItem.GetTitle]"
+						visible = "[AdministrativeTitleItem.ShouldShowTitle]"
 					}
 				}
 			}
@@ -3444,8 +3448,8 @@ types GovernmentAdministrationThemes
 				ignoreinvisible = yes
 				item = {
 					widget_theme_item = {
-						datacontext = "[AdministrativeThemeItem.GetTitle]"
-						visible = "[AdministrativeThemeItem.ShouldShowTitle]"
+						datacontext = "[AdministrativeTitleItem.GetTitle]"
+						visible = "[AdministrativeTitleItem.ShouldShowTitle]"
 					}
 				}
 			}

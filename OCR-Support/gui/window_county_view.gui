@@ -553,7 +553,7 @@ window = {
 
 								button_text = {
 									onclick = "[GetVariableSystem.Set('county_tabs', 'holdings')]"
-									shortcut = army_create_new
+									shortcut = _h
 									blockoverride "text" {
 										raw_text = "[GetDataModelSize(HoldingView.GetCountyTitle.MakeScope.GetList('county_holdings'))] [Localize('ocr_gui_1014')]"
 									}
@@ -3488,7 +3488,7 @@ window = {
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							onclick = "[GetVariableSystem.Set('county_tabs', 'holdings')]"
-							shortcut = army_create_new
+							shortcut = _h
 							blockoverride "text" {
 								raw_text = "[Localize('ocr_gui_0201')] [GetDataModelSize(HoldingView.GetCountyTitle.MakeScope.GetList('county_holdings'))] [Localize('ocr_gui_1095')]"
 							}

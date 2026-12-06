@@ -3911,7 +3911,7 @@ window = {
 												blockoverride "text" {
 													raw_text = "[SelectLocalization(GetVariableSystem.Exists('hide_army_info'), 'ocr_gui_show', 'ocr_gui_hide')] [Localize('ocr_gui_header_h')]"
 												}
-												shortcut = army_create_new
+												shortcut = _h
 												onclick = "[GetVariableSystem.Toggle('hide_army_info')]"
 											}
 

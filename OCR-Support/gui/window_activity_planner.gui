@@ -1250,7 +1250,7 @@ types OCR {
 				}
 			}
 			block "hotkey" {
-				shortcut = army_create_new
+				shortcut = _h
 			}
 
 			block "empty_slot"
@@ -1741,7 +1741,7 @@ types OCR {
 				visible = "[And( Character.IsValid, Not( ActivitySpecialGuest.GetType.HasAutoSelectCharacter ))]"
 			}
 
-			shortcut = army_create_new
+			shortcut = _h
 			onclick = "[OpenGameViewData( 'activity_guest_list', ActivitySpecialGuest.AccessSelf )]"
 
 			tooltip = "ACTIVITY_PLANNER_CHANGE_SPECIAL_GUEST_TT"
