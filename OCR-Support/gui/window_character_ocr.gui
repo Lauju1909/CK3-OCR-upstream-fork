@@ -1325,6 +1325,12 @@ types OCR {
 								datacontext = "[Character]"
 							}
 
+							text_single = {
+								layoutpolicy_horizontal = expanding
+								visible = "[Character.ShouldShowRadiance]"
+								raw_text = "[mandala_radiance|E]: [Character.GetRadianceValueNoTooltip|0]/[GetDefine( 'NMandala', 'MAX_RADIANCE' )|0]."
+							}
+
 							expand = { }
 						}
 					}

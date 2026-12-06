@@ -103,7 +103,6 @@ types Notifications {
 
             size = { 700 25 }
             framesize = { 144 144 }
-            filter_mouse = right
 
             # texture = "[DiplomaticItem.GetIcon]"
             onclick = "[DiplomaticItem.OnClick]"

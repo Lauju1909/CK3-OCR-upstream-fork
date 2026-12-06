@@ -334,7 +334,7 @@ widget = {
 								button_ignore = none
 
 								text_single = {
-									raw_text = "DIPLOMATIC_ITEM_TOOLTIP"
+									text = "DIPLOMATIC_ITEM_TOOLTIP"
 									max_width = 500
 									alwaystransparent = yes
 									tooltip = "DIPLOMATIC_ITEM_TOOLTIP"

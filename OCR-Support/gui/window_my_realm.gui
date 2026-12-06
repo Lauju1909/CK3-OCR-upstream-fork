@@ -714,7 +714,7 @@ window = {
 								layoutpolicy_vertical = expanding
 								layoutpolicy_horizontal = expanding
 								datacontext = "[GuiLawGroup.GetLawGroup]"
-								visible = "[And( GuiLawGroup.GetLawGroup.HasFlag( 'realm_law' ), GuiLawGroup.IsAvailable )]"
+								visible = "[And( Or( GuiLawGroup.GetLawGroup.HasFlag( 'realm_law' ), GuiLawGroup.GetLawGroup.HasFlag( 'mandala_law' ) ), GuiLawGroup.IsAvailable )]"
 								ignoreinvisible = yes
 								spacing = 3
 
