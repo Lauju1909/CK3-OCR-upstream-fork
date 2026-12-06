@@ -61,6 +61,11 @@
 							text = "DECISIONS_VIEW_ONGOING_CONTRACTS"
 						}
 
+						text_single = {
+							visible = "[Has('decision_tab', 'great_projects')]"
+							text = "GREAT_PROJECTS_TAB"
+						}
+
 						# text_single = {
 						# 	raw_text = "tab."
 						# }
@@ -70,6 +75,7 @@
 				blockoverride "button_close"
 				{
 					onclick = "[DecisionsView.Close]"
+					onclick = "[CloseGameView( 'great_project' )]"
 				}
 			}
 
@@ -81,15 +87,25 @@
 						raw_text = "[Localize('ocr_gui_0991')]"
 					}
 					text_single = {
-						raw_text = "DECISIONS_VIEW_DECISION_TAB_TITLE"
+						text = "DECISIONS_VIEW_DECISION_TAB_TITLE"
 					}
 					, = {}
 					text_single = {
 						raw_text = "[Localize('ocr_gui_1180')]"
 					}
 				}
-				visible = "[Has('decision_tab', 'task_contract')]"
+				visible = "[Or(Has('decision_tab', 'task_contract'), Has('decision_tab', 'great_projects'))]"
 				onclick = "[GetVariableSystem.Set( 'decision_tab', 'decision' )]"
+			}
+
+			button_text = {
+				layoutpolicy_horizontal = expanding
+				shortcut = _p
+				visible = "[And(Hasnt('decision_tab', 'great_projects'), Or(Not(IsDataModelEmpty(DecisionsView.GetAvailableGreatProjectItems)), Or(Not(IsDataModelEmpty(DecisionsView.GetPlannedGreatProjectItems)), Not(IsDataModelEmpty(DecisionsView.GetOngoingGreatProjectItems)))))]"
+				onclick = "[GetVariableSystem.Set( 'decision_tab', 'great_projects' )]"
+				blockoverride "text" {
+					raw_text = "[Localize('GREAT_PROJECTS_TAB')], P."
+				}
 			}
 
 			button_text = {
@@ -102,7 +118,7 @@
 						raw_text = "[GetDataModelSize(GetPlayer.GetAcceptedTaskContracts)]"
 					}
 					text_single = {
-						raw_text = "DECISIONS_VIEW_ONGOING_CONTRACTS"
+						text = "DECISIONS_VIEW_ONGOING_CONTRACTS"
 					}
 					, = {}
 					text_single = {
@@ -281,6 +297,125 @@
 
 					item = {
 						contract_item_ocr = {}
+					}
+				}
+			}
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				name = "tab_projects"
+				spacing = 6
+				visible = "[GetVariableSystem.HasValue( 'decision_tab', 'great_projects' )]"
+
+				state = {
+					name = _show
+					on_start = "[DecisionsView.SetGreatProjectsTabActive( '(bool)yes' )]"
+				}
+
+				state = {
+					name = _hide
+					on_start = "[DecisionsView.SetGreatProjectsTabActive( '(bool)no' )]"
+				}
+
+				text_single = {
+					visible = "[And( IsDataModelEmpty( DecisionsView.GetAvailableGreatProjectItems ), And( IsDataModelEmpty( DecisionsView.GetPlannedGreatProjectItems ), IsDataModelEmpty( DecisionsView.GetOngoingGreatProjectItems ) ) )]"
+					layoutpolicy_horizontal = expanding
+					text = "DECISIONS_VIEW_EMPTY_PROJECTS"
+				}
+
+				# Planned Great Projects (need contributions)
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					visible = "[Not( IsDataModelEmpty( DecisionsView.GetPlannedGreatProjectItems ) )]"
+					spacing = 3
+
+					text_single = {
+						layoutpolicy_horizontal = expanding
+						text = "DECISIONS_VIEW_PLANNED_PROJECTS"
+					}
+
+					vbox = {
+						layoutpolicy_horizontal = expanding
+						datamodel = "[DecisionsView.GetPlannedGreatProjectItems]"
+
+						item = {
+							button_text = {
+								layoutpolicy_horizontal = expanding
+								datacontext = "[GreatProjectItem.GetProject]"
+								onclick = "[OpenGameViewData('great_project', GreatProject.Self )]"
+								tooltip = "[GreatProject.GetProjectCompletedEffectsDescription]"
+								blockoverride "text" {
+									raw_text = "[GreatProject.GetNameNoTooltip]."
+								}
+								blockoverride "extra" {
+									text_single = {
+										visible = "[GreaterThan_int32( GreatProject.GetRequiredContributionCount, GreatProject.GetRequiredFundedContributionCount )]"
+										raw_text = "[GreatProject.GetMandatoryContributionsCost( GetPlayer )]"
+									}
+								}
+							}
+						}
+					}
+				}
+
+				# Ongoing Great Projects (under construction)
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					visible = "[Not( IsDataModelEmpty( DecisionsView.GetOngoingGreatProjectItems ) )]"
+					spacing = 3
+
+					text_single = {
+						layoutpolicy_horizontal = expanding
+						text = "DECISIONS_VIEW_ONGOING_PROJECTS"
+					}
+
+					vbox = {
+						layoutpolicy_horizontal = expanding
+						datamodel = "[DecisionsView.GetOngoingGreatProjectItems]"
+
+						item = {
+							button_text = {
+								layoutpolicy_horizontal = expanding
+								datacontext = "[GreatProjectItem.GetProject]"
+								onclick = "[OpenGameViewData('great_project', GreatProject.Self )]"
+								tooltip = "[GreatProject.GetProjectCompletedEffectsDescription]"
+								blockoverride "text" {
+									raw_text = "[GreatProject.GetNameNoTooltip], [GreatProject.GetConstructionEndDateDesc]."
+								}
+							}
+						}
+					}
+				}
+
+				# Available Great Projects (can start planning)
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					visible = "[Not( IsDataModelEmpty( DecisionsView.GetAvailableGreatProjectItems ) )]"
+					spacing = 3
+
+					text_single = {
+						layoutpolicy_horizontal = expanding
+						text = "AVAILABLE_DECISIONS_VIEW_PROJECTS"
+					}
+
+					vbox = {
+						layoutpolicy_horizontal = expanding
+						datamodel = "[DecisionsView.GetAvailableGreatProjectItems]"
+
+						item = {
+							button_text = {
+								layoutpolicy_horizontal = expanding
+								datacontext = "[AvailableGreatProjectItem.GetProjectType]"
+								onclick = "[OpenGameViewData('plan_great_project', GreatProjectType.Self )]"
+								tooltip = "[GreatProjectType.GetGreatProjectItemDescriptionTooltip( AvailableGreatProjectItem.GetPlannerCharacter.Self )]"
+								blockoverride "disabled" {
+									visible = "[Not( AvailableGreatProjectItem.CanStartPlanning )]"
+								}
+								blockoverride "text" {
+									raw_text = "[AvailableGreatProjectItem.GetProjectItemName]."
+								}
+							}
+						}
 					}
 				}
 			}

@@ -1608,6 +1608,32 @@ widget = {
 				}
 
 				hbox = {
+					name = "treasury"
+					layoutpolicy_horizontal = expanding
+					spacing = 6
+					visible = "[GetPlayer.HasTreasury]"
+
+					button_text = {
+						enabled = "[GetPlayer.IsAnyTreasuryBudgetSource]"
+						onclick = "[ToggleGameViewData( 'treasury_budget_change', GetPlayer.Self )]"
+						tooltipwidget = {
+							widget_gold_breakdown_tooltip = {
+								blockoverride "income" {
+									datacontext = "[InGameTopbar.GetTreasuryIncomeBreakdown]"
+								}
+								blockoverride "expenses" {
+									datacontext = "[InGameTopbar.GetTreasuryExpensesBreakdown]"
+								}
+							}
+						}
+						blockoverride "text" {
+							raw_text = "[treasury|E]: [GetPlayer.GetTreasury|0], [InGameTopbar.GetTreasuryBalance|1=] [Localize('ocr_gui_per_month')]"
+						}
+					}
+					expand = {}
+				}
+
+				hbox = {
 					name = "provisions"
 					layoutpolicy_horizontal = expanding
 					visible = "[IsLandlessAdventurer( GetPlayer )]"

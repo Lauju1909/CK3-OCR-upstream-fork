@@ -482,13 +482,17 @@ window = {
 						flowcontainer = {
 							ignoreinvisible = yes
 							spacing = 3
-							datamodel = "[FaithWindow.GetGroupingHelper( 'core_tenets' ).GetGrouping]"
+							datamodel = "[FaithWindow.GetCoreTenetItems]"
 
 							item = {
 								text_single = {
-									datacontext = "[GuiFaithDoctrineItem.GetDoctrine]"
-									datacontext = "[GuiFaithDoctrineItem.GetFaith]"
-									raw_text = "[FaithDoctrine.GetNameNoTooltip( Faith.Self )]."
+									datacontext = "[TenetItem.GetTenet]"
+									datacontext = "[TenetItem.GetFaith]"
+									datacontext = "[TenetItem.GetRite]"
+									raw_text = "[TenetType.GetBaseNameNoTooltip]."
+									tooltipwidget = {
+										using = tenet_type_tooltip
+									}
 								}
 							}
 						}
@@ -507,7 +511,7 @@ window = {
 							ignoreinvisible = yes
 
 							text_single = {
-								raw_text = "FAITH_WINDOW_SINS"
+								text = "FAITH_WINDOW_SINS"
 							}
 							space = { }
 							text_single = {
@@ -592,20 +596,28 @@ window = {
 					}
 
 					flowcontainer = {
-						datamodel = "[FaithWindow.GetGroupingHelper( 'crimes' ).GetGrouping]"
+						datamodel = "[FaithWindow.GetDoctrineCategoryItems]"
 						ignoreinvisible = yes
 						name = "crimes"
 						spacing = 3
 
-
 						item = {
-							text_single = {
-								datacontext = "[GuiFaithDoctrineItem.GetDoctrine]"
-								datacontext = "[GuiFaithDoctrineItem.GetFaith]"
-								raw_text = "[FaithDoctrine.GetGroup.GetName( Faith.Self )],"
+							flowcontainer = {
+								datacontext = "[DoctrineCategoryItem.GetCategoryType]"
+								visible = "[DoctrineCategoryType.HasTag( 'crimes' )]"
+								datamodel = "[DoctrineCategoryItem.GetDoctrineGroupItems]"
+								ignoreinvisible = yes
+								spacing = 3
 
-								visible = "[EqualTo_string(FaithDoctrine.GetNameNoTooltip( Faith.Self ), Localize('game_concept_criminal'))]"
-
+								item = {
+									text_single = {
+										datacontext = "[DoctrineGroupItem.GetSelectedDoctrineItem]"
+										datacontext = "[DoctrineItem.GetDoctrine]"
+										datacontext = "[DoctrineItem.GetFaith]"
+										raw_text = "[DoctrineGroupItem.GetGroupType.GetName( Faith.Self )],"
+										visible = "[EqualTo_string(DoctrineType.GetNameNoTooltip( Faith.Self ), Localize('game_concept_criminal'))]"
+									}
+								}
 							}
 						}
 					}
@@ -842,126 +854,75 @@ window = {
 						onclick = "[Clear('doctrine')]"
 					}
 
-					### Core Tenets
+					### Core Tenets (CK3 1.21)
+					vbox = {
+						layoutpolicy_horizontal = expanding
+						spacing = 3
 
-
-					vbox_doctrine_group = {
-						blockoverride "set" {
-							onclick = "[Set('doctrines', 'tenets')]"
-						}
-						visible = "[Or(Isnt('doctrines'), Has('doctrines', 'tenets'))]"
-						blockoverride "datamodel" {
-							datamodel = "[FaithWindow.GetGroupingHelper( 'core_tenets' ).GetGrouping]"
-						}
-						blockoverride "doctrine" {
-							raw_text = "FAITH_CORE_TENETS_HEADING"
+						text_single = {
+							layoutpolicy_horizontal = expanding
+							text = "FAITH_CORE_TENETS_HEADING"
 						}
 
-						blockoverride "item" {
-							button = {
-								visible = "[Or(Isnt('doctrine'), Has('doctrine', FaithDoctrine.GetNameNoTooltip( Faith.Self )))]"
-								onclick = "[Set('doctrine', FaithDoctrine.GetNameNoTooltip( Faith.Self ))]"
-								layoutpolicy_horizontal = expanding
-								datacontext = "[GuiFaithDoctrineItem.GetDoctrine]"
-								datacontext = "[GuiFaithDoctrineItem.GetFaith]"
-								shortcuts_list = {
-									visible = "[Has('doctrines', 'tenets')]"
-									blockoverride "click" {
-										onclick = "[Set('doctrine', FaithDoctrine.GetNameNoTooltip( Faith.Self ))]"
+						vbox = {
+							layoutpolicy_horizontal = expanding
+							datamodel = "[FaithWindow.GetCoreTenetItems]"
+
+							item = {
+								button_text = {
+									layoutpolicy_horizontal = expanding
+									datacontext = "[TenetItem.GetTenet]"
+									datacontext = "[TenetItem.GetFaith]"
+									datacontext = "[TenetItem.GetRite]"
+									tooltipwidget = {
+										using = tenet_type_tooltip
 									}
-								}
-								container_tenet_item_ocr = {
-									blockoverride "num" {
-										visible = "[Has('doctrines', 'tenets')]"
+									blockoverride "text" {
+										raw_text = "[TenetType.GetBaseNameNoTooltip]."
 									}
-									resizeparent = yes
-									margin = { 3 1 }
-									tooltip = "FAITH_WINDOW_DOCTRINE_TOOLTIP"
 								}
 							}
 						}
 					}
 
-					###
-					vbox_doctrine_group = {
-						visible = "[And(DataModelHasItems(FaithWindow.GetGroupingHelper( 'special' ).GetGrouping), Or(Isnt('doctrines'), Has('doctrines', 'special')))]"
-						blockoverride "set" {
-							onclick = "[Set('doctrines', 'special')]"
-						}
-						blockoverride "item" {
-							flowcontainer = {
+					### All Doctrine Categories (CK3 1.21)
+					vbox = {
+						layoutpolicy_horizontal = expanding
+						spacing = 6
+						datamodel = "[FaithWindow.GetDoctrineCategoryItems]"
+
+						item = {
+							vbox = {
+								datacontext = "[DoctrineCategoryItem.GetCategoryType]"
+								visible = "[DoctrineCategoryType.IsVisible]"
 								layoutpolicy_horizontal = expanding
-								ignoreinvisible = yes
-								direction = vertical
-								datacontext = "[GuiFaithDoctrineItem.GetDoctrine]"
-								datacontext = "[GuiFaithDoctrineItem.GetFaith]"
+								spacing = 2
+
 								text_single = {
-									raw_text = "[FaithDoctrine.GetNameNoTooltip( GuiFaithDoctrineItem.GetFaith )]."
-									tooltip = "FAITH_WINDOW_DOCTRINE_TOOLTIP_WITH_FAITH"
-									visible = "[Not(Has('doctrines', 'special'))]"
+									layoutpolicy_horizontal = expanding
+									text = "FAITH_VIEW_DOCTRINE_CATEGORY_TITLE"
 								}
-								text_multi_wide = {
-									visible = "[Has('doctrines', 'special')]"
-									raw_text = "FAITH_WINDOW_DOCTRINE_TOOLTIP_WITH_FAITH"
+
+								vbox = {
+									layoutpolicy_horizontal = expanding
+									datamodel = "[DoctrineCategoryItem.GetDoctrineGroupItems]"
+
+									item = {
+										button_text = {
+											layoutpolicy_horizontal = expanding
+											datacontext = "[DoctrineGroupItem.GetSelectedDoctrineItem]"
+											datacontext = "[DoctrineItem.GetDoctrine]"
+											datacontext = "[DoctrineItem.GetFaith]"
+											tooltipwidget = {
+												using = doctrine_type_tooltip
+											}
+											blockoverride "text" {
+												raw_text = "[DoctrineGroupItem.GetGroupType.GetName( Faith.Self )]: [DoctrineType.GetNameNoTooltip( Faith.Self )]."
+											}
+										}
+									}
 								}
 							}
-						}
-					}
-
-					vbox_doctrine_group = {
-						blockoverride "set" {
-							onclick = "[Set('doctrines', 'main')]"
-						}
-						visible = "[Or(Isnt('doctrines'), Has('doctrines', 'main'))]"
-						blockoverride "datamodel" {
-							datamodel = "[FaithWindow.GetGroupingHelper( 'main_group' ).GetGrouping]"
-						}
-						blockoverride "doctrine" {
-							raw_text = "FAITH_DOCTRINES_IMPORTANT"
-						}
-					}
-
-					vbox_agot_extra_doctrines = { }
-
-					vbox_doctrine_group = {
-						blockoverride "set" {
-							onclick = "[Set('doctrines', 'marriage')]"
-						}
-						visible = "[Or(Isnt('doctrines'), Has('doctrines', 'marriage'))]"
-						blockoverride "datamodel" {
-							datamodel = "[FaithWindow.GetGroupingHelper( 'marriage' ).GetGrouping]"
-						}
-						blockoverride "doctrine" {
-							raw_text = "FAITH_DOCTRINES_MARRIAGE"
-						}
-					}
-
-					##
-					vbox_doctrine_group = {
-						blockoverride "set" {
-							onclick = "[Set('doctrines', 'crime')]"
-						}
-						visible = "[Or(Isnt('doctrines'), Has('doctrines', 'crime'))]"
-						blockoverride "datamodel" {
-							datamodel = "[FaithWindow.GetGroupingHelper( 'crimes' ).GetGrouping]"
-						}
-						blockoverride "doctrine" {
-							raw_text = "FAITH_DOCTRINES_CRIMES"
-						}
-					}
-
-					###
-
-					vbox_doctrine_group = {
-						blockoverride "set" {
-							onclick = "[Set('doctrines', 'clergy')]"
-						}
-						visible = "[Or(Isnt('doctrines'), Has('doctrines', 'clergy'))]"
-						blockoverride "datamodel" {
-							datamodel = "[FaithWindow.GetGroupingHelper( 'clergy' ).GetGrouping]"
-						}
-						blockoverride "doctrine" {
-							raw_text = "FAITH_DOCTRINES_CLERGY"
 						}
 					}
 				}
