@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ################### COUNTY VIEW ######################
 ######################################################
 
@@ -4037,7 +4037,7 @@ window = {
 													autoresize = yes
 													max_width = 330
 													min_width = 330
-													text = "[GUIPotentialItem.GetBuilding.GetEffectDescriptionAtProvinceWithoutNeedsOrMarketEffect( Character.Self, Province.Self )]"
+													text = "[GUIPotentialItem.GetBuilding.GetEffectDescriptionAtProvinceWithoutNeedsOrMarketEffect( GetPlayer.Self, Province.Self )]"
 													margin = { 15 10 }
 
 													background = {
@@ -4169,6 +4169,13 @@ window = {
 											enabled = "[GUITrackItem.CanConstructNextBuilding]"
 											visible = "[GUITrackItem.HasNextBuilding]"
 										}
+										text_multi = {
+											layoutpolicy_horizontal = expanding
+											autoresize = yes
+											max_width = 700
+											visible = "[And(GUITrackItem.HasNextBuilding, Not(GUITrackItem.CanConstructNextBuilding))]"
+											raw_text = "[Select_CString(Not(StringIsEmpty(GUITrackItem.GetSelectedBuildingBlockReasons)), GUITrackItem.GetSelectedBuildingBlockReasons, GUITrackItem.GetNextBuildingTooltip)]"
+										}
 										hbox = {
 											layoutpolicy_horizontal = expanding
 											visible = "[GUITrackItem.HasNextBuilding]"
@@ -4181,7 +4188,7 @@ window = {
 											hbox = {
 												spacing = 3
 												hbox = {
-													datacontext = "[GUITrackItem.GetNextGoldCost]"
+													datacontext = "[GUITrackItem.GetNextGoldCost( GetPlayer.Self )]"
 													visible = "[GUITrackItem.HasNextGoldCost]"
 													spacing = 3
 													text_single = {
@@ -4306,7 +4313,7 @@ window = {
 												autoresize = yes
 												max_width = 700
 												min_width = 330
-												raw_text = "[Localize('ocr_gui_1107')] [GUITrackItem.GetNextBuilding.GetEffectDescriptionAtProvinceWithoutNeedsOrMarketEffect( Character.Self, HoldingView.GetProvince )]"
+												raw_text = "[Localize('ocr_gui_1107')] [GUITrackItem.GetNextBuilding.GetEffectDescriptionAtProvinceWithoutNeedsOrMarketEffect( GetPlayer.Self, HoldingView.GetProvince )]"
 											}
 
 											expand = {}
@@ -4450,7 +4457,7 @@ window = {
 												autoresize = yes
 												max_width = 700
 												min_width = 330
-												raw_text = "[Localize('ocr_gui_1107')] [GUITrackItem.GetSelectedBuilding.GetEffectDescriptionAtProvinceWithoutNeedsOrMarketEffect( Character.Self, HoldingView.GetProvince )]"
+												raw_text = "[Localize('ocr_gui_1107')] [GUITrackItem.GetSelectedBuilding.GetEffectDescriptionAtProvinceWithoutNeedsOrMarketEffect( GetPlayer.Self, HoldingView.GetProvince )]"
 											}
 
 											expand = {}
