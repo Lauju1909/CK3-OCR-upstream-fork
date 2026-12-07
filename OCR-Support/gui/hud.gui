@@ -1677,6 +1677,19 @@ widget = {
 					expand = {}
 				}
 
+				hbox = {
+					name = "merit"
+					layoutpolicy_horizontal = expanding
+					spacing = 6
+					visible = "[GetPlayer.ShouldShowMerit]"
+					tooltip = "[GetPlayer.GetMeritTooltipWithBalance]"
+
+					text_single = {
+						raw_text = "[merit|E]: [GetPlayer.GetTotalMerit|0], [GetPlayer.GetMeritBalance|1=] [Localize('ocr_gui_per_month')], [merit_level|E]: [GetMeritLevelShortNameNoTooltip( GetPlayer.GetMeritLevel )] ([GetPlayer.GetMeritProgressTowardNextLevel|0]%)."
+					}
+					expand = {}
+				}
+
 				button = {
 					datacontext = "[GetPlayer]"
 					layoutpolicy_horizontal = expanding
