@@ -1020,61 +1020,65 @@
 			# }
 		}
 		blockoverride "ocr_content" {
-			vbox_character_list_paged_ocr = {
+			vbox = {
 				visible = "[Is('noble_house_members')]"
-
 				layoutpolicy_horizontal = expanding
-				layoutpolicy_vertical = expanding
+				spacing = 4
 
-				state = {
-				  name = "reset"
-				  on_finish = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-				  trigger_when = "[Or(Or(PageReset('noble_house_members_page', CharacterSelectionList.GetList), Not(GetPlayer.MakeScope.Var('global_page_size').IsSet)), Not(Scope.IsSet))]"
-					trigger_on_create = yes
+				text_single = {
+					visible = "[Not( CharacterSelectionList.HasItems )]"
+					layoutpolicy_horizontal = expanding
+					text = "ADMIN_WINDOW_NO_FAMILY_MEMBERS"
 				}
 
-				blockoverride "pre_count" {
-					hbox = {
-					  spacing = 3
-						margin_right = 3
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					spacing = 4
+					datamodel = "[CharacterSelectionList.GetList]"
 
-					  text_single = {
-					    raw_text = "[Localize('ocr_gui_0056')] [PageStartGlobal] [Localize('ocr_gui_0057')] [PageEndGlobal(CharacterSelectionList.GetList)],"
-					  }
+					item = {
+						vbox = {
+							datacontext = "[CharacterListItem.GetCharacter]"
+							layoutpolicy_horizontal = expanding
+							spacing = 1
 
-					  button_resize_page_ocr = {}
-					}
-				}
-				blockoverride "click_info" {
+							button_text = {
+								layoutpolicy_horizontal = expanding
+								using = char_click
+								blockoverride "text" {
+									raw_text = "[Character.GetUINameNoTooltip], [Character.GetAge]."
+								}
+								blockoverride "extra" {
+									text_single = {
+										visible = "[And(Character.HasRelationTo( GetPlayer ), Not(Character.IsPlayer))]"
+										text = "[Character.GetRelationToString( GetPlayer )]"
+									}
+								}
+							}
 
-				}
+							hbox = {
+								layoutpolicy_horizontal = expanding
+								spacing = 6
 
-				blockoverride "scrollbox" {
-					fixedgridbox = {
-						layoutpolicy_horizontal = expanding
-						addcolumn = 600
-						addrow = 65
-						datamodel_reuse_widgets = yes
+								text_single = {
+									visible = "[Character.ShouldShowMerit]"
+									raw_text = "[merit|E]: [Character.GetTotalMerit|0] ([GetMeritLevelShortNameNoTooltip( Character.GetMeritLevel )]),"
+								}
 
-						datamodel = "[PageModelGlobal(CharacterSelectionList.GetList)]"
-						item = {
-							widget_house_member_item_ocr = {
-								size = { 600 65 }
+								text_single = {
+									visible = "[IsAdministrativeRuler( Character )]"
+									text = "ADMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY"
+								}
+
+								text_single = {
+									using = opinion_of_me_text
+								}
+
+								expand = {}
 							}
 						}
 					}
 				}
-				blockoverride "post_scrollbox" {
-					page_buttons_ocr = {
-					  blockoverride "prev" {
-					    datacontext = "[GetScriptedGui('prev_noble_house_members_page')]"
-					  }
-					  blockoverride "next_page" {
-							datacontext = "[GetScriptedGui('next_noble_house_members_page')]"
-					  }
-					}
-				}
-				expand = {}
 			}
 		}
 

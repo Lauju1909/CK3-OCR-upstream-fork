@@ -3870,6 +3870,12 @@ window = {
 					onclick = "[HoldingView.CloseSubwindows]"
 				}
 			}
+
+			button = {
+				using = close_window_ocr
+				onclick = "[HoldingView.CloseTracksView]"
+				onclick = "[HoldingView.CloseSubwindows]"
+			}
 		}
 		blockoverride "ocr_content" {
 			vbox = {

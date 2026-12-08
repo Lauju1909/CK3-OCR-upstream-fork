@@ -1964,6 +1964,10 @@ types OCR {
 		widget = {
 			# visible = "[Not(And(CultureInnovation.GetCulture.IsPlayerCultureHead, Not(CultureInnovation.IsActive)))]"
 			size = { 560 22 }
+			alwaystransparent = no
+			tooltipwidget = {
+				using = culture_innovation_tooltip
+			}
 
 			hbox = {
 				layoutpolicy_horizontal = expanding
@@ -1978,12 +1982,12 @@ types OCR {
 					layoutpolicy_vertical = expanding
 					layoutpolicy_horizontal = expanding
 
-					tooltipwidget = {
-						using = culture_innovation_tooltip
-					}
-
 					text_single = {
 						size = { 500 22 }
+						alwaystransparent = no
+						tooltipwidget = {
+							using = culture_innovation_tooltip
+						}
 						text = "[CultureInnovation.GetNameNoTooltip]"
 					}
 

@@ -1,25 +1,29 @@
 ﻿bav_counties_wrong_faith = {
-  add = 10
   if = {
     limit = {
-      exists = holder
+      exists = state_faith
     }
-    holder = {
-      every_sub_realm_county = {
+    if = {
+      limit = {
+        exists = holder
+      }
+      holder = {
+        every_sub_realm_county = {
+          limit = {
+            NOT = { faith = root.state_faith }
+          }
+          add = 1
+        }
+      }
+    }
+    else = {
+      every_in_de_facto_hierarchy = {
         limit = {
+          tier = tier_county
           NOT = { faith = root.state_faith }
         }
         add = 1
       }
-    }
-  }
-  else = {
-    every_in_de_facto_hierarchy = {
-      limit = {
-        tier = tier_county
-        NOT = { faith = root.state_faith }
-      }
-      add = 1
     }
   }
 }
