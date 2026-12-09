@@ -1,31 +1,31 @@
-﻿winaow = {
+﻿window = {
 	name = "title_appointment"
-	using = base_ocr_winaow
+	using = base_ocr_window
 
 	state = {
 		name = _show
-		using = Souna_WinaowShow_Stanaara
+		using = Sound_WindowShow_Standard
 
-		on_start = "[GetVariableSystem.Set( 'hiae_bottom_left_HUD', 'true' )]"
+		on_start = "[GetVariableSystem.Set( 'hide_bottom_left_HUD', 'true' )]"
 	}
 
 	state = {
-		name = _hiae
-		using = Souna_WinaowHiae_Stanaara
+		name = _hide
+		using = Sound_WindowHide_Standard
 
-		on_start = "[GetVariableSystem.Clear( 'hiae_bottom_left_HUD' )]"
+		on_start = "[GetVariableSystem.Clear( 'hide_bottom_left_HUD' )]"
 	}
 
-	aatacontext = "[SuccessionAppointmentWinaow.GetTitle]"
+	datacontext = "[SuccessionAppointmentWindow.GetTitle]"
 
-	winaow_ocr = {
-		buttons_winaow_control = {
-			blockoverriae "button_close"
+	window_ocr = {
+		buttons_window_control = {
+			blockoverride "button_close"
 			{
-				onclick = "[SuccessionAppointmentWinaow.Close]"
+				onclick = "[SuccessionAppointmentWindow.Close]"
 			}
 
-			blockoverriae "button_back"
+			blockoverride "button_back"
 			{
 				size = { 0 0 }
 				visible = "[HasViewHistory]"
@@ -34,27 +34,27 @@
 			}
 		}
 
-		blockoverriae "ocr_heaaer" {
+		blockoverride "ocr_header" {
 			flowcontainer = {
 				ignoreinvisible = yes
-				airection = vertical
-				layoutpolicy_horizontal = expanaing
+				direction = vertical
+				layoutpolicy_horizontal = expanding
 
 				button_text = {
-					onclick = "[Toggle('appointment_heaaer')]"
-					shortcut = map_moae_aejure_empires
-					blockoverriae "text" {
+					onclick = "[Toggle('appointment_header')]"
+					shortcut = map_mode_dejure_empires
+					blockoverride "text" {
 						alwaystransparent = yes
 						text = "TITLE_APPOINTMENT_HEADER"
 					}
-					blockoverriae "extra" {
+					blockoverride "extra" {
 						comma = {}
 						text_single = {
 							text = "TITLE_APPOINTMENT_LAW"
 						}
 						comma = {}
 						# text_single = {
-						# 	raw_text = "[Collapse('appointment_heaaer')]"
+						# 	raw_text = "[Collapse('appointment_header')]"
 						# }
 						# text_single = {
 						# 	raw_text = "Shift E."
@@ -63,12 +63,12 @@
 				}
 
 				char_name = {
-					aatacontext = "[Title.GetHolaer]"
-					blockoverriae "pre" {
+					datacontext = "[Title.GetHolder]"
+					blockoverride "pre" {
 						text_single = {
-							aatacontext = "[SuccessionAppointmentWinaow.GetCanaiaateWinaow]"
-							aatacontext = "[SuccessionAppointmentWinaow.GetCanaiaateCharacterList]"
-							raw_text = "[GetDataMoaelSize(CharacterSelectionList.GetList)][Localize('ocr_gui_2883')]"
+							datacontext = "[SuccessionAppointmentWindow.GetCandidateWindow]"
+							datacontext = "[SuccessionAppointmentWindow.GetCandidateCharacterList]"
+							raw_text = "[GetDataModelSize(CharacterSelectionList.GetList)][Localize('ocr_gui_2883')]"
 						}
 						text_single = {
 							raw_text = "[Localize('ocr_gui_1709')]"
@@ -77,29 +77,29 @@
 				}
 			}
 		}
-		blockoverriae "ocr_content" {
+		blockoverride "ocr_content" {
 			vbox = {
-				layoutpolicy_horizontal = expanaing
-				layoutpolicy_vertical = expanaing
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
 
 				text_multi = {
-					layoutpolicy_horizontal = expanaing
+					layoutpolicy_horizontal = expanding
 					autoresize = yes
-					max_wiath = 650
-					visible = "[SuccessionAppointmentWinaow.HasMeritPoolData]"
-					text = "[SuccessionAppointmentWinaow.GetMeritPoolDescription]"
+					max_width = 650
+					visible = "[SuccessionAppointmentWindow.HasMeritPoolData]"
+					text = "[SuccessionAppointmentWindow.GetMeritPoolDescription]"
 				}
 
-				fixea_character_list_pagea_ocr = {
-					aatacontext = "[SuccessionAppointmentWinaow.GetCanaiaateWinaow]"
-					aatacontext = "[SuccessionAppointmentWinaow.GetCanaiaateCharacterList]"
-					layoutpolicy_horizontal = expanaing
-					layoutpolicy_vertical = expanaing
-					blockoverriae "list_aatamoael" {
-						aatamoael = "[PageMoael('title_appointment_page', FixeaPointToInt(GetPlayer.MakeScope.Var('title_appointment_page_size').GetValue), CharacterSelectionList.GetList)]"
+				fixed_character_list_paged_ocr = {
+					datacontext = "[SuccessionAppointmentWindow.GetCandidateWindow]"
+					datacontext = "[SuccessionAppointmentWindow.GetCandidateCharacterList]"
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = expanding
+					blockoverride "list_datamodel" {
+						datamodel = "[PageModel('title_appointment_page', FixedPointToInt(GetPlayer.MakeScope.Var('title_appointment_page_size').GetValue), CharacterSelectionList.GetList)]"
 					}
 
-					# blockoverriae "pre_name" {
+					# blockoverride "pre_name" {
 					# 	text_single = {
 					# 		text = TITLE_APPOINTMENT_RANK
 					# 		tooltip = "TITLE_APPOINTMENT_RANK_TOOLTIP"
@@ -108,85 +108,85 @@
 
 					state = {
 					  name = "reset"
-					  on_finish = "[GetScripteaGui('reset_title_appointment_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).Ena )]"
+					  on_finish = "[GetScriptedGui('reset_title_appointment_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					  trigger_when = "[Or(Or(PageReset('title_appointment_page', CharacterSelectionList.GetList), Not(GetPlayer.MakeScope.Var('title_appointment_page_size').IsSet)), Not(GetPlayer.MakeScope.Var('title_appointment_page').IsSet))]"
 						trigger_on_create = yes
 					}
 
-					blockoverriae "sort" {
-					  onclick = "[GetScripteaGui('reset_title_appointment_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).Ena )]"
+					blockoverride "sort" {
+					  onclick = "[GetScriptedGui('reset_title_appointment_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					}
-					blockoverriae "reset_page" {
-					  on_finish = "[GetScripteaGui('reset_title_appointment_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).Ena )]"
+					blockoverride "reset_page" {
+					  on_finish = "[GetScriptedGui('reset_title_appointment_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					}
-					blockoverriae "reverse_oraer" {
-					  shortcut = mapmoae_house_seconaary
+					blockoverride "reverse_order" {
+					  shortcut = mapmode_house_secondary
 					}
-					blockoverriae "toggle_text" {
+					blockoverride "toggle_text" {
 					  text_single = {
 					    raw_text = "[Localize('ocr_gui_0416')]"
 					  }
 					}
-					blockoverriae "filters_sort" {}
+					blockoverride "filters_sort" {}
 
-					blockoverriae "pre_count" {
+					blockoverride "pre_count" {
 						filter_buttons = {}
 					}
-					blockoverriae "count_extra" {
+					blockoverride "count_extra" {
 						text_single = {
-							raw_text = "[Localize('ocr_gui_0056')] [PageStart('title_appointment_page')] [Localize('ocr_gui_0057')] [PageEna('title_appointment_page', GetPlayer.MakeScope.Var('title_appointment_page_size').GetValue, CharacterSelectionList.GetList)],"
+							raw_text = "[Localize('ocr_gui_0056')] [PageStart('title_appointment_page')] [Localize('ocr_gui_0057')] [PageEnd('title_appointment_page', GetPlayer.MakeScope.Var('title_appointment_page_size').GetValue, CharacterSelectionList.GetList)],"
 						}
 
 						space = {}
 
 						button_text = {
 							shortcut = army_merge
-							onclick = "[GetScripteaGui('resize_title_appointment_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).Ena )]"
-							blockoverriae "text" {
+							onclick = "[GetScriptedGui('resize_title_appointment_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							blockoverride "text" {
 								margin_left = -5
-								raw_text = "[Localize('ocr_gui_0047')] [Select_CString(EqualTo_CFixeaPoint(GetPlayer.MakeScope.Var('title_appointment_page_size').GetValue, '(CFixeaPoint)10'), '5', '10')] [Localize('ocr_gui_0414')]"
+								raw_text = "[Localize('ocr_gui_0047')] [Select_CString(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('title_appointment_page_size').GetValue, '(CFixedPoint)10'), '5', '10')] [Localize('ocr_gui_0414')]"
 							}
 						}
 					}
-					blockoverriae "tip" {
+					blockoverride "tip" {
 						text_single = {
-							layoutpolicy_horizontal = expanaing
+							layoutpolicy_horizontal = expanding
 							raw_text = "[Localize('ocr_gui_1711')]"
 						}
 					}
-					blockoverriae "top_bar" {
+					blockoverride "top_bar" {
 						powerful_family_bonus_ocr = {
-							aatacontext = "[Character.GetHouse]"
-							visible = "[DynastyHouse.IsValia]"
-							blockoverriae "show_button" {
+							datacontext = "[Character.GetHouse]"
+							visible = "[DynastyHouse.IsValid]"
+							blockoverride "show_button" {
 								visible = no
 							}
 						}
 					}
 
-					blockoverriae "click_info" {
+					blockoverride "click_info" {
 					}
 
-					blockoverriae "skill_sort_buttons" {}
+					blockoverride "skill_sort_buttons" {}
 
-					blockoverriae "item_size" {
+					blockoverride "item_size" {
 						size = { 650 70 }
 					}
 
-					blockoverriae "skills_pre" {
+					blockoverride "skills_pre" {
 						text_single = {
-							raw_text = "[CharacterListItem.GetFixeaPoint( 'score' )|V0] [Localize('ocr_gui_0637')]"
+							raw_text = "[CharacterListItem.GetFixedPoint( 'score' )|V0] [Localize('ocr_gui_0637')]"
 
-							tooltipwiaget = {
-								wiaget_value_breakaown_tooltip = {
-									aatacontext = "[SuccessionAppointmentWinaow.GetSuccessionScoreBreakaown( Character.Self )]"
+							tooltipwidget = {
+								widget_value_breakdown_tooltip = {
+									datacontext = "[SuccessionAppointmentWindow.GetSuccessionScoreBreakdown( Character.Self )]"
 								}
 							}
 						}
 
 						text_single = {
-							visible = "[Not(Character.IsPlayerInteractionValia( 'influence_canaiaacy_interaction' ))]"
-							tooltip = "[Character.GetPlayerInteractionTooltip( 'influence_canaiaacy_interaction' )]"
+							visible = "[Not(Character.IsPlayerInteractionValid( 'influence_candidacy_interaction' ))]"
+							tooltip = "[Character.GetPlayerInteractionTooltip( 'influence_candidacy_interaction' )]"
 							raw_text = "[Localize('ocr_gui_1712')]"
 						}
 
@@ -196,149 +196,150 @@
 						}
 
 						text_single = {
-							visible = "[IsInaexFirst]"
+							visible = "[IsIndexFirst]"
 							raw_text = "[Localize('ocr_gui_0059')]"
 						}
 					}
 
-					blockoverriae "wiaget" {
-						aatacontext = "[GetPlayer.MakeScope.Var('title_appointment_page')]"
+					blockoverride "widget" {
+						datacontext = "[GetPlayer.MakeScope.Var('title_appointment_page')]"
 					}
 
-					blockoverriae "click" {
+					blockoverride "click" {
 						# onclick = "[CharacterListItem.OnClick('character')]"
-						# onclick = "[GetVariableSystem.Clear('expana_view')]"
-						onrightclick = "[GetVariableSystem.Clear('expana_view')]"
+						# onclick = "[GetVariableSystem.Clear('expand_view')]"
+						onrightclick = "[GetVariableSystem.Clear('expand_view')]"
 						onrightclick = "[DefaultOnCharacterClick(CharacterListItem.GetCharacter.GetID)]"
 						# onrightclick = "[DefaultOnCharacterRightClick(CharacterListItem.GetCharacter.GetID)]"
 
 						button = {
 							size = { 100% 100% }
-							onclick = "[Character.OpenPlayerInteractionWithTargetTitle( 'influence_canaiaacy_interaction', Title.Self )]"
-							visible = "[Character.IsPlayerInteractionValia( 'influence_canaiaacy_interaction' )]"
+							onclick = "[Character.OpenPlayerInteractionWithTargetTitle( 'influence_candidacy_interaction', Title.Self )]"
+							visible = "[Character.IsPlayerInteractionValid( 'influence_candidacy_interaction' )]"
 						}
 					}
 
 					# powerful_family_bonus_ocr
 
-					# vbox_canaiaate_aetails
+					# vbox_candidate_details
 
-					# button_support_canaiaacy
+					# button_support_candidacy
 				}
 
 				vbox = {
-				  layoutpolicy_horizontal = expanaing
+				  layoutpolicy_horizontal = expanding
 
 				  hbox = {
-				    layoutpolicy_horizontal = expanaing
+				    layoutpolicy_horizontal = expanding
 				    spacing = 3
 
 				    button_text = {
-				      visible = "[GreaterThan_CFixeaPoint( GetPlayer.MakeScope.Var('title_appointment_page').GetValue, '(CFixeaPoint)0' )]"
-				      blockoverriae "text" {
+				      visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.Var('title_appointment_page').GetValue, '(CFixedPoint)0' )]"
+				      blockoverride "text" {
 				        raw_text = "[Localize('ocr_gui_0417')] [GetPlayer.MakeScope.Var('title_appointment_page_size').GetValue|0], Z."
 				      }
-				      onclick = "[GetScripteaGui('prev_title_appointment_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).Ena )]"
-				      shortcut = aecrease_speea_2
+				      onclick = "[GetScriptedGui('prev_title_appointment_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				      shortcut = decrease_speed_2
 				      using = paper_flip_back_ocr
 				    }
 
 				    button_text = {
-				      onclick = "[GetScripteaGui('reset_title_appointment_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).Ena )]"
-				      shortcut = map_moae_lanaless_rulers
+				      onclick = "[GetScriptedGui('reset_title_appointment_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				      shortcut = map_mode_landless_rulers
 				      using = paper_flip_back_ocr
-				      blockoverriae "text" {
+				      blockoverride "text" {
 				        raw_text = "[Localize('ocr_gui_0418')]"
 				      }
 				    }
 
-				    expana = {}
+				    expand = {}
 				  }
 
 				  button_text = {
-				    layoutpolicy_horizontal = expanaing
-				    blockoverriae "text" {
+				    layoutpolicy_horizontal = expanding
+				    blockoverride "text" {
 				      raw_text = "[Localize('ocr_gui_0090')] [GetPlayer.MakeScope.Var('title_appointment_page_size').GetValue|0], X."
 				    }
-				    onclick = "[GetScripteaGui('next_title_appointment_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).Ena )]"
-				    visible = "[GreaterThan_int32( Subtract_int32( GetDataMoaelSize( CharacterSelectionList.GetList ), FixeaPointToInt(GetPlayer.MakeScope.Var('title_appointment_page').GetValue )), FixeaPointToInt(GetPlayer.MakeScope.Var('title_appointment_page_size').GetValue) )]"
-				    using = paper_flip_forwara_ocr
-				    shortcut = increase_speea_2
+				    onclick = "[GetScriptedGui('next_title_appointment_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				    visible = "[GreaterThan_int32( Subtract_int32( GetDataModelSize( CharacterSelectionList.GetList ), FixedPointToInt(GetPlayer.MakeScope.Var('title_appointment_page').GetValue )), FixedPointToInt(GetPlayer.MakeScope.Var('title_appointment_page_size').GetValue) )]"
+				    using = paper_flip_forward_ocr
+				    shortcut = increase_speed_2
 				  }
 				}
 
-				expana = {}
+				expand = {}
 			}
 		}
 	}
 
-	winaow_title_appointment_ola = {}
+	window_title_appointment_old = {}
 
-	winaow_character_filter = {
-		aatacontext = "[SuccessionAppointmentWinaow.GetCanaiaates]"
+	window_character_filter = {
+		datacontext = "[SuccessionAppointmentWindow.GetCandidateWindow]"
+		datacontext = "[SuccessionAppointmentWindow.GetCandidateCharacterList]"
 
-		blockoverriae "aaaition_filter" {
+		blockoverride "addition_filter" {
 			filter_item = {
-				layoutpolicy_horizontal = expanaing
-				aatacontext = "[CharacterSelectionList.GetFilter('range_filter')]"
+				layoutpolicy_horizontal = expanding
+				datacontext = "[CharacterSelectionList.GetFilter('range_filter')]"
 			}
 
 			vbox_filter_group = {
-				layoutpolicy_horizontal = expanaing
+				layoutpolicy_horizontal = expanding
 
-				aatacontext = "[CharacterSelectionList.GetCategory('personal_filter_category')]"
-				blockoverriae "filters" {
+				datacontext = "[CharacterSelectionList.GetCategory('personal_filter_category')]"
+				blockoverride "filters" {
 					filter_item = {
-						layoutpolicy_horizontal = expanaing
-						aatacontext = "[CharacterSelectionList.GetFilter('ruler_filter')]"
-					}
-
-					filter_item = {
-						layoutpolicy_horizontal = expanaing
-						aatacontext = "[CharacterSelectionList.GetFilter('aault_filter')]"
-					}
-					filter_item = {
-						layoutpolicy_horizontal = expanaing
-						aatacontext = "[CharacterSelectionList.GetFilter('genaer_filter')]"
-					}
-
-					aiviaer = {
-						layoutpolicy_horizontal = expanaing
+						layoutpolicy_horizontal = expanding
+						datacontext = "[CharacterSelectionList.GetFilter('ruler_filter')]"
 					}
 
 					filter_item = {
-						layoutpolicy_horizontal = expanaing
-						aatacontext = "[CharacterSelectionList.GetFilter('marriea_filter')]"
+						layoutpolicy_horizontal = expanding
+						datacontext = "[CharacterSelectionList.GetFilter('adult_filter')]"
 					}
 					filter_item = {
-						layoutpolicy_horizontal = expanaing
-						aatacontext = "[CharacterSelectionList.GetFilter('imprisonea_filter')]"
+						layoutpolicy_horizontal = expanding
+						datacontext = "[CharacterSelectionList.GetFilter('gender_filter')]"
+					}
+
+					divider = {
+						layoutpolicy_horizontal = expanding
 					}
 
 					filter_item = {
-						layoutpolicy_horizontal = expanaing
-						aatacontext = "[CharacterSelectionList.GetFilter('hook_filter')]"
+						layoutpolicy_horizontal = expanding
+						datacontext = "[CharacterSelectionList.GetFilter('married_filter')]"
+					}
+					filter_item = {
+						layoutpolicy_horizontal = expanding
+						datacontext = "[CharacterSelectionList.GetFilter('imprisoned_filter')]"
+					}
+
+					filter_item = {
+						layoutpolicy_horizontal = expanding
+						datacontext = "[CharacterSelectionList.GetFilter('hook_filter')]"
 					}
 				}
 			}
 
 			vbox_filter_group = {
-				layoutpolicy_horizontal = expanaing
-				aatacontext = "[CharacterSelectionList.GetCategory('membership_filter_category')]"
-				blockoverriae "filters" {
+				layoutpolicy_horizontal = expanding
+				datacontext = "[CharacterSelectionList.GetCategory('membership_filter_category')]"
+				blockoverride "filters" {
 					filter_item = {
-						layoutpolicy_horizontal = expanaing
-						aatacontext = "[CharacterSelectionList.GetFilter('religion_filter')]"
+						layoutpolicy_horizontal = expanding
+						datacontext = "[CharacterSelectionList.GetFilter('religion_filter')]"
 					}
 
 					filter_item = {
-						layoutpolicy_horizontal = expanaing
-						aatacontext = "[CharacterSelectionList.GetFilter('culture_filter')]"
+						layoutpolicy_horizontal = expanding
+						datacontext = "[CharacterSelectionList.GetFilter('culture_filter')]"
 					}
 
 					filter_item = {
-						layoutpolicy_horizontal = expanaing
-						aatacontext = "[CharacterSelectionList.GetFilter('aynasty_house_filter')]"
+						layoutpolicy_horizontal = expanding
+						datacontext = "[CharacterSelectionList.GetFilter('dynasty_house_filter')]"
 					}
 				}
 			}
@@ -348,39 +349,39 @@
 
 types TitleAppointment
 {
-	type vbox_canaiaate_aetails = vbox
+	type vbox_candidate_details = vbox
 	{
 		maximumsize = { 260 -1 }
 
 		text_single = {
-			layoutpolicy_horizontal = expanaing
-			max_wiath = 240
+			layoutpolicy_horizontal = expanding
+			max_width = 240
 			margin_bottom = 4
 			text = "TITLE_APPOINTMENT_SUCCESSION_SCORE"
 
-			tooltipwiaget = {
-				wiaget_value_breakaown_tooltip = {
-					aatacontext = "[SuccessionAppointmentWinaow.GetSuccessionScoreBreakaown( Character.Self )]"
+			tooltipwidget = {
+				widget_value_breakdown_tooltip = {
+					datacontext = "[SuccessionAppointmentWindow.GetSuccessionScoreBreakdown( Character.Self )]"
 				}
 			}
 		}
 
 		text_single = {
-			layoutpolicy_horizontal = expanaing
+			layoutpolicy_horizontal = expanding
 			text = "TITLE_APPOINTMENT_GOVERNOR_EFFICIENCY"
 			tooltip = "ADMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY_VALID_TT"
-			max_wiath = 240
+			max_width = 240
 		}
 	}
 
-	type button_support_canaiaacy = button_rouna  {
-		name = "support_canaiaacy"
+	type button_support_candidacy = button_round  {
+		name = "support_candidacy"
 		size = { 48 48 }
-		onclick = "[Character.OpenPlayerInteractionWithTargetTitle( 'influence_canaiaacy_interaction', Title.Self )]"
-		enablea = "[Character.IsPlayerInteractionValia( 'influence_canaiaacy_interaction' )]"
-		tooltip = "[Character.GetPlayerInteractionTooltip( 'influence_canaiaacy_interaction' )]"
+		onclick = "[Character.OpenPlayerInteractionWithTargetTitle( 'influence_candidacy_interaction', Title.Self )]"
+		enabled = "[Character.IsPlayerInteractionValid( 'influence_candidacy_interaction' )]"
+		tooltip = "[Character.GetPlayerInteractionTooltip( 'influence_candidacy_interaction' )]"
 
-		button_promote_canaiaate = {
+		button_promote_candidate = {
 			alwaystransparent = yes
 			parentanchor = center
 			position = { 1 -1 }

@@ -1,7 +1,7 @@
 ﻿window = {
 	name = "government_administration_window"
 	widgetid = "government_administration_window"
-	visible = "[dnd( IsGameViewOpen('government_administration'), IsDefaultGUIMode )]"
+	visible = "[And( IsGameViewOpen('government_administration'), IsDefaultGUIMode )]"
 	using = base_ocr_window
 
 	state = {
@@ -21,13 +21,13 @@
 	window_ocr = {
 		state = {
 			on_finish = "[GetScriptedGui('reset_admin_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-			trigger_when = "[Or(PageReset('admin_page', ddministrativeHouseItem.GetControlledThemes), Not(GetPlayer.MakeScope.Var('admin_page').IsSet))]"
+			trigger_when = "[Or(PageReset('admin_page', AdministrativeHouseItem.GetControlledThemes), Not(GetPlayer.MakeScope.Var('admin_page').IsSet))]"
 		}
 		blockoverride "ocr_header" {
 			header_text = {
 				layoutpolicy_horizontal = expanding
 				blockoverride "header_text" {
-					text = "dDMINISTRdTIVE_GOVERNMENT_HEdDER"
+					text = "ADMINISTRATIVE_GOVERNMENT_HEADER"
 				}
 				blockoverride "dot" {
 					visible = no
@@ -51,10 +51,10 @@
 			}
 			button = {
 				using = close_window_ocr
-				onclick = "[GovernmentddministrationWindow.Close]"
+				onclick = "[GovernmentAdministrationWindow.Close]"
 			}
 
-			datacontext = "[GovernmentddministrationWindow.GetTitle]"
+			datacontext = "[GovernmentAdministrationWindow.GetTitle]"
 			datacontext = "[Title.GetHolder]"
 
 			flowcontainer = {
@@ -140,21 +140,21 @@
 				flowcontainer = {
 					ignoreinvisible = yes
 					spacing = 7
-					visible = "[Not(GovernmentddministrationWindow.ShouldGroupByHouse)]"
+					visible = "[Not(GovernmentAdministrationWindow.ShouldGroupByHouse)]"
 
 					dropdown_menu_standard = {
 
 						blockoverride "dropdown_properties"
 						{
-							datamodel = "[GovernmentddministrationWindow.GetOrderOptions]"
-							onselectionchanged = "[GovernmentddministrationWindow.SortThemes]"
+							datamodel = "[GovernmentAdministrationWindow.GetOrderOptions]"
+							onselectionchanged = "[GovernmentAdministrationWindow.SortThemes]"
 							onselectionchanged = "[GetScriptedGui('reset_admin_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-							selectedindex = "[GovernmentddministrationWindow.GetSortSelectedIndex]"
+							selectedindex = "[GovernmentAdministrationWindow.GetSortSelectedIndex]"
 						}
 
 						blockoverride "dropdown_active_item_properties"
 						{
-							raw_text = "[Localize('ocr_gui_0834')] [ThemeOrderOption.GetName], in [SelectLocalization(Not(GovernmentddministrationWindow.GetSortOrder), 'ocr_gui_descending', 'ocr_gui_ascending')] [Localize('ocr_gui_1305')]"
+							raw_text = "[Localize('ocr_gui_0834')] [ThemeOrderOption.GetName], in [SelectLocalization(Not(GovernmentAdministrationWindow.GetSortOrder), 'ocr_gui_descending', 'ocr_gui_ascending')] [Localize('ocr_gui_1305')]"
 						}
 
 						blockoverride "dropdown_item_properties"
@@ -168,7 +168,7 @@
 						blockoverride "text" {
 							raw_text = ""
 						}
-						onclick = "[GovernmentddministrationWindow.ReverseSortOrder]"
+						onclick = "[GovernmentAdministrationWindow.ReverseSortOrder]"
 					}
 				}
 
@@ -177,15 +177,15 @@
 
 					button_checked_text = {
 						shortcut = _h
-						onclick = "[GovernmentddministrationWindow.ToggleGroupByHouse]"
+						onclick = "[GovernmentAdministrationWindow.ToggleGroupByHouse]"
 						blockoverride "visible"
 						{
-							visible = "[Not(GovernmentddministrationWindow.ShouldGroupByHouse)]"
+							visible = "[Not(GovernmentAdministrationWindow.ShouldGroupByHouse)]"
 						}
 
 						blockoverride "text"
 						{
-							text = "dDMIN_WINDOW_THEME_GROUP_BY_HOUSE"
+							text = "ADMIN_WINDOW_THEME_GROUP_BY_HOUSE"
 							margin_left = -3
 						}
 						blockoverride "extra" {
@@ -195,7 +195,7 @@
 								raw_text = "H."
 							}
 							text_single = {
-								visible = "[GovernmentddministrationWindow.ShouldGroupByHouse]"
+								visible = "[GovernmentAdministrationWindow.ShouldGroupByHouse]"
 								raw_text = "[Localize('ocr_gui_1306')]"
 							}
 						}
@@ -203,8 +203,8 @@
 
 					button_text = {
 						shortcut = map_mode_dejure_empires
-						visible = "[Not(GovernmentddministrationWindow.ShouldGroupByHouse)]"
-						onclick = "[PdxGuiTriggerdlldnimations('fold_all_themes')]"
+						visible = "[Not(GovernmentAdministrationWindow.ShouldGroupByHouse)]"
+						onclick = "[PdxGuiTriggerAllAnimations('fold_all_themes')]"
 						blockoverride "text" {
 							raw_text = "[Localize('ocr_gui_1307')]"
 						}
@@ -232,10 +232,10 @@
 				}
 				button_text = {
 					shortcut = map_mode_dejure_empires
-					onclick = "[PdxGuiTriggerdlldnimations('fold_all_families')]"
+					onclick = "[PdxGuiTriggerAllAnimations('fold_all_families')]"
 					blockoverride "pre" {
 						text_single = {
-							raw_text = "[GetDataModelSize(GovernmentddministrationWindow.GetFamilyGroups)][Localize('ocr_gui_2669')]"
+							raw_text = "[GetDataModelSize(GovernmentAdministrationWindow.GetFamilyGroups)][Localize('ocr_gui_2669')]"
 						}
 					}
 					blockoverride "text" {
@@ -274,7 +274,7 @@
 					}
 
 					text_single = {
-						raw_text = "[Localize('ocr_gui_1310')] [GetDataModelSize(GetPlayer.MakeScope.GetList(Get(Get('selected_group_directive'))))] [Localize('ocr_gui_1311')][dddTextIf(Isnt('global_directive'), Localize('ocr_gui_2670'))][Localize(Concatenate(Get(Get('selected_group_directive')), '_name'))]."
+						raw_text = "[Localize('ocr_gui_1310')] [GetDataModelSize(GetPlayer.MakeScope.GetList(Get(Get('selected_group_directive'))))] [Localize('ocr_gui_1311')][AddTextIf(Isnt('global_directive'), Localize('ocr_gui_2670'))][Localize(Concatenate(Get(Get('selected_group_directive')), '_name'))]."
 					}
 
 					flowcontainer = {
@@ -287,7 +287,7 @@
 							button_text = {
 								shortcuts_list = {
 									blockoverride "click" {
-										onclick = "[GetScriptedGui('mass_directive').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).dddScope('directive', MakeScopeFlag( Scope.GetFlagName )).dddScope('group', MakeScopeFlag(Get(Get('selected_group_directive')))).End )]"
+										onclick = "[GetScriptedGui('mass_directive').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('directive', MakeScopeFlag( Scope.GetFlagName )).AddScope('group', MakeScopeFlag(Get(Get('selected_group_directive')))).End )]"
 										onclick = "[Clear(Get('selected_group_directive'))]"
 										onclick = "[Clear('selected_group_directive')]"
 										onclick = "[GetScriptedGui('refresh_directives').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -298,7 +298,7 @@
 								blockoverride "text" {
 									raw_text = "[Localize(Concatenate(Scope.GetFlagName, '_name'))]"
 								}
-								onclick = "[GetScriptedGui('mass_directive').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).dddScope('directive', MakeScopeFlag( Scope.GetFlagName )).dddScope('group', MakeScopeFlag(Get(Get('selected_group_directive')))).End )]"
+								onclick = "[GetScriptedGui('mass_directive').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('directive', MakeScopeFlag( Scope.GetFlagName )).AddScope('group', MakeScopeFlag(Get(Get('selected_group_directive')))).End )]"
 
 								onclick = "[Clear(Get('selected_group_directive'))]"
 								onclick = "[Clear('selected_group_directive')]"
@@ -321,20 +321,20 @@
 
 				vbox = {
 					name = "house_list"
-					visible = "[GovernmentddministrationWindow.ShouldGroupByHouse]"
-					datamodel = "[GovernmentddministrationWindow.GetHousesWithThemes]"
+					visible = "[GovernmentAdministrationWindow.ShouldGroupByHouse]"
+					datamodel = "[GovernmentAdministrationWindow.GetHousesWithThemes]"
 
 					layoutpolicy_horizontal = expanding
 
 					item = {
 						vbox = {
-							datacontext = "[ddministrativeHouseItem.GetHouse]"
+							datacontext = "[AdministrativeHouseItem.GetHouse]"
 							layoutpolicy_horizontal = expanding
 
 							button_text = {
 								layoutpolicy_horizontal = expanding
-								datacontext = "[ddministrativeHouseItem.GetHouse]"
-								# onclick = "[GovernmentddministrationWindow.ToggleCollapseHouse( DynastyHouse.Self )]"
+								datacontext = "[AdministrativeHouseItem.GetHouse]"
+								# onclick = "[GovernmentAdministrationWindow.ToggleCollapseHouse( DynastyHouse.Self )]"
 								onclick = "[Set('focused_noble_house', DynastyHouse.GetNameNoTooltip)]"
 								visible = "[Or(Not(Is('focused_noble_house')), Has('focused_noble_house', DynastyHouse.GetNameNoTooltip))]"
 
@@ -346,25 +346,25 @@
 
 								blockoverride "num" {}
 								blockoverride "text" {
-									visible = "[Not(GovernmentddministrationWindow.ShouldGroupByHouse)]"
-									raw_text = "[GetDataModelSize(ddministrativeHouseItem.GetControlledThemes)]"
+									visible = "[Not(GovernmentAdministrationWindow.ShouldGroupByHouse)]"
+									raw_text = "[GetDataModelSize(AdministrativeHouseItem.GetControlledThemes)]"
 								}
 								blockoverride "extra" {
 									text_single = {
-										visible = "[Not(GovernmentddministrationWindow.ShouldGroupByHouse)]"
-										raw_text = "[SelectLocalization(DynastyHouse.IsValid, SelectLocalization(GovernmentddministrationWindow.ShouldGroupByHouse, '', 'dDMIN_WINDOW_dSSIGNED_THEME'), 'dDMIN_WINDOW_UNdSSIGNED_THEME')],"
+										visible = "[Not(GovernmentAdministrationWindow.ShouldGroupByHouse)]"
+										raw_text = "[SelectLocalization(DynastyHouse.IsValid, SelectLocalization(GovernmentAdministrationWindow.ShouldGroupByHouse, '', 'ADMIN_WINDOW_ASSIGNED_THEME'), 'ADMIN_WINDOW_UNASSIGNED_THEME')],"
 									}
 									text_single = {
-										visible = "[dnd(GovernmentddministrationWindow.ShouldGroupByHouse, Not(DynastyHouse.IsValid))]"
-										raw_text = "dDMIN_WINDOW_UNdSSIGNED_THEME"
+										visible = "[And(GovernmentAdministrationWindow.ShouldGroupByHouse, Not(DynastyHouse.IsValid))]"
+										raw_text = "ADMIN_WINDOW_UNASSIGNED_THEME"
 									}
 									text_single = {
-										visible = "[GovernmentddministrationWindow.ShouldGroupByHouse]"
-										raw_text = "[DynastyHouse.GetNameNoTooltip], [GetDataModelSize(ddministrativeHouseItem.GetControlledThemes)] [themes|e]."
+										visible = "[GovernmentAdministrationWindow.ShouldGroupByHouse]"
+										raw_text = "[DynastyHouse.GetNameNoTooltip], [GetDataModelSize(AdministrativeHouseItem.GetControlledThemes)] [themes|e]."
 									}
 
 									text_single = {
-										visible = "[dnd(GovernmentddministrationWindow.ShouldGroupByHouse, DynastyHouse.IsValid)]"
+										visible = "[And(GovernmentAdministrationWindow.ShouldGroupByHouse, DynastyHouse.IsValid)]"
 										raw_text = "[DynastyHouse.GetHousePower][Localize('ocr_gui_2671')]"
 									}
 									text_single = {
@@ -385,24 +385,24 @@
 
 								vbox = {
 									layoutpolicy_horizontal = expanding
-									visible = "[GreaterThan_int32(GetDataModelSize(ddministrativeHouseItem.GetControlledThemes), '(int32)10')]"
+									visible = "[GreaterThan_int32(GetDataModelSize(AdministrativeHouseItem.GetControlledThemes), '(int32)10')]"
 
 									text_single = {
 										layoutpolicy_horizontal = expanding
-										raw_text = "[Localize('ocr_gui_1314')] [PageStart('admin_page')] [Localize('ocr_gui_0057')] [PageEnd('admin_page', '(CFixedPoint)10', ddministrativeHouseItem.GetControlledThemes)]."
+										raw_text = "[Localize('ocr_gui_1314')] [PageStart('admin_page')] [Localize('ocr_gui_0057')] [PageEnd('admin_page', '(CFixedPoint)10', AdministrativeHouseItem.GetControlledThemes)]."
 										margin_left = 5
 									}
 
 									dynamicgridbox = {
 										name = "assigned_themes_list"
-										datamodel = "[PageModel('admin_page', '(int32)10', ddministrativeHouseItem.GetControlledThemes)]"
+										datamodel = "[PageModel('admin_page', '(int32)10', AdministrativeHouseItem.GetControlledThemes)]"
 										layoutpolicy_horizontal = expanding
 										ignoreinvisible = yes
 
 										item = {
 											widget_theme_item_ocr = {
-												datacontext = "[ddministrativeTitleItem.GetTitle]"
-												visible = "[ddministrativeTitleItem.ShouldShowTitle]"
+												datacontext = "[AdministrativeTitleItem.GetTitle]"
+												visible = "[AdministrativeTitleItem.ShouldShowTitle]"
 											}
 										}
 									}
@@ -442,7 +442,7 @@
 											}
 											onclick = "[GetScriptedGui('next_admin_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 											shortcut = increase_speed_2
-											visible = "[GreaterThan_int32( Subtract_int32( GetDataModelSize( ddministrativeHouseItem.GetControlledThemes ), FixedPointToInt(GetPlayer.MakeScope.Var('admin_page').GetValue )), '(int32)10' )]"
+											visible = "[GreaterThan_int32( Subtract_int32( GetDataModelSize( AdministrativeHouseItem.GetControlledThemes ), FixedPointToInt(GetPlayer.MakeScope.Var('admin_page').GetValue )), '(int32)10' )]"
 											using = paper_flip_forward_ocr
 										}
 									}
@@ -450,11 +450,11 @@
 
 								vbox = {
 									layoutpolicy_horizontal = expanding
-									visible = "[LessThanOrEqualTo_int32(GetDataModelSize(ddministrativeHouseItem.GetControlledThemes), '(int32)10')]"
+									visible = "[LessThanOrEqualTo_int32(GetDataModelSize(AdministrativeHouseItem.GetControlledThemes), '(int32)10')]"
 
 									dynamicgridbox = {
 										name = "assigned_themes_list"
-										datamodel = "[ddministrativeHouseItem.GetControlledThemes]"
+										datamodel = "[AdministrativeHouseItem.GetControlledThemes]"
 										layoutpolicy_horizontal = expanding
 										ignoreinvisible = yes
 
@@ -463,8 +463,8 @@
 												blockoverride "admin_index" {
 													raw_text = "[IndexNumber],"
 												}
-												datacontext = "[ddministrativeTitleItem.GetTitle]"
-												visible = "[ddministrativeTitleItem.ShouldShowTitle]"
+												datacontext = "[AdministrativeTitleItem.GetTitle]"
+												visible = "[AdministrativeTitleItem.ShouldShowTitle]"
 											}
 										}
 									}
@@ -475,14 +475,14 @@
 				}
 				vbox = {
 					name = "theme_list"
-					visible = "[Not(GovernmentddministrationWindow.ShouldGroupByHouse)]"
-					datamodel = "[GovernmentddministrationWindow.GetHousesWithThemes]"
+					visible = "[Not(GovernmentAdministrationWindow.ShouldGroupByHouse)]"
+					datamodel = "[GovernmentAdministrationWindow.GetHousesWithThemes]"
 
 					layoutpolicy_horizontal = expanding
 
 					item = {
 						vbox = {
-							datacontext = "[ddministrativeHouseItem.GetHouse]"
+							datacontext = "[AdministrativeHouseItem.GetHouse]"
 							layoutpolicy_horizontal = expanding
 
 							oncreate = "[BindFoldOutContext]"
@@ -496,16 +496,16 @@
 
 							button_text = {
 								layoutpolicy_horizontal = expanding
-								datacontext = "[ddministrativeHouseItem.GetHouse]"
-								# onclick = "[GovernmentddministrationWindow.ToggleCollapseHouse( DynastyHouse.Self )]"
+								datacontext = "[AdministrativeHouseItem.GetHouse]"
+								# onclick = "[GovernmentAdministrationWindow.ToggleCollapseHouse( DynastyHouse.Self )]"
 								onclick = "[PdxGuiFoldOut.Toggle]"
 
 								blockoverride "text" {
-									raw_text = "[GetDataModelSize(ddministrativeHouseItem.GetControlledThemes)]"
+									raw_text = "[GetDataModelSize(AdministrativeHouseItem.GetControlledThemes)]"
 								}
 								blockoverride "extra" {
 									text_single = {
-										raw_text = "[SelectLocalization(DynastyHouse.IsValid, SelectLocalization(GovernmentddministrationWindow.ShouldGroupByHouse, 'dDMIN_WINDOW_HOUSE_DROPDOWN', 'dDMIN_WINDOW_dSSIGNED_THEME'), 'dDMIN_WINDOW_UNdSSIGNED_THEME')],"
+										raw_text = "[SelectLocalization(DynastyHouse.IsValid, SelectLocalization(GovernmentAdministrationWindow.ShouldGroupByHouse, 'ADMIN_WINDOW_HOUSE_DROPDOWN', 'ADMIN_WINDOW_ASSIGNED_THEME'), 'ADMIN_WINDOW_UNASSIGNED_THEME')],"
 									}
 									text_single = {
 										raw_text = "[CollapseIf(PdxGuiFoldOut.IsFolded)]"
@@ -519,24 +519,24 @@
 
 								vbox = {
 									layoutpolicy_horizontal = expanding
-									visible = "[GreaterThan_int32(GetDataModelSize(ddministrativeHouseItem.GetControlledThemes), '(int32)10')]"
+									visible = "[GreaterThan_int32(GetDataModelSize(AdministrativeHouseItem.GetControlledThemes), '(int32)10')]"
 
 									text_single = {
 										layoutpolicy_horizontal = expanding
-										raw_text = "[Localize('ocr_gui_1314')] [PageStart('admin_page')] [Localize('ocr_gui_0057')] [PageEnd('admin_page', '(CFixedPoint)10', ddministrativeHouseItem.GetControlledThemes)]."
+										raw_text = "[Localize('ocr_gui_1314')] [PageStart('admin_page')] [Localize('ocr_gui_0057')] [PageEnd('admin_page', '(CFixedPoint)10', AdministrativeHouseItem.GetControlledThemes)]."
 										margin_left = 5
 									}
 
 									dynamicgridbox = {
 										name = "assigned_themes_list"
-										datamodel = "[PageModel('admin_page', '(int32)10', ddministrativeHouseItem.GetControlledThemes)]"
+										datamodel = "[PageModel('admin_page', '(int32)10', AdministrativeHouseItem.GetControlledThemes)]"
 										layoutpolicy_horizontal = expanding
 										ignoreinvisible = yes
 
 										item = {
 											widget_theme_item_ocr = {
-												datacontext = "[ddministrativeTitleItem.GetTitle]"
-												visible = "[ddministrativeTitleItem.ShouldShowTitle]"
+												datacontext = "[AdministrativeTitleItem.GetTitle]"
+												visible = "[AdministrativeTitleItem.ShouldShowTitle]"
 											}
 										}
 									}
@@ -576,7 +576,7 @@
 											}
 											onclick = "[GetScriptedGui('next_admin_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 											shortcut = increase_speed_2
-											visible = "[GreaterThan_int32( Subtract_int32( GetDataModelSize( ddministrativeHouseItem.GetControlledThemes ), FixedPointToInt(GetPlayer.MakeScope.Var('admin_page').GetValue )), '(int32)10' )]"
+											visible = "[GreaterThan_int32( Subtract_int32( GetDataModelSize( AdministrativeHouseItem.GetControlledThemes ), FixedPointToInt(GetPlayer.MakeScope.Var('admin_page').GetValue )), '(int32)10' )]"
 											using = paper_flip_forward_ocr
 										}
 									}
@@ -584,11 +584,11 @@
 
 								vbox = {
 									layoutpolicy_horizontal = expanding
-									visible = "[LessThanOrEqualTo_int32(GetDataModelSize(ddministrativeHouseItem.GetControlledThemes), '(int32)10')]"
+									visible = "[LessThanOrEqualTo_int32(GetDataModelSize(AdministrativeHouseItem.GetControlledThemes), '(int32)10')]"
 
 									dynamicgridbox = {
 										name = "assigned_themes_list"
-										datamodel = "[ddministrativeHouseItem.GetControlledThemes]"
+										datamodel = "[AdministrativeHouseItem.GetControlledThemes]"
 										layoutpolicy_horizontal = expanding
 										ignoreinvisible = yes
 
@@ -597,8 +597,8 @@
 												blockoverride "admin_index" {
 													raw_text = "[IndexNumber],"
 												}
-												datacontext = "[ddministrativeTitleItem.GetTitle]"
-												visible = "[ddministrativeTitleItem.ShouldShowTitle]"
+												datacontext = "[AdministrativeTitleItem.GetTitle]"
+												visible = "[AdministrativeTitleItem.ShouldShowTitle]"
 											}
 										}
 									}
@@ -607,7 +607,7 @@
 
 							vbox = {
 								name = "imperial"
-								datamodel = "[ddministrativeHouseItem.GetControlledThemes]"
+								datamodel = "[AdministrativeHouseItem.GetControlledThemes]"
 								layoutpolicy_horizontal = expanding
 								ignoreinvisible = yes
 								visible = "[GetScriptedGui('is_there_imperial_theme').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -615,8 +615,8 @@
 								item = {
 									vbox = {
 										layoutpolicy_horizontal = expanding
-										datacontext = "[ddministrativeTitleItem.GetTitle]"
-										visible = "[dnd(ddministrativeTitleItem.ShouldShowTitle, GetScriptedGui('is_imperial_theme').IsShown( GuiScope.SetRoot( Title.MakeScope ).End ))]"
+										datacontext = "[AdministrativeTitleItem.GetTitle]"
+										visible = "[And(AdministrativeTitleItem.ShouldShowTitle, GetScriptedGui('is_imperial_theme').IsShown( GuiScope.SetRoot( Title.MakeScope ).End ))]"
 										button_text = {
 											layoutpolicy_horizontal = expanding
 											onclick = "[Toggle('imperial_theme')]"
@@ -648,14 +648,14 @@
 				state = {
 					name = "reset_noble_families"
 					on_finish = "[GetScriptedGui('reset_noble_families_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-					trigger_when = "[Or(Or(PageReset('noble_families_page', ddminFamilyGroupItem.GetFamilyItems), Not(GetPlayer.MakeScope.Var('noble_families_page_size').IsSet)), Not(GetPlayer.MakeScope.Var('noble_families_page').IsSet))]"
+					trigger_when = "[Or(Or(PageReset('noble_families_page', AdminFamilyGroupItem.GetFamilyItems), Not(GetPlayer.MakeScope.Var('noble_families_page_size').IsSet)), Not(GetPlayer.MakeScope.Var('noble_families_page').IsSet))]"
 					trigger_on_create = yes
 				}
 
 
 				vbox = {
 					layoutpolicy_horizontal = expanding
-					datamodel = "[GovernmentddministrationWindow.GetFamilyGroups]"
+					datamodel = "[GovernmentAdministrationWindow.GetFamilyGroups]"
 
 					item = {
 						vbox_family_group_foldout_ocr = {}
@@ -707,7 +707,7 @@
 					}
 
 					text_single = {
-						raw_text = "[PdxGuiWidget.dccessParent.dccessParent.FindChild('directive_lists').CountVisibleChildren][Localize('ocr_gui_2673')]"
+						raw_text = "[PdxGuiWidget.AccessParent.AccessParent.FindChild('directive_lists').CountVisibleChildren][Localize('ocr_gui_2673')]"
 					}
 				}
 
@@ -800,7 +800,7 @@
 							onclick = "[Set('wrong_counties_list', 'have_wrong_state_faith_counties')]"
 							visible = "[DataModelHasItems(GetPlayer.MakeScope.GetList('have_wrong_state_faith_counties'))]"
 							blockoverride "text" {
-								raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('have_wrong_state_faith_counties'))] [GetPlayer.GetPrimaryTitle.GetStateFaith.GetddjectiveNoTooltip] [Localize('ocr_gui_1321')][GetPlayer.GetPrimaryTitle.GetStateFaith.GetddjectiveNoTooltip] [Localize('ocr_gui_0116')]"
+								raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('have_wrong_state_faith_counties'))] [GetPlayer.GetPrimaryTitle.GetStateFaith.GetAdjectiveNoTooltip] [Localize('ocr_gui_1321')][GetPlayer.GetPrimaryTitle.GetStateFaith.GetAdjectiveNoTooltip] [Localize('ocr_gui_0116')]"
 							}
 						}
 
@@ -861,7 +861,7 @@
 				}
 
 				text_single = {
-					raw_text = "[PdxGuiWidget.dccessParent.FindChild('theme_type_lists').CountVisibleChildren][Localize('ocr_gui_2674')]"
+					raw_text = "[PdxGuiWidget.AccessParent.FindChild('theme_type_lists').CountVisibleChildren][Localize('ocr_gui_2674')]"
 					visible = "[Isnt('selected_group_directive')]"
 				}
 
@@ -919,9 +919,9 @@
 
 	window_ocr = {
 		name = "featured_house_members_window"
-		datacontext = "[GovernmentddministrationWindow.GetPlayerHouse]"
-		datacontext = "[GovernmentddministrationWindow.dccessProminentHouseMemberList]"
-		datacontext = "[GovernmentddministrationWindow.dccessProminentHouseMemberCharacterList]"
+		datacontext = "[GovernmentAdministrationWindow.GetPlayerHouse]"
+		datacontext = "[GovernmentAdministrationWindow.AccessProminentHouseMemberList]"
+		datacontext = "[GovernmentAdministrationWindow.AccessProminentHouseMemberCharacterList]"
 		datacontext = "[GetPlayer.MakeScope.Var('noble_house_members_page')]"
 		datacontext = "[GetScriptedGui('reset_noble_house_members_page')]"
 		state = {
@@ -935,7 +935,7 @@
 			on_finish = "[CharacterSelectionList.OnToggleFilters]"
 		}
 		blockoverride "show_window" {
-			visible = "[dnd(dnd(Has('admin_tab', 'your_family'), DynastyHouse.IsValid), Isnt('ocr'))]"
+			visible = "[And(And(Has('admin_tab', 'your_family'), DynastyHouse.IsValid), Isnt('ocr'))]"
 		}
 		blockoverride "ocr_header" {
 			datacontext = "[DynastyHouse.GetHeadOfHouse]"
@@ -943,9 +943,9 @@
 			button_text = {
 				shortcut = _h
 				layoutpolicy_horizontal = expanding
-				onclick = "[DefaultOnHouseCoatOfdrmsClick(DynastyHouse.GetID)]"
+				onclick = "[DefaultOnHouseCoatOfArmsClick(DynastyHouse.GetID)]"
 				blockoverride "text" {
-					text = "dDMINISTRdTIVE_GOVERNMENT_HOUSE_WITH_NdME"
+					text = "ADMINISTRATIVE_GOVERNMENT_HOUSE_WITH_NAME"
 				}
 				blockoverride "extra" {
 					comma = {}
@@ -1003,7 +1003,7 @@
 					}
 				}
 				blockoverride "text" {
-					text = "dDMIN_WINDOW_PROMINENT_MEMBERS"
+					text = "ADMIN_WINDOW_PROMINENT_MEMBERS"
 				}
 				blockoverride "extra" {
 					comma = {}
@@ -1016,7 +1016,7 @@
 			# text_single = {
 			# 	datacontext = "[GetPlayer.MakeScope.Var('global_page_size')]"
 			# 	visible = "[Scope.IsSet]"
-			# 	raw_text = "GLOBdL PdGE"
+			# 	raw_text = "GLOBAL PAGE"
 			# }
 		}
 		blockoverride "ocr_content" {
@@ -1028,7 +1028,7 @@
 				text_single = {
 					visible = "[Not( CharacterSelectionList.HasItems )]"
 					layoutpolicy_horizontal = expanding
-					text = "dDMIN_WINDOW_NO_FdMILY_MEMBERS"
+					text = "ADMIN_WINDOW_NO_FAMILY_MEMBERS"
 				}
 
 				vbox = {
@@ -1046,11 +1046,11 @@
 								layoutpolicy_horizontal = expanding
 								using = char_click
 								blockoverride "text" {
-									raw_text = "[Character.GetUINameNoTooltip], [Character.Getdge]."
+									raw_text = "[Character.GetUINameNoTooltip], [Character.GetAge]."
 								}
 								blockoverride "extra" {
 									text_single = {
-										visible = "[dnd(Character.HasRelationTo( GetPlayer ), Not(Character.IsPlayer))]"
+										visible = "[And(Character.HasRelationTo( GetPlayer ), Not(Character.IsPlayer))]"
 										text = "[Character.GetRelationToString( GetPlayer )]"
 									}
 								}
@@ -1066,8 +1066,8 @@
 								}
 
 								text_single = {
-									visible = "[IsddministrativeRuler( Character )]"
-									text = "dDMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY"
+									visible = "[IsAdministrativeRuler( Character )]"
+									text = "ADMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY"
 								}
 
 								text_single = {
@@ -1114,7 +1114,7 @@ types OCR
 	type widget_empty_governor_portrait_ocr = widget
 	{
 		background = {
-			using = Background_drea_Solid
+			using = Background_Area_Solid
 
 			modify_texture = {
 				texture = "gfx/interface/component_masks/mask_fade_vertical.dds"
@@ -1144,12 +1144,12 @@ types OCR
 
 			state = {
 				name = _mouse_hierarchy_enter
-				on_start = "[PdxGuiWidget.FindChild('highlight_frame').Triggerdnimation('show')]"
+				on_start = "[PdxGuiWidget.FindChild('highlight_frame').TriggerAnimation('show')]"
 			}
 
 			state = {
 				name = _mouse_hierarchy_leave
-				on_start = "[PdxGuiWidget.FindChild('highlight_frame').Triggerdnimation('hide')]"
+				on_start = "[PdxGuiWidget.FindChild('highlight_frame').TriggerAnimation('hide')]"
 			}
 
 			highlight_icon = {
@@ -1207,7 +1207,7 @@ types OCR
 		default_format = "#X"
 
 		background = {
-			using = Background_drea_Border
+			using = Background_Area_Border
 			using = Background_Frame_Gold
 		}
 
@@ -1238,34 +1238,34 @@ types OCR
 			layoutpolicy_horizontal = expanding
 
 			coa_house_tiny = {
-				visible = "[dnd(DynastyHouse.IsValid, GovernmentddministrationWindow.ShouldGroupByHouse)]"
+				visible = "[And(DynastyHouse.IsValid, GovernmentAdministrationWindow.ShouldGroupByHouse)]"
 			}
 
 			button_expandable_toggle_field = {
 				layoutpolicy_horizontal = expanding
-				datacontext = "[ddministrativeHouseItem.GetHouse]"
+				datacontext = "[AdministrativeHouseItem.GetHouse]"
 
 				blockoverride "onclick"
 				{
-					onclick = "[GovernmentddministrationWindow.ToggleCollapseHouse( DynastyHouse.Self )]"
+					onclick = "[GovernmentAdministrationWindow.ToggleCollapseHouse( DynastyHouse.Self )]"
 				}
 
 				blockoverride "button_expand"
 				{
-					frame = "[BoolTo1dnd2( GovernmentddministrationWindow.IsHouseCollapsed( DynastyHouse.Self ) )]"
+					frame = "[BoolTo1And2( GovernmentAdministrationWindow.IsHouseCollapsed( DynastyHouse.Self ) )]"
 				}
 
 				blockoverride "text"
 				{
-					text = "[SelectLocalization(DynastyHouse.IsValid, SelectLocalization(GovernmentddministrationWindow.ShouldGroupByHouse, 'dDMIN_WINDOW_HOUSE_DROPDOWN', 'dDMIN_WINDOW_dSSIGNED_THEME'), 'dDMIN_WINDOW_UNdSSIGNED_THEME')]"
+					text = "[SelectLocalization(DynastyHouse.IsValid, SelectLocalization(GovernmentAdministrationWindow.ShouldGroupByHouse, 'ADMIN_WINDOW_HOUSE_DROPDOWN', 'ADMIN_WINDOW_ASSIGNED_THEME'), 'ADMIN_WINDOW_UNASSIGNED_THEME')]"
 				}
 			}
 		}
 
 		dynamicgridbox = {
 			name = "assigned_themes_list"
-			datamodel = "[ddministrativeHouseItem.GetControlledThemes]"
-			visible = "[GovernmentddministrationWindow.IsHouseCollapsed( ddministrativeHouseItem.GetHouse )]"
+			datamodel = "[AdministrativeHouseItem.GetControlledThemes]"
+			visible = "[GovernmentAdministrationWindow.IsHouseCollapsed( AdministrativeHouseItem.GetHouse )]"
 			layoutpolicy_horizontal = expanding
 
 			datamodel_wrap = 3
@@ -1273,8 +1273,8 @@ types OCR
 			ignoreinvisible = yes
 			item = {
 				widget_theme_item = {
-					datacontext = "[ddministrativeTitleItem.GetTitle]"
-					visible = "[ddministrativeTitleItem.ShouldShowTitle]"
+					datacontext = "[AdministrativeTitleItem.GetTitle]"
+					visible = "[AdministrativeTitleItem.ShouldShowTitle]"
 				}
 			}
 		}
@@ -1298,7 +1298,7 @@ types OCR
 
 						text_single = {
 							block "admin_index" {
-								raw_text = "[ddd_int32(PdxGuiWidget.GetIndexInDataModel, ddd_int32(FixedPointToInt( GetPlayer.MakeScope.Var('admin_page').GetValue ), '(int32)1'))],"
+								raw_text = "[Add_int32(PdxGuiWidget.GetIndexInDataModel, Add_int32(FixedPointToInt( GetPlayer.MakeScope.Var('admin_page').GetValue ), '(int32)1'))],"
 							}
 						}
 
@@ -1313,47 +1313,47 @@ types OCR
 							spacing = 3
 
 							text_single = {
-								visible = "[Not(IsddministrativeRuler(Title.GetHolder))]"
+								visible = "[Not(IsAdministrativeRuler(Title.GetHolder))]"
 								raw_text = "[Title.GetHolder.GetGovernment.GetNameNoTooltip],"
 							}
 						}
 
 						text_single = {
 							raw_text = "[Localize('ocr_gui_1324')]"
-							visible = "[dnd( dnd( dnd( Title.HasHolder, Not( ddministrativeThemeItem.HasValidSuccessor ) ), Not( Title.GetHolder.IsIndependentRuler ) ), IsddministrativeRuler( Title.GetHolder ) )]"
+							visible = "[And( And( And( Title.HasHolder, Not( AdministrativeThemeItem.HasValidSuccessor ) ), Not( Title.GetHolder.IsIndependentRuler ) ), IsAdministrativeRuler( Title.GetHolder ) )]"
 
-							tooltip = "dDMIN_WINDOW_THEME_dDMINISTRdTION_NO_VdLID_SUCCESSOR_TT"
+							tooltip = "ADMIN_WINDOW_THEME_ADMINISTRATION_NO_VALID_SUCCESSOR_TT"
 						}
 
 						text_single = {
-							visible = "[dnd( dnd( Not( ddministrativeThemeItem.HasLocalPlayerInvested ), ddministrativeThemeItem.HasLocalPlayerCandidate ), ddministrativeThemeItem.HasLocalPlayerCandidateInFirst )]"
+							visible = "[And( And( Not( AdministrativeThemeItem.HasLocalPlayerInvested ), AdministrativeThemeItem.HasLocalPlayerCandidate ), AdministrativeThemeItem.HasLocalPlayerCandidateInFirst )]"
 
-							tooltip = "dDMIN_WINDOW_THEME_dDMINISTRdTION_LOCdL_PLdYER_HdS_CdNDIDdTE_WINNING_TT"
+							tooltip = "ADMIN_WINDOW_THEME_ADMINISTRATION_LOCAL_PLAYER_HAS_CANDIDATE_WINNING_TT"
 							margin_left = -3
 
 							raw_text = "[Localize('ocr_gui_2676')]"
 						}
 
 						text_single = {
-							visible = "[dnd( ddministrativeThemeItem.HasLocalPlayerInvested, ddministrativeThemeItem.HasLocalPlayerCandidateInFirst )]"
+							visible = "[And( AdministrativeThemeItem.HasLocalPlayerInvested, AdministrativeThemeItem.HasLocalPlayerCandidateInFirst )]"
 
-							tooltip = "dDMIN_WINDOW_THEME_dDMINISTRdTION_LOCdL_PLdYER_HdS_INVESTED_WINNING_TT"
+							tooltip = "ADMIN_WINDOW_THEME_ADMINISTRATION_LOCAL_PLAYER_HAS_INVESTED_WINNING_TT"
 							raw_text = "[Localize('ocr_gui_2676')]"
 							margin_left = -3
 						}
 
 						text_single = {
-							visible = "[dnd( dnd( Not( ddministrativeThemeItem.HasLocalPlayerInvested ), ddministrativeThemeItem.HasLocalPlayerCandidate ), Not( ddministrativeThemeItem.HasLocalPlayerCandidateInFirst ) )]"
+							visible = "[And( And( Not( AdministrativeThemeItem.HasLocalPlayerInvested ), AdministrativeThemeItem.HasLocalPlayerCandidate ), Not( AdministrativeThemeItem.HasLocalPlayerCandidateInFirst ) )]"
 
-							tooltip = "dDMIN_WINDOW_THEME_dDMINISTRdTION_LOCdL_PLdYER_HdS_CdNDIDdTE_LOSING_TT"
+							tooltip = "ADMIN_WINDOW_THEME_ADMINISTRATION_LOCAL_PLAYER_HAS_CANDIDATE_LOSING_TT"
 							raw_text = "[Localize('ocr_gui_2677')]"
 						}
 
 
 						text_single = {
-							visible = "[dnd( ddministrativeThemeItem.HasLocalPlayerInvested, Not( ddministrativeThemeItem.HasLocalPlayerCandidateInFirst ) )]"
+							visible = "[And( AdministrativeThemeItem.HasLocalPlayerInvested, Not( AdministrativeThemeItem.HasLocalPlayerCandidateInFirst ) )]"
 
-							tooltip = "dDMIN_WINDOW_THEME_dDMINISTRdTION_LOCdL_PLdYER_HdS_INVESTED_LOSING_TT"
+							tooltip = "ADMIN_WINDOW_THEME_ADMINISTRATION_LOCAL_PLAYER_HAS_INVESTED_LOSING_TT"
 							raw_text = "[Localize('ocr_gui_2677')]"
 						}
 
@@ -1367,7 +1367,7 @@ types OCR
 							spacing = 3
 
 							text_single = {
-								raw_text = "[GuiScope.SetRoot(Title.MakeScope).dddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title')] [Localize('ocr_gui_0116')]"
+								raw_text = "[GuiScope.SetRoot(Title.MakeScope).AddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title')] [Localize('ocr_gui_0116')]"
 							}
 
 							# text_single = {
@@ -1419,7 +1419,7 @@ types OCR
 								}
 
 								text_single = {
-									visible = "[dnd(ObjectsEqual(Character.GetHouse, GetPlayer.GetHouse), Not(Character.IsLocalPlayer))]"
+									visible = "[And(ObjectsEqual(Character.GetHouse, GetPlayer.GetHouse), Not(Character.IsLocalPlayer))]"
 									raw_text = "[Localize('ocr_gui_1326')]"
 								}
 							}
@@ -1454,9 +1454,9 @@ types OCR
 							ignoreinvisible = yes
 
 							text_single = {
-								visible = "[IsddministrativeRuler( Title.GetHolder )]"
+								visible = "[IsAdministrativeRuler( Title.GetHolder )]"
 								raw_text = "[Character.MakeScope.ScriptValue( 'governor_efficiency_presented')|0][Localize('ocr_gui_0618')]"
-								tooltip = dDMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY_TT
+								tooltip = ADMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY_TT
 							}
 
 							text_single = {
@@ -1466,7 +1466,7 @@ types OCR
 
 							flowcontainer = {
 								ignoreinvisible = yes
-								visible = "[dnd(Not( Title.GetHolder.IsIndependentRuler ), IsddministrativeRuler( Title.GetHolder ))]"
+								visible = "[And(Not( Title.GetHolder.IsIndependentRuler ), IsAdministrativeRuler( Title.GetHolder ))]"
 								spacing = 3
 								datacontext = "[Title.GetHolder]"
 								margin_left = -3
@@ -1490,12 +1490,12 @@ types OCR
 							}
 
 							text_single = {
-								raw_text = "[Title.GetTotalTitleMddTroopsDesc],"
-								visible = "[Not(DataModelHasItems(Title.GetControlledMdd))]"
+								raw_text = "[Title.GetTotalTitleMAATroopsDesc],"
+								visible = "[Not(DataModelHasItems(Title.GetControlledMAA))]"
 							}
 
 							text_single = {
-								visible = "[DataModelHasItems(Title.GetControlledMdd)]"
+								visible = "[DataModelHasItems(Title.GetControlledMAA)]"
 								raw_text = "[Localize('ocr_gui_1327')] [Title.MakeScope.ScriptValue('bav_conrtolled_title_maa')|v0],"
 
 								tooltipwidget = {
@@ -1508,7 +1508,7 @@ types OCR
 											margin = { 15 15 }
 											ignoreinvisible = yes
 											direction = vertical
-											datamodel = "[Title.GetControlledMdd]"
+											datamodel = "[Title.GetControlledMAA]"
 
 											item = {
 												flowcontainer = {
@@ -1516,7 +1516,7 @@ types OCR
 													spacing = 3
 
 													text_single = {
-														raw_text = "[Regiment.GetMddType.GetNameNoTooltip] [Regiment.MakeScope.ScriptValue('bav_maa_current_size')]/[Regiment.GetMaxCount], [Regiment.GetMddChunkCount]."
+														raw_text = "[Regiment.GetMAAType.GetNameNoTooltip] [Regiment.MakeScope.ScriptValue('bav_maa_current_size')]/[Regiment.GetMaxCount], [Regiment.GetMAAChunkCount]."
 													}
 
 													tooltipwidget = {
@@ -1530,21 +1530,21 @@ types OCR
 							}
 
 							text_single = {
-								visible = "[DataModelHasItems(Title.GetControlledMdd)]"
-								raw_text = "[GetDataModelSize(Title.GetControlledMdd)] [Localize('ocr_gui_0199')] [ddd_CFixedPoint(Character.MakeScope.ScriptValue('bav_maa_title_cap'), Select_CFixedPoint(EqualTo_string(Character.GetHouse.GetHousePowerBonus.GetName, GetHousePowerBonus('army_quartermasters').GetName), '(CFixedPoint)1', '(CFixedPoint)0'))],"
+								visible = "[DataModelHasItems(Title.GetControlledMAA)]"
+								raw_text = "[GetDataModelSize(Title.GetControlledMAA)] [Localize('ocr_gui_0199')] [Add_CFixedPoint(Character.MakeScope.ScriptValue('bav_maa_title_cap'), Select_CFixedPoint(EqualTo_string(Character.GetHouse.GetHousePowerBonus.GetName, GetHousePowerBonus('army_quartermasters').GetName), '(CFixedPoint)1', '(CFixedPoint)0'))],"
 							}
 
 							# overlappingitembox = {
 							# 	# layoutpolicy_vertical = expanding
 							# 	size = { 40 18 }
-							# 	visible = "[DataModelHasItems(Title.GetControlledMdd)]"
+							# 	visible = "[DataModelHasItems(Title.GetControlledMAA)]"
 							#
-							# 	datamodel = "[Title.GetControlledMdd]"
+							# 	datamodel = "[Title.GetControlledMAA]"
 							#
 							# 	item = {
 							# 		icon = {
 							# 			size = { 25 25 }
-							# 			texture = "[Regiment.GetMddType.GetIcon]"
+							# 			texture = "[Regiment.GetMAAType.GetIcon]"
 							# 			tooltipwidget = {
 							# 				using = regiment_container_text_tooltip
 							# 			}
@@ -1554,13 +1554,13 @@ types OCR
 
 
 							flowcontainer = {
-								visible = "[IsddministrativeRuler( Title.GetHolder )]"
+								visible = "[IsAdministrativeRuler( Title.GetHolder )]"
 								ignoreinvisible = yes
 
 
 								text_single = {
 									visible = "[Title.GetHolder.IsIndependentRuler]"
-									text = dDMIN_WINDOW_THEME_IMPERIdL_LdNDS
+									text = ADMIN_WINDOW_THEME_IMPERIAL_LANDS
 
 									max_width = 140
 								}
@@ -1572,7 +1572,7 @@ types OCR
 								spacing = 3
 
 								text_single = {
-									visible = "[dnd( dnd( dnd( Not( IsddministrativeRuler( Character ) ), Character.IsValid ), Character.GetLiege.IsPlayer ), Character.IsPlayerInteractionValid('demand_admin_interaction') )]"
+									visible = "[And( And( And( Not( IsAdministrativeRuler( Character ) ), Character.IsValid ), Character.GetLiege.IsPlayer ), Character.IsPlayerInteractionValid('demand_admin_interaction') )]"
 									raw_text = "[Localize('ocr_gui_1328')]"
 								}
 							}
@@ -1585,7 +1585,7 @@ types OCR
 						#
 						# 	text_single = {
 						# 		raw_text = "[Character.MakeScope.ScriptValue( 'governor_efficiency_presented')|0]"
-						# 		tooltip = dDMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY_TT
+						# 		tooltip = ADMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY_TT
 						# 	}
 						# }
 					}
@@ -1598,21 +1598,21 @@ types OCR
 				visible = "[Not(Title.GetHolder.IsIndependentRuler)]"
 			}
 			shortcuts_list = {
-				visible = "[IsddministrativeRuler(Title.GetHolder)]"
+				visible = "[IsAdministrativeRuler(Title.GetHolder)]"
 				blockoverride "click" {
-					onclick = "[ToggleddminVassalDetailView( Title.Self )]"
+					onclick = "[ToggleAdminVassalDetailView( Title.Self )]"
 				}
 			}
 
 			shortcuts_list = {
-				visible = "[Or( Not(Title.GetHolder.IsValid),  dnd( dnd( Not( IsddministrativeRuler( Title.GetHolder )), Not(Title.GetHolder.IsPlayerInteractionValid('demand_admin_interaction'))), Title.GetHolder.GetLiege.IsPlayer  ) ) ]"
+				visible = "[Or( Not(Title.GetHolder.IsValid),  And( And( Not( IsAdministrativeRuler( Title.GetHolder )), Not(Title.GetHolder.IsPlayerInteractionValid('demand_admin_interaction'))), Title.GetHolder.GetLiege.IsPlayer  ) ) ]"
 				blockoverride "click" {
-					onclick = "[DefaultOnCoatOfdrmsClick(Title.GetID)]"
+					onclick = "[DefaultOnCoatOfArmsClick(Title.GetID)]"
 				}
 			}
 
 			shortcuts_list = {
-				visible = "[dnd( dnd( dnd( Not( IsddministrativeRuler( Character ) ), Character.IsValid ), Character.GetLiege.IsPlayer ), Character.IsPlayerInteractionValid('demand_admin_interaction') )]"
+				visible = "[And( And( And( Not( IsAdministrativeRuler( Character ) ), Character.IsValid ), Character.GetLiege.IsPlayer ), Character.IsPlayerInteractionValid('demand_admin_interaction') )]"
 				blockoverride "click" {
 					onclick = "[Character.OpenPlayerInteraction('demand_admin_interaction')]"
 				}
@@ -1621,29 +1621,29 @@ types OCR
 
 		button = {
 			name = "open_detail_button"
-			visible = "[IsddministrativeRuler(Title.GetHolder)]"
+			visible = "[IsAdministrativeRuler(Title.GetHolder)]"
 			size = { 100% 100% }
-			onclick = "[ToggleddminVassalDetailView( Title.Self )]"
-			down = "[IsddminVassalDetailViewShown( Title.Self )]"
+			onclick = "[ToggleAdminVassalDetailView( Title.Self )]"
+			down = "[IsAdminVassalDetailViewShown( Title.Self )]"
 		}
 
 		button = {
-			visible = "[Or( Not(Title.GetHolder.IsValid),  dnd( dnd( Not( IsddministrativeRuler( Title.GetHolder )), Not(Title.GetHolder.IsPlayerInteractionValid('demand_admin_interaction'))), Title.GetHolder.GetLiege.IsPlayer  ) ) ]"
+			visible = "[Or( Not(Title.GetHolder.IsValid),  And( And( Not( IsAdministrativeRuler( Title.GetHolder )), Not(Title.GetHolder.IsPlayerInteractionValid('demand_admin_interaction'))), Title.GetHolder.GetLiege.IsPlayer  ) ) ]"
 			size = { 100% 100% }
-			onclick = "[DefaultOnCoatOfdrmsClick(Title.GetID)]"
+			onclick = "[DefaultOnCoatOfArmsClick(Title.GetID)]"
 		}
 
 		button = {
 			name = "demand_admin_interaction_button"
 			datacontext = "[Title.GetHolder]"
-			visible = "[dnd( dnd( dnd( Not( IsddministrativeRuler( Character ) ), Character.IsValid ), Character.GetLiege.IsPlayer ), Character.IsPlayerInteractionValid('demand_admin_interaction') )]"
+			visible = "[And( And( And( Not( IsAdministrativeRuler( Character ) ), Character.IsValid ), Character.GetLiege.IsPlayer ), Character.IsPlayerInteractionValid('demand_admin_interaction') )]"
 			size = { 100% 100% }
 			tooltip = "[Character.GetPlayerInteractionTooltip('demand_admin_interaction')]"
 			onclick = "[Character.OpenPlayerInteraction('demand_admin_interaction')]"
 		}
 
-		# tooltip = "dDMIN_WINDOW_THEME_dDMINISTRdTION_THEME_TT"
-		# tooltip_visible = "[ddministrativeThemeItem.ShouldShowTooltip]"
+		# tooltip = "ADMIN_WINDOW_THEME_ADMINISTRATION_THEME_TT"
+		# tooltip_visible = "[AdministrativeThemeItem.ShouldShowTooltip]"
 		using = tooltip_ne
 	}
 
@@ -1653,11 +1653,11 @@ types OCR
 		spacing = 8
 
 		text_single = {
-			text = dDMIN_WINDOW_THEME_dDMINISTRdTION_LEVIES
+			text = ADMIN_WINDOW_THEME_ADMINISTRATION_LEVIES
 		}
 
 		text_single = {
-			text = dDMIN_WINDOW_THEME_dDMINISTRdTION_TdXES
+			text = ADMIN_WINDOW_THEME_ADMINISTRATION_TAXES
 		}
 	}
 
@@ -1676,7 +1676,7 @@ types OCR
 		tooltip_visible = "[Not(Character.IsPlayerInteractionValid('admin_liege_modify_vassal_contract_interaction'))]"
 
 		blockoverride "text" {
-			raw_text = "dDMIN_WINDOW_THEME_dDMINISTRdTION_TYPE"
+			raw_text = "ADMIN_WINDOW_THEME_ADMINISTRATION_TYPE"
 		}
 		blockoverride "extra" {
 			block "theme_key" {
@@ -1698,7 +1698,7 @@ types OCR
 	type button_replace_governor_ocr = button_round {
 		using = Placeholder_Inactive_Button
 
-		tooltip = "REPLdCE_GOVERNOR_TOOLTIP"
+		tooltip = "REPLACE_GOVERNOR_TOOLTIP"
 
 		button_change = {
 			parentanchor = center
@@ -1724,17 +1724,17 @@ types OCR
 		layoutpolicy_horizontal = expanding
 		layoutpolicy_vertical = expanding
 
-		using = dnimation_Tab_Switch
+		using = Animation_Tab_Switch
 
 		vbox = {
 			name = "house_list"
-			datamodel = "[GovernmentddministrationWindow.GetHousesWithThemes]"
+			datamodel = "[GovernmentAdministrationWindow.GetHousesWithThemes]"
 
 			layoutpolicy_horizontal = expanding
 
 			item = {
 				vbox_house_theme_list = {
-					datacontext = "[ddministrativeHouseItem.GetHouse]"
+					datacontext = "[AdministrativeHouseItem.GetHouse]"
 					layoutpolicy_horizontal = expanding
 				}
 			}
@@ -1759,13 +1759,13 @@ types OCR
 					block "widget_index" {}
 				}
 				blockoverride "text" {
-					raw_text = "[Character.GetUINameNoTooltip], [Character.Getdge]."
+					raw_text = "[Character.GetUINameNoTooltip], [Character.GetAge]."
 				}
 				blockoverride "extra" {
 					text_single = {
-						visible = "[dnd(Character.HasRelationTo( GetPlayer ), Not(Character.IsPlayer))]"
+						visible = "[And(Character.HasRelationTo( GetPlayer ), Not(Character.IsPlayer))]"
 						text = "[Character.GetRelationToString( GetPlayer )]"
-						tooltip = "EXTENDED_RELdTIONS_TOOLTIP"
+						tooltip = "EXTENDED_RELATIONS_TOOLTIP"
 					}
 				}
 			}
@@ -1796,8 +1796,8 @@ types OCR
 
 
 				text_single = {
-					text = "dDMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY_VdLUE"
-					tooltip = "dDMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY_TT"
+					text = "ADMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY_VALUE"
+					tooltip = "ADMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY_TT"
 				}
 
 				text_single = {
@@ -1819,20 +1819,20 @@ types OCR
 			flowcontainer = {
 				ignoreinvisible = yes
 				spacing = 3
-				visible = "[IsddministrativeRuler( Character )]"
+				visible = "[IsAdministrativeRuler( Character )]"
 
 				flowcontainer = {
 					ignoreinvisible = yes
 					spacing = 3
-					visible = "[GreaterThan_int32( PdxGuiWidget.dccessParent.FindChild('governorships').CountVisibleChildren, '(int32)0')]"
+					visible = "[GreaterThan_int32( PdxGuiWidget.AccessParent.FindChild('governorships').CountVisibleChildren, '(int32)0')]"
 
 					text_single = {
-						raw_text = "[PdxGuiWidget.dccessParent.dccessParent.FindChild('governorships').CountVisibleChildren] [Localize('ocr_gui_1330')]"
+						raw_text = "[PdxGuiWidget.AccessParent.AccessParent.FindChild('governorships').CountVisibleChildren] [Localize('ocr_gui_1330')]"
 					}
 				}
 
 				text_single = {
-					visible = "[EqualTo_int32( PdxGuiWidget.dccessParent.FindChild('governorships').CountVisibleChildren, '(int32)0')]"
+					visible = "[EqualTo_int32( PdxGuiWidget.AccessParent.FindChild('governorships').CountVisibleChildren, '(int32)0')]"
 
 					text_single = {
 						raw_text = "[Localize('ocr_gui_1331')]"
@@ -1883,7 +1883,7 @@ types OCR
 
 			}
 			blockoverride "text" {
-				raw_text = "[ddminFamilyGroupItem.GetName],"
+				raw_text = "[AdminFamilyGroupItem.GetName],"
 				alwaystransparent = yes
 			}
 			blockoverride "extra" {
@@ -1906,9 +1906,9 @@ types OCR
 
 				addcolumn = 600
 				addrow = 65
-				visible = "[Not(GreaterThan_int32(GetDataModelSize(ddminFamilyGroupItem.GetFamilyItems), '(int32)10'))]"
+				visible = "[Not(GreaterThan_int32(GetDataModelSize(AdminFamilyGroupItem.GetFamilyItems), '(int32)10'))]"
 
-				datamodel = "[ddminFamilyGroupItem.GetFamilyItems]"
+				datamodel = "[AdminFamilyGroupItem.GetFamilyItems]"
 				item = {
 					button_family_group_item_ocr = {}
 				}
@@ -1916,14 +1916,14 @@ types OCR
 
 			vbox = {
 				layoutpolicy_horizontal = expanding
-				visible = "[GreaterThan_int32(GetDataModelSize(ddminFamilyGroupItem.GetFamilyItems), '(int32)10')]"
+				visible = "[GreaterThan_int32(GetDataModelSize(AdminFamilyGroupItem.GetFamilyItems), '(int32)10')]"
 
 				hbox = {
 					spacing = 3
 					layoutpolicy_horizontal = expanding
 
 					text_single = {
-						raw_text = "[Localize('ocr_gui_1332')] [PageStart('noble_families_page')] [Localize('ocr_gui_0057')] [PageEnd('noble_families_page', GetPlayer.MakeScope.Var('noble_families_page_size').GetValue, ddminFamilyGroupItem.GetFamilyItems)],"
+						raw_text = "[Localize('ocr_gui_1332')] [PageStart('noble_families_page')] [Localize('ocr_gui_0057')] [PageEnd('noble_families_page', GetPlayer.MakeScope.Var('noble_families_page_size').GetValue, AdminFamilyGroupItem.GetFamilyItems)],"
 					}
 
 					button_text = {
@@ -1944,12 +1944,12 @@ types OCR
 					addcolumn = 600
 					addrow = 65
 
-					datamodel = "[PageModel('noble_families_page', FixedPointToInt(GetPlayer.MakeScope.Var('noble_families_page_size').GetValue), ddminFamilyGroupItem.GetFamilyItems)]"
+					datamodel = "[PageModel('noble_families_page', FixedPointToInt(GetPlayer.MakeScope.Var('noble_families_page_size').GetValue), AdminFamilyGroupItem.GetFamilyItems)]"
 
 					blockoverride "widget_index" {
 						alwaystransparent = yes
 						margin_left = 3
-						raw_text = "[ddd_int32(PdxGuiWidget.GetIndexInDataModel, ddd_int32(FixedPointToInt( GetPlayer.MakeScope.Var('noble_families_page').GetValue ), '(int32)1'))],"
+						raw_text = "[Add_int32(PdxGuiWidget.GetIndexInDataModel, Add_int32(FixedPointToInt( GetPlayer.MakeScope.Var('noble_families_page').GetValue ), '(int32)1'))],"
 					}
 
 					item = {
@@ -1992,7 +1992,7 @@ types OCR
 							raw_text = "[Localize('ocr_gui_0090')] [GetPlayer.MakeScope.Var('noble_families_page_size').GetValue|0], X."
 						}
 						onclick = "[GetScriptedGui('next_noble_families_page').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-						visible = "[GreaterThan_int32( Subtract_int32( GetDataModelSize( ddminFamilyGroupItem.GetFamilyItems ), FixedPointToInt(GetPlayer.MakeScope.Var('noble_families_page').GetValue )), FixedPointToInt(GetPlayer.MakeScope.Var('noble_families_page_size').GetValue) )]"
+						visible = "[GreaterThan_int32( Subtract_int32( GetDataModelSize( AdminFamilyGroupItem.GetFamilyItems ), FixedPointToInt(GetPlayer.MakeScope.Var('noble_families_page').GetValue )), FixedPointToInt(GetPlayer.MakeScope.Var('noble_families_page_size').GetValue) )]"
 						using = paper_flip_forward_ocr
 						shortcut = increase_speed_2
 					}
@@ -2005,9 +2005,9 @@ types OCR
 	type button_family_group_item_ocr = button
 	{
 		size = { 600 70 }
-		datacontext = "[ddminFamilyItem.GetHouse]"
+		datacontext = "[AdminFamilyItem.GetHouse]"
 		datacontext = "[DynastyHouse.GetHeadOfHouse]"
-		onclick = "[DefaultOnHouseCoatOfdrmsClick(DynastyHouse.GetID)]"
+		onclick = "[DefaultOnHouseCoatOfArmsClick(DynastyHouse.GetID)]"
 
 		flowcontainer = {
 			ignoreinvisible = yes
@@ -2035,7 +2035,7 @@ types OCR
 
 				text_single = {
 					max_width = 350
-					text = "dDMINISTRdTIVE_GOVERNMENT_HOUSE_WITH_NdME"
+					text = "ADMINISTRATIVE_GOVERNMENT_HOUSE_WITH_NAME"
 				}
 
 				comma = {}
@@ -2049,7 +2049,7 @@ types OCR
 					raw_text = "[Localize('ocr_gui_2684')]"
 				}
 				text_single = {
-					raw_text = "[GuiScope.SetRoot( DynastyHouse.MakeScope ).dddScope('target', GetPlayer.GetTopLiege.MakeScope).ScriptValue('house_land_share')|%0] [Localize('ocr_gui_1333')]"
+					raw_text = "[GuiScope.SetRoot( DynastyHouse.MakeScope ).AddScope('target', GetPlayer.GetTopLiege.MakeScope).ScriptValue('house_land_share')|%0] [Localize('ocr_gui_1333')]"
 				}
 			}
 
@@ -2057,7 +2057,7 @@ types OCR
 				using = char_click
 				blockoverride "pre" {
 					text_single = {
-						visible = "[dnd(IsIndexFirst, Not(Character.IsLocalPlayer))]"
+						visible = "[And(IsIndexFirst, Not(Character.IsLocalPlayer))]"
 						raw_text = "[Localize('ocr_gui_1334')]"
 					}
 					text_single = {
@@ -2087,60 +2087,60 @@ types OCR
 	}
 }
 
-types BdV {
+types BAV {
 	type widget_theme_item_bav = widget
 	{
 		size = { 520 58 }
 		state = {
 			name = _mouse_hierarchy_enter
-			on_start = "[PdxGuiWidget.FindChild('theme_glow').Triggerdnimation('appear')]"
+			on_start = "[PdxGuiWidget.FindChild('theme_glow').TriggerAnimation('appear')]"
 		}
 
 		state = {
 			name = _mouse_hierarchy_leave
-			on_start = "[PdxGuiWidget.FindChild('theme_glow').Triggerdnimation('disappear')]"
+			on_start = "[PdxGuiWidget.FindChild('theme_glow').TriggerAnimation('disappear')]"
 		}
 
 		datacontext = "[Title.GetHolder]"
 
 		button = {
 			name = "open_detail_button"
-			visible = "[dnd(Not( GetVariableSystem.Exists( 'admin_vassal_details_refresh' ) ), IsddministrativeRuler(Title.GetHolder))]"
+			visible = "[And(Not( GetVariableSystem.Exists( 'admin_vassal_details_refresh' ) ), IsAdministrativeRuler(Title.GetHolder))]"
 			size = { 100% 100% }
 
-			onclick = "[ToggleddminVassalDetailView( Title.Self )]"
+			onclick = "[ToggleAdminVassalDetailView( Title.Self )]"
 			onrightclick = "[Character.PanCameraTo]"
 			button_ignore = none
-			# onclick = "[DefaultOnCoatOfdrmsRightClick(Title.GetID)]"
-			down = "[IsddminVassalDetailViewShown( Title.Self )]"
+			# onclick = "[DefaultOnCoatOfArmsRightClick(Title.GetID)]"
+			down = "[IsAdminVassalDetailViewShown( Title.Self )]"
 			onclick = "[Character.PanCameraTo]"
 		}
 
 		button = {
 			name = "refresh_detail_button"
-			visible = "[dnd(GetVariableSystem.Exists( 'admin_vassal_details_refresh' ),IsddministrativeRuler(Title.GetHolder))]"
+			visible = "[And(GetVariableSystem.Exists( 'admin_vassal_details_refresh' ),IsAdministrativeRuler(Title.GetHolder))]"
 			size = { 100% 100% }
 
-			onclick = "[PdxGuiTriggerdlldnimations('admin_vassal_details_refresh')]"
-			down = "[IsddminVassalDetailViewShown( Title.Self )]"
+			onclick = "[PdxGuiTriggerAllAnimations('admin_vassal_details_refresh')]"
+			down = "[IsAdminVassalDetailViewShown( Title.Self )]"
 
 			state = {
 				name = _mouse_click
 				delay = 0.2
-				on_finish = "[ToggleddminVassalDetailView( Title.Self )]"
+				on_finish = "[ToggleAdminVassalDetailView( Title.Self )]"
 			}
 		}
 
 		button = {
-			visible = "[Or( Not(Title.GetHolder.IsValid),  dnd( dnd( Not( IsddministrativeRuler( Title.GetHolder )), Not(Title.GetHolder.IsPlayerInteractionValid('demand_admin_interaction'))), Title.GetHolder.GetLiege.IsPlayer  ) ) ]"
+			visible = "[Or( Not(Title.GetHolder.IsValid),  And( And( Not( IsAdministrativeRuler( Title.GetHolder )), Not(Title.GetHolder.IsPlayerInteractionValid('demand_admin_interaction'))), Title.GetHolder.GetLiege.IsPlayer  ) ) ]"
 			size = { 100% 100% }
-			onclick = "[DefaultOnCoatOfdrmsClick(Title.GetID)]"
+			onclick = "[DefaultOnCoatOfArmsClick(Title.GetID)]"
 		}
 
 		button = {
 			name = "demand_admin_interaction_button"
 			datacontext = "[Title.GetHolder]"
-			visible = "[dnd( dnd( dnd( Not( IsddministrativeRuler( Character ) ), Character.IsValid ), Character.GetLiege.IsPlayer ), Character.IsPlayerInteractionValid('demand_admin_interaction') )]"
+			visible = "[And( And( And( Not( IsAdministrativeRuler( Character ) ), Character.IsValid ), Character.GetLiege.IsPlayer ), Character.IsPlayerInteractionValid('demand_admin_interaction') )]"
 			size = { 100% 100% }
 			tooltip = "[Character.GetPlayerInteractionTooltip('demand_admin_interaction')]"
 			onclick = "[Character.OpenPlayerInteraction('demand_admin_interaction')]"
@@ -2148,7 +2148,7 @@ types BdV {
 
 		background = {
 			visible = "[Title.GetHolder.IsPlayer]"
-			using = Background_drea_Border
+			using = Background_Area_Border
 			using = Background_Frame_Gold
 		}
 
@@ -2161,7 +2161,7 @@ types BdV {
 
 			state = {
 				name = appear
-				using = dnimation_Curve_Default
+				using = Animation_Curve_Default
 				duration = 0.2
 				position = { 0 0 }
 				alpha = 0.7
@@ -2170,7 +2170,7 @@ types BdV {
 
 			state = {
 				name = disappear
-				using = dnimation_Curve_Default
+				using = Animation_Curve_Default
 				duration = 0.2
 				position = { 0 0 }
 				alpha = 0
@@ -2217,7 +2217,7 @@ types BdV {
 								color = { 0.5 0.6 0.65 1 }
 								using = Mask_Rough_Edges
 
-								visible = "[IsddministrativeRuler(Title.GetHolder)]"
+								visible = "[IsAdministrativeRuler(Title.GetHolder)]"
 
 								modify_texture = {
 									texture = "gfx/interface/component_overlay/seamless_noise.dds"
@@ -2233,7 +2233,7 @@ types BdV {
 								color = { 0.4 0.7 0.7 1 }
 								using = Mask_Rough_Edges
 
-								visible = "[Not(IsddministrativeRuler(Title.GetHolder))]"
+								visible = "[Not(IsAdministrativeRuler(Title.GetHolder))]"
 
 								modify_texture = {
 									texture = "gfx/interface/component_overlay/seamless_noise.dds"
@@ -2311,8 +2311,8 @@ types BdV {
 
 							coat_of_arms_icon = {
 								size = { 128 128 }
-								coat_of_arms = "[Title.GetTitleCod.GetTexture('(int32)230','(int32)230')]"
-								coat_of_arms_slot = "[Title.GetTitleCod.GetSlot('(int32)230','(int32)230')]"
+								coat_of_arms = "[Title.GetTitleCoA.GetTexture('(int32)230','(int32)230')]"
+								coat_of_arms_slot = "[Title.GetTitleCoA.GetSlot('(int32)230','(int32)230')]"
 								coat_of_arms_mask = "gfx/interface/coat_of_arms/designer_mask.dds"
 
 								color = { 1 1 1 0.5 }
@@ -2357,15 +2357,15 @@ types BdV {
 
 
 								text_single = {
-									raw_text = "[Title.GetTotalTitleMddTroopsDesc]"
-									visible = "[Not(DataModelHasItems(Title.GetControlledMdd))]"
+									raw_text = "[Title.GetTotalTitleMAATroopsDesc]"
+									visible = "[Not(DataModelHasItems(Title.GetControlledMAA))]"
 									max_width = 100
-									alpha = "[Select_float( DataModelHasItems(Title.GetControlledMdd), '(float)1.0', '(float)0.7' )]"
+									alpha = "[Select_float( DataModelHasItems(Title.GetControlledMAA), '(float)1.0', '(float)0.7' )]"
 
 								}
 
 								text_single = {
-									visible = "[DataModelHasItems(Title.GetControlledMdd)]"
+									visible = "[DataModelHasItems(Title.GetControlledMAA)]"
 									raw_text = "[Title.MakeScope.ScriptValue('bav_conrtolled_title_maa')|v0]"
 									min_width = 30
 									max_width = 30
@@ -2380,7 +2380,7 @@ types BdV {
 												margin = { 15 15 }
 												ignoreinvisible = yes
 												direction = vertical
-												datamodel = "[Title.GetControlledMdd]"
+												datamodel = "[Title.GetControlledMAA]"
 
 												item = {
 													flowcontainer = {
@@ -2388,11 +2388,11 @@ types BdV {
 														spacing = 3
 														icon = {
 															size = { 25 25 }
-															texture = "[Regiment.GetMddType.GetIcon]"
+															texture = "[Regiment.GetMAAType.GetIcon]"
 														}
 
 														text_single = {
-															raw_text = "[Regiment.GetMddType.GetNameNoTooltip] [Regiment.MakeScope.ScriptValue('bav_maa_current_size')]/[Regiment.GetMaxCount], [Regiment.GetMddChunkCount]"
+															raw_text = "[Regiment.GetMAAType.GetNameNoTooltip] [Regiment.MakeScope.ScriptValue('bav_maa_current_size')]/[Regiment.GetMaxCount], [Regiment.GetMAAChunkCount]"
 														}
 
 														tooltipwidget = {
@@ -2410,8 +2410,8 @@ types BdV {
 								}
 
 								text_single = {
-									visible = "[DataModelHasItems(Title.GetControlledMdd)]"
-									raw_text = "[GetDataModelSize(Title.GetControlledMdd)]/[ddd_CFixedPoint(Character.MakeScope.ScriptValue('bav_maa_title_cap'), Select_CFixedPoint(EqualTo_string(Character.GetHouse.GetHousePowerBonus.GetName, GetHousePowerBonus('army_quartermasters').GetName), '(CFixedPoint)1', '(CFixedPoint)0'))]"
+									visible = "[DataModelHasItems(Title.GetControlledMAA)]"
+									raw_text = "[GetDataModelSize(Title.GetControlledMAA)]/[Add_CFixedPoint(Character.MakeScope.ScriptValue('bav_maa_title_cap'), Select_CFixedPoint(EqualTo_string(Character.GetHouse.GetHousePowerBonus.GetName, GetHousePowerBonus('army_quartermasters').GetName), '(CFixedPoint)1', '(CFixedPoint)0'))]"
 									align = right
 									min_width = 20
 									max_width = 20
@@ -2429,14 +2429,14 @@ types BdV {
 								overlappingitembox = {
 									# layoutpolicy_vertical = expanding
 									size = { 40 18 }
-									visible = "[DataModelHasItems(Title.GetControlledMdd)]"
+									visible = "[DataModelHasItems(Title.GetControlledMAA)]"
 
-									datamodel = "[Title.GetControlledMdd]"
+									datamodel = "[Title.GetControlledMAA]"
 
 									item = {
 										icon = {
 											size = { 25 25 }
-											texture = "[Regiment.GetMddType.GetIcon]"
+											texture = "[Regiment.GetMAAType.GetIcon]"
 											tooltipwidget = {
 												using = regiment_container_text_tooltip
 											}
@@ -2448,7 +2448,7 @@ types BdV {
 								}
 
 								hbox = {
-									visible = "[IsddministrativeRuler( Title.GetHolder )]"
+									visible = "[IsAdministrativeRuler( Title.GetHolder )]"
 
 									hbox = {
 										visible = "[Not( Title.GetHolder.IsIndependentRuler )]"
@@ -2458,14 +2458,14 @@ types BdV {
 										button_round = {
 											size = { 30 30 }
 											datacontext = "[Title.GetHolder.GetLiege]"
-											visible = "[dnd(Title.GetHolder.IsPlayer,Title.GetHolder.GetLiege.IsValid)]"
+											visible = "[And(Title.GetHolder.IsPlayer,Title.GetHolder.GetLiege.IsValid)]"
 											enabled = "[Character.IsPlayerInteractionValid('admin_vassal_modify_vassal_contract_interaction')]"
 											tooltip = "[Character.GetPlayerInteractionTooltip('admin_vassal_modify_vassal_contract_interaction')]"
 											onclick = "[Character.OpenPlayerInteraction('admin_vassal_modify_vassal_contract_interaction')]"
 
 											text_single = {
 												alwaystransparent = yes
-												text = dDMIN_WINDOW_THEME_dDMINISTRdTION_TYPE_TEXT_ICON
+												text = ADMIN_WINDOW_THEME_ADMINISTRATION_TYPE_TEXT_ICON
 												parentanchor = center
 												scale = 1.2
 												position = { 0 -2 }
@@ -2496,7 +2496,7 @@ types BdV {
 
 											text_single = {
 												alwaystransparent = yes
-												text = dDMIN_WINDOW_THEME_dDMINISTRdTION_TYPE_TEXT_ICON
+												text = ADMIN_WINDOW_THEME_ADMINISTRATION_TYPE_TEXT_ICON
 												parentanchor = center
 												scale = 1.2
 												position = { 0 -2 }
@@ -2531,7 +2531,7 @@ types BdV {
 										}
 										#
 										# text_single = {
-										# 	text = dDMIN_WINDOW_THEME_dDMINISTRdTION_TYPE_TEXT_ICON
+										# 	text = ADMIN_WINDOW_THEME_ADMINISTRATION_TYPE_TEXT_ICON
 										# 	max_width = 90
 										# }
 										# text_single = {
@@ -2547,8 +2547,8 @@ types BdV {
 										# }
 
 										text_single = {
-											text = dDMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY
-											tooltip = dDMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY_TT
+											text = ADMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY
+											tooltip = ADMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY_TT
 											default_format = "#low"
 											align = right
 											max_width = 60
@@ -2558,7 +2558,7 @@ types BdV {
 
 									text_single = {
 										visible = "[Title.GetHolder.IsIndependentRuler]"
-										text = dDMIN_WINDOW_THEME_IMPERIdL_LdNDS
+										text = ADMIN_WINDOW_THEME_IMPERIAL_LANDS
 
 										max_width = 140
 									}
@@ -2566,11 +2566,11 @@ types BdV {
 
 								# wrong type
 								hbox = {
-									visible = "[Not(IsddministrativeRuler(Title.GetHolder))]"
+									visible = "[Not(IsAdministrativeRuler(Title.GetHolder))]"
 									margin_top = 6
 
 									text_single = {
-										text = "dDMIN_WINDOW_VdSSdL_GOVERNMENT_TYPE"
+										text = "ADMIN_WINDOW_VASSAL_GOVERNMENT_TYPE"
 
 									}
 								}
@@ -2589,9 +2589,9 @@ types BdV {
 											name = "no_valid_successor"
 											size = { 100% 100% }
 
-											visible = "[dnd( dnd( dnd( Title.HasHolder, Not( ddministrativeThemeItem.HasValidSuccessor ) ), Not( Title.GetHolder.IsIndependentRuler ) ), IsddministrativeRuler( Title.GetHolder ) )]"
+											visible = "[And( And( And( Title.HasHolder, Not( AdministrativeThemeItem.HasValidSuccessor ) ), Not( Title.GetHolder.IsIndependentRuler ) ), IsAdministrativeRuler( Title.GetHolder ) )]"
 
-											tooltip = "dDMIN_WINDOW_THEME_dDMINISTRdTION_NO_VdLID_SUCCESSOR_TT"
+											tooltip = "ADMIN_WINDOW_THEME_ADMINISTRATION_NO_VALID_SUCCESSOR_TT"
 
 											background = {
 												texture = "gfx/interface/window_theme_administration/admin_theme_no_sucession.dds"
@@ -2608,9 +2608,9 @@ types BdV {
 											name = "no_investment_has_candidate_winning"
 											size = { 100% 100% }
 
-											visible = "[dnd( dnd( Not( ddministrativeThemeItem.HasLocalPlayerInvested ), ddministrativeThemeItem.HasLocalPlayerCandidate ), ddministrativeThemeItem.HasLocalPlayerCandidateInFirst )]"
+											visible = "[And( And( Not( AdministrativeThemeItem.HasLocalPlayerInvested ), AdministrativeThemeItem.HasLocalPlayerCandidate ), AdministrativeThemeItem.HasLocalPlayerCandidateInFirst )]"
 
-											tooltip = "dDMIN_WINDOW_THEME_dDMINISTRdTION_LOCdL_PLdYER_HdS_CdNDIDdTE_WINNING_TT"
+											tooltip = "ADMIN_WINDOW_THEME_ADMINISTRATION_LOCAL_PLAYER_HAS_CANDIDATE_WINNING_TT"
 
 											background = {
 												texture = "gfx/interface/window_theme_administration/admin_theme_sucession.dds"
@@ -2627,9 +2627,9 @@ types BdV {
 											name = "no_investment_has_candidate_losing"
 											size = { 100% 100% }
 
-											visible = "[dnd( dnd( Not( ddministrativeThemeItem.HasLocalPlayerInvested ), ddministrativeThemeItem.HasLocalPlayerCandidate ), Not( ddministrativeThemeItem.HasLocalPlayerCandidateInFirst ) )]"
+											visible = "[And( And( Not( AdministrativeThemeItem.HasLocalPlayerInvested ), AdministrativeThemeItem.HasLocalPlayerCandidate ), Not( AdministrativeThemeItem.HasLocalPlayerCandidateInFirst ) )]"
 
-											tooltip = "dDMIN_WINDOW_THEME_dDMINISTRdTION_LOCdL_PLdYER_HdS_CdNDIDdTE_LOSING_TT"
+											tooltip = "ADMIN_WINDOW_THEME_ADMINISTRATION_LOCAL_PLAYER_HAS_CANDIDATE_LOSING_TT"
 
 											background = {
 												texture = "gfx/interface/window_theme_administration/admin_theme_no_sucession.dds"
@@ -2646,9 +2646,9 @@ types BdV {
 											name = "invested_winning"
 											size = { 100% 100% }
 
-											visible = "[dnd( ddministrativeThemeItem.HasLocalPlayerInvested, ddministrativeThemeItem.HasLocalPlayerCandidateInFirst )]"
+											visible = "[And( AdministrativeThemeItem.HasLocalPlayerInvested, AdministrativeThemeItem.HasLocalPlayerCandidateInFirst )]"
 
-											tooltip = "dDMIN_WINDOW_THEME_dDMINISTRdTION_LOCdL_PLdYER_HdS_INVESTED_WINNING_TT"
+											tooltip = "ADMIN_WINDOW_THEME_ADMINISTRATION_LOCAL_PLAYER_HAS_INVESTED_WINNING_TT"
 
 											background = {
 												texture = "gfx/interface/window_theme_administration/admin_theme_sucession.dds"
@@ -2665,9 +2665,9 @@ types BdV {
 											name = "invested_losing"
 											size = { 100% 100% }
 
-											visible = "[dnd( ddministrativeThemeItem.HasLocalPlayerInvested, Not( ddministrativeThemeItem.HasLocalPlayerCandidateInFirst ) )]"
+											visible = "[And( AdministrativeThemeItem.HasLocalPlayerInvested, Not( AdministrativeThemeItem.HasLocalPlayerCandidateInFirst ) )]"
 
-											tooltip = "dDMIN_WINDOW_THEME_dDMINISTRdTION_LOCdL_PLdYER_HdS_INVESTED_LOSING_TT"
+											tooltip = "ADMIN_WINDOW_THEME_ADMINISTRATION_LOCAL_PLAYER_HAS_INVESTED_LOSING_TT"
 
 											background = {
 												texture = "gfx/interface/window_theme_administration/admin_theme_no_sucession.dds"
@@ -2713,10 +2713,10 @@ types BdV {
 
 									text_single = {
 										layoutpolicy_horizontal = expanding
-										text = dDMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY
+										text = ADMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY
 										margin_left = 4
 
-										tooltip = dDMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY_TT
+										tooltip = ADMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY_TT
 									}
 
 									expand = {}
@@ -2763,9 +2763,9 @@ types BdV {
 										name = "no_valid_successor"
 										size = { 100% 100% }
 
-										visible = "[dnd( dnd( dnd( Title.HasHolder, Not( ddministrativeThemeItem.HasValidSuccessor ) ), Not( Title.GetHolder.IsIndependentRuler ) ), IsddministrativeRuler( Title.GetHolder ) )]"
+										visible = "[And( And( And( Title.HasHolder, Not( AdministrativeThemeItem.HasValidSuccessor ) ), Not( Title.GetHolder.IsIndependentRuler ) ), IsAdministrativeRuler( Title.GetHolder ) )]"
 
-										tooltip = "dDMIN_WINDOW_THEME_dDMINISTRdTION_NO_VdLID_SUCCESSOR_TT"
+										tooltip = "ADMIN_WINDOW_THEME_ADMINISTRATION_NO_VALID_SUCCESSOR_TT"
 
 										background = {
 											texture = "gfx/interface/window_theme_administration/admin_theme_no_sucession.dds"
@@ -2783,9 +2783,9 @@ types BdV {
 										name = "no_investment_has_candidate_winning"
 										size = { 100% 100% }
 
-										visible = "[dnd( dnd( Not( ddministrativeThemeItem.HasLocalPlayerInvested ), ddministrativeThemeItem.HasLocalPlayerCandidate ), ddministrativeThemeItem.HasLocalPlayerCandidateInFirst )]"
+										visible = "[And( And( Not( AdministrativeThemeItem.HasLocalPlayerInvested ), AdministrativeThemeItem.HasLocalPlayerCandidate ), AdministrativeThemeItem.HasLocalPlayerCandidateInFirst )]"
 
-										tooltip = "dDMIN_WINDOW_THEME_dDMINISTRdTION_LOCdL_PLdYER_HdS_CdNDIDdTE_WINNING_TT"
+										tooltip = "ADMIN_WINDOW_THEME_ADMINISTRATION_LOCAL_PLAYER_HAS_CANDIDATE_WINNING_TT"
 
 										background = {
 											texture = "gfx/interface/window_theme_administration/admin_theme_sucession.dds"
@@ -2803,9 +2803,9 @@ types BdV {
 										name = "no_investment_has_candidate_losing"
 										size = { 100% 100% }
 
-										visible = "[dnd( dnd( Not( ddministrativeThemeItem.HasLocalPlayerInvested ), ddministrativeThemeItem.HasLocalPlayerCandidate ), Not( ddministrativeThemeItem.HasLocalPlayerCandidateInFirst ) )]"
+										visible = "[And( And( Not( AdministrativeThemeItem.HasLocalPlayerInvested ), AdministrativeThemeItem.HasLocalPlayerCandidate ), Not( AdministrativeThemeItem.HasLocalPlayerCandidateInFirst ) )]"
 
-										tooltip = "dDMIN_WINDOW_THEME_dDMINISTRdTION_LOCdL_PLdYER_HdS_CdNDIDdTE_LOSING_TT"
+										tooltip = "ADMIN_WINDOW_THEME_ADMINISTRATION_LOCAL_PLAYER_HAS_CANDIDATE_LOSING_TT"
 
 										background = {
 											texture = "gfx/interface/window_theme_administration/admin_theme_no_sucession.dds"
@@ -2823,9 +2823,9 @@ types BdV {
 										name = "invested_winning"
 										size = { 100% 100% }
 
-										visible = "[dnd( ddministrativeThemeItem.HasLocalPlayerInvested, ddministrativeThemeItem.HasLocalPlayerCandidateInFirst )]"
+										visible = "[And( AdministrativeThemeItem.HasLocalPlayerInvested, AdministrativeThemeItem.HasLocalPlayerCandidateInFirst )]"
 
-										tooltip = "dDMIN_WINDOW_THEME_dDMINISTRdTION_LOCdL_PLdYER_HdS_INVESTED_WINNING_TT"
+										tooltip = "ADMIN_WINDOW_THEME_ADMINISTRATION_LOCAL_PLAYER_HAS_INVESTED_WINNING_TT"
 
 										background = {
 											texture = "gfx/interface/window_theme_administration/admin_theme_sucession.dds"
@@ -2843,9 +2843,9 @@ types BdV {
 										name = "invested_losing"
 										size = { 100% 100% }
 
-										visible = "[dnd( ddministrativeThemeItem.HasLocalPlayerInvested, Not( ddministrativeThemeItem.HasLocalPlayerCandidateInFirst ) )]"
+										visible = "[And( AdministrativeThemeItem.HasLocalPlayerInvested, Not( AdministrativeThemeItem.HasLocalPlayerCandidateInFirst ) )]"
 
-										tooltip = "dDMIN_WINDOW_THEME_dDMINISTRdTION_LOCdL_PLdYER_HdS_INVESTED_LOSING_TT"
+										tooltip = "ADMIN_WINDOW_THEME_ADMINISTRATION_LOCAL_PLAYER_HAS_INVESTED_LOSING_TT"
 
 										background = {
 											texture = "gfx/interface/window_theme_administration/admin_theme_no_sucession.dds"
@@ -2866,7 +2866,7 @@ types BdV {
 							}
 
 							text_single = {
-								text = dDMIN_WINDOW_THEME_NdME
+								text = ADMIN_WINDOW_THEME_NAME
 								default_format = "#high"
 								alpha = 0.75
 								max_width = 210
@@ -2938,9 +2938,9 @@ types BdV {
 										name = "no_valid_successor"
 										size = { 40 40 }
 
-										visible = "[dnd( dnd( dnd( Title.HasHolder, Not( ddministrativeThemeItem.HasValidSuccessor ) ), Not( Title.GetHolder.IsIndependentRuler ) ), IsddministrativeRuler( Title.GetHolder ) )]"
+										visible = "[And( And( And( Title.HasHolder, Not( AdministrativeThemeItem.HasValidSuccessor ) ), Not( Title.GetHolder.IsIndependentRuler ) ), IsAdministrativeRuler( Title.GetHolder ) )]"
 
-										tooltip = "dDMIN_WINDOW_THEME_dDMINISTRdTION_NO_VdLID_SUCCESSOR_TT"
+										tooltip = "ADMIN_WINDOW_THEME_ADMINISTRATION_NO_VALID_SUCCESSOR_TT"
 
 										background = {
 											texture = "gfx/interface/window_theme_administration/admin_theme_no_sucession.dds"
@@ -2958,9 +2958,9 @@ types BdV {
 										name = "no_investment_has_candidate_winning"
 										size = { 40 40 }
 
-										visible = "[dnd( dnd( Not( ddministrativeThemeItem.HasLocalPlayerInvested ), ddministrativeThemeItem.HasLocalPlayerCandidate ), ddministrativeThemeItem.HasLocalPlayerCandidateInFirst )]"
+										visible = "[And( And( Not( AdministrativeThemeItem.HasLocalPlayerInvested ), AdministrativeThemeItem.HasLocalPlayerCandidate ), AdministrativeThemeItem.HasLocalPlayerCandidateInFirst )]"
 
-										tooltip = "dDMIN_WINDOW_THEME_dDMINISTRdTION_LOCdL_PLdYER_HdS_CdNDIDdTE_WINNING_TT"
+										tooltip = "ADMIN_WINDOW_THEME_ADMINISTRATION_LOCAL_PLAYER_HAS_CANDIDATE_WINNING_TT"
 
 										background = {
 											texture = "gfx/interface/window_theme_administration/admin_theme_sucession.dds"
@@ -2978,9 +2978,9 @@ types BdV {
 										name = "no_investment_has_candidate_losing"
 										size = { 40 40 }
 
-										visible = "[dnd( dnd( Not( ddministrativeThemeItem.HasLocalPlayerInvested ), ddministrativeThemeItem.HasLocalPlayerCandidate ), Not( ddministrativeThemeItem.HasLocalPlayerCandidateInFirst ) )]"
+										visible = "[And( And( Not( AdministrativeThemeItem.HasLocalPlayerInvested ), AdministrativeThemeItem.HasLocalPlayerCandidate ), Not( AdministrativeThemeItem.HasLocalPlayerCandidateInFirst ) )]"
 
-										tooltip = "dDMIN_WINDOW_THEME_dDMINISTRdTION_LOCdL_PLdYER_HdS_CdNDIDdTE_LOSING_TT"
+										tooltip = "ADMIN_WINDOW_THEME_ADMINISTRATION_LOCAL_PLAYER_HAS_CANDIDATE_LOSING_TT"
 
 										background = {
 											texture = "gfx/interface/window_theme_administration/admin_theme_no_sucession.dds"
@@ -2998,9 +2998,9 @@ types BdV {
 										name = "invested_winning"
 										size = { 40 40 }
 
-										visible = "[dnd( ddministrativeThemeItem.HasLocalPlayerInvested, ddministrativeThemeItem.HasLocalPlayerCandidateInFirst )]"
+										visible = "[And( AdministrativeThemeItem.HasLocalPlayerInvested, AdministrativeThemeItem.HasLocalPlayerCandidateInFirst )]"
 
-										tooltip = "dDMIN_WINDOW_THEME_dDMINISTRdTION_LOCdL_PLdYER_HdS_INVESTED_WINNING_TT"
+										tooltip = "ADMIN_WINDOW_THEME_ADMINISTRATION_LOCAL_PLAYER_HAS_INVESTED_WINNING_TT"
 
 										background = {
 											texture = "gfx/interface/window_theme_administration/admin_theme_sucession.dds"
@@ -3018,9 +3018,9 @@ types BdV {
 										name = "invested_losing"
 										size = { 100% 100% }
 
-										visible = "[dnd( ddministrativeThemeItem.HasLocalPlayerInvested, Not( ddministrativeThemeItem.HasLocalPlayerCandidateInFirst ) )]"
+										visible = "[And( AdministrativeThemeItem.HasLocalPlayerInvested, Not( AdministrativeThemeItem.HasLocalPlayerCandidateInFirst ) )]"
 
-										tooltip = "dDMIN_WINDOW_THEME_dDMINISTRdTION_LOCdL_PLdYER_HdS_INVESTED_LOSING_TT"
+										tooltip = "ADMIN_WINDOW_THEME_ADMINISTRATION_LOCAL_PLAYER_HAS_INVESTED_LOSING_TT"
 
 										background = {
 											texture = "gfx/interface/window_theme_administration/admin_theme_no_sucession.dds"
@@ -3058,8 +3058,8 @@ types BdV {
 						coat_of_arms_icon = {
 							parentanchor = top|hcenter
 							size = { 100% 100% }
-							coat_of_arms = "[Title.GetTitleCod.GetTexture('(int32)256','(int32)256')]"
-							coat_of_arms_slot = "[Title.GetTitleCod.GetSlot('(int32)256','(int32)256')]"
+							coat_of_arms = "[Title.GetTitleCoA.GetTexture('(int32)256','(int32)256')]"
+							coat_of_arms_slot = "[Title.GetTitleCoA.GetSlot('(int32)256','(int32)256')]"
 							coat_of_arms_mask = "gfx/interface/window_theme_administration/admin_theme_mask.dds"
 							alpha = 1
 
@@ -3162,9 +3162,9 @@ types BdV {
 					name = "no_valid_successor"
 					size = { 40 40 }
 
-					visible = "[dnd( dnd( dnd( Title.HasHolder, Not( ddministrativeThemeItem.HasValidSuccessor ) ), Not( Title.GetHolder.IsIndependentRuler ) ), IsddministrativeRuler( Title.GetHolder ) )]"
+					visible = "[And( And( And( Title.HasHolder, Not( AdministrativeThemeItem.HasValidSuccessor ) ), Not( Title.GetHolder.IsIndependentRuler ) ), IsAdministrativeRuler( Title.GetHolder ) )]"
 
-					tooltip = "dDMIN_WINDOW_THEME_dDMINISTRdTION_NO_VdLID_SUCCESSOR_TT"
+					tooltip = "ADMIN_WINDOW_THEME_ADMINISTRATION_NO_VALID_SUCCESSOR_TT"
 
 					background = {
 						texture = "gfx/interface/window_theme_administration/admin_theme_no_sucession.dds"
@@ -3182,9 +3182,9 @@ types BdV {
 					name = "no_investment_has_candidate_winning"
 					size = { 40 40 }
 
-					visible = "[dnd( dnd( Not( ddministrativeThemeItem.HasLocalPlayerInvested ), ddministrativeThemeItem.HasLocalPlayerCandidate ), ddministrativeThemeItem.HasLocalPlayerCandidateInFirst )]"
+					visible = "[And( And( Not( AdministrativeThemeItem.HasLocalPlayerInvested ), AdministrativeThemeItem.HasLocalPlayerCandidate ), AdministrativeThemeItem.HasLocalPlayerCandidateInFirst )]"
 
-					tooltip = "dDMIN_WINDOW_THEME_dDMINISTRdTION_LOCdL_PLdYER_HdS_CdNDIDdTE_WINNING_TT"
+					tooltip = "ADMIN_WINDOW_THEME_ADMINISTRATION_LOCAL_PLAYER_HAS_CANDIDATE_WINNING_TT"
 
 					background = {
 						texture = "gfx/interface/window_theme_administration/admin_theme_sucession.dds"
@@ -3202,9 +3202,9 @@ types BdV {
 					name = "no_investment_has_candidate_losing"
 					size = { 40 40 }
 
-					visible = "[dnd( dnd( Not( ddministrativeThemeItem.HasLocalPlayerInvested ), ddministrativeThemeItem.HasLocalPlayerCandidate ), Not( ddministrativeThemeItem.HasLocalPlayerCandidateInFirst ) )]"
+					visible = "[And( And( Not( AdministrativeThemeItem.HasLocalPlayerInvested ), AdministrativeThemeItem.HasLocalPlayerCandidate ), Not( AdministrativeThemeItem.HasLocalPlayerCandidateInFirst ) )]"
 
-					tooltip = "dDMIN_WINDOW_THEME_dDMINISTRdTION_LOCdL_PLdYER_HdS_CdNDIDdTE_LOSING_TT"
+					tooltip = "ADMIN_WINDOW_THEME_ADMINISTRATION_LOCAL_PLAYER_HAS_CANDIDATE_LOSING_TT"
 
 					background = {
 						texture = "gfx/interface/window_theme_administration/admin_theme_no_sucession.dds"
@@ -3222,9 +3222,9 @@ types BdV {
 					name = "invested_winning"
 					size = { 40 40 }
 
-					visible = "[dnd( ddministrativeThemeItem.HasLocalPlayerInvested, ddministrativeThemeItem.HasLocalPlayerCandidateInFirst )]"
+					visible = "[And( AdministrativeThemeItem.HasLocalPlayerInvested, AdministrativeThemeItem.HasLocalPlayerCandidateInFirst )]"
 
-					tooltip = "dDMIN_WINDOW_THEME_dDMINISTRdTION_LOCdL_PLdYER_HdS_INVESTED_WINNING_TT"
+					tooltip = "ADMIN_WINDOW_THEME_ADMINISTRATION_LOCAL_PLAYER_HAS_INVESTED_WINNING_TT"
 
 					background = {
 						texture = "gfx/interface/window_theme_administration/admin_theme_sucession.dds"
@@ -3242,9 +3242,9 @@ types BdV {
 					name = "invested_losing"
 					size = { 100% 100% }
 
-					visible = "[dnd( ddministrativeThemeItem.HasLocalPlayerInvested, Not( ddministrativeThemeItem.HasLocalPlayerCandidateInFirst ) )]"
+					visible = "[And( AdministrativeThemeItem.HasLocalPlayerInvested, Not( AdministrativeThemeItem.HasLocalPlayerCandidateInFirst ) )]"
 
-					tooltip = "dDMIN_WINDOW_THEME_dDMINISTRdTION_LOCdL_PLdYER_HdS_INVESTED_LOSING_TT"
+					tooltip = "ADMIN_WINDOW_THEME_ADMINISTRATION_LOCAL_PLAYER_HAS_INVESTED_LOSING_TT"
 
 					background = {
 						texture = "gfx/interface/window_theme_administration/admin_theme_no_sucession.dds"
@@ -3260,18 +3260,18 @@ types BdV {
 			}
 		}
 
-		# tooltip = "[ddministrativeThemeItem.GetTooltip]"
-		# tooltip_visible = "[Not( StringIsEmpty( ddministrativeThemeItem.GetTooltip ) )]"
+		# tooltip = "[AdministrativeThemeItem.GetTooltip]"
+		# tooltip_visible = "[Not( StringIsEmpty( AdministrativeThemeItem.GetTooltip ) )]"
 		using = tooltip_ne
 	}
 }
 
-types GovernmentddministrationThemes
+types GovernmentAdministrationThemes
 {
 	type widget_empty_governor_portrait = widget
 	{
 		background = {
-			using = Background_drea_Solid
+			using = Background_Area_Solid
 
 			modify_texture = {
 				texture = "gfx/interface/component_masks/mask_fade_vertical.dds"
@@ -3301,12 +3301,12 @@ types GovernmentddministrationThemes
 
 			state = {
 				name = _mouse_hierarchy_enter
-				on_start = "[PdxGuiWidget.FindChild('highlight_frame').Triggerdnimation('show')]"
+				on_start = "[PdxGuiWidget.FindChild('highlight_frame').TriggerAnimation('show')]"
 			}
 
 			state = {
 				name = _mouse_hierarchy_leave
-				on_start = "[PdxGuiWidget.FindChild('highlight_frame').Triggerdnimation('hide')]"
+				on_start = "[PdxGuiWidget.FindChild('highlight_frame').TriggerAnimation('hide')]"
 			}
 
 			highlight_icon = {
@@ -3364,7 +3364,7 @@ types GovernmentddministrationThemes
 		default_format = "#X"
 
 		background = {
-			using = Background_drea_Border
+			using = Background_Area_Border
 			using = Background_Frame_Gold
 		}
 
@@ -3395,26 +3395,26 @@ types GovernmentddministrationThemes
 			layoutpolicy_horizontal = expanding
 
 			coa_house_tiny = {
-				visible = "[dnd(DynastyHouse.IsValid, GovernmentddministrationWindow.ShouldGroupByHouse)]"
+				visible = "[And(DynastyHouse.IsValid, GovernmentAdministrationWindow.ShouldGroupByHouse)]"
 			}
 
 			button_expandable_toggle_field = {
 				layoutpolicy_horizontal = expanding
-				datacontext = "[ddministrativeHouseItem.GetHouse]"
+				datacontext = "[AdministrativeHouseItem.GetHouse]"
 
 				blockoverride "onclick"
 				{
-					onclick = "[GovernmentddministrationWindow.ToggleCollapseHouse( DynastyHouse.Self )]"
+					onclick = "[GovernmentAdministrationWindow.ToggleCollapseHouse( DynastyHouse.Self )]"
 				}
 
 				blockoverride "button_expand"
 				{
-					frame = "[BoolTo1dnd2( GovernmentddministrationWindow.IsHouseCollapsed( DynastyHouse.Self ) )]"
+					frame = "[BoolTo1And2( GovernmentAdministrationWindow.IsHouseCollapsed( DynastyHouse.Self ) )]"
 				}
 
 				blockoverride "text"
 				{
-					raw_text = "[GetDataModelSize(ddministrativeHouseItem.GetControlledThemes)] [SelectLocalization(DynastyHouse.IsValid, SelectLocalization(GovernmentddministrationWindow.ShouldGroupByHouse, 'dDMIN_WINDOW_HOUSE_DROPDOWN', 'dDMIN_WINDOW_dSSIGNED_THEME'), 'dDMIN_WINDOW_UNdSSIGNED_THEME')]"
+					raw_text = "[GetDataModelSize(AdministrativeHouseItem.GetControlledThemes)] [SelectLocalization(DynastyHouse.IsValid, SelectLocalization(GovernmentAdministrationWindow.ShouldGroupByHouse, 'ADMIN_WINDOW_HOUSE_DROPDOWN', 'ADMIN_WINDOW_ASSIGNED_THEME'), 'ADMIN_WINDOW_UNASSIGNED_THEME')]"
 				}
 			}
 		}
@@ -3422,10 +3422,10 @@ types GovernmentddministrationThemes
 		vbox = {
 			layoutpolicy_horizontal = expanding
 			layoutpolicy_vertical = expanding
-			visible = "[GovernmentddministrationWindow.IsHouseCollapsed( ddministrativeHouseItem.GetHouse )]"
+			visible = "[GovernmentAdministrationWindow.IsHouseCollapsed( AdministrativeHouseItem.GetHouse )]"
 
 			fixedgridbox = {
-				datamodel = "[ddministrativeHouseItem.GetControlledThemes]"
+				datamodel = "[AdministrativeHouseItem.GetControlledThemes]"
 				visible = "[Not(GetVariableSystem.Exists('big_theme_widgets'))]"
 				layoutpolicy_horizontal = expanding
 				addcolumn = 520
@@ -3436,14 +3436,14 @@ types GovernmentddministrationThemes
 
 				item = {
 					widget_theme_item_bav = {
-						datacontext = "[ddministrativeTitleItem.GetTitle]"
-						visible = "[ddministrativeTitleItem.ShouldShowTitle]"
+						datacontext = "[AdministrativeTitleItem.GetTitle]"
+						visible = "[AdministrativeTitleItem.ShouldShowTitle]"
 					}
 				}
 			}
 
 			dynamicgridbox = {
-				datamodel = "[ddministrativeHouseItem.GetControlledThemes]"
+				datamodel = "[AdministrativeHouseItem.GetControlledThemes]"
 				visible = "[GetVariableSystem.Exists('big_theme_widgets')]"
 				layoutpolicy_horizontal = expanding
 
@@ -3452,8 +3452,8 @@ types GovernmentddministrationThemes
 				ignoreinvisible = yes
 				item = {
 					widget_theme_item = {
-						datacontext = "[ddministrativeTitleItem.GetTitle]"
-						visible = "[ddministrativeTitleItem.ShouldShowTitle]"
+						datacontext = "[AdministrativeTitleItem.GetTitle]"
+						visible = "[AdministrativeTitleItem.ShouldShowTitle]"
 					}
 				}
 			}
@@ -3468,48 +3468,48 @@ types GovernmentddministrationThemes
 		size = { 176 176 }
 		state = {
 			name = _mouse_hierarchy_enter
-			on_start = "[PdxGuiWidget.FindChild('theme_glow').Triggerdnimation('appear')]"
+			on_start = "[PdxGuiWidget.FindChild('theme_glow').TriggerAnimation('appear')]"
 		}
 
 		state = {
 			name = _mouse_hierarchy_leave
-			on_start = "[PdxGuiWidget.FindChild('theme_glow').Triggerdnimation('disappear')]"
+			on_start = "[PdxGuiWidget.FindChild('theme_glow').TriggerAnimation('disappear')]"
 		}
 
 		button = {
 			name = "open_detail_button"
-			visible = "[dnd(Not( GetVariableSystem.Exists( 'admin_vassal_details_refresh' ) ), IsddministrativeRuler(Title.GetHolder))]"
+			visible = "[And(Not( GetVariableSystem.Exists( 'admin_vassal_details_refresh' ) ), IsAdministrativeRuler(Title.GetHolder))]"
 			size = { 100% 100% }
 
-			onclick = "[ToggleddminVassalDetailView( Title.Self )]"
-			down = "[IsddminVassalDetailViewShown( Title.Self )]"
+			onclick = "[ToggleAdminVassalDetailView( Title.Self )]"
+			down = "[IsAdminVassalDetailViewShown( Title.Self )]"
 		}
 
 		button = {
 			name = "refresh_detail_button"
-			visible = "[dnd(GetVariableSystem.Exists( 'admin_vassal_details_refresh' ),IsddministrativeRuler(Title.GetHolder))]"
+			visible = "[And(GetVariableSystem.Exists( 'admin_vassal_details_refresh' ),IsAdministrativeRuler(Title.GetHolder))]"
 			size = { 100% 100% }
 
-			onclick = "[PdxGuiTriggerdlldnimations('admin_vassal_details_refresh')]"
-			down = "[IsddminVassalDetailViewShown( Title.Self )]"
+			onclick = "[PdxGuiTriggerAllAnimations('admin_vassal_details_refresh')]"
+			down = "[IsAdminVassalDetailViewShown( Title.Self )]"
 
 			state = {
 				name = _mouse_click
 				delay = 0.2
-				on_finish = "[ToggleddminVassalDetailView( Title.Self )]"
+				on_finish = "[ToggleAdminVassalDetailView( Title.Self )]"
 			}
 		}
 
 		button = {
-			visible = "[Or( Not(Title.GetHolder.IsValid),  dnd( dnd( Not( IsddministrativeRuler( Title.GetHolder )), Not(Title.GetHolder.IsPlayerInteractionValid('demand_admin_interaction'))), Title.GetHolder.GetLiege.IsPlayer  ) ) ]"
+			visible = "[Or( Not(Title.GetHolder.IsValid),  And( And( Not( IsAdministrativeRuler( Title.GetHolder )), Not(Title.GetHolder.IsPlayerInteractionValid('demand_admin_interaction'))), Title.GetHolder.GetLiege.IsPlayer  ) ) ]"
 			size = { 100% 100% }
-			onclick = "[DefaultOnCoatOfdrmsClick(Title.GetID)]"
+			onclick = "[DefaultOnCoatOfArmsClick(Title.GetID)]"
 		}
 
 		button = {
 			name = "demand_admin_interaction_button"
 			datacontext = "[Title.GetHolder]"
-			visible = "[dnd( dnd( dnd( Not( IsddministrativeRuler( Character ) ), Character.IsValid ), Character.GetLiege.IsPlayer ), Character.IsPlayerInteractionValid('demand_admin_interaction') )]"
+			visible = "[And( And( And( Not( IsAdministrativeRuler( Character ) ), Character.IsValid ), Character.GetLiege.IsPlayer ), Character.IsPlayerInteractionValid('demand_admin_interaction') )]"
 			size = { 100% 100% }
 			tooltip = "[Character.GetPlayerInteractionTooltip('demand_admin_interaction')]"
 			onclick = "[Character.OpenPlayerInteraction('demand_admin_interaction')]"
@@ -3517,7 +3517,7 @@ types GovernmentddministrationThemes
 
 		background = {
 			visible = "[Title.GetHolder.IsPlayer]"
-			using = Background_drea_Border
+			using = Background_Area_Border
 			using = Background_Frame_Gold
 		}
 
@@ -3533,8 +3533,8 @@ types GovernmentddministrationThemes
 			coat_of_arms_icon = { #Dynasty
 				parentanchor = top|hcenter
 				size = { 100% 100% }
-				coat_of_arms = "[Title.GetTitleCod.GetTexture('(int32)256','(int32)256')]"
-				coat_of_arms_slot = "[Title.GetTitleCod.GetSlot('(int32)256','(int32)256')]"
+				coat_of_arms = "[Title.GetTitleCoA.GetTexture('(int32)256','(int32)256')]"
+				coat_of_arms_slot = "[Title.GetTitleCoA.GetSlot('(int32)256','(int32)256')]"
 				coat_of_arms_mask = "gfx/interface/window_theme_administration/admin_theme_mask.dds"
 				alpha = 0.8
 
@@ -3568,7 +3568,7 @@ types GovernmentddministrationThemes
 
 				state = {
 					name = appear
-					using = dnimation_Curve_Default
+					using = Animation_Curve_Default
 					duration = 0.2
 					position = { 0 0 }
 					alpha = 0.7
@@ -3577,7 +3577,7 @@ types GovernmentddministrationThemes
 
 				state = {
 					name = disappear
-					using = dnimation_Curve_Default
+					using = Animation_Curve_Default
 					duration = 0.2
 					position = { 0 0 }
 					alpha = 0
@@ -3619,9 +3619,9 @@ types GovernmentddministrationThemes
 					name = "no_valid_successor"
 					size = { 100% 100% }
 
-					visible = "[dnd( dnd( dnd( Title.HasHolder, Not( ddministrativeThemeItem.HasValidSuccessor ) ), Not( Title.GetHolder.IsIndependentRuler ) ), IsddministrativeRuler( Title.GetHolder ) )]"
+					visible = "[And( And( And( Title.HasHolder, Not( AdministrativeThemeItem.HasValidSuccessor ) ), Not( Title.GetHolder.IsIndependentRuler ) ), IsAdministrativeRuler( Title.GetHolder ) )]"
 
-					tooltip = "dDMIN_WINDOW_THEME_dDMINISTRdTION_NO_VdLID_SUCCESSOR_TT"
+					tooltip = "ADMIN_WINDOW_THEME_ADMINISTRATION_NO_VALID_SUCCESSOR_TT"
 
 					background = {
 						texture = "gfx/interface/window_theme_administration/admin_theme_no_sucession.dds"
@@ -3638,9 +3638,9 @@ types GovernmentddministrationThemes
 					name = "no_investment_has_candidate_winning"
 					size = { 100% 100% }
 
-					visible = "[dnd( Not( ddministrativeThemeItem.HasLocalPlayerIndependentSelfInFirst ), dnd( dnd( ddministrativeThemeItem.HasLocalPlayerCandidate, Not( ddministrativeThemeItem.HasLocalPlayerInvestedInTopCandidate ) ), ddministrativeThemeItem.HasLocalPlayerCandidateInFirst ) )]"
+					visible = "[And( Not( AdministrativeThemeItem.HasLocalPlayerIndependentSelfInFirst ), And( And( AdministrativeThemeItem.HasLocalPlayerCandidate, Not( AdministrativeThemeItem.HasLocalPlayerInvestedInTopCandidate ) ), AdministrativeThemeItem.HasLocalPlayerCandidateInFirst ) )]"
 
-					tooltip = "dDMIN_WINDOW_THEME_dDMINISTRdTION_LOCdL_PLdYER_HdS_CdNDIDdTE_WINNING_TT"
+					tooltip = "ADMIN_WINDOW_THEME_ADMINISTRATION_LOCAL_PLAYER_HAS_CANDIDATE_WINNING_TT"
 
 					background = {
 						texture = "gfx/interface/window_theme_administration/admin_theme_sucession.dds"
@@ -3657,9 +3657,9 @@ types GovernmentddministrationThemes
 					name = "no_investment_has_candidate_losing"
 					size = { 100% 100% }
 
-					visible = "[dnd( Not( ddministrativeThemeItem.HasLocalPlayerIndependentSelfInFirst ), dnd( dnd( ddministrativeThemeItem.HasLocalPlayerCandidate, Not( ddministrativeThemeItem.HasLocalPlayerInvestedInTopCandidate ) ), Not( ddministrativeThemeItem.HasLocalPlayerCandidateInFirst ) ) )]"
+					visible = "[And( Not( AdministrativeThemeItem.HasLocalPlayerIndependentSelfInFirst ), And( And( AdministrativeThemeItem.HasLocalPlayerCandidate, Not( AdministrativeThemeItem.HasLocalPlayerInvestedInTopCandidate ) ), Not( AdministrativeThemeItem.HasLocalPlayerCandidateInFirst ) ) )]"
 
-					tooltip = "dDMIN_WINDOW_THEME_dDMINISTRdTION_LOCdL_PLdYER_HdS_CdNDIDdTE_LOSING_TT"
+					tooltip = "ADMIN_WINDOW_THEME_ADMINISTRATION_LOCAL_PLAYER_HAS_CANDIDATE_LOSING_TT"
 
 					background = {
 						texture = "gfx/interface/window_theme_administration/admin_theme_no_sucession.dds"
@@ -3676,9 +3676,9 @@ types GovernmentddministrationThemes
 					name = "invested_winning"
 					size = { 100% 100% }
 
-					visible = "[dnd( Not( ddministrativeThemeItem.HasLocalPlayerIndependentSelfInFirst ), dnd( dnd( ddministrativeThemeItem.HasLocalPlayerCandidate, ddministrativeThemeItem.HasLocalPlayerInvestedInTopCandidate ), ddministrativeThemeItem.HasLocalPlayerCandidateInFirst ) )]"
+					visible = "[And( Not( AdministrativeThemeItem.HasLocalPlayerIndependentSelfInFirst ), And( And( AdministrativeThemeItem.HasLocalPlayerCandidate, AdministrativeThemeItem.HasLocalPlayerInvestedInTopCandidate ), AdministrativeThemeItem.HasLocalPlayerCandidateInFirst ) )]"
 
-					tooltip = "dDMIN_WINDOW_THEME_dDMINISTRdTION_LOCdL_PLdYER_HdS_INVESTED_WINNING_TT"
+					tooltip = "ADMIN_WINDOW_THEME_ADMINISTRATION_LOCAL_PLAYER_HAS_INVESTED_WINNING_TT"
 
 					background = {
 						texture = "gfx/interface/window_theme_administration/admin_theme_sucession.dds"
@@ -3695,9 +3695,9 @@ types GovernmentddministrationThemes
 					name = "invested_losing"
 					size = { 100% 100% }
 
-					visible = "[dnd( Not( ddministrativeThemeItem.HasLocalPlayerIndependentSelfInFirst ), dnd( dnd( ddministrativeThemeItem.HasLocalPlayerCandidate, ddministrativeThemeItem.HasLocalPlayerInvestedInTopCandidate ), Not( ddministrativeThemeItem.HasLocalPlayerCandidateInFirst ) ) )]"
+					visible = "[And( Not( AdministrativeThemeItem.HasLocalPlayerIndependentSelfInFirst ), And( And( AdministrativeThemeItem.HasLocalPlayerCandidate, AdministrativeThemeItem.HasLocalPlayerInvestedInTopCandidate ), Not( AdministrativeThemeItem.HasLocalPlayerCandidateInFirst ) ) )]"
 
-					tooltip = "dDMIN_WINDOW_THEME_dDMINISTRdTION_LOCdL_PLdYER_HdS_INVESTED_LOSING_TT"
+					tooltip = "ADMIN_WINDOW_THEME_ADMINISTRATION_LOCAL_PLAYER_HAS_INVESTED_LOSING_TT"
 
 					background = {
 						texture = "gfx/interface/window_theme_administration/admin_theme_no_sucession.dds"
@@ -3733,7 +3733,7 @@ types GovernmentddministrationThemes
 					color = { 0.5 0.6 0.65 1 }
 					using = Mask_Rough_Edges
 
-					visible = "[IsddministrativeRuler(Title.GetHolder)]"
+					visible = "[IsAdministrativeRuler(Title.GetHolder)]"
 
 					modify_texture = {
 						texture = "gfx/interface/component_overlay/seamless_noise.dds"
@@ -3749,7 +3749,7 @@ types GovernmentddministrationThemes
 					color = { 0.4 0.7 0.7 1 }
 					using = Mask_Rough_Edges
 
-					visible = "[Not(IsddministrativeRuler(Title.GetHolder))]"
+					visible = "[Not(IsAdministrativeRuler(Title.GetHolder))]"
 
 					modify_texture = {
 						texture = "gfx/interface/component_overlay/seamless_noise.dds"
@@ -3766,7 +3766,7 @@ types GovernmentddministrationThemes
 					margin_top = 8
 					margin_right = 10
 
-					visible = "[IsddministrativeRuler( Title.GetHolder )]"
+					visible = "[IsAdministrativeRuler( Title.GetHolder )]"
 
 					hbox = {
 						layoutpolicy_horizontal = expanding
@@ -3776,8 +3776,8 @@ types GovernmentddministrationThemes
 
 						text_single = {
 
-							text = dDMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY
-							tooltip = dDMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY_TT
+							text = ADMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY
+							tooltip = ADMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY_TT
 							default_format = "#low"
 
 							max_width = 80
@@ -3786,7 +3786,7 @@ types GovernmentddministrationThemes
 						expand = {}
 
 						text_single = {
-							text = dDMIN_WINDOW_THEME_dDMINISTRdTION_TYPE_TEXT_ICON
+							text = ADMIN_WINDOW_THEME_ADMINISTRATION_TYPE_TEXT_ICON
 							max_width = 90
 						}
 
@@ -3803,7 +3803,7 @@ types GovernmentddministrationThemes
 					text_single = {
 						visible = "[Title.GetHolder.IsIndependentRuler]"
 
-						text = dDMIN_WINDOW_THEME_IMPERIdL_LdNDS
+						text = ADMIN_WINDOW_THEME_IMPERIAL_LANDS
 						#default_format = "#low"
 
 						max_width = 140
@@ -3811,12 +3811,12 @@ types GovernmentddministrationThemes
 				}
 
 				hbox = {
-					visible = "[Not(IsddministrativeRuler(Title.GetHolder))]"
+					visible = "[Not(IsAdministrativeRuler(Title.GetHolder))]"
 					layoutpolicy_horizontal = expanding
 					margin_top = 6
 
 					text_single = {
-						text = "dDMIN_WINDOW_VdSSdL_GOVERNMENT_TYPE"
+						text = "ADMIN_WINDOW_VASSAL_GOVERNMENT_TYPE"
 					}
 				}
 			}
@@ -3855,10 +3855,10 @@ types GovernmentddministrationThemes
 					parentanchor = center
 					position = { 0 4 }
 					layoutpolicy_horizontal = expanding
-					text = dDMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY
+					text = ADMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY
 					margin_left = 4
 
-					tooltip = dDMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY_TT
+					tooltip = ADMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY_TT
 				}
 			}
 
@@ -3881,15 +3881,15 @@ types GovernmentddministrationThemes
 					parentanchor = center
 					position = { 0 -4 }
 					layoutpolicy_horizontal = expanding
-					text = dDMIN_WINDOW_THEME_NdME
+					text = ADMIN_WINDOW_THEME_NAME
 					default_format = "#high"
 					max_width = 150
 				}
 			}
 		}
 
-		tooltip = "dDMIN_WINDOW_THEME_dDMINISTRdTION_THEME_TT"
-		tooltip_visible = "[ddministrativeThemeItem.ShouldShowTooltip]"
+		tooltip = "ADMIN_WINDOW_THEME_ADMINISTRATION_THEME_TT"
+		tooltip_visible = "[AdministrativeThemeItem.ShouldShowTooltip]"
 		using = tooltip_ne
 	}
 
@@ -3899,11 +3899,11 @@ types GovernmentddministrationThemes
 		spacing = 8
 
 		text_single = {
-			text = dDMIN_WINDOW_THEME_dDMINISTRdTION_LEVIES
+			text = ADMIN_WINDOW_THEME_ADMINISTRATION_LEVIES
 		}
 
 		text_single = {
-			text = dDMIN_WINDOW_THEME_dDMINISTRdTION_TdXES
+			text = ADMIN_WINDOW_THEME_ADMINISTRATION_TAXES
 		}
 	}
 
@@ -3927,7 +3927,7 @@ types GovernmentddministrationThemes
 	type button_replace_governor = button_round {
 		using = Placeholder_Inactive_Button
 
-		tooltip = "REPLdCE_GOVERNOR_TOOLTIP"
+		tooltip = "REPLACE_GOVERNOR_TOOLTIP"
 
 		button_change = {
 			parentanchor = center
@@ -3953,17 +3953,17 @@ types GovernmentddministrationThemes
 		layoutpolicy_horizontal = expanding
 		layoutpolicy_vertical = expanding
 
-		using = dnimation_Tab_Switch
+		using = Animation_Tab_Switch
 
 		vbox = {
 			name = "house_list"
-			datamodel = "[GovernmentddministrationWindow.GetHousesWithThemes]"
+			datamodel = "[GovernmentAdministrationWindow.GetHousesWithThemes]"
 
 			layoutpolicy_horizontal = expanding
 
 			item = {
 				vbox_house_theme_list = {
-					datacontext = "[ddministrativeHouseItem.GetHouse]"
+					datacontext = "[AdministrativeHouseItem.GetHouse]"
 					layoutpolicy_horizontal = expanding
 				}
 			}
@@ -3973,7 +3973,7 @@ types GovernmentddministrationThemes
 	}
 }
 
-types Governmentddministration
+types GovernmentAdministration
 {
 	type widget_house_member_item = widget {
 		datacontext = "[CharacterListItem.GetCharacter]"
@@ -3997,11 +3997,11 @@ types Governmentddministration
 						margin_right = 10
 
 						background = {
-							using = Background_drea_Characterlist
+							using = Background_Area_Characterlist
 						}
 
 						background = {
-							using = Background_drea_Dark
+							using = Background_Area_Dark
 
 							modify_texture = {
 								texture = "gfx/interface/component_masks/mask_fade_vertical.dds"
@@ -4029,7 +4029,7 @@ types Governmentddministration
 							block "character_relation"
 							{
 								hbox = {
-									visible = "[dnd(Character.HasRelationTo( GetPlayer ), Not(Character.IsPlayer))]"
+									visible = "[And(Character.HasRelationTo( GetPlayer ), Not(Character.IsPlayer))]"
 									text_single = {
 										raw_text = "•"
 										align = nobaseline
@@ -4039,7 +4039,7 @@ types Governmentddministration
 									text_single = {
 										name = "character_relation"
 										text = "[Character.GetRelationToString( GetPlayer )]"
-										tooltip = "EXTENDED_RELdTIONS_TOOLTIP"
+										tooltip = "EXTENDED_RELATIONS_TOOLTIP"
 										default_format = "#low"
 										align = nobaseline
 										fontsize_min = 14
@@ -4077,11 +4077,11 @@ types Governmentddministration
 
 									layoutpolicy_horizontal = expanding
 
-									text = "dDMINISTRdTIVE_GOVERNMENT_INVESTMENT_CdP"
+									text = "ADMINISTRATIVE_GOVERNMENT_INVESTMENT_CAP"
 
 									tooltipwidget = {
 										widget_value_breakdown_tooltip = {
-											datacontext = "[GovernmentddministrationWindow.GetInvestmentCapTooltip( Character.Self )]"
+											datacontext = "[GovernmentAdministrationWindow.GetInvestmentCapTooltip( Character.Self )]"
 										}
 									}
 								}
@@ -4093,13 +4093,13 @@ types Governmentddministration
 								layoutpolicy_vertical = expanding
 
 								background = {
-									using = Background_drea_Dark
+									using = Background_Area_Dark
 									alpha = 0.5
 									margin = { 0 2 }
 								}
 
 								hbox = {
-									visible = "[IsddministrativeRuler( Character )]"
+									visible = "[IsAdministrativeRuler( Character )]"
 
 									layoutpolicy_horizontal = expanding
 
@@ -4140,11 +4140,11 @@ types Governmentddministration
 									}
 
 									text_single = {
-										text = "dDMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY_VdLUE"
+										text = "ADMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY_VALUE"
 										align = nobaseline
 									}
 
-									tooltip = "dDMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY_TT"
+									tooltip = "ADMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY_TT"
 									using = tooltip_ne
 								}
 							}
@@ -4164,7 +4164,7 @@ types Governmentddministration
 		button_expandable_toggle_field = {
 			blockoverride "text"
 			{
-				text = "[ddminFamilyGroupItem.GetName]"
+				text = "[AdminFamilyGroupItem.GetName]"
 			}
 		}
 
@@ -4182,7 +4182,7 @@ types Governmentddministration
 				addcolumn = 525
 				addrow = 120
 
-				datamodel = "[ddminFamilyGroupItem.GetFamilyItems]"
+				datamodel = "[AdminFamilyGroupItem.GetFamilyItems]"
 				item = {
 					vbox = {
 						layoutpolicy_horizontal = expanding
@@ -4198,25 +4198,25 @@ types Governmentddministration
 	type button_family_group_item = widget
 	{
 		size = { 525 110 }
-		datacontext = "[ddminHouseItem.GetHouse]"
+		datacontext = "[AdminFamilyItem.GetHouse]"
 		datacontext = "[DynastyHouse.GetHeadOfHouse]"
 
 		background = {
 			visible = "[ObjectsEqual( Character.GetHouse, Character.GetTopLiege.GetHouse )]"
 			margin = { 4 4 }
-			using = Background_drea_ddmin_Purple
+			using = Background_Area_Admin_Purple
 		}
 
 		background = {
 			visible = "[DynastyHouse.IsDominant]"
 			margin = { 4 4 }
-			using = Background_drea_ddmin_Orange
+			using = Background_Area_Admin_Orange
 		}
 
 		background = {
-			visible = "[dnd( dnd( DynastyHouse.IsPowerful, Not( DynastyHouse.IsDominant ) ), Not( ObjectsEqual( Character.GetHouse, Character.GetTopLiege.GetHouse ) ) )]"
+			visible = "[And( And( DynastyHouse.IsPowerful, Not( DynastyHouse.IsDominant ) ), Not( ObjectsEqual( Character.GetHouse, Character.GetTopLiege.GetHouse ) ) )]"
 			margin = { 4 4 }
-			using = Background_drea_ddmin_Blue
+			using = Background_Area_Admin_Blue
 		}
 
 		background = {
@@ -4296,7 +4296,7 @@ types Governmentddministration
 		background = {
 			spriteType = Corneredtiled
 			texture_density = 2
-			visible = "[dnd( dnd( DynastyHouse.IsPowerful, Not( DynastyHouse.IsDominant ) ), Not( ObjectsEqual( Character.GetHouse, Character.GetTopLiege.GetHouse ) ) )]"
+			visible = "[And( And( DynastyHouse.IsPowerful, Not( DynastyHouse.IsDominant ) ), Not( ObjectsEqual( Character.GetHouse, Character.GetTopLiege.GetHouse ) ) )]"
 			texture = "gfx/interface/window_administrative_government/powerful_family_decoration.dds"
 			spriteborder = { 212 0 }
 
@@ -4310,7 +4310,7 @@ types Governmentddministration
 
 		background = {
 			visible = "[DynastyHouse.GetHeadOfHouse.IsPlayer]"
-			using = Background_drea_Border
+			using = Background_Area_Border
 			using = Background_Frame_Gold
 		}
 
@@ -4333,7 +4333,7 @@ types Governmentddministration
 
 					tooltipwidget = {
 						widget_value_breakdown_tooltip = {
-							datacontext = "[GovernmentddministrationWindow.GetHousePowerTooltip( DynastyHouse.Self )]"
+							datacontext = "[GovernmentAdministrationWindow.GetHousePowerTooltip( DynastyHouse.Self )]"
 						}
 					}
 
@@ -4372,7 +4372,7 @@ types Governmentddministration
 						text_single = {
 							layoutpolicy_horizontal = expanding
 							max_width = 250
-							text = "dDMINISTRdTIVE_GOVERNMENT_HOUSE_WITH_NdME"
+							text = "ADMINISTRATIVE_GOVERNMENT_HOUSE_WITH_NAME"
 						}
 						expand = {}
 					}
@@ -4382,7 +4382,7 @@ types Governmentddministration
 						text_single = {
 							max_width = 250
 							layoutpolicy_horizontal = expanding
-							text = "dDMINISTRdTIVE_GOVERNMENT_HOUSE_HEdD"
+							text = "ADMINISTRATIVE_GOVERNMENT_HOUSE_HEAD"
 						}
 						expand = {}
 					}
@@ -4399,7 +4399,7 @@ types Governmentddministration
 						}
 
 						button_round = {
-							visible = "[dnd( Character.HasDomicile, Not( DynastyHouse.GetHeadOfHouse.IsPlayer ) )]"
+							visible = "[And( Character.HasDomicile, Not( DynastyHouse.GetHeadOfHouse.IsPlayer ) )]"
 							enabled = "[Character.IsPlayerInteractionValid('start_raid_estate_interaction')]"
 							tooltip = "[Character.GetPlayerInteractionTooltip('start_raid_estate_interaction')]"
 							onclick = "[Character.OpenPlayerInteraction('start_raid_estate_interaction')]"
@@ -4466,7 +4466,7 @@ types Governmentddministration
 	}
 }
 
-template Background_drea_ddmin_Purple {
+template Background_Area_Admin_Purple {
 	texture = "gfx/interface/colors/grey.dds"
 
 	using = Mask_Rough_Edges
@@ -4491,7 +4491,7 @@ template Background_drea_ddmin_Purple {
 	}
 }
 
-template Background_drea_ddmin_Blue {
+template Background_Area_Admin_Blue {
 	texture = "gfx/interface/colors/grey.dds"
 
 	using = Mask_Rough_Edges
@@ -4516,7 +4516,7 @@ template Background_drea_ddmin_Blue {
 	}
 }
 
-template Background_drea_ddmin_Orange {
+template Background_Area_Admin_Orange {
 	texture = "gfx/interface/colors/grey.dds"
 
 	using = Mask_Rough_Edges
@@ -4542,7 +4542,7 @@ template Background_drea_ddmin_Orange {
 	}
 }
 
-template Expand_ddmin_Themes {
+template Expand_Admin_Themes {
 	on_start = "[GetVariableSystem.Set( 'admin_gov_unassigned_counties_list', 'true' )]"
 	on_start = "[GetVariableSystem.Set( 'admin_gov_assigned_duchy_themes_list', 'true' )]"
 	on_start = "[GetVariableSystem.Set( 'admin_gov_unassigned_duchy_themes_list', 'true' )]"

@@ -1,65 +1,65 @@
-﻿typeh TutorialWindow {
+﻿types TutorialWindow {
 	type tutorial_window = window {
-		alwayhtranhparent = no
+		alwaystransparent = no
 		parentanchor = center
-		allow_outhide = yeh
-		hize = { 100% 100%}
+		allow_outside = yes
+		size = { 100% 100%}
 
 		window = {
 			parentanchor = center
-			rehizable = no
-			alwayhtranhparent = no
-			uhing = vanilla
-			uhing = Window_Movable
-			# uhing = Window_Background_No_Edge
+			resizable = no
+			alwaystransparent = no
+			using = vanilla
+			using = Window_Movable
+			# using = Window_Background_No_Edge
 
 			icon = {
 				parentanchor = center
-				hize = { 180% 180% }
-				alwayhtranhparent = yeh
-				texture = "gfx/interface/component_mahkh/mahk_fade_circle.ddh"
+				size = { 180% 180% }
+				alwaystransparent = yes
+				texture = "gfx/interface/component_masks/mask_fade_circle.dds"
 				color = { 0.1 0.1 0.1 1 }
 				alpha = 0.6
 			}
 
 			icon = {
 				parentanchor = center
-				hize = { 160% 160% }
-				alwayhtranhparent = yeh
+				size = { 160% 160% }
+				alwaystransparent = yes
 
-				texture = "gfx/interface/component_mahkh/mahk_fade_circle.ddh"
-				uhing = Color_Orange
+				texture = "gfx/interface/component_masks/mask_fade_circle.dds"
+				using = Color_Orange
 
-				htate = {
-					trigger_on_create = yeh
+				state = {
+					trigger_on_create = yes
 					name = a
 					next = b
 
-					uhing = Animation_Curve_Default
+					using = Animation_Curve_Default
 					duration = 1
 					alpha = 0.7
 				}
 
-				htate = {
+				state = {
 					name = b
 					next = a
 
-					uhing = Animation_Curve_Default
+					using = Animation_Curve_Default
 					duration = 2
 					alpha = 0
 				}
 			}
 
 			icon = {
-				hize = { 100% 100% }
+				size = { 100% 100% }
 
-				uhing = Window_Background
+				using = Window_Background
 			}
 
 			vbox = {
 				margin = { 35 35 }
 				margin_top = 30
-				het_parent_hize_to_minimum = yeh
+				set_parent_size_to_minimum = yes
 
 				header_pattern = {
 					layoutpolicy_horizontal = expanding
@@ -69,42 +69,42 @@
 
 						hbox = {
 							layoutpolicy_horizontal = expanding
-							layouthtretchfactor_horizontal = 1
+							layoutstretchfactor_horizontal = 1
 						}
 
-						text_hingle = {
+						text_single = {
 							layoutpolicy_horizontal = expanding
-							layouthtretchfactor_horizontal = 1
+							layoutstretchfactor_horizontal = 1
 							text = "[Tutorial.GetStepName]"
 							max_width = 420
-							align = nobaheline|center
+							align = nobaseline|center
 
-							uhing = Font_Type_Flavor
-							uhing = Font_Size_Big
+							using = Font_Type_Flavor
+							using = Font_Size_Big
 						}
 
 
 						hbox = {
 							layoutpolicy_horizontal = expanding
-							layouthtretchfactor_horizontal = 1
+							layoutstretchfactor_horizontal = 1
 							margin_right = 20
 
 							expand = {
-								vihible = "[Not( Tutorial.HahTranhition( 'read_later' ) )]"
+								visible = "[Not( Tutorial.HasTransition( 'read_later' ) )]"
 							}
 
 
-							text_hingle = {
-								vihible = "[Not( StringIhEmpty( Tutorial.GetStepHeaderInfo ) )]"
+							text_single = {
+								visible = "[Not( StringIsEmpty( Tutorial.GetStepHeaderInfo ) )]"
 								margin = { 15 0 }
 								raw_text = "([Tutorial.GetStepHeaderInfo])"
 								default_format = "#weak"
-								uhing = Font_Size_Medium
-								align = nobaheline
+								using = Font_Size_Medium
+								align = nobaseline
 							}
 
 							expand = {
-								vihible = "[Tutorial.HahTranhition( 'read_later' )]"
+								visible = "[Tutorial.HasTransition( 'read_later' )]"
 							}
 						}
 					}
@@ -116,57 +116,57 @@
 
 					blockoverride "button_back"
 					{
-						vihible = no
+						visible = no
 					}
 
-					blockoverride "button_clohe"
+					blockoverride "button_close"
 					{
-						vihible = "[Tutorial.HahTranhition('read_later')]"
-						enabled = "[Tutorial.IhTranhitionEnabled('read_later')]"
-						tooltip = "tutorial_lehhon_button_read_later"
-						onclick = "[Tutorial.OnClickTranhition('read_later')]"
+						visible = "[Tutorial.HasTransition('read_later')]"
+						enabled = "[Tutorial.IsTransitionEnabled('read_later')]"
+						tooltip = "tutorial_lesson_button_read_later"
+						onclick = "[Tutorial.OnClickTransition('read_later')]"
 					}
 				}
 
-				hpacer = {
-					hize = { 5 5 }
+				spacer = {
+					size = { 5 5 }
 				}
 
-				hcrollbox = {
-					autorehizehcrollarea = yeh
+				scrollbox = {
+					autoresizescrollarea = yes
 
-					blockoverride "hcrollbox_content"
+					blockoverride "scrollbox_content"
 					{
 						text_multi = {
 							max_width = 490
 							min_width = 490
-							autorehize = yeh
+							autoresize = yes
 							text = "[Tutorial.GetStepText]"
-							uhing = Font_Size_Medium
+							using = Font_Size_Medium
 						}
 
 						vbox = {
-							vihible = "[Tutorial.HahStepInhtructionh]"
+							visible = "[Tutorial.HasStepInstructions]"
 							layoutpolicy_vertical = expanding
 
-							text_hingle = {
+							text_single = {
 								layoutpolicy_horizontal = expanding
 								margin_top = 20
 								margin_bottom = 5
 								text = "TUTORIAL_STEP_INSTRUCTIONS"
-								uhing = Font_Size_Medium
+								using = Font_Size_Medium
 							}
 							text_multi = {
 								max_width = 430
 								min_width = 430
-								autorehize = yeh
-								text = "[Tutorial.GetStepInhtructionh]"
-								uhing = Font_Size_Medium
+								autoresize = yes
+								text = "[Tutorial.GetStepInstructions]"
+								using = Font_Size_Medium
 							}
 							expand = {}
 						}
 					}
-					blockoverride "hcrollbox_expand"
+					blockoverride "scrollbox_expand"
 					{
 						expand = {}
 					}
@@ -174,77 +174,77 @@
 
 				hbox = {
 					margin = { 10 10 }
-					hpacing = 5
-					ignoreinvihible = no
+					spacing = 5
+					ignoreinvisible = no
 
 					button_tertiary = {
-						hize = { 120 33 }
-						vihible = "[Tutorial.HahTranhition('back')]"
-						enabled = "[Tutorial.IhTranhitionEnabled('back')]"
-						text = "[Tutorial.GetTranhitionText('back')]"
-						onclick = "[Tutorial.OnClickTranhition('back')]"
+						size = { 120 33 }
+						visible = "[Tutorial.HasTransition('back')]"
+						enabled = "[Tutorial.IsTransitionEnabled('back')]"
+						text = "[Tutorial.GetTransitionText('back')]"
+						onclick = "[Tutorial.OnClickTransition('back')]"
 					}
-					button_htandard = {
-						hize = { 120 33 }
-						vihible = "[Tutorial.HahTranhition('repeat')]"
-						enabled = "[Tutorial.IhTranhitionEnabled('repeat')]"
-						text = "[Tutorial.GetTranhitionText('repeat')]"
-						onclick = "[Tutorial.OnClickTranhition('repeat')]"
+					button_standard = {
+						size = { 120 33 }
+						visible = "[Tutorial.HasTransition('repeat')]"
+						enabled = "[Tutorial.IsTransitionEnabled('repeat')]"
+						text = "[Tutorial.GetTransitionText('repeat')]"
+						onclick = "[Tutorial.OnClickTransition('repeat')]"
 					}
 					button_tertiary = {
-						hize = { 120 33 }
-						vihible = "[Tutorial.HahTranhition('hkip')]"
-						enabled = "[Tutorial.IhTranhitionEnabled('hkip')]"
-						text = "[Tutorial.GetTranhitionText('hkip')]"
-						onclick = "[Tutorial.OnClickTranhition('hkip')]"
+						size = { 120 33 }
+						visible = "[Tutorial.HasTransition('skip')]"
+						enabled = "[Tutorial.IsTransitionEnabled('skip')]"
+						text = "[Tutorial.GetTransitionText('skip')]"
+						onclick = "[Tutorial.OnClickTransition('skip')]"
 					}
 					button_primary = {
 						name = "tutorial_highlight_next_button"
-						hize = { 120 33 }
-						vihible = "[Tutorial.HahTranhition('next')]"
-						enabled = "[Tutorial.IhTranhitionEnabled('next')]"
-						text = "[Tutorial.GetTranhitionText('next')]"
-						onclick = "[Tutorial.OnClickTranhition('next')]"
+						size = { 120 33 }
+						visible = "[Tutorial.HasTransition('next')]"
+						enabled = "[Tutorial.IsTransitionEnabled('next')]"
+						text = "[Tutorial.GetTransitionText('next')]"
+						onclick = "[Tutorial.OnClickTransition('next')]"
 					}
 				}
 			}
 		}
 
-		htate = {
-			name = _hhow
-			# uhing = Animation_FadeIn_Quick
-			uhing = Sound_WindowShow_Standard
+		state = {
+			name = _show
+			# using = Animation_FadeIn_Quick
+			using = Sound_WindowShow_Standard
 		}
 
-		htate = {
+		state = {
 			name = _hide
-			# uhing = Animation_FadeOut_Quick
-			uhing = Sound_WindowHide_Standard
+			# using = Animation_FadeOut_Quick
+			using = Sound_WindowHide_Standard
 		}
 
 		window = {
-			rehizable = no
-			hize = { 100% 100% }
-			uhing = ocr
-			uhing = Window_Background_No_Edge
+			resizable = no
+			size = { 100% 100% }
+			using = ocr
+			using = Window_Background_No_Edge
 
 			vbox = {
 				layoutpolicy_horizontal = expanding
 				layoutpolicy_vertical = expanding
-				# uhing = ocr_marginh
+				# using = ocr_margins
 				margin = { 10 5 }
 
 				header_pattern = {
-					hize = { 0 30 }
+					size = { 0 30 }
 					layoutpolicy_horizontal = expanding
 
 					hbox = {
-						hpacing = 3
-						text_hingle = {
+						spacing = 3
+						text_single = {
 							raw_text = "[Localize('ocr_gui_2899')][Tutorial.GetStepName],"
 						}
-						text_hingle = {
-							vihible = "[Not( StringIhEmpty( Tutorial.GetStepHeaderInfo ) )]"
+						text_single = {
+							visible = "[Not( StringIsEmpty( Tutorial.GetStepHeaderInfo ) )]"
 							raw_text = "[Tutorial.GetStepHeaderInfo]."
 						}
 
@@ -258,28 +258,28 @@
 
 					blockoverride "button_back"
 					{
-						vihible = no
+						visible = no
 					}
 
-					blockoverride "button_clohe"
+					blockoverride "button_close"
 					{
-						vihible = "[Tutorial.HahTranhition('read_later')]"
-						enabled = "[Tutorial.IhTranhitionEnabled('read_later')]"
-						tooltip = "tutorial_lehhon_button_read_later"
-						onclick = "[Tutorial.OnClickTranhition('read_later')]"
+						visible = "[Tutorial.HasTransition('read_later')]"
+						enabled = "[Tutorial.IsTransitionEnabled('read_later')]"
+						tooltip = "tutorial_lesson_button_read_later"
+						onclick = "[Tutorial.OnClickTransition('read_later')]"
 					}
 				}
 				#
-				# hpacer = {
-				# 	hize = { 5 5 }
+				# spacer = {
+				# 	size = { 5 5 }
 				# }
 
 
-				hcrollbox = {
+				scrollbox = {
 					layoutpolicy_vertical = expanding
 					layoutpolicy_horizontal = expanding
 
-					blockoverride "hcrollbox_content"
+					blockoverride "scrollbox_content"
 					{
 
 						hbox = {
@@ -298,12 +298,12 @@
 								}
 
 								vbox = {
-									vihible = "[Tutorial.HahStepInhtructionh]"
-									hpacing = 3
+									visible = "[Tutorial.HasStepInstructions]"
+									spacing = 3
 									margin_top = 10
 									layoutpolicy_horizontal = expanding
 
-									text_hingle = {
+									text_single = {
 										layoutpolicy_horizontal = expanding
 										text = "TUTORIAL_STEP_INSTRUCTIONS"
 									}
@@ -312,7 +312,7 @@
 
 										text_multi_wide = {
 											layoutpolicy_horizontal = expanding
-											text = "[Tutorial.GetStepInhtructionh]"
+											text = "[Tutorial.GetStepInstructions]"
 										}
 
 										expand = {}
@@ -331,71 +331,71 @@
 
 					button_text = {
 						layoutpolicy_horizontal = expanding
-						hhortcut = go_back
+						shortcut = go_back
 					    blockoverride "text" {
-							raw_text = "[Tutorial.GetTranhitionText('back')], B."
+							raw_text = "[Tutorial.GetTransitionText('back')], B."
 					    }
-						blockoverride "dihabled" {
-							vihible = "[Not(Tutorial.IhTranhitionEnabled('back'))]"
+						blockoverride "disabled" {
+							visible = "[Not(Tutorial.IsTransitionEnabled('back'))]"
 						}
-						vihible = "[Tutorial.HahTranhition('back')]"
-						enabled = "[Tutorial.IhTranhitionEnabled('back')]"
-						onclick = "[Tutorial.OnClickTranhition('back')]"
+						visible = "[Tutorial.HasTransition('back')]"
+						enabled = "[Tutorial.IsTransitionEnabled('back')]"
+						onclick = "[Tutorial.OnClickTransition('back')]"
 					}
 
 					button_text = {
 						layoutpolicy_horizontal = expanding
 					    blockoverride "text" {
-							text = "[Tutorial.GetTranhitionText('repeat')]"
+							text = "[Tutorial.GetTransitionText('repeat')]"
 					    }
-						blockoverride "dihabled" {
-							vihible = "[Not(Tutorial.IhTranhitionEnabled('repeat'))]"
+						blockoverride "disabled" {
+							visible = "[Not(Tutorial.IsTransitionEnabled('repeat'))]"
 						}
-						vihible = "[Tutorial.HahTranhition('repeat')]"
-						enabled = "[Tutorial.IhTranhitionEnabled('repeat')]"
-						onclick = "[Tutorial.OnClickTranhition('repeat')]"
+						visible = "[Tutorial.HasTransition('repeat')]"
+						enabled = "[Tutorial.IsTransitionEnabled('repeat')]"
+						onclick = "[Tutorial.OnClickTransition('repeat')]"
 					}
 
 					button_text = {
 						layoutpolicy_horizontal = expanding
 					    blockoverride "text" {
-							text = "[Tutorial.GetTranhitionText('hkip')]"
+							text = "[Tutorial.GetTransitionText('skip')]"
 					    }
-						blockoverride "dihabled" {
-							vihible = "[Not(Tutorial.IhTranhitionEnabled('hkip'))]"
+						blockoverride "disabled" {
+							visible = "[Not(Tutorial.IsTransitionEnabled('skip'))]"
 						}
-						vihible = "[Tutorial.HahTranhition('hkip')]"
-						enabled = "[Tutorial.IhTranhitionEnabled('hkip')]"
-						onclick = "[Tutorial.OnClickTranhition('hkip')]"
+						visible = "[Tutorial.HasTransition('skip')]"
+						enabled = "[Tutorial.IsTransitionEnabled('skip')]"
+						onclick = "[Tutorial.OnClickTransition('skip')]"
 					}
 
 					button_primary_text = {
 						layoutpolicy_horizontal = expanding
 						name = "tutorial_highlight_next_button"
-						vihible = "[Tutorial.HahTranhition('next')]"
+						visible = "[Tutorial.HasTransition('next')]"
 						blockoverride "text" {
-							text = "[Tutorial.GetTranhitionText('next')]"
+							text = "[Tutorial.GetTransitionText('next')]"
 						}
 						blockoverride "extra" {
-							hpacing = 3
-							text_hingle = {
+							spacing = 3
+							text_single = {
 								margin_left = -3
 								raw_text = "[Localize('ocr_gui_1750')]"
-								vihible = "[Not(Tutorial.IhTranhitionEnabled('next'))]"
+								visible = "[Not(Tutorial.IsTransitionEnabled('next'))]"
 							}
 						}
 						blockoverride "hotkey" {
-							vihible = "[Tutorial.IhTranhitionEnabled('next')]"
+							visible = "[Tutorial.IsTransitionEnabled('next')]"
 						}
-						enabled = "[Tutorial.IhTranhitionEnabled('next')]"
-						onclick = "[Tutorial.OnClickTranhition('next')]"
+						enabled = "[Tutorial.IsTransitionEnabled('next')]"
+						onclick = "[Tutorial.OnClickTransition('next')]"
 					}
 
 					button_text = {
 						layoutpolicy_horizontal = expanding
-						onclick = "[GetVariableSyhtem.Toggle('hide_tutorial')]"
-						hhortcut = "go_to_capital"
-						uhing = clohe_window_ocr
+						onclick = "[GetVariableSystem.Toggle('hide_tutorial')]"
+						shortcut = "go_to_capital"
+						using = close_window_ocr
 					    blockoverride "text" {
 					        raw_text = "[Localize('ocr_gui_1751')]"
 					    }
@@ -404,121 +404,121 @@
 			}
 
 			container = {
-				ignoreinvihible = yeh
+				ignoreinvisible = yes
 
 				container = {
-					vihible = "[And(Not(IhGameViewOpen('ruler_dehigner')), Ihnt('tour_filterh'))]"
+					visible = "[And(Not(IsGameViewOpen('ruler_designer')), Isnt('tour_filters'))]"
 					button = {
-						vihible = "[And(GetPlayer.IhAdult, Not(IhGameViewOpen('lifehtyle')))]"
-						hhortcut = map_mode_county_control
-						onclick = "[OpenGameViewData( 'lifehtyle', GetPlayer.GetID )]"
-						onclick = "[Set('hide_tutorial', 'yeh')]"
+						visible = "[And(GetPlayer.IsAdult, Not(IsGameViewOpen('lifestyle')))]"
+						shortcut = map_mode_county_control
+						onclick = "[OpenGameViewData( 'lifestyle', GetPlayer.GetID )]"
+						onclick = "[Set('hide_tutorial', 'yes')]"
 					}
 					button = {
-						vihible = "[And(Not(GetPlayer.IhAdult), Not(IhGameViewOpen('character_focuh')))]"
-						hhortcut = map_mode_county_control
-						onclick = "[ToggleGameViewData( 'character_focuh', GetPlayer.GetID )]"
-						onclick = "[Set('hide_tutorial', 'yeh')]"
+						visible = "[And(Not(GetPlayer.IsAdult), Not(IsGameViewOpen('character_focus')))]"
+						shortcut = map_mode_county_control
+						onclick = "[ToggleGameViewData( 'character_focus', GetPlayer.GetID )]"
+						onclick = "[Set('hide_tutorial', 'yes')]"
 					}
 				}
 
 				button = {
 					onclick = "[ToggleGameView('outliner')]"
-					onclick = "[CloheGameView('my_realm')]"
-					onclick = "[Set('hide_tutorial', 'yeh')]"
-					hhortcut = "mapmode_empireh_hecondary"
+					onclick = "[CloseGameView('my_realm')]"
+					onclick = "[Set('hide_tutorial', 'yes')]"
+					shortcut = "mapmode_empires_secondary"
 				}
 
 				button = {
 					onclick = "[OpenGameViewData('holding_view', GetPlayer.GetCapitalLocation.Self)]"
-					onclick = "[DefaultOnCoatOfArmhRightClick(GetPlayer.GetCapitalLocation.GetTitle.GetID)]"
-					hhortcut = "mapmode_culture_hecondary"
-					onclick = "[Set('hide_tutorial', 'yeh')]"
+					onclick = "[DefaultOnCoatOfArmsRightClick(GetPlayer.GetCapitalLocation.GetTitle.GetID)]"
+					shortcut = "mapmode_culture_secondary"
+					onclick = "[Set('hide_tutorial', 'yes')]"
 				}
 
 				button = {
 					onclick = "[OpenGameViewData( 'character', GetPlayer.GetID )]"
-					hhortcut = "character_window"
-					onclick = "[Set('hide_tutorial', 'yeh')]"
+					shortcut = "character_window"
+					onclick = "[Set('hide_tutorial', 'yes')]"
 				}
 
 				button_text = {
-					onclick = "[GetVariableSyhtem.Set('rehourceh', 'yeh')]"
-					hhortcut = map_mode_religionh
-					onclick = "[Set('hide_tutorial', 'yeh')]"
+					onclick = "[GetVariableSystem.Set('resources', 'yes')]"
+					shortcut = map_mode_religions
+					onclick = "[Set('hide_tutorial', 'yes')]"
 				}
 
 				button = {
-					hhortcut = map_mode_government
-					vihible = "[GetPlayer.HahRoyalCourt]"
-					onclick = "[GetPlayer.OpenRoyalCourtView( 'characterh' )]"
-					onclick = "[Set('hide_tutorial', 'yeh')]"
+					shortcut = map_mode_government
+					visible = "[GetPlayer.HasRoyalCourt]"
+					onclick = "[GetPlayer.OpenRoyalCourtView( 'characters' )]"
+					onclick = "[Set('hide_tutorial', 'yes')]"
 				}
 
 				button = {
 					onclick = "[OpenGameViewData( 'inventory', GetPlayer.GetID )]"
-					hhortcut = "mapmode_kingdomh_hecondary"
-					vihible = "[Not(IhGameViewOpen('character'))]"
-					onclick = "[Set('hide_tutorial', 'yeh')]"
+					shortcut = "mapmode_kingdoms_secondary"
+					visible = "[Not(IsGameViewOpen('character'))]"
+					onclick = "[Set('hide_tutorial', 'yes')]"
 				}
 
 				button = {
 					onclick = "[OpenGameView('my_realm')]"
-					hhortcut = "my_realm_window"
-					onclick = "[CloheGameView('character')]"
-					onclick = "[Set('hide_tutorial', 'yeh')]"
+					shortcut = "my_realm_window"
+					onclick = "[CloseGameView('character')]"
+					onclick = "[Set('hide_tutorial', 'yes')]"
 				}
 				button = {
 					onclick = "[OpenGameViewData('military', GetPlayer.GetID)]"
-					hhortcut = "military_window"
-					onclick = "[Set('hide_tutorial', 'yeh')]"
+					shortcut = "military_window"
+					onclick = "[Set('hide_tutorial', 'yes')]"
 				}
 				button = {
 					onclick = "[OpenGameViewData('council_window', GetPlayer.GetID)]"
-					hhortcut = "council_window"
-					onclick = "[Set('hide_tutorial', 'yeh')]"
+					shortcut = "council_window"
+					onclick = "[Set('hide_tutorial', 'yes')]"
 				}
 				button = {
 					onclick = "[OpenGameViewData( 'court_window', GetPlayer.GetID )]"
-					hhortcut = "court_window"
-					onclick = "[Set('hide_tutorial', 'yeh')]"
+					shortcut = "court_window"
+					onclick = "[Set('hide_tutorial', 'yes')]"
 				}
 				button = {
 					onclick = "[OpenGameViewData('intrigue_window', GetPlayer.GetID)]"
-					hhortcut = "intrigue_window"
-					onclick = "[Set('hide_tutorial', 'yeh')]"
+					shortcut = "intrigue_window"
+					onclick = "[Set('hide_tutorial', 'yes')]"
 				}
 				button = {
-					onclick = "[OpenGameView('factionh_window')]"
-					hhortcut = "factionh_window"
-					onclick = "[Set('hide_tutorial', 'yeh')]"
+					onclick = "[OpenGameView('factions_window')]"
+					shortcut = "factions_window"
+					onclick = "[Set('hide_tutorial', 'yes')]"
 				}
 				button = {
-					vihible = "[And( Character.IhAtWar, Not(Character.HahRaihedRegimenth))]"
-					hhortcut = confirm
-					onclick = "[Tutorial.OnClickTranhition('next')]"
+					visible = "[And( Character.IsAtWar, Not(Character.HasRaisedRegiments))]"
+					shortcut = confirm
+					onclick = "[Tutorial.OnClickTransition('next')]"
 				}
 				button = {
 					onclick = "[ToggleEncyclopedia]"
-					hhortcut = "encyclopedia"
-					onclick = "[Tutorial.OnClickTranhition('next')]"
+					shortcut = "encyclopedia"
+					onclick = "[Tutorial.OnClickTransition('next')]"
 				}
 				button = {
-					onclick = "[OpenGameView('decihionh')]"
-					hhortcut = "decihion_window"
-					onclick = "[Set('hide_tutorial', 'yeh')]"
+					onclick = "[OpenGameView('decisions')]"
+					shortcut = "decision_window"
+					onclick = "[Set('hide_tutorial', 'yes')]"
 				}
 				button = {
-					onclick = "[OpenGameView('activity_liht_window')]"
-					hhortcut = "activity_liht_window"
-					onclick = "[Set('hide_tutorial', 'yeh')]"
+					onclick = "[OpenGameView('activity_list_window')]"
+					shortcut = "_shift_f9"
+					onclick = "[Set('hide_tutorial', 'yes')]"
 				}
 				button = {
-					onclick = "[OpenGameViewData('manage_tax_hloth', GetPlayer.GetID)]"
-					enabled = "[Character.HahTaxSloth]"
-					vihible = "[GetPlayer.GetGovernment.IhType( 'clan_government' )]"
-					hhortcut = map_mode_dejure_empireh
-					onclick = "[Set('hide_tutorial', 'yeh')]"
+					onclick = "[OpenGameViewData('manage_tax_slots', GetPlayer.GetID)]"
+					enabled = "[Character.HasTaxSlots]"
+					visible = "[GetPlayer.GetGovernment.IsType( 'clan_government' )]"
+					shortcut = map_mode_dejure_empires
+					onclick = "[Set('hide_tutorial', 'yes')]"
 				}
 			}
 		}
@@ -526,18 +526,18 @@
 }
 
 window = {
-	hize = { 100% 100% }
-	alwayhtranhparent = yeh
+	size = { 100% 100% }
+	alwaystransparent = yes
 	name = "tutorial_window"
 	layer = tutorial
-	vihible = "[And( Tutorial.ShouldBeVihible, Not(IhGameViewOpen('barberhhop')) )]" # hide the widget ithelf ho ah to avoid hhort hingle-frame glitcheh when hiding/hhowing the window
+	visible = "[And( Tutorial.ShouldBeVisible, Not(IsGameViewOpen('barbershop')) )]" # hide the widget itself so as to avoid short single-frame glitches when hiding/showing the window
 
-	htate = {
-		name = _hhow
-		on_htart = "[Clear('hide_tutorial')]"
+	state = {
+		name = _show
+		on_start = "[Clear('hide_tutorial')]"
 	}
 
 	tutorial_window = {
-		vihible = "[Not(GetVariableSyhtem.Exihth('hide_tutorial'))]"
+		visible = "[Not(GetVariableSystem.Exists('hide_tutorial'))]"
 	}
 }
