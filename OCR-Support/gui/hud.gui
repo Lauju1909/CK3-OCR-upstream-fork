@@ -179,82 +179,94 @@ widget = {
 	}
 
 	# tick sounds
-	widget = {
+	# The engine triggers the daily_tick and monthly_tick states. In CK3 1.21 the sound only plays
+	# if the widget has a size and the state has a duration and a property, so every sound gets
+	# its own small widget, laid out flat. They have no content, so nothing is drawn.
+	flowcontainer = {
 		visible = "[GetPlayer.IsValid]"
+		parentanchor = bottom|left
+		ignoreinvisible = yes
 
-		# daily sound
+		# daily, quiet
 		widget = {
-			visible = "[GetScriptedGui('daily_sound').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-
-			widget = {
-				visible = "[And(Not(GetPlayer.MakeScope.Var('daily_sound_loud').IsSet), Not(GetPlayer.MakeScope.Var('daily_sound_medium').IsSet))]"
-				state = {
-					name = daily_tick
-					start_sound = {
-						# soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_pointer_over"
-						soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_pointer_over"
-					}
-				}
-			}
-
-			widget = {
-				visible = "[GetPlayer.MakeScope.Var('daily_sound_medium').IsSet]"
-				state = {
-					name = daily_tick
-					start_sound = {
-						soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_pointer_over"
-						# soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_pointer_over"
-					}
-				}
-			}
-
-			widget = {
-				visible = "[GetPlayer.MakeScope.Var('daily_sound_loud').IsSet]"
-				state = {
-					name = daily_tick
-					start_sound = {
-						soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_decrement"
-					}
+			size = { 6 6 }
+			visible = "[And(GetScriptedGui('daily_sound').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And(Not(GetPlayer.MakeScope.Var('daily_sound_loud').IsSet), Not(GetPlayer.MakeScope.Var('daily_sound_medium').IsSet)))]"
+			state = {
+				name = daily_tick
+				duration = 0.1
+				alpha = 1
+				start_sound = {
+					soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_pointer_over"
 				}
 			}
 		}
 
-		# monthly sound
+		# daily, medium
 		widget = {
-			visible = "[GetScriptedGui('monthly_sound').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-
-			widget = {
-				visible = "[Not(GetPlayer.MakeScope.Var('monthly_sound_confirm').IsSet)]"
-				widget = {
-					visible = "[GreaterThan_CFixedPoint(GetPlayer.GetBalance, '(CFixedPoint)0')]"
-					state = {
-						name = monthly_tick
-						start_sound = {
-							# soundeffect = "event:/SFX/UI/Character/Lifestyle/sfx_ui_character_lifestyle_stewardship_lifestyle"
-							# soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_confirm"
-							soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_select"
-						}
-					}
-				}
-				widget = {
-					visible = "[Not(GreaterThan_CFixedPoint(GetPlayer.GetBalance, '(CFixedPoint)0'))]"
-					state = {
-						name = monthly_tick
-						start_sound = {
-							soundeffect = "event:/SFX/UI/Notifications/Toasts/sfx_ui_notifications_toast_negative"
-						}
-					}
+			size = { 6 6 }
+			visible = "[And(GetScriptedGui('daily_sound').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetPlayer.MakeScope.Var('daily_sound_medium').IsSet)]"
+			state = {
+				name = daily_tick
+				duration = 0.1
+				alpha = 1
+				start_sound = {
+					soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_pointer_over"
 				}
 			}
+		}
 
-			widget = {
-				visible = "[GetPlayer.MakeScope.Var('monthly_sound_confirm').IsSet]"
-				state = {
-					name = monthly_tick
-					start_sound = {
-						# soundeffect = "event:/SFX/UI/Character/Lifestyle/sfx_ui_character_lifestyle_stewardship_lifestyle"
-						soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_confirm"
-					}
+		# daily, loud
+		widget = {
+			size = { 6 6 }
+			visible = "[And(GetScriptedGui('daily_sound').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetPlayer.MakeScope.Var('daily_sound_loud').IsSet)]"
+			state = {
+				name = daily_tick
+				duration = 0.1
+				alpha = 1
+				start_sound = {
+					soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_decrement"
+				}
+			}
+		}
+
+		# monthly, gold, positive balance
+		widget = {
+			size = { 6 6 }
+			visible = "[And(GetScriptedGui('monthly_sound').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And(Not(GetPlayer.MakeScope.Var('monthly_sound_confirm').IsSet), GreaterThan_CFixedPoint(GetPlayer.GetBalance, '(CFixedPoint)0')))]"
+			state = {
+				name = monthly_tick
+				duration = 0.1
+				alpha = 1
+				start_sound = {
+					soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_select"
+				}
+			}
+		}
+
+		# monthly, gold, zero or negative balance
+		widget = {
+			size = { 6 6 }
+			visible = "[And(GetScriptedGui('monthly_sound').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And(Not(GetPlayer.MakeScope.Var('monthly_sound_confirm').IsSet), Not(GreaterThan_CFixedPoint(GetPlayer.GetBalance, '(CFixedPoint)0'))))]"
+			state = {
+				name = monthly_tick
+				duration = 0.1
+				alpha = 1
+				start_sound = {
+					soundeffect = "event:/SFX/UI/Notifications/Toasts/sfx_ui_notifications_toast_negative"
+				}
+			}
+		}
+
+		# monthly, confirm
+		widget = {
+			size = { 6 6 }
+			visible = "[And(GetScriptedGui('monthly_sound').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetPlayer.MakeScope.Var('monthly_sound_confirm').IsSet)]"
+			state = {
+				name = monthly_tick
+				duration = 0.1
+				alpha = 1
+				start_sound = {
+					soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_confirm"
 				}
 			}
 		}
