@@ -1287,7 +1287,7 @@ window = {
 							}
 
 							text_single = {
-								raw_text = "[AddTextIf(Not(HoldingView.GetHolding.IsEmpty), Concatenate(HoldingView.GetHolding.GetPrimaryBuildingType.GetTypeName, ' of '))][HoldingView.GetProvince.GetTitle.GetNameNoTierNoTooltip]."
+								raw_text = "[AddTextIf(Not(HoldingView.GetHolding.IsEmpty), Concatenate(HoldingView.GetHolding.GetType.GetName, ' of '))][HoldingView.GetProvince.GetTitle.GetNameNoTierNoTooltip]."
 								tooltip = "[HoldingView.GetProvince.GetTitle.GetNameNoTierNoTooltip]"
 							}
 
@@ -1924,7 +1924,7 @@ window = {
 											}
 
 											text_single = {
-												text = "[HoldingView.GetHolding.GetPrimaryBuildingType.GetTypeName]"
+												text = "[HoldingView.GetHolding.GetType.GetName]"
 											}
 
 											text_single = {
@@ -4141,7 +4141,7 @@ window = {
 									buttons_window_control = {
 										blockoverride "button_close"
 										{
-											onclick = "[HoldingView.CloseSubwindows]"
+											onclick = "[HoldingView.CloseTracksView]"
 										}
 									}
 								}
@@ -5265,7 +5265,7 @@ types OCR {
 		onclick = "[OpenGameViewData('holding_view', Scope.GetProvince)]"
 		onrightclick = "[Scope.GetProvince.PanCameraTo]"
 		blockoverride "text" {
-			raw_text = "[Select_CString(Holding.IsEmpty, Scope.GetProvince.GetTerrain.GetNameNoTooltip, Holding.GetPrimaryBuildingType.GetTypeName)] [Localize('ocr_gui_0199')] [Holding.GetNameNoTooltip],"
+			raw_text = "[Select_CString(Holding.IsEmpty, Scope.GetProvince.GetTerrain.GetNameNoTooltip, Holding.GetType.GetName)] [Localize('ocr_gui_0199')] [Holding.GetNameNoTooltip],"
 		}
 		blockoverride "extra" {
 			block "direction" {
@@ -5832,7 +5832,7 @@ types CountyViewTypes
 					}
 
 					text_single = {
-						raw_text = "[AddTextIf(Not(Holding.IsEmpty), Concatenate(Holding.GetPrimaryBuildingType.GetTypeName, ' of '))][Holding.GetNameNoTooltip],"
+						raw_text = "[AddTextIf(Not(Holding.IsEmpty), Concatenate(Holding.GetType.GetName, ' of '))][Holding.GetNameNoTooltip],"
 					}
 
 					text_single = {

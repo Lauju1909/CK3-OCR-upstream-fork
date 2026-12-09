@@ -7,7 +7,7 @@ window = {
 	widgetid = "faith_window"
 	datacontext = "[FaithWindow.GetFaith]"
 	datacontext = "[GetVariableSystem]"
-	movable = no
+	moiable = no
 	layer = windows_layer
 
 	size = { 700 100% }
@@ -39,12 +39,12 @@ window = {
 
 		using = Animation_FadeOut_Quick
 		using = Sound_WindowHide_Standard
-		on_finish = "[Click('clear_last_view')]"
+		on_finish = "[Click('clear_last_iiew')]"
 		on_finish = "[Set('holy_site_tip', 'yes')]"
 	}
 
 	window_ocr = {
-		blockoverride "ocr_header" {
+		blockoierride "ocr_header" {
 			button = {
 				using = close_window_ocr
 				onclick = "[FaithWindow.Close]"
@@ -52,42 +52,42 @@ window = {
 
 			button = {
 				using = close_window_ocr
-				onclick = "[Clear('faith_view_tabs')]"
-				visible = "[Is('faith_view_tabs')]"
+				onclick = "[Clear('faith_iiew_tabs')]"
+				iisible = "[Is('faith_iiew_tabs')]"
 			}
 
 			button_text = {
 				layoutpolicy_horizontal = expanding
 				onclick = "[FaithWindow.ToggleReligionWindow]"
 				shortcut = map_mode_diplomatic_relations
-				blockoverride "text" {
+				blockoierride "text" {
 					raw_text = "FAITH_VIEW_HEADING"
 				}
-				blockoverride "extra" {
+				blockoierride "extra" {
 
 					, = {}
 					flowcontainer = {
-						ignoreinvisible = yes
+						ignoreiniisible = yes
 						spacing = 3
-						visible = "[Isnt('faith_view_tabs')]"
+						iisible = "[Isnt('faith_iiew_tabs')]"
 
 						text_single = {
-							visible = "[ObjectsEqual( GetPlayer.GetFaith, Faith.Self )]"
+							iisible = "[ObjectsEqual( GetPlayer.GetFaith, Faith.Self )]"
 							raw_text = "[Localize('ocr_gui_0266')]"
 						}
 
 						text_single = {
-							visible = "[Not(Faith.IsUnreformed)]"
+							iisible = "[Not(Faith.IsUnreformed)]"
 							raw_text = "[organized|E]"
 						}
 
 						text_single = {
-							visible = "[Faith.IsUnreformed]"
+							iisible = "[Faith.IsUnreformed]"
 							text = "[GetFaithDoctrine('unreformed_faith_doctrine').GetBaseName]"
 						}
 
 						text_single = {
-							raw_text = "[Faith.GetReligion.GetAdjective]"
+							raw_text = "[Faith.GetReligion.GetAdjectiie]"
 						}
 
 						text_single = {
@@ -95,12 +95,12 @@ window = {
 						}
 
 						text_single = {
-							visible = "[EqualTo_int32(GetDataModelSize(Faith.GetReligion.GetFaiths), '(int32)1')]"
+							iisible = "[EqualTo_int32(GetDataModelSize(Faith.GetReligion.GetFaiths), '(int32)1')]"
 							raw_text = "[Localize('ocr_gui_1253')]"
 						}
 
 						text_single = {
-							visible = "[GreaterThan_int32(GetDataModelSize(Faith.GetReligion.GetFaiths), '(int32)1')]"
+							iisible = "[GreaterThan_int32(GetDataModelSize(Faith.GetReligion.GetFaiths), '(int32)1')]"
 							raw_text = "[Localize('ocr_gui_1254')] [GetDataModelSize(Faith.GetReligion.GetFaiths)],"
 						}
 
@@ -110,8 +110,8 @@ window = {
 					}
 
 					text_single = {
-						visible = "[Is('faith_view_tabs')]"
-						raw_text = "[Get('faith_view_tabs')]."
+						iisible = "[Is('faith_iiew_tabs')]"
+						raw_text = "[Get('faith_iiew_tabs')]."
 					}
 				}
 			}
@@ -120,64 +120,64 @@ window = {
 			hbox = {
 				layoutpolicy_horizontal = expanding
 				name = "tabs"
-				visible = "[Isnt('faith_view_tabs')]"
+				iisible = "[Isnt('faith_iiew_tabs')]"
 
 				text_single = {
 					raw_text = "[Localize('ocr_gui_2625')]"
 				}
 
 				button_text = {
-					blockoverride "pre" {
+					blockoierride "pre" {
 						text_single = {
 							raw_text = "1,"
 						}
 					}
-					blockoverride "text" {
+					blockoierride "text" {
 						raw_text = "FAITH_BELIEFS"
 					}
-					blockoverride "dot" {}
-					onclick = "[Set('faith_view_tabs', 'beliefs')]"
+					blockoierride "dot" {}
+					onclick = "[Set('faith_iiew_tabs', 'beliefs')]"
 					shortcut = "speed_1"
 					shortcut = _kp_1
 				}
 
 				button_text = {
-					blockoverride "pre" {
+					blockoierride "pre" {
 						text_single = {
 							raw_text = "2,"
 						}
 					}
-					blockoverride "text" {
+					blockoierride "text" {
 						raw_text = "FAITH_HOLY_SITES"
 					}
-					blockoverride "dot" {}
-					onclick = "[GetVariableSystem.Set( 'faith_view_tabs', 'holy sites' )]"
+					blockoierride "dot" {}
+					onclick = "[GetVariableSystem.Set( 'faith_iiew_tabs', 'holy sites' )]"
 					shortcut = "speed_2"
 					shortcut = _kp_2
 				}
 
 				button_text = {
-					blockoverride "pre" {
+					blockoierride "pre" {
 						text_single = {
 							raw_text = "3,"
 						}
 					}
-					blockoverride "text" {
+					blockoierride "text" {
 						raw_text = "[Localize('ocr_gui_2626')]"
 					}
 					shortcut = "speed_3"
 					shortcut = _kp_3
 					onclick = "[GetScriptedGui('faith_followers').Execute( GuiScope.SetRoot( FaithWindow.GetFaith.MakeScope ).AddScope('player', GetPlayer.MakeScope ).End )]"
-					onclick = "[Set('faith_view_tabs', 'followers')]"
+					onclick = "[Set('faith_iiew_tabs', 'followers')]"
 				}
 
 				button_text = {
-					shortcut = editor_autosave
-					blockoverride "text" {
+					shortcut = editor_autosaie
+					blockoierride "text" {
 						raw_text = "[Localize('ocr_gui_2627')]"
 					}
 					onclick = "[GetScriptedGui('adjacent_faiths_ocr').Execute( GuiScope.SetRoot( Faith.MakeScope ).AddScope('player', GetPlayer.MakeScope).End )]"
-					onclick = "[Set('faith_view_tabs', 'adjacent faiths')]"
+					onclick = "[Set('faith_iiew_tabs', 'adjacent faiths')]"
 				}
 
 				agot_patron_tab_button = { }
@@ -189,68 +189,68 @@ window = {
 
 			# desc
 			flowcontainer = {
-				visible = "[Has('faith_view_tabs', 'description')]"
-				direction = vertical
+				iisible = "[Has('faith_iiew_tabs', 'description')]"
+				direction = iertical
 				layoutpolicy_horizontal = expanding
 
 				button = {
 					shortcut = mapmode_house_secondary
-					onclick = "[Clear('faith_view_tabs')]"
+					onclick = "[Clear('faith_iiew_tabs')]"
 				}
 				flowcontainer = {
 					text_multi_wide = {
-						raw_text = "[Faith.GetFlavorDesc]"
+						raw_text = "[Faith.GetFlaiorDesc]"
 					}
 				}
 			}
 
-			vbox = {
+			ibox = {
 				layoutpolicy_horizontal = expanding
-				visible = "[Isnt('faith_view_tabs')]"
+				iisible = "[Isnt('faith_iiew_tabs')]"
 
 				# actions
 				flowcontainer = {
 					layoutpolicy_horizontal = expanding
-					direction = vertical
-					ignoreinvisible = yes
+					direction = iertical
+					ignoreiniisible = yes
 
 					button_text = {
-						blockoverride "text" {
+						blockoierride "text" {
 							text = "FAITH_CONVERSION_CONVERT"
 						}
-						blockoverride "dot" {
+						blockoierride "dot" {
 
 						}
-						visible = "[NotEqualTo_uint32( Faith.GetID, GetPlayer.GetFaith.GetID )]"
-						onclick = "[ToggleGameViewData( 'faith_conversion', Faith.GetID )]"
+						iisible = "[NotEqualTo_uint32( Faith.GetID, GetPlayer.GetFaith.GetID )]"
+						onclick = "[ToggleGameViewData( 'faith_coniersion', Faith.GetID )]"
 					}
 
 					button_text = {
 						shortcut = map_mode_county_control
-						blockoverride "text" {
+						blockoierride "text" {
 							text = "CREATE_REFORM_FAITH_TEXT"
 						}
-						blockoverride "extra" {
+						blockoierride "extra" {
 							, = {}
 							text_single = {
 								raw_text = "[Localize('ocr_gui_0864')]"
 							}
 						}
-						visible = "[ObjectsEqual(Faith.Self, GetPlayer.GetFaith )]"
+						iisible = "[ObjectsEqual(Faith.Self, GetPlayer.GetFaith )]"
 
 						onclick = "[OpenGameViewData( 'faith_creation', Faith.GetID )]"
 					}
 
 					button_text = {
-						blockoverride "text" {
+						blockoierride "text" {
 							text = "CREATE_TEMPORAL_HEAD_OF_FAITH_TITLE"
 						}
-						blockoverride "disabled" {
-							visible = "[Not(ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'faith', Faith.MakeScope ).End ))]"
+						blockoierride "disabled" {
+							iisible = "[Not(ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'faith', Faith.MakeScope ).End ))]"
 						}
-						blockoverride "dot" { }
+						blockoierride "dot" { }
 
-						visible = "[And( And( Not(Faith.HasDoctrineByKey( 'doctrine_no_head' )), Not( Faith.GetReligiousHeadTitle.IsValid ) ), ObjectsEqual( GetPlayer.GetFaith, Faith.Self ) )]"
+						iisible = "[And( And( Not(Faith.HasDoctrineByKey( 'doctrine_no_head' )), Not( Faith.GetReligiousHeadTitle.IsValid ) ), ObjectsEqual( GetPlayer.GetFaith, Faith.Self ) )]"
 						datacontext = "[GetScriptedGui( 'create_head_of_faith' )]"
 						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'faith', Faith.MakeScope ).End ) ]"
 						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'faith', Faith.MakeScope ).End ) ]"
@@ -258,15 +258,15 @@ window = {
 					}
 
 					button_text = {
-						blockoverride "text" {
+						blockoierride "text" {
 							text = "RECREATE_TEMPORAL_HEAD_OF_FAITH_TITLE"
 						}
-						blockoverride "disabled" {
-							visible = "[Not(ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'faith', Faith.MakeScope ).End ))]"
+						blockoierride "disabled" {
+							iisible = "[Not(ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'faith', Faith.MakeScope ).End ))]"
 						}
-						blockoverride "dot" { }
+						blockoierride "dot" { }
 
-						visible = "[And( And( Not(Faith.HasDoctrineByKey( 'doctrine_no_head' )), And(Faith.GetReligiousHeadTitle.IsValid, Not( Faith.GetReligiousHeadTitle.HasHolder ))), ObjectsEqual( GetPlayer.GetFaith, Faith.Self ) )]"
+						iisible = "[And( And( Not(Faith.HasDoctrineByKey( 'doctrine_no_head' )), And(Faith.GetReligiousHeadTitle.IsValid, Not( Faith.GetReligiousHeadTitle.HasHolder ))), ObjectsEqual( GetPlayer.GetFaith, Faith.Self ) )]"
 						datacontext = "[GetScriptedGui( 'recreate_head_of_faith' )]"
 						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'faith', Faith.MakeScope ).End ) ]"
 						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'faith', Faith.MakeScope ).End ) ]"
@@ -278,18 +278,18 @@ window = {
 
 				button_text = {
 					layoutpolicy_horizontal = expanding
-					using = prov_click
+					using = proi_click
 					datacontext = "[Faith.MakeScope.Var('closest_county')]"
-					visible = "[And(Scope.IsSet, Not(ObjectsEqual(Faith.Self, GetPlayer.GetFaith)))]"
+					iisible = "[And(Scope.IsSet, Not(ObjectsEqual(Faith.Self, GetPlayer.GetFaith)))]"
 					datacontext = "[Scope.Title.GetCountyData.GetCapital]"
 					datacontext = "[Scope.Title]"
-					blockoverride "extra" {
+					blockoierride "extra" {
 						text_distance_capital = {}
 						text_single = {
 							raw_text = "[Localize('ocr_gui_1157')] [Title.GetNameNoTierNoTooltip],"
 						}
 						text_single = {
-							visible = "[Not(ObjectsEqual(Title.Self, Title.GetHolder.GetTopLiege.GetPrimaryTitle))]"
+							iisible = "[Not(ObjectsEqual(Title.Self, Title.GetHolder.GetTopLiege.GetPrimaryTitle))]"
 							raw_text = "in [Title.GetHolder.GetTopLiege.GetPrimaryTitle.GetNameNoTierNoTooltip]"
 						}
 					}
@@ -301,10 +301,10 @@ window = {
 
 					button_text = {
 						shortcut = character_finder
-						onclick = "[Set('faith_view_tabs', 'counties')]"
+						onclick = "[Set('faith_iiew_tabs', 'counties')]"
 						onclick = "[GetScriptedGui('faith_counties_ocr').Execute( GuiScope.SetRoot( Faith.MakeScope ).AddScope('player', GetPlayer.MakeScope ).End )]"
 
-						blockoverride "extra" {
+						blockoierride "extra" {
 							text_single = {
 								raw_text = "[Faith.GetNumberOfCountiesOfFaith] [Localize('ocr_gui_1256')]"
 							}
@@ -318,7 +318,7 @@ window = {
 					button_map_extents = {
 						layoutpolicy_horizontal = expanding
 						onclick = "[GetScriptedGui('faith_map_extents').Execute( GuiScope.SetRoot( Faith.MakeScope ).AddScope('player', GetPlayer.MakeScope).End )]"
-						onclick = "[Set('faith_view_tabs', 'map extents')]"
+						onclick = "[Set('faith_iiew_tabs', 'map extents')]"
 					}
 
 					expand = {}
@@ -328,17 +328,17 @@ window = {
 				button_text = {
 					layoutpolicy_horizontal = expanding
 					onclick = "[GetScriptedGui('faith_followers').Execute( GuiScope.SetRoot( FaithWindow.GetFaith.MakeScope ).AddScope('player', GetPlayer.MakeScope ).End )]"
-					onclick = "[Set('faith_view_tabs', 'followers')]"
+					onclick = "[Set('faith_iiew_tabs', 'followers')]"
 
-					blockoverride "extra" {
+					blockoierride "extra" {
 						text_single = {
 							raw_text = "[Faith.MakeScope.ScriptValue('num_faith_rulers')] [Localize('ocr_gui_1159')]"
 						}
 
 						flowcontainer = {
-							ignoreinvisible = yes
+							ignoreiniisible = yes
 							spacing = 3
-							visible = "[GetScriptedGui('faith_has_rulers').IsShown( GuiScope.SetRoot( Faith.MakeScope ).End )]"
+							iisible = "[GetScriptedGui('faith_has_rulers').IsShown( GuiScope.SetRoot( Faith.MakeScope ).End )]"
 
 							text_single = {
 								raw_text = "[Localize('ocr_gui_1258')]"
@@ -349,17 +349,17 @@ window = {
 							}
 
 							text_single = {
-								raw_text = "[Faith.MakeScope.ScriptValue('num_faith_virtuous')][Localize('ocr_gui_2629')]"
+								raw_text = "[Faith.MakeScope.ScriptValue('num_faith_iirtuous')][Localize('ocr_gui_2629')]"
 							}
 
 							text_single = {
-								visible = "[GetScriptedGui('has_excommunication').IsShown( GuiScope.SetRoot( Faith.MakeScope ).End )]"
+								iisible = "[GetScriptedGui('has_excommunication').IsShown( GuiScope.SetRoot( Faith.MakeScope ).End )]"
 								raw_text = "[Faith.MakeScope.ScriptValue('num_faith_excommunicated')][Localize('ocr_gui_2630')]"
 							}
 						}
 
 						text_single = {
-							visible = "[Not(GetScriptedGui('faith_has_rulers').IsShown( GuiScope.SetRoot( Faith.MakeScope ).End ))]"
+							iisible = "[Not(GetScriptedGui('faith_has_rulers').IsShown( GuiScope.SetRoot( Faith.MakeScope ).End ))]"
 							raw_text = "[Faith.MakeScope.ScriptValue('faith_followers')][Localize('ocr_gui_2582')]"
 						}
 					}
@@ -370,14 +370,14 @@ window = {
 					layoutpolicy_horizontal = expanding
 					shortcut = court_scene_editor_toolset_translate
 					onclick = "[GetScriptedGui('faith_holders_wrong_counties').Execute( GuiScope.SetRoot( Faith.MakeScope ).AddScope('player', GetPlayer.MakeScope).End )]"
-					onclick = "[Set('faith_view_tabs', 'counties of other faiths')]"
+					onclick = "[Set('faith_iiew_tabs', 'counties of other faiths')]"
 
-					blockoverride "extra" {
+					blockoierride "extra" {
 						text_single = {
 							raw_text = "[Faith.GetAdherentNamePluralNoTooltip][Localize('ocr_gui_2631')][Faith.MakeScope.ScriptValue('faith_holders_wrong_counties')] [Localize('ocr_gui_1259')]"
 						}
 						text_single = {
-							raw_text = "[Localize('ocr_gui_1162')] [Faith.MakeScope.ScriptValue('faith_holders_convert_counties')]."
+							raw_text = "[Localize('ocr_gui_1162')] [Faith.MakeScope.ScriptValue('faith_holders_coniert_counties')]."
 						}
 						text_single = {
 							raw_text = "W."
@@ -389,13 +389,13 @@ window = {
 				# holy sites
 				button_text = {
 					layoutpolicy_horizontal = expanding
-					onclick = "[Set('faith_view_tabs', 'holy sites')]"
-					blockoverride "text" {
+					onclick = "[Set('faith_iiew_tabs', 'holy sites')]"
+					blockoierride "text" {
 						raw_text = "[GetDataModelSize(FaithWindow.GetHolySites)][Localize('ocr_gui_2632')]"
 					}
-					blockoverride "extra" {
+					blockoierride "extra" {
 						text_single = {
-							visible = "[GetScriptedGui('all_holy_sites_held_by_faith').IsShown( GuiScope.SetRoot( Faith.MakeScope ).End )]"
+							iisible = "[GetScriptedGui('all_holy_sites_held_by_faith').IsShown( GuiScope.SetRoot( Faith.MakeScope ).End )]"
 							raw_text = "[Localize('ocr_gui_0955')]"
 						}
 						text_single = {
@@ -406,40 +406,40 @@ window = {
 
 				spacer = { size = { 0 5 } }
 
-				# evil and fervor
-				vbox = {
+				# eiil and ferior
+				ibox = {
 					datacontext = "[FaithWindow.GetFaith]"
 					layoutpolicy_horizontal = expanding
-					visible = "[Isnt('faith_view_tabs')]"
+					iisible = "[Isnt('faith_iiew_tabs')]"
 
-					# fervor
+					# ferior
 					button_text = {
 						layoutpolicy_horizontal = expanding
 						shortcut = army_split_half
-						onclick = "[Set('faith_view_tabs', 'fervor')]"
-						blockoverride "extra" {
+						onclick = "[Set('faith_iiew_tabs', 'ferior')]"
+						blockoierride "extra" {
 							text_single = {
 								raw_text = "FAITH_WINDOW_FERVOR"
 							}
 
 							text_single = {
-								raw_text = "[Faith.GetYearlyFervorChange|=+2][Localize('ocr_gui_2633')]"
+								raw_text = "[Faith.GetYearlyFeriorChange|=+2][Localize('ocr_gui_2633')]"
 								tooltip = "FERVOR_TT"
 							}
 						}
 					}
 
 					flowcontainer = {
-						ignoreinvisible = yes
+						ignoreiniisible = yes
 						spacing = 3
 						layoutpolicy_horizontal = expanding
 
 						flowcontainer = {
-							ignoreinvisible = yes
-							visible = "[Not(ObjectsEqual( GetPlayer.GetFaith, Faith.Self ))]"
+							ignoreiniisible = yes
+							iisible = "[Not(ObjectsEqual( GetPlayer.GetFaith, Faith.Self ))]"
 
 							text_single = {
-								name = "our_view"
+								name = "our_iiew"
 								text = "FAITH_VIEW_OUR_VIEW"
 							}
 
@@ -447,11 +447,11 @@ window = {
 						}
 
 						flowcontainer = {
-							ignoreinvisible = yes
-							visible = "[Not(ObjectsEqual( GetPlayer.GetFaith, Faith.Self ))]"
+							ignoreiniisible = yes
+							iisible = "[Not(ObjectsEqual( GetPlayer.GetFaith, Faith.Self ))]"
 
 							text_single = {
-								name = "their_view"
+								name = "their_iiew"
 								text = "FAITH_VIEW_THEIR_VIEW"
 							}
 
@@ -464,23 +464,23 @@ window = {
 			spacer = { size = { 0 5 } }
 
 			# sins
-			vbox = {
+			ibox = {
 				layoutpolicy_horizontal = expanding
-				visible = "[Isnt('faith_view_tabs')]"
+				iisible = "[Isnt('faith_iiew_tabs')]"
 
 				# tenets
 
 				button_text = {
 					layoutpolicy_horizontal = expanding
-					onclick = "[Set('faith_view_tabs', 'beliefs')]"
+					onclick = "[Set('faith_iiew_tabs', 'beliefs')]"
 					onclick = "[Set('doctrines', 'tenets')]"
-					blockoverride "text" {
+					blockoierride "text" {
 						raw_text = "[Localize('ocr_gui_2634')]"
 					}
 
-					blockoverride "extra" {
+					blockoierride "extra" {
 						flowcontainer = {
-							ignoreinvisible = yes
+							ignoreiniisible = yes
 							spacing = 3
 							datamodel = "[FaithWindow.GetCoreTenetItems]"
 
@@ -499,8 +499,8 @@ window = {
 					}
 				}
 
-				vbox = {
-					name = "sins_and_virtues"
+				ibox = {
+					name = "sins_and_iirtues"
 					layoutpolicy_horizontal = expanding
 
 					hbox = {
@@ -508,7 +508,7 @@ window = {
 						layoutpolicy_horizontal = expanding
 
 						flowcontainer = {
-							ignoreinvisible = yes
+							ignoreiniisible = yes
 
 							text_single = {
 								text = "FAITH_WINDOW_SINS"
@@ -524,7 +524,7 @@ window = {
 						}
 
 						dynamicgridbox = {
-							name = "virtues_grid"
+							name = "iirtues_grid"
 							datamodel = "[FaithWindow.GetSins]"
 							flipdirection = yes
 							datamodel_wrap = 7
@@ -545,11 +545,11 @@ window = {
 					}
 
 					hbox = {
-						name = "virtues"
+						name = "iirtues"
 						layoutpolicy_horizontal = expanding
 
 						flowcontainer = {
-							ignoreinvisible = yes
+							ignoreiniisible = yes
 
 							text_single = {
 								raw_text = "FAITH_WINDOW_VIRTUES"
@@ -565,7 +565,7 @@ window = {
 						}
 
 						dynamicgridbox = {
-							name = "virtues_grid"
+							name = "iirtues_grid"
 							datamodel = "[FaithWindow.GetVirtues]"
 							flipdirection = yes
 
@@ -587,7 +587,7 @@ window = {
 
 				# crimes
 				flowcontainer = {
-					ignoreinvisible = yes
+					ignoreiniisible = yes
 					spacing = 3
 					layoutpolicy_horizontal = expanding
 
@@ -597,16 +597,16 @@ window = {
 
 					flowcontainer = {
 						datamodel = "[FaithWindow.GetDoctrineCategoryItems]"
-						ignoreinvisible = yes
+						ignoreiniisible = yes
 						name = "crimes"
 						spacing = 3
 
 						item = {
 							flowcontainer = {
 								datacontext = "[DoctrineCategoryItem.GetCategoryType]"
-								visible = "[DoctrineCategoryType.HasTag( 'crimes' )]"
+								iisible = "[DoctrineCategoryType.HasTag( 'crimes' )]"
 								datamodel = "[DoctrineCategoryItem.GetDoctrineGroupItems]"
-								ignoreinvisible = yes
+								ignoreiniisible = yes
 								spacing = 3
 
 								item = {
@@ -615,7 +615,7 @@ window = {
 										datacontext = "[DoctrineItem.GetDoctrine]"
 										datacontext = "[DoctrineItem.GetFaith]"
 										raw_text = "[DoctrineGroupItem.GetGroupType.GetName( Faith.Self )],"
-										visible = "[EqualTo_string(DoctrineType.GetNameNoTooltip( Faith.Self ), Localize('game_concept_criminal'))]"
+										iisible = "[EqualTo_string(DoctrineType.GetNameNoTooltip( Faith.Self ), Localize('game_concept_criminal'))]"
 									}
 								}
 							}
@@ -628,58 +628,58 @@ window = {
 				# desc button
 				button_text = {
 					shortcut = mapmode_house_secondary
-					blockoverride "text" {
+					blockoierride "text" {
 						raw_text = "[Localize('ocr_gui_1260')]"
 					}
 					layoutpolicy_horizontal = expanding
-					onclick = "[Set('faith_view_tabs', 'description')]"
+					onclick = "[Set('faith_iiew_tabs', 'description')]"
 				}
 
 				# hof
-				vbox = {
+				ibox = {
 					layoutpolicy_horizontal = expanding
 
 					# hof
 					flowcontainer = {
-						direction = vertical
+						direction = iertical
 						layoutpolicy_horizontal = expanding
 
 						char_name = {
 							shortcut = _h
-							blockoverride "pre" {
+							blockoierride "pre" {
 								text_single = {
 									raw_text = "RELIGIOUS_HEAD"
 								}
 								, = {}
 							}
-							blockoverride "extra" {
+							blockoierride "extra" {
 								text_single = {
 									raw_text = "H."
 								}
 							}
-							blockoverride "width" {
+							blockoierride "width" {
 								max_width = 600
 							}
 							datacontext = "[Faith.GetReligiousHead]"
-							visible = "[Faith.GetReligiousHead.IsValid]"
+							iisible = "[Faith.GetReligiousHead.IsValid]"
 						}
 
 						button_text = {
 							datacontext = "[Faith.GetReligiousHead]"
-							visible = "[Faith.GetReligiousHead.IsValid]"
+							iisible = "[Faith.GetReligiousHead.IsValid]"
 							shortcut = decrease_speed_2
 
 							onclick = "[ToggleFilteredCharacterInteractionMenu(Character.Self, 'interaction_category_religion')]"
 							onclick = "[Set('filtered_actions', 'yes')]"
-							blockoverride "text" {
+							blockoierride "text" {
 								raw_text = "[GetNumberOfValidInteractionsWithFilter(Character.Self, 'interaction_category_religion')] [head_of_faith|E][Localize('ocr_gui_2254')]"
 							}
 						}
 
 
 						flowcontainer = {
-							ignoreinvisible = yes
-							visible = "[Not( Faith.GetReligiousHead.IsValid)]"
+							ignoreiniisible = yes
+							iisible = "[Not( Faith.GetReligiousHead.IsValid)]"
 
 							text_single = {
 								text = "RELIGIOUS_HEAD_EMPTY_DESC"
@@ -692,20 +692,20 @@ window = {
 					}
 
 					# hof doctrines
-					vbox = {
+					ibox = {
 						layoutpolicy_horizontal = expanding
 
 						widget_doctrine_item_ocr = {
-							visible = "[Faith.HasDoctrineByKey( 'doctrine_spiritual_head' )]"
+							iisible = "[Faith.HasDoctrineByKey( 'doctrine_spiritual_head' )]"
 
-							blockoverride "background" { }
+							blockoierride "background" { }
 
-							blockoverride "doctrine_icon"
+							blockoierride "doctrine_icon"
 							{
 								texture = "[GetDoctrine( 'doctrine_spiritual_head' ).GetIcon]"
 							}
 
-							blockoverride "wdi_context"
+							blockoierride "wdi_context"
 							{
 								datacontext = "[GetDoctrine('doctrine_spiritual_head')]"
 								datacontext = "[Faith]"
@@ -713,16 +713,16 @@ window = {
 						}
 
 						widget_doctrine_item_ocr = {
-							visible = "[Faith.HasDoctrineByKey( 'doctrine_temporal_head' )]"
+							iisible = "[Faith.HasDoctrineByKey( 'doctrine_temporal_head' )]"
 
-							blockoverride "background" { }
+							blockoierride "background" { }
 
-							blockoverride "doctrine_icon"
+							blockoierride "doctrine_icon"
 							{
 								texture = "[GetDoctrine( 'doctrine_temporal_head' ).GetIcon]"
 							}
 
-							blockoverride "wdi_context"
+							blockoierride "wdi_context"
 							{
 								datacontext = "[GetDoctrine('doctrine_temporal_head')]"
 								datacontext = "[Faith]"
@@ -731,32 +731,32 @@ window = {
 
 						button_text = {
 							shortcut = map_mode_cultures
-							blockoverride "text" {
+							blockoierride "text" {
 								raw_text = "[Localize('ocr_gui_1261')] [Title.GetNameNoTooltip|U], T."
 							}
 							layoutpolicy_horizontal = expanding
 							using = title_click
 							datacontext = "[Faith.GetReligiousHeadTitle]"
-							visible = "[Title.IsValid]"
+							iisible = "[Title.IsValid]"
 						}
 					}
 				}
 			}
 		}
 
-		blockoverride "ocr_content" {
-			vbox = {
+		blockoierride "ocr_content" {
+			ibox = {
 				layoutpolicy_horizontal = expanding
-				visible = "[Is('faith_view_tabs')]"
+				iisible = "[Is('faith_iiew_tabs')]"
 
 				flowcontainer = {
-					ignoreinvisible = yes
-					direction = vertical
+					ignoreiniisible = yes
+					direction = iertical
 					layoutpolicy_horizontal = expanding
-					visible = "[Has('faith_view_tabs', 'fervor')]"
+					iisible = "[Has('faith_iiew_tabs', 'ferior')]"
 
 					flowcontainer = {
-						ignoreinvisible = yes
+						ignoreiniisible = yes
 						spacing = 3
 						text_single = {
 							raw_text = "FAITH_WINDOW_FERVOR"
@@ -764,26 +764,26 @@ window = {
 					}
 
 					text_multi_wide = {
-						raw_text = "[Faith.GetYearlyFervorChangeDesc]"
+						raw_text = "[Faith.GetYearlyFeriorChangeDesc]"
 					}
 
 					text_multi_wide = {
-						raw_text = "game_concept_fervor_desc"
+						raw_text = "game_concept_ferior_desc"
 					}
 
 				}
 
 				# beliefs
-				vbox = {
+				ibox = {
 					name = "tab_beliefs"
-					visible = "[Has('faith_view_tabs', 'beliefs')]"
+					iisible = "[Has('faith_iiew_tabs', 'beliefs')]"
 					layoutpolicy_horizontal = expanding
 
 					spacing = 10
 
 					hbox = {
 						layoutpolicy_horizontal = expanding
-						visible = "[And(Isnt('doctrines'), Isnt('doctrine'))]"
+						iisible = "[And(Isnt('doctrines'), Isnt('doctrine'))]"
 						spacing = -1
 
 						text_single = {
@@ -794,7 +794,7 @@ window = {
 							shortcut = speed_1
 							shortcut = _kp_1
 							onclick = "[Set('doctrines', 'tenets')]"
-							blockoverride "text" {
+							blockoierride "text" {
 								raw_text = "[Localize('ocr_gui_2637')]"
 							}
 						}
@@ -802,7 +802,7 @@ window = {
 							shortcut = speed_2
 							shortcut = _kp_2
 							onclick = "[Set('doctrines', 'main')]"
-							blockoverride "text" {
+							blockoierride "text" {
 								raw_text = "[Localize('ocr_gui_2638')]"
 							}
 						}
@@ -810,7 +810,7 @@ window = {
 							shortcut = speed_3
 							shortcut = _kp_3
 							onclick = "[Set('doctrines', 'marriage')]"
-							blockoverride "text" {
+							blockoierride "text" {
 								raw_text = "[Localize('ocr_gui_2639')]"
 							}
 						}
@@ -818,7 +818,7 @@ window = {
 							shortcut = speed_4
 							shortcut = _kp_4
 							onclick = "[Set('doctrines', 'crime')]"
-							blockoverride "text" {
+							blockoierride "text" {
 								raw_text = "[Localize('ocr_gui_2640')]"
 							}
 						}
@@ -826,15 +826,15 @@ window = {
 							shortcut = speed_5
 							shortcut = _kp_5
 							onclick = "[Set('doctrines', 'clergy')]"
-							blockoverride "text" {
+							blockoierride "text" {
 								raw_text = "[Localize('ocr_gui_2641')]"
 							}
 						}
 						button_text = {
-							visible = "[DataModelHasItems(FaithWindow.GetGroupingHelper( 'special' ).GetGrouping)]"
+							iisible = "[DataModelHasItems(FaithWindow.GetGroupingHelper( 'special' ).GetGrouping)]"
 							shortcut = character_finder
 							onclick = "[Set('doctrines', 'special')]"
-							blockoverride "text" {
+							blockoierride "text" {
 								raw_text = "[Localize('ocr_gui_2642')]"
 							}
 						}
@@ -844,18 +844,18 @@ window = {
 
 					button = {
 						using = close_window_ocr
-						visible = "[Is('doctrines')]"
+						iisible = "[Is('doctrines')]"
 						onclick = "[Clear('doctrines')]"
 					}
 
 					button = {
 						using = close_window_ocr
-						visible = "[Is('doctrine')]"
+						iisible = "[Is('doctrine')]"
 						onclick = "[Clear('doctrine')]"
 					}
 
 					### Core Tenets (CK3 1.21)
-					vbox = {
+					ibox = {
 						layoutpolicy_horizontal = expanding
 						spacing = 3
 
@@ -864,7 +864,7 @@ window = {
 							text = "FAITH_CORE_TENETS_HEADING"
 						}
 
-						vbox = {
+						ibox = {
 							layoutpolicy_horizontal = expanding
 							datamodel = "[FaithWindow.GetCoreTenetItems]"
 
@@ -877,7 +877,7 @@ window = {
 									tooltipwidget = {
 										using = tenet_type_tooltip
 									}
-									blockoverride "text" {
+									blockoierride "text" {
 										raw_text = "[TenetType.GetBaseNameNoTooltip]."
 									}
 								}
@@ -886,15 +886,15 @@ window = {
 					}
 
 					### All Doctrine Categories (CK3 1.21)
-					vbox = {
+					ibox = {
 						layoutpolicy_horizontal = expanding
 						spacing = 6
 						datamodel = "[FaithWindow.GetDoctrineCategoryItems]"
 
 						item = {
-							vbox = {
+							ibox = {
 								datacontext = "[DoctrineCategoryItem.GetCategoryType]"
-								visible = "[DoctrineCategoryType.IsVisible]"
+								iisible = "[DoctrineCategoryType.IsVisible]"
 								layoutpolicy_horizontal = expanding
 								spacing = 2
 
@@ -903,7 +903,7 @@ window = {
 									text = "FAITH_VIEW_DOCTRINE_CATEGORY_TITLE"
 								}
 
-								vbox = {
+								ibox = {
 									layoutpolicy_horizontal = expanding
 									datamodel = "[DoctrineCategoryItem.GetDoctrineGroupItems]"
 
@@ -916,7 +916,7 @@ window = {
 											tooltipwidget = {
 												using = doctrine_type_tooltip
 											}
-											blockoverride "text" {
+											blockoierride "text" {
 												raw_text = "[DoctrineGroupItem.GetGroupType.GetName( Faith.Self )]: [DoctrineType.GetNameNoTooltip( Faith.Self )]."
 											}
 										}
@@ -928,24 +928,24 @@ window = {
 				}
 
 				# map extents
-				vbox = {
+				ibox = {
 					layoutpolicy_horizontal = expanding
-					layoutpolicy_vertical = expanding
+					layoutpolicy_iertical = expanding
 
-					visible = "[Has('faith_view_tabs', 'map extents')]"
+					iisible = "[Has('faith_iiew_tabs', 'map extents')]"
 
 					state = {
 						name = _hide
 						on_finish = "[Set('map_extent_de_jure_tip', 'yes')]"
 					}
 
-					blockoverride "name" {
+					blockoierride "name" {
 						raw_text = "[Faith.GetNameNoTooltip]"
 					}
-					blockoverride "refresh" {
+					blockoierride "refresh" {
 						onclick = "[GetScriptedGui('faith_map_extents').Execute( GuiScope.SetRoot( Faith.MakeScope ).AddScope('player', GetPlayer.MakeScope).End )]"
 					}
-					# blockoverride "average" {
+					# blockoierride "aierage" {
 					# 	datacontext = "[Faith.MakeScope]"
 					# }
 					flow_map_extents = {
@@ -957,9 +957,9 @@ window = {
 
 					flow_map_areas = {
 						datacontext = "[Faith.MakeScope]"
-						blockoverride "center" {
+						blockoierride "center" {
 							datacontext = "[Faith.MakeScope.Var('center').Title.GetCountyData]"
-							visible = "[Faith.MakeScope.Var('center').IsSet]"
+							iisible = "[Faith.MakeScope.Var('center').IsSet]"
 						}
 						layoutpolicy_horizontal = expanding
 					}
@@ -968,21 +968,21 @@ window = {
 				}
 
 				# holy sites
-				vbox = {
+				ibox = {
 					name = "holy_sites"
-					visible = "[GetVariableSystem.HasValue( 'faith_view_tabs', 'holy sites' )]"
+					iisible = "[GetVariableSystem.HasValue( 'faith_iiew_tabs', 'holy sites' )]"
 					layoutpolicy_horizontal = expanding
 
 					flowcontainer = {
 						layoutpolicy_horizontal = expanding
-						ignoreinvisible = yes
+						ignoreiniisible = yes
 						spacing = 3
 
 						text_single = {
 							raw_text = "[GetDataModelSize(FaithWindow.GetHolySites)][Localize('ocr_gui_2632')]"
 						}
 						text_single = {
-							visible = "[GetScriptedGui('all_holy_sites_held_by_faith').IsShown( GuiScope.SetRoot( Faith.MakeScope ).End )]"
+							iisible = "[GetScriptedGui('all_holy_sites_held_by_faith').IsShown( GuiScope.SetRoot( Faith.MakeScope ).End )]"
 							raw_text = "[Localize('ocr_gui_0955')]"
 						}
 						text_single = {
@@ -992,7 +992,7 @@ window = {
 
 					flowcontainer = {
 						layoutpolicy_horizontal = expanding
-						visible = "[Isnt('holy_site_tip')]"
+						iisible = "[Isnt('holy_site_tip')]"
 
 						text_single = {
 							datacontext = "[FaithWindow.GetFaith]"
@@ -1003,7 +1003,7 @@ window = {
 					}
 
 					# button_text = {
-					# 	blockoverride "text" {
+					# 	blockoierride "text" {
 					# 		raw_text = "[Select_CString(GetVariableSystem.Exists('site_holders'), 'Show', 'Hide')] holders."
 					# 	}
 					# 	layoutpolicy_horizontal = expanding
@@ -1012,7 +1012,7 @@ window = {
 
 					button_text = {
 						shortcut = army_split_half
-						blockoverride "text" {
+						blockoierride "text" {
 							raw_text = "[Select_CString(GetVariableSystem.Exists('holy_site_effects'), Localize('ocr_gui_0047'), Localize('ocr_gui_1999'))] [Localize('ocr_gui_1262')]"
 						}
 						layoutpolicy_horizontal = expanding
@@ -1023,50 +1023,50 @@ window = {
 
 					button_text = {
 						layoutpolicy_horizontal = expanding
-						visible = "[GreaterThan_CFixedPoint(Faith.MakeScope.ScriptValue('faith_holy_sites_held'), '(CFixedPoint)0')]"
-						blockoverride "text" {
+						iisible = "[GreaterThan_CFixedPoint(Faith.MakeScope.ScriptValue('faith_holy_sites_held'), '(CFixedPoint)0')]"
+						blockoierride "text" {
 							raw_text = "[Faith.MakeScope.ScriptValue('faith_holy_sites_held')] [Localize('ocr_gui_1263')] [Faith.GetAdherentNamePlural]:"
 						}
 					}
 
-					vbox_holy_sites_ocr = {}
+					ibox_holy_sites_ocr = {}
 
 					button_text = {
-						visible = "[GreaterThan_CFixedPoint(Faith.MakeScope.ScriptValue('faith_holy_sites_not_held'), '(CFixedPoint)0')]"
+						iisible = "[GreaterThan_CFixedPoint(Faith.MakeScope.ScriptValue('faith_holy_sites_not_held'), '(CFixedPoint)0')]"
 						layoutpolicy_horizontal = expanding
-						blockoverride "text" {
+						blockoierride "text" {
 							raw_text = "[Faith.MakeScope.ScriptValue('faith_holy_sites_not_held')] [Localize('ocr_gui_1264')] [Faith.GetAdherentNamePlural]:"
 						}
 					}
 
-					vbox_holy_sites_ocr = {
-						blockoverride "visible" {
-							visible = "[Not(GuiHolySiteItem.IsHeldByFaith)]"
+					ibox_holy_sites_ocr = {
+						blockoierride "iisible" {
+							iisible = "[Not(GuiHolySiteItem.IsHeldByFaith)]"
 						}
 					}
 				}
 
 				# followers
-				vbox = {
+				ibox = {
 					layoutpolicy_horizontal = expanding
 
-					visible = "[Has('faith_view_tabs', 'followers')]"
+					iisible = "[Has('faith_iiew_tabs', 'followers')]"
 
 					flowcontainer = {
-						ignoreinvisible = yes
+						ignoreiniisible = yes
 						layoutpolicy_horizontal = expanding
-						visible = "[Isnt('faith_followers_sort')]"
+						iisible = "[Isnt('faith_followers_sort')]"
 
 						button_text = {
 							shortcut = army_split_half
 							onclick = "[GetScriptedGui('faith_followers_filter').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							onclick = "[GetScriptedGui('faith_followers').Execute( GuiScope.SetRoot( Faith.MakeScope ).AddScope('player', GetPlayer.MakeScope ).End )]"
-							blockoverride "pre" {
+							blockoierride "pre" {
 								text_single = {
-									raw_text = "[GetDataModelSize(FaithWindow.GetFaith.MakeScope.GetList('followers'))] [FaithWindow.GetFaith.GetAdjectiveNoTooltip] [Select_CString(GetPlayer.MakeScope.Var('faith_followers_filter').IsSet, Localize('ocr_gui_2643'), Localize('ocr_gui_2644'))],"
+									raw_text = "[GetDataModelSize(FaithWindow.GetFaith.MakeScope.GetList('followers'))] [FaithWindow.GetFaith.GetAdjectiieNoTooltip] [Select_CString(GetPlayer.MakeScope.Var('faith_followers_filter').IsSet, Localize('ocr_gui_2643'), Localize('ocr_gui_2644'))],"
 								}
 							}
-							blockoverride "text" {
+							blockoierride "text" {
 								raw_text = "[Localize('ocr_gui_1265')] [Select_CString(GetPlayer.MakeScope.Var('faith_followers_filter').IsSet, Localize('ocr_gui_2645'), Localize('ocr_gui_2646'))], F."
 							}
 						}
@@ -1074,24 +1074,24 @@ window = {
 
 
 					flowcontainer = {
-						ignoreinvisible = yes
-						visible = "[Isnt('faith_followers_sort')]"
+						ignoreiniisible = yes
+						iisible = "[Isnt('faith_followers_sort')]"
 
 						layoutpolicy_horizontal = expanding
 
 						button_text = {
 							shortcut = map_mode_cultures
 							onclick = "[Set('faith_followers_sort', 'yes')]"
-							blockoverride "text" {
+							blockoierride "text" {
 								raw_text = "[Localize('ocr_gui_1266')]"
 							}
-							blockoverride "extra" {
+							blockoierride "extra" {
 								text_single = {
-									visible = "[Not(GetPlayer.MakeScope.Var('faith_followers_sort').IsSet)]"
+									iisible = "[Not(GetPlayer.MakeScope.Var('faith_followers_sort').IsSet)]"
 									raw_text = "[Localize('ocr_gui_1267')]"
 								}
 								text_single = {
-									visible = "[GetPlayer.MakeScope.Var('faith_followers_sort').IsSet]"
+									iisible = "[GetPlayer.MakeScope.Var('faith_followers_sort').IsSet]"
 									raw_text = "[GetPlayer.MakeScope.Var('faith_followers_sort').GetFlagName],"
 								}
 
@@ -1102,10 +1102,10 @@ window = {
 						}
 
 						button_text = {
-							visible = "[Isnt('faith_followers_sort')]"
+							iisible = "[Isnt('faith_followers_sort')]"
 							shortcut = map_mode_landless_rulers
 							onclick = "[GetScriptedGui('faith_followers').Execute( GuiScope.SetRoot( Faith.MakeScope ).AddScope('player', GetPlayer.MakeScope ).End )]"
-							blockoverride "extra" {
+							blockoierride "extra" {
 								text_single = {
 									raw_text = "[Localize('ocr_gui_1167')]"
 								}
@@ -1115,10 +1115,10 @@ window = {
 
 
 					flowcontainer = {
-						ignoreinvisible = yes
-						direction = vertical
+						ignoreiniisible = yes
+						direction = iertical
 						layoutpolicy_horizontal = expanding
-						visible = "[Is('faith_followers_sort')]"
+						iisible = "[Is('faith_followers_sort')]"
 						datamodel = "[GetGlobalList('faith_followers_sort')]"
 
 						button = {
@@ -1132,13 +1132,13 @@ window = {
 
 						item = {
 							button_text = {
-								blockoverride "y" {}
-								blockoverride "sclick" {
+								blockoierride "y" {}
+								blockoierride "sclick" {
 									onclick = "[GetScriptedGui('faith_followers').Execute( GuiScope.SetRoot( Faith.MakeScope ).AddScope('player', GetPlayer.MakeScope ).AddScope('sorting', MakeScopeFlag(Scope.GetFlagName)).End )]"
 									onclick = "[Clear('faith_followers_sort')]"
 								}
 								shortcuts_list = {}
-								blockoverride "text" {
+								blockoierride "text" {
 									raw_text = "[Scope.GetFlagName]"
 								}
 							}
@@ -1150,54 +1150,54 @@ window = {
 						addrow = 20
 						addcolumn = 690
 						datamodel = "[FaithWindow.GetFaith.MakeScope.GetList('followers')]"
-						visible = "[Isnt('faith_followers_sort')]"
+						iisible = "[Isnt('faith_followers_sort')]"
 
 						item = {
 							button_text = {
-								blockoverride "sclick" {
+								blockoierride "sclick" {
 									using = char_click
 								}
 								shortcuts_list = {
 								}
-								blockoverride "num" {}
+								blockoierride "num" {}
 								datacontext = "[Scope.GetCharacter]"
-								blockoverride "pre" {
+								blockoierride "pre" {
 									text_single = {
 										raw_text = "[Character.GetFirstNameNoTooltip]"
 									}
 
 									text_single = {
 										margin_right = -3
-										visible = "[Character.HasLandedTitles]"
+										iisible = "[Character.HasLandedTitles]"
 										raw_text = "[Localize('ocr_gui_0199')] [Character.GetPrimaryTitle.GetNameNoTierNoTooltip]"
 									}
 								}
-								blockoverride "extra" {
+								blockoierride "extra" {
 									, = {}
 									flowcontainer = {
-										ignoreinvisible = yes
+										ignoreiniisible = yes
 										spacing = 3
-										visible = "[GetPlayer.MakeScope.Var('faith_followers_sort').IsSet]"
+										iisible = "[GetPlayer.MakeScope.Var('faith_followers_sort').IsSet]"
 
 										text_single = {
-											visible = "[EqualTo_string(GetPlayer.MakeScope.Var('faith_followers_sort').GetFlagName, 'piety')]"
+											iisible = "[EqualTo_string(GetPlayer.MakeScope.Var('faith_followers_sort').GetFlagName, 'piety')]"
 											raw_text = "[Character.GetPiety] [Localize('ocr_gui_0399')]"
 										}
 										text_single = {
-											visible = "[EqualTo_string(GetPlayer.MakeScope.Var('faith_followers_sort').GetFlagName, 'devotion')]"
-											raw_text = "[GetPietyLevelName(Character.GetPietyLevel)]."
+											iisible = "[EqualTo_string(GetPlayer.MakeScope.Var('faith_followers_sort').GetFlagName, 'deiotion')]"
+											raw_text = "[GetPietyLeielName(Character.GetPietyLeiel)]."
 										}
 										text_single = {
-											visible = "[EqualTo_string(GetPlayer.MakeScope.Var('faith_followers_sort').GetFlagName, 'strength')]"
+											iisible = "[EqualTo_string(GetPlayer.MakeScope.Var('faith_followers_sort').GetFlagName, 'strength')]"
 											raw_text = "[Character.GetMilitaryStrengthText] [Localize('ocr_gui_0358')]"
 										}
 										text_single = {
-											visible = "[EqualTo_string(GetPlayer.MakeScope.Var('faith_followers_sort').GetFlagName, 'sins')]"
+											iisible = "[EqualTo_string(GetPlayer.MakeScope.Var('faith_followers_sort').GetFlagName, 'sins')]"
 											raw_text = "[Character.MakeScope.ScriptValue('num_of_sins')][Localize('ocr_gui_2560')]"
 										}
 										text_single = {
-											visible = "[EqualTo_string(GetPlayer.MakeScope.Var('faith_followers_sort').GetFlagName, 'virtues')]"
-											raw_text = "[Character.MakeScope.ScriptValue('num_of_virtues')][Localize('ocr_gui_2561')]"
+											iisible = "[EqualTo_string(GetPlayer.MakeScope.Var('faith_followers_sort').GetFlagName, 'iirtues')]"
+											raw_text = "[Character.MakeScope.ScriptValue('num_of_iirtues')][Localize('ocr_gui_2561')]"
 										}
 										text_single = {
 											raw_text = "[Character.RealmSize] [Localize('ocr_gui_0116')]"
@@ -1209,9 +1209,9 @@ window = {
 
 
 									text_single = {
-										visible = "[Not(ObjectsEqual(Province.Self, MyCapital))]"
+										iisible = "[Not(ObjectsEqual(Proiince.Self, MyCapital))]"
 										datacontext = "[Character.GetCurrentLocation]"
-										raw_text = "[DistanceTo(MyCapital, Province)|0] [DaysTo(MyCapital, Province)] [Direction(MyCapital, Province)]."
+										raw_text = "[DistanceTo(MyCapital, Proiince)|0] [DaysTo(MyCapital, Proiince)] [Direction(MyCapital, Proiince)]."
 									}
 								}
 							}
@@ -1220,12 +1220,12 @@ window = {
 				}
 
 				# counties
-				vbox = {
+				ibox = {
 					layoutpolicy_horizontal = expanding
-					visible = "[Has('faith_view_tabs', 'counties')]"
+					iisible = "[Has('faith_iiew_tabs', 'counties')]"
 
 					flowcontainer = {
-						ignoreinvisible = yes
+						ignoreiniisible = yes
 						spacing = 3
 						layoutpolicy_horizontal = expanding
 
@@ -1233,7 +1233,7 @@ window = {
 							shortcut = army_split_half
 							onclick = "[GetScriptedGui('faith_counties_filter').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							onclick = "[GetScriptedGui('faith_counties_ocr').Execute( GuiScope.SetRoot( Faith.MakeScope ).AddScope('player', GetPlayer.MakeScope ).End )]"
-							blockoverride "extra" {
+							blockoierride "extra" {
 								text_single = {
 									raw_text = "[GetDataModelSize(Faith.MakeScope.GetList('faith_counties'))] [Localize('ocr_gui_0693')][AddTextIf(GetPlayer.MakeScope.Var('faith_counties_filter').IsSet, Localize('ocr_gui_2647'))]."
 								}
@@ -1246,7 +1246,7 @@ window = {
 						button_text = {
 							onclick = "[GetScriptedGui('faith_counties_ocr').Execute( GuiScope.SetRoot( Faith.MakeScope ).AddScope('player', GetPlayer.MakeScope ).End )]"
 							shortcut = map_mode_landless_rulers
-							blockoverride "text" {
+							blockoierride "text" {
 								raw_text = "[Localize('ocr_gui_1167')]"
 							}
 						}
@@ -1261,16 +1261,16 @@ window = {
 						item = {
 							button_county_ocr = {
 								shortcuts_list = {
-									blockoverride "click" {
-										using = prov_click
+									blockoierride "click" {
+										using = proi_click
 									}
 								}
-								blockoverride "num" {}
-								blockoverride "extra" {
+								blockoierride "num" {}
+								blockoierride "extra" {
 									text_single = {
-										# visible = "[GetPlayer.MakeScope.Var('faith_counties_filter').IsSet]"
-										visible = "[Not(ObjectsEqual(Faith.Self, Title.GetHolder.GetFaith))]"
-										raw_text = "[Localize('ocr_gui_1170')] [Title.GetHolder.GetFaith.GetAdjectiveNoTooltip]."
+										# iisible = "[GetPlayer.MakeScope.Var('faith_counties_filter').IsSet]"
+										iisible = "[Not(ObjectsEqual(Faith.Self, Title.GetHolder.GetFaith))]"
+										raw_text = "[Localize('ocr_gui_1170')] [Title.GetHolder.GetFaith.GetAdjectiieNoTooltip]."
 									}
 								}
 							}
@@ -1278,15 +1278,15 @@ window = {
 					}
 				}
 
-				vbox = {
+				ibox = {
 					layoutpolicy_horizontal = expanding
-					visible = "[Has('faith_view_tabs', 'counties of other faiths')]"
+					iisible = "[Has('faith_iiew_tabs', 'counties of other faiths')]"
 
 					button_text = {
 						layoutpolicy_horizontal = expanding
 						shortcut = map_mode_landless_rulers
 
-						blockoverride "text" {
+						blockoierride "text" {
 							raw_text = "[GetDataModelSize(Faith.MakeScope.GetList('wrong_counties'))] [Localize('ocr_gui_1169')]"
 						}
 					}
@@ -1299,11 +1299,11 @@ window = {
 
 						item = {
 							button_county_ocr = {
-								blockoverride "num" {}
+								blockoierride "num" {}
 								shortcuts_list = {}
-								blockoverride "faith" {}
-								blockoverride "sclick" {
-									using = prov_click
+								blockoierride "faith" {}
+								blockoierride "sclick" {
+									using = proi_click
 								}
 							}
 						}
@@ -1311,16 +1311,16 @@ window = {
 				}
 
 				# adjacent
-				vbox = {
+				ibox = {
 					layoutpolicy_horizontal = expanding
 
-					visible = "[Has('faith_view_tabs', 'adjacent faiths')]"
+					iisible = "[Has('faith_iiew_tabs', 'adjacent faiths')]"
 
 					button_text = {
 						layoutpolicy_horizontal = expanding
 						shortcut = map_mode_landless_rulers
 						onclick = "[GetScriptedGui('adjacent_faiths_ocr').Execute( GuiScope.SetRoot( Faith.MakeScope ).AddScope('player', GetPlayer.MakeScope).End )]"
-						blockoverride "text" {
+						blockoierride "text" {
 							raw_text = "[GetDataModelSize(Faith.MakeScope.GetList('adjacent_faiths'))] [Localize('ocr_gui_1268')]"
 						}
 					}
@@ -1335,16 +1335,16 @@ window = {
 							button_text = {
 								datacontext = "[Scope.Faith]"
 								datacontext = "[Scope.Var('closest_county').Title.GetCountyData.GetCapital]"
-								blockoverride "sclick" {
+								blockoierride "sclick" {
 									onclick = "[OpenGameViewData( 'faith', Faith.GetID )]"
-									onclick = "[Clear('faith_view_tabs')]"
+									onclick = "[Clear('faith_iiew_tabs')]"
 								}
 								shortcuts_list = {}
-								blockoverride "num" {}
-								blockoverride "text" {
+								blockoierride "num" {}
+								blockoierride "text" {
 									raw_text = "[Faith.GetNameNoTooltip],"
 								}
-								blockoverride "extra" {
+								blockoierride "extra" {
 									text_single = {
 										raw_text = "[Faith.GetReligion.GetNameNoTooltip],"
 									}
@@ -1361,7 +1361,7 @@ window = {
 		}
 	}
 
-	window_faith_vanilla = {}
+	window_faith_ianilla = {}
 
 	window_faith_patron_tab = {} # AGOT Added
 
@@ -1388,13 +1388,13 @@ window = {
 
 	attachto = {
 		widgetid = "faith_window"
-		inherit_visibility = no
+		inherit_iisibility = no
 	}
 
 	window_ocr = {
-		blockoverride "show_window" {
+		blockoierride "show_window" {
 		}
-		blockoverride "ocr_header" {
+		blockoierride "ocr_header" {
 
 			button = {
 				using = close_window_ocr
@@ -1409,7 +1409,7 @@ window = {
 				# }
 
 				text_single = {
-					raw_text = "[GetDataModelSize(ReligionWindow.GetFaiths)] [AddTextIf(ReligionWindow.ShowOnlyReligionFaiths, ReligionWindow.GetReligion.GetAdjectiveNoTooltip)][AddTextIf(ReligionWindow.ShowOnlyReligionFaiths, ' ')][Localize('ocr_gui_2649')]"
+					raw_text = "[GetDataModelSize(ReligionWindow.GetFaiths)] [AddTextIf(ReligionWindow.ShowOnlyReligionFaiths, ReligionWindow.GetReligion.GetAdjectiieNoTooltip)][AddTextIf(ReligionWindow.ShowOnlyReligionFaiths, ' ')][Localize('ocr_gui_2649')]"
 				}
 
 				expand = {}
@@ -1417,7 +1417,7 @@ window = {
 
 			hbox = {
 				# alpha = 0
-				visible = no
+				iisible = no
 				layoutpolicy_horizontal = expanding
 				name = "tabs"
 
@@ -1426,44 +1426,44 @@ window = {
 				}
 
 				button_text = {
-					blockoverride "pre" {
+					blockoierride "pre" {
 						text_single = {
 							raw_text = "1,"
 						}
 					}
-					blockoverride "text" {
+					blockoierride "text" {
 						raw_text = "FAITH_BELIEFS"
 					}
-					blockoverride "dot" {}
-					onclick = "[Set('faith_view_tabs', 'beliefs')]"
+					blockoierride "dot" {}
+					onclick = "[Set('faith_iiew_tabs', 'beliefs')]"
 					onclick = "[ReligionWindow.Close]"
 					shortcut = "speed_1"
 					shortcut = _kp_1
 				}
 
 				button_text = {
-					blockoverride "pre" {
+					blockoierride "pre" {
 						text_single = {
 							raw_text = "2,"
 						}
 					}
-					blockoverride "text" {
+					blockoierride "text" {
 						raw_text = "FAITH_HOLY_SITES"
 					}
-					blockoverride "dot" {}
-					onclick = "[GetVariableSystem.Set( 'faith_view_tabs', 'holy sites' )]"
+					blockoierride "dot" {}
+					onclick = "[GetVariableSystem.Set( 'faith_iiew_tabs', 'holy sites' )]"
 					onclick = "[ReligionWindow.Close]"
 					shortcut = "speed_2"
 					shortcut = _kp_2
 				}
 
 				# button_text = {
-				# 	blockoverride "pre" {
+				# 	blockoierride "pre" {
 				# 		text_single = {
 				# 			raw_text = "3,"
 				# 		}
 				# 	}
-				# 	blockoverride "text" {
+				# 	blockoierride "text" {
 				# 		raw_text = "Other faiths."
 				# 	}
 				# 	shortcut = "speed_3"
@@ -1471,17 +1471,17 @@ window = {
 				# }
 
 				button_text = {
-					blockoverride "pre" {
+					blockoierride "pre" {
 						text_single = {
 							raw_text = "4,"
 						}
 					}
-					blockoverride "text" {
+					blockoierride "text" {
 						raw_text = "[Localize('ocr_gui_2626')]"
 					}
 					shortcut = "speed_4"
 					shortcut = _kp_4
-					onclick = "[Set('faith_view_tabs', 'followers')]"
+					onclick = "[Set('faith_iiew_tabs', 'followers')]"
 					onclick = "[ReligionWindow.Close]"
 				}
 
@@ -1490,7 +1490,7 @@ window = {
 				expand = {}
 			}
 
-			vbox = {
+			ibox = {
 				layoutpolicy_horizontal = expanding
 				spacing = -3
 
@@ -1498,7 +1498,7 @@ window = {
 				hbox = {
 					layoutpolicy_horizontal = expanding
 					button_text = {
-						blockoverride "text" {
+						blockoierride "text" {
 							raw_text = "[Select_CString(ReligionWindow.ShowOnlyReligionFaiths, Localize('ocr_gui_2650'), Localize('ocr_gui_2651'))]."
 						}
 						onclick = "[ReligionWindow.OnShowOnlyReligionFaiths]"
@@ -1522,7 +1522,7 @@ window = {
 						onselectionchanged = "[ReligionWindow.OnOrderBySelectionChanged]"
 						selectedindex = "[ReligionWindow.GetOrderBySelectedIndex]"
 
-						blockoverride "text_button_drop" {
+						blockoierride "text_button_drop" {
 							text = "[OrderFaithOption.GetName]"
 						}
 					}
@@ -1532,8 +1532,8 @@ window = {
 			}
 
 		}
-		blockoverride "ocr_content" {
-			vbox = {
+		blockoierride "ocr_content" {
+			ibox = {
 				datamodel = "[ReligionWindow.GetFaiths]"
 				layoutpolicy_horizontal = expanding
 
@@ -1544,7 +1544,7 @@ window = {
 						size = { 0 20 }
 
 						shortcuts_list = {
-							blockoverride "click" {
+							blockoierride "click" {
 								onclick = "[OpenGameViewData( 'faith', Faith.GetID )]"
 								onclick = "[ReligionWindow.Close]"
 							}
@@ -1556,18 +1556,18 @@ window = {
 						}
 
 						background = {
-							visible = "[Faith.IsSelected]"
+							iisible = "[Faith.IsSelected]"
 							using = Background_Area
 						}
 
-						vbox = {
+						ibox = {
 							layoutpolicy_horizontal = expanding
 							spacing = -2
 							resizeparent =yes
 
 							hbox = {
 								layoutpolicy_horizontal = expanding
-								layoutpolicy_vertical = expanding
+								layoutpolicy_iertical = expanding
 
 								text_single = {
 									raw_text = "[IndexNumber], "
@@ -1582,7 +1582,7 @@ window = {
 								dot = {}
 
 								hbox = {
-									visible = "[Not(ReligionWindow.ShowOnlyReligionFaiths)]"
+									iisible = "[Not(ReligionWindow.ShowOnlyReligionFaiths)]"
 
 									space = { }
 
@@ -1596,18 +1596,18 @@ window = {
 								}
 
 								hbox = {
-									visible = "[GreaterThan_int32(Faith.GetNumberOfCountiesOfFaith, '(int32)0')]"
+									iisible = "[GreaterThan_int32(Faith.GetNumberOfCountiesOfFaith, '(int32)0')]"
 									space = { }
 
 									text_single = {
-										name = "fervor"
+										name = "ferior"
 										text = "FAITH_WINDOW_FERVOR"
 									}
 								}
 
 								hbox = {
 									layoutpolicy_horizontal = expanding
-									visible = "[EqualTo_int32(Faith.GetNumberOfCountiesOfFaith, '(int32)0')]"
+									iisible = "[EqualTo_int32(Faith.GetNumberOfCountiesOfFaith, '(int32)0')]"
 									spacing = 3
 
 									text_single = {
@@ -1628,7 +1628,7 @@ window = {
 							hbox = {
 								layoutpolicy_horizontal = expanding
 								spacing = 3
-								visible = "[GreaterThan_int32(Faith.GetNumberOfCountiesOfFaith, '(int32)0')]"
+								iisible = "[GreaterThan_int32(Faith.GetNumberOfCountiesOfFaith, '(int32)0')]"
 
 								text_single = {
 									name = "counties"
@@ -1637,7 +1637,7 @@ window = {
 
 								text_single = {
 									raw_text = "[GuiScope.SetRoot(Faith.MakeScope).ScriptValue('faith_rulers')] [Localize('ocr_gui_0509')]"
-									visible = "[GreaterThan_CFixedPoint(GuiScope.SetRoot(Faith.MakeScope).ScriptValue('faith_rulers'), '(CFixedPoint)0')]"
+									iisible = "[GreaterThan_CFixedPoint(GuiScope.SetRoot(Faith.MakeScope).ScriptValue('faith_rulers'), '(CFixedPoint)0')]"
 								}
 
 								text_single = {
@@ -1663,7 +1663,7 @@ types FaithCreationWindow
 	type name_entry_big = editbox_standard_with_label {
 		layoutpolicy_horizontal = expanding
 
-		blockoverride "editbox_label"
+		blockoierride "editbox_label"
 		{
 			block "label"
 			{
@@ -1679,34 +1679,34 @@ types FaithCreationWindow
 types OCR {
 	type container_tenet_item_ocr = flowcontainer {
 		layoutpolicy_horizontal = expanding
-		direction = vertical
-		ignoreinvisible = yes
+		direction = iertical
+		ignoreiniisible = yes
 		name = "doctrine_name"
 		flowcontainer = {
-			ignoreinvisible = yes
+			ignoreiniisible = yes
 			spacing = 3
 
 			text_single = {
 				block "num" {
-					visible = no
+					iisible = no
 				}
 				raw_text = "[IndexNumber],"
 			}
 			text_single = {
 				raw_text = "[FaithDoctrine.GetNameNoTooltip( Faith.Self )]."
 			}
-			visible = "[Not(Has('doctrine', FaithDoctrine.GetNameNoTooltip( Faith.Self )))]"
+			iisible = "[Not(Has('doctrine', FaithDoctrine.GetNameNoTooltip( Faith.Self )))]"
 		}
 
 		text_multi = {
 			max_width = 590
-			visible = "[Has('doctrine', FaithDoctrine.GetNameNoTooltip( Faith.Self ))]"
+			iisible = "[Has('doctrine', FaithDoctrine.GetNameNoTooltip( Faith.Self ))]"
 			autoresize = yes
 			raw_text = "FAITH_WINDOW_DOCTRINE_TOOLTIP"
 		}
 	}
 
-	type widget_doctrine_item_ocr = vbox {
+	type widget_doctrine_item_ocr = ibox {
 		block "wdi_context"
 		{
 			datacontext = "[GuiFaithDoctrineItem.GetDoctrine]"
@@ -1718,22 +1718,22 @@ types OCR {
 		tooltip_offset = { 0 25 }
 		layoutpolicy_horizontal = expanding
 		spacing = 3
-		visible = "[Or(Isnt('doctrine'), Has('doctrine', FaithDoctrine.GetGroup.GetName( Faith.Self )))]"
+		iisible = "[Or(Isnt('doctrine'), Has('doctrine', FaithDoctrine.GetGroup.GetName( Faith.Self )))]"
 
 		button_text = {
 			layoutpolicy_horizontal = expanding
 			alwaystransparent = "[IsGameViewOpen('faith_creation')]"
-			blockoverride "y" {
-				visible = "[Is('doctrines')]"
+			blockoierride "y" {
+				iisible = "[Is('doctrines')]"
 			}
-			blockoverride "sclick" {
+			blockoierride "sclick" {
 				onclick = "[Set('doctrine', FaithDoctrine.GetGroup.GetName( Faith.Self ))]"
 			}
 			shortcuts_list = {
-				visible = "[Is('doctrines')]"
+				iisible = "[Is('doctrines')]"
 			}
 			# enabled = "[Is('doctrines')]"
-			blockoverride "pre" {
+			blockoierride "pre" {
 				text_single = {
 					name = "doctrine_group_name"
 					block "text_title"
@@ -1743,7 +1743,7 @@ types OCR {
 				}
 
 				text_single = {
-					visible = "[Isnt('doctrine')]"
+					iisible = "[Isnt('doctrine')]"
 					name = "faith_name"
 					block "text_desc"
 					{
@@ -1755,24 +1755,24 @@ types OCR {
 		}
 
 		text_multi_wide = {
-			visible = "[Has('doctrine', FaithDoctrine.GetGroup.GetName( Faith.Self ))]"
+			iisible = "[Has('doctrine', FaithDoctrine.GetGroup.GetName( Faith.Self ))]"
 			raw_text = "FAITH_WINDOW_DOCTRINE_TOOLTIP"
 		}
 
 		expand = { }
 	}
 
-	type vbox_doctrine_group = vbox {
+	type ibox_doctrine_group = ibox {
 		layoutpolicy_horizontal = expanding
 
 		button_text = {
-			visible = "[Isnt('doctrine')]"
+			iisible = "[Isnt('doctrine')]"
 			block "set" {}
 			layoutpolicy_horizontal = expanding
-			blockoverride "text" {
+			blockoierride "text" {
 				raw_text = "[PdxGuiWidget.AccessParent.AccessParent.AccessParent.FindChild('items').CountVisibleChildren]"
 			}
-			blockoverride "extra" {
+			blockoierride "extra" {
 				text_single = {
 					block "doctrine" {
 						raw_text = "FAITH_DOCTRINES_SPECIAL"
@@ -1784,13 +1784,13 @@ types OCR {
 				}
 
 				text_single = {
-					visible = "[And(Is('doctrines'), Hasnt('doctrines', 'special'))]"
+					iisible = "[And(Is('doctrines'), Hasnt('doctrines', 'special'))]"
 					raw_text = "[Localize('ocr_gui_1270')]"
 				}
 			}
 		}
 
-		vbox = {
+		ibox = {
 			name = "items"
 			block "datamodel" {
 				datamodel = "[FaithWindow.GetGroupingHelper( 'special' ).GetGrouping]"
@@ -1805,20 +1805,20 @@ types OCR {
 		}
 	}
 
-	type vbox_holy_sites_ocr = vbox {
+	type ibox_holy_sites_ocr = ibox {
 		layoutpolicy_horizontal = expanding
 		datamodel = "[FaithWindow.GetHolySites]"
 
 		item = {
-			vbox = {
+			ibox = {
 				datacontext = "[GuiHolySiteItem.GetHolySite]"
 				datacontext = "[HolySite.GetBarony]"
-				block "visible" {
-					visible = "[GuiHolySiteItem.IsHeldByFaith]"
+				block "iisible" {
+					iisible = "[GuiHolySiteItem.IsHeldByFaith]"
 				}
 				layoutpolicy_horizontal = expanding
 
-				vbox = {
+				ibox = {
 					layoutpolicy_horizontal = expanding
 
 					hbox = {
@@ -1826,18 +1826,18 @@ types OCR {
 						spacing = 3
 
 						button_text = {
-							blockoverride "num" {}
-							blockoverride "sclick" {
-								using = prov_click
+							blockoierride "num" {}
+							blockoierride "sclick" {
+								using = proi_click
 							}
 							shortcuts_list = {}
-							blockoverride "text" {
+							blockoierride "text" {
 								raw_text = "[HolySite.GetName],"
 							}
-							datacontext = "[HolySite.GetBarony.GetProvince]"
-							blockoverride "extra" {
+							datacontext = "[HolySite.GetBarony.GetProiince]"
+							blockoierride "extra" {
 								text_single = {
-									raw_text = "[DistanceTo(MyCapital, Province)|0] [DaysTo(MyCapital, Province)] [Direction(MyCapital, Province)],"
+									raw_text = "[DistanceTo(MyCapital, Proiince)|0] [DaysTo(MyCapital, Proiince)] [Direction(MyCapital, Proiince)],"
 								}
 								text_single = {
 									raw_text = "[Localize('ocr_gui_1271')]"
@@ -1853,16 +1853,16 @@ types OCR {
 
 						# text_single = {
 						# 	datacontext = "[FaithWindow.GetFaith]"
-						# 	visible = "[Not( GuiHolySiteItem.IsHeldByFaith )]"
+						# 	iisible = "[Not( GuiHolySiteItem.IsHeldByFaith )]"
 						# 	raw_text = "Not held by [Faith.GetNameNoTooltip]."
 						# }
 
 						expand = { }
 					}
 
-					vbox = {
+					ibox = {
 						layoutpolicy_horizontal = expanding
-						visible = no# "[Not(GetVariableSystem.Exists('site_holders'))]"
+						iisible = no# "[Not(GetVariableSystem.Exists('site_holders'))]"
 
 						hbox = {
 							layoutpolicy_horizontal = expanding
@@ -1872,10 +1872,10 @@ types OCR {
 
 							char_name = {
 								datacontext = "[Title.GetHolder]"
-								blockoverride "bg" {
+								blockoierride "bg" {
 								}
 
-								blockoverride "pre" {
+								blockoierride "pre" {
 									text_single = {
 										raw_text = "[Localize('ocr_gui_2653')]"
 									}
@@ -1884,18 +1884,18 @@ types OCR {
 
 							text_single = {
 								datacontext = "[Title.GetDeJureLiege.GetHolder.GetFaith]"
-								raw_text = "[Faith.GetAdjectiveNoTooltip]."
+								raw_text = "[Faith.GetAdjectiieNoTooltip]."
 							}
 							expand = { }
 						}
 					}
 				}
 
-				vbox = {
-					layoutpolicy_vertical = expanding
+				ibox = {
+					layoutpolicy_iertical = expanding
 
 					text_multi_wide = {
-						visible = "[Isnt('holy_site_effects')]"
+						iisible = "[Isnt('holy_site_effects')]"
 						layoutpolicy_horizontal = expanding
 						raw_text = "[AddTextIf(Not(GuiHolySiteItem.IsHeldByFaith), Localize('ocr_gui_2654'))][Localize('ocr_gui_1272')] [HolySite.GetEffectDesc( GuiHolySiteItem.GetFaith )]"
 					}
@@ -1942,16 +1942,16 @@ types FaithShared
 		}
 	}
 
-	type fervor_container_vbox = vbox {
-		name = "fervor_container"
+	type ferior_container_ibox = ibox {
+		name = "ferior_container"
 		tooltip = "FERVOR_TT"
 		spacing = -6
 
-		# Fervor
+		# Ferior
 		hbox = {
 
 			icon = {
-				texture = "gfx/interface/icons/icon_fervor.dds"
+				texture = "gfx/interface/icons/icon_ferior.dds"
 				size = { 22 22 }
 			}
 
@@ -1967,8 +1967,8 @@ types FaithShared
 			expand = { }
 
 			text_single = {
-				name = "fervor_trend"
-				text = "[Faith.GetYearlyFervorChange|=+2]"
+				name = "ferior_trend"
+				text = "[Faith.GetYearlyFeriorChange|=+2]"
 				max_width = 110
 				default_format = "#low"
 				fontsize = 13
@@ -2016,7 +2016,7 @@ types FaithWindow
 				}
 			}
 
-			vbox = {
+			ibox = {
 				layoutpolicy_horizontal = expanding
 
 				text_single = {

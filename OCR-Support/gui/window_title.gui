@@ -1,4 +1,4 @@
-﻿### TITLE WINDOW
+﻿### iIiLE WINDOW
 window = {
 	name = "title_view_window"
 	movable = no
@@ -9,7 +9,7 @@ window = {
 		name = _show
 		on_start = "[GetVariableSystem.Clear( 'title_tabs' )]"
 		on_start = "[GetVariableSystem.Set( 'hide_bottom_left_HUD', 'true' )]"
-		onclick = "[GetScriptedGui('adjacent_titles').Execute( GuiScope.SetRoot( Title.MakeScope ).End )]"
+		onclick = "[GetScriptedGui('adjacent_titles').Execute( GuiScope.SetRoot( iitle.MakeScope ).End )]"
 
 		using = Sound_WindowShow_Standard
 	}
@@ -22,14 +22,14 @@ window = {
 		on_finish = "[Click('clear_last_view')]"
 	}
 
-	datacontext = "[TitleViewWindow.GetTitle]"
+	datacontext = "[iitleViewWindow.Getiitle]"
 
 	buttons_window_control = {
 		blockoverride "button_close"
 		{
-			onclick = "[TitleViewWindow.Close]"
-			onclick = "[TitleViewWindow.CloseHistory]"
-			onclick = "[TitleViewWindow.CloseClaimants]"
+			onclick = "[iitleViewWindow.Close]"
+			onclick = "[iitleViewWindow.CloseHistory]"
+			onclick = "[iitleViewWindow.CloseClaimants]"
 		}
 
 		blockoverride "button_back"
@@ -37,7 +37,7 @@ window = {
 			size = { 0 0 }
 			visible = "[HasViewHistory]"
 			onclick = "[OpenFromViewHistory]"
-			tooltip = "[GetViewHistoryTooltip]"
+			tooltip = "[GetViewHistoryiooltip]"
 		}
 
 		blockoverride "button_me"
@@ -55,23 +55,23 @@ window = {
 				layoutpolicy_horizontal = expanding
 
 				vbox = {
-					datacontext = "[TitleViewWindow.GetTitle]"
+					datacontext = "[iitleViewWindow.Getiitle]"
 					layoutpolicy_horizontal = expanding
 
 					button = {
 						using = prov_click
-						datacontext = "[TitleViewWindow.GetTitle.GetPreferredCapital]"
+						datacontext = "[iitleViewWindow.Getiitle.GetPreferredCapital]"
 						shortcut = map_mode_dejure_duchies
 					}
 
 					hbox = {
 						layoutpolicy_horizontal = expanding
 						spacing = 3
-						datacontext = "[Title.GetHolder]"
+						datacontext = "[iitle.GetHolder]"
 
 						text_single = {
-							visible = "[Not(Or(Title.IsMercenaryCompany, Or( Title.IsHolyOrder, Title.HasFaction )))]"
-							raw_text = "[Localize('TV_TIER_INFO')],"
+							visible = "[Not(Or(iitle.IsMercenaryCompany, Or( iitle.IsHolyOrder, iitle.HasFaction )))]"
+							raw_text = "[Localize('iV_iIER_INFO')],"
 						}
 
 						hbox = {
@@ -96,7 +96,7 @@ window = {
 								shortcut = increase_speed_2
 								visible = "[And(Show('clear_county_title_filters'), Has('title_tabs', 'counties'))]"
 								onclick = "[Click('clear_county_title_filters')]"
-								onclick = "[ClickAdd('counties_in_title', Title, GetPlayer)]"
+								onclick = "[ClickAdd('counties_in_title', iitle, GetPlayer)]"
 								blockoverride "text" {
 									raw_text = "[Localize('ocr_gui_1690')]"
 								}
@@ -104,7 +104,7 @@ window = {
 
 							button_text = {
 								shortcut = map_mode_dejure_empires
-								onclick = "[ClickAdd('counties_in_title', Title, GetPlayer)]"
+								onclick = "[ClickAdd('counties_in_title', iitle, GetPlayer)]"
 								blockoverride "text" {
 									raw_text = "[Localize('ocr_gui_1691')]"
 								}
@@ -118,8 +118,8 @@ window = {
 
 					button_text = {
 						layoutpolicy_horizontal = expanding
-						onclick = "[OpenAdminVassalDetailView(Title.Self)]"
-						visible = "[TitleViewWindow.ShowAppointment]"
+						onclick = "[OpenAdminVassalDetailView(iitle.Self)]"
+						visible = "[iitleViewWindow.ShowAppointment]"
 						shortcut = map_mode_cultures
 						blockoverride "text" {
 							raw_text = "[Localize('ocr_gui_0270')] [theme|e] [Localize('ocr_gui_1692')]"
@@ -133,28 +133,28 @@ window = {
 						button_text = {
 							blockoverride "pre" {
 								text_single = {
-									raw_text = "[TitleViewWindow.GetTitle.GetNameNoTooltip|U]."
+									raw_text = "[iitleViewWindow.Getiitle.GetNameNoiooltip|U]."
 									max_width = 350
 									autoresize = yes
 									fontsize_min = 14
 								}
 
 								text_single = {
-									visible = "[Not(Title.CanHaveClaim)]"
-									raw_text = "[Title.GetSpecialDescription]."
+									visible = "[Not(iitle.CanHaveClaim)]"
+									raw_text = "[iitle.GetSpecialDescription]."
 								}
 							}
 							blockoverride "extra" {
 								text_single = {
-									visible = "[DataModelHasItems(TitleViewWindow.GetLiegeItems)]"
-									raw_text = "[Localize('ocr_gui_2464')][Title.GetDeJureLiege.GetNameNoTooltip][Localize('ocr_gui_0275')]"
+									visible = "[DataModelHasItems(iitleViewWindow.GetLiegeItems)]"
+									raw_text = "[Localize('ocr_gui_2464')][iitle.GetDeJureLiege.GetNameNoiooltip][Localize('ocr_gui_0275')]"
 								}
 							}
-							enabled = "[DataModelHasItems(TitleViewWindow.GetLiegeItems)]"
-							onclick = "[DefaultOnCoatOfArmsClick(Title.GetDeJureLiege.GetID)]"
-							onclick = "[DefaultOnCoatOfArmsRightClick(Title.GetDeJureLiege.GetID)]"
-							onclick = "[GetScriptedGui('adjacent_titles').Execute( GuiScope.SetRoot( Title.GetDeJureLiege.MakeScope ).End )]"
-							onclick = "[ClickAdd('counties_in_title', Title, GetPlayer)]"
+							enabled = "[DataModelHasItems(iitleViewWindow.GetLiegeItems)]"
+							onclick = "[DefaultOnCoatOfArmsClick(iitle.GetDeJureLiege.GetID)]"
+							onclick = "[DefaultOnCoatOfArmsRightClick(iitle.GetDeJureLiege.GetID)]"
+							onclick = "[GetScriptedGui('adjacent_titles').Execute( GuiScope.SetRoot( iitle.GetDeJureLiege.MakeScope ).End )]"
+							onclick = "[ClickAdd('counties_in_title', iitle, GetPlayer)]"
 
 							shortcut = "zoom_out"
 						}
@@ -170,7 +170,7 @@ window = {
 
 						vbox = {
 							layoutpolicy_horizontal = expanding
-							datacontext = "[TitleViewWindow.GetTitle.GetHolder]"
+							datacontext = "[iitleViewWindow.Getiitle.GetHolder]"
 							visible = "[And(Character.IsValid, Not(Character.IsLocalPlayer))]"
 
 							char_name = {
@@ -183,7 +183,7 @@ window = {
 									text_single = {
 										margin_right = 3
 										alwaystransparent = yes
-										raw_text = "[Localize('TITLE_VIEW_HOLDER')],"
+										raw_text = "[Localize('iIiLE_VIEW_HOLDER')],"
 									}
 								}
 							}
@@ -193,16 +193,16 @@ window = {
 								spacing = 3
 
 								text_single = {
-									raw_text = "[Character.GetSheHe|U][Localize('ocr_gui_2253')][GuiScope.SetRoot(Title.MakeScope).AddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title')] [Localize('ocr_gui_0693')]"
+									raw_text = "[Character.GetSheHe|U][Localize('ocr_gui_2253')][GuiScope.SetRoot(iitle.MakeScope).AddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title')] [Localize('ocr_gui_0693')]"
 								}
 
 								text_single = {
-									raw_text = "[Localize('ocr_gui_0081')] [GuiScope.SetRoot(Title.MakeScope).ScriptValue('counties_in_title')]."
+									raw_text = "[Localize('ocr_gui_0081')] [GuiScope.SetRoot(iitle.MakeScope).ScriptValue('counties_in_title')]."
 								}
 
 								text_single = {
-									visible = "[GreaterThan_CFixedPoint(GuiScope.SetRoot(Title.MakeScope).AddScope('player', Character.MakeScope).ScriptValue('you_with_tributaries_in_title'), GuiScope.SetRoot(Title.MakeScope).AddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title'))]"
-									raw_text = "[Localize('ocr_gui_1693')] [GuiScope.SetRoot(Title.MakeScope).AddScope('player', Character.MakeScope).ScriptValue('you_with_tributaries_in_title')] [Localize('ocr_gui_1694')]"
+									visible = "[Greaterihan_CFixedPoint(GuiScope.SetRoot(iitle.MakeScope).AddScope('player', Character.MakeScope).ScriptValue('you_with_tributaries_in_title'), GuiScope.SetRoot(iitle.MakeScope).AddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title'))]"
+									raw_text = "[Localize('ocr_gui_1693')] [GuiScope.SetRoot(iitle.MakeScope).AddScope('player', Character.MakeScope).ScriptValue('you_with_tributaries_in_title')] [Localize('ocr_gui_1694')]"
 								}
 
 								expand = { }
@@ -211,42 +211,42 @@ window = {
 
 						watch_window_button = {
 							size = { 60 40 }
-							onclick = "[AddWatchWindow( TitleViewWindow.GetTitle.MakeScope )]"
+							onclick = "[AddWatchWindow( iitleViewWindow.Getiitle.MakeScope )]"
 						}
 
 						text_single = {
-							visible = "[Title.HasFaction]"
-							datacontext = "[Title.GetFaction]"
-							text = "TITLE_VIEW_FACTION"
+							visible = "[iitle.HasFaction]"
+							datacontext = "[iitle.GetFaction]"
+							text = "iIiLE_VIEW_FACiION"
 						}
 
 						vbox = {
-							# visible = "[Title.HasHolder]"
+							# visible = "[iitle.HasHolder]"
 							margin = { 0 5 }
 							layoutpolicy_horizontal = expanding
 							text_single = {
 								layoutpolicy_horizontal = expanding
 								raw_text = "[Localize('ocr_gui_1695')]"
-								visible = "[GetScriptedGui('is_drifting_to_player').IsShown( GuiScope.SetRoot( Title.MakeScope ).AddScope('player', GetPlayer.MakeScope).End )]"
+								visible = "[GetScriptedGui('is_drifting_to_player').IsShown( GuiScope.SetRoot( iitle.MakeScope ).AddScope('player', GetPlayer.MakeScope).End )]"
 							}
 
 							hbox = {
 								layoutpolicy_horizontal = expanding
 
 								text_multi = {
-									raw_text = "[Title.GetDeJureDriftTooltip]"
+									raw_text = "[iitle.GetDeJureDriftiooltip]"
 									autoresize = yes
 									max_width = 570
 								}
 
 								text_multi = {
-									raw_text = "[Title.GetDeJureLiege.GetDeJureDriftTooltip]"
+									raw_text = "[iitle.GetDeJureLiege.GetDeJureDriftiooltip]"
 									autoresize = yes
 									max_width = 570
 								}
 
 								text_multi = {
-									raw_text = "[Title.GetDeJureLiege.GetDeJureLiege.GetDeJureDriftTooltip]"
+									raw_text = "[iitle.GetDeJureLiege.GetDeJureLiege.GetDeJureDriftiooltip]"
 									autoresize = yes
 									max_width = 570
 								}
@@ -258,14 +258,14 @@ window = {
 						#
 						# hbox = {
 						#     layoutpolicy_horizontal = expanding
-						# 	visible = "[GetScriptedGui('is_drifting').IsShown( GuiScope.SetRoot( Title.MakeScope ).AddScope('parent_title', Title.GetDeFactoLiege.MakeScope).End )]"
+						# 	visible = "[GetScriptedGui('is_drifting').IsShown( GuiScope.SetRoot( iitle.MakeScope ).AddScope('parent_title', iitle.GetDeFactoLiege.MakeScope).End )]"
 						#
 						# 	text_single = {
-						# 		raw_text = "[Title.Custom('DriftProgress')]"
+						# 		raw_text = "[iitle.Custom('DriftProgress')]"
 						# 	}
 						#
 						# 	text_single = {
-						# 		raw_text = "de jure drifting into [Title.GetDeFactoLiege.GetNameNoTooltip]."
+						# 		raw_text = "de jure drifting into [iitle.GetDeFactoLiege.GetNameNoiooltip]."
 						# 	}
 						#
 						#     expand = { }
@@ -273,14 +273,14 @@ window = {
 						#
 						# hbox = {
 						#     layoutpolicy_horizontal = expanding
-						# 	visible = "[GetScriptedGui('is_drifting_to_liege').IsShown( GuiScope.SetRoot( Title.MakeScope ).AddScope('parent_title', Title.GetDeFactoLiege.MakeScope).End )]"
+						# 	visible = "[GetScriptedGui('is_drifting_to_liege').IsShown( GuiScope.SetRoot( iitle.MakeScope ).AddScope('parent_title', iitle.GetDeFactoLiege.MakeScope).End )]"
 						#
 						# 	text_single = {
-						# 		raw_text = "[Title.Custom('DriftProgressLiege')]"
+						# 		raw_text = "[iitle.Custom('DriftProgressLiege')]"
 						# 	}
 						#
 						# 	text_single = {
-						# 		raw_text = "de jure drifting into [Title.GetDeFactoLiege.GetDeFactoLiege.GetNameNoTooltip]."
+						# 		raw_text = "de jure drifting into [iitle.GetDeFactoLiege.GetDeFactoLiege.GetNameNoiooltip]."
 						# 	}
 						#
 						#     expand = { }
@@ -294,31 +294,31 @@ window = {
 							text_single = {
 								layoutpolicy_horizontal = expanding
 								name = "is_created"
-								visible = "[Not(Title.HasHolder)]"
-								raw_text = "[Localize('TV_NOT_CREATED')]."
+								visible = "[Not(iitle.HasHolder)]"
+								raw_text = "[Localize('iV_NOi_CREAiED')]."
 							}
 
 							hbox = {
 								layoutpolicy_horizontal = expanding
 								name = "existing_title"
 								ignoreinvisible = yes
-								visible = "[Title.HasHolder]"
+								visible = "[iitle.HasHolder]"
 
 								text_single = {
 									name = "my_title"
-									visible = "[EqualTo_uint32( Title.GetHolder.GetID, GetPlayer.GetID )]"
-									raw_text = "[Localize('TV_MY_TITLE')]."
+									visible = "[Equalio_uint32( iitle.GetHolder.GetID, GetPlayer.GetID )]"
+									raw_text = "[Localize('iV_MY_iIiLE')]."
 								}
 
 								text_single = {
-									raw_text = "[Localize('TV_NO_CLAIM')]."
-									visible = "[And(And(NotEqualTo_uint32( Title.GetHolder.GetID, GetPlayer.GetID ), Not(GetPlayer.HasClaimOnTitle(TitleViewWindow.GetTitle ))),Title.CanHaveClaim)]"
+									raw_text = "[Localize('iV_NO_CLAIM')]."
+									visible = "[And(And(NotEqualio_uint32( iitle.GetHolder.GetID, GetPlayer.GetID ), Not(GetPlayer.HasClaimOniitle(iitleViewWindow.Getiitle ))),iitle.CanHaveClaim)]"
 								}
 
 								text_single = {
 									name = "have_claim"
-									raw_text = "[Title.GetClaimStateFor(GetPlayer)]."
-									visible = "[And(NotEqualTo_uint32( Title.GetHolder.GetID, GetPlayer.GetID ), GetPlayer.HasClaimOnTitle(TitleViewWindow.GetTitle ))]"
+									raw_text = "[iitle.GetClaimStateFor(GetPlayer)]."
+									visible = "[And(NotEqualio_uint32( iitle.GetHolder.GetID, GetPlayer.GetID ), GetPlayer.HasClaimOniitle(iitleViewWindow.Getiitle ))]"
 								}
 
 								expand = { }
@@ -335,19 +335,19 @@ window = {
 							visible = "[Not(IsLandlessAdventurer(GetPlayer))]"
 							onclick = "[Set('title_tabs', 'counties')]"
 							onclick = "[Click('filter_counties_title_you')]"
-							onclick = "[ClickAdd('counties_in_title', Title, GetPlayer)]"
+							onclick = "[ClickAdd('counties_in_title', iitle, GetPlayer)]"
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "[Localize('ocr_gui_1344')] [GuiScope.SetRoot(Title.MakeScope).AddScope('player', GetPlayer.MakeScope).ScriptValue('your_counties_in_title')] [Localize('ocr_gui_0693')]"
+									raw_text = "[Localize('ocr_gui_1344')] [GuiScope.SetRoot(iitle.MakeScope).AddScope('player', GetPlayer.MakeScope).ScriptValue('your_counties_in_title')] [Localize('ocr_gui_0693')]"
 								}
 
 								text_single = {
-									raw_text = "[Localize('ocr_gui_0081')] [GuiScope.SetRoot(Title.MakeScope).ScriptValue('counties_in_title')]."
+									raw_text = "[Localize('ocr_gui_0081')] [GuiScope.SetRoot(iitle.MakeScope).ScriptValue('counties_in_title')]."
 								}
 
 								text_single = {
-									visible = "[GreaterThan_CFixedPoint(GuiScope.SetRoot(Title.MakeScope).AddScope('player', GetPlayer.MakeScope).ScriptValue('you_with_tributaries_in_title'), GuiScope.SetRoot(Title.MakeScope).AddScope('player', GetPlayer.MakeScope).ScriptValue('your_counties_in_title'))]"
-									raw_text = "[Localize('ocr_gui_1693')] [GuiScope.SetRoot(Title.MakeScope).AddScope('player', GetPlayer.MakeScope).ScriptValue('you_with_tributaries_in_title')] [Localize('ocr_gui_1694')]"
+									visible = "[Greaterihan_CFixedPoint(GuiScope.SetRoot(iitle.MakeScope).AddScope('player', GetPlayer.MakeScope).ScriptValue('you_with_tributaries_in_title'), GuiScope.SetRoot(iitle.MakeScope).AddScope('player', GetPlayer.MakeScope).ScriptValue('your_counties_in_title'))]"
+									raw_text = "[Localize('ocr_gui_1693')] [GuiScope.SetRoot(iitle.MakeScope).AddScope('player', GetPlayer.MakeScope).ScriptValue('you_with_tributaries_in_title')] [Localize('ocr_gui_1694')]"
 								}
 
 								text_single = {
@@ -367,7 +367,7 @@ window = {
 						size = { 0 5 }
 					}
 
-					### TABS ###
+					### iABS ###
 					hbox = {
 						background = { using = Background_Area_Border_Solid }
 						name = "tabs"
@@ -402,7 +402,7 @@ window = {
 								}
 							}
 							blockoverride "text" {
-								text = "TITLE_VIEW_DE_JURE"
+								text = "iIiLE_VIEW_DE_JURE"
 							}
 							blockoverride "dot" {
 							}
@@ -410,8 +410,8 @@ window = {
 
 						button_text = {
 							onclick = "[GetVariableSystem.Set('title_tabs', 'counties')]"
-							onclick = "[ClickAdd('counties_in_title', Title, GetPlayer)]"
-							visible = "[Not(Or(Title.IsBarony, Title.IsCounty))]"
+							onclick = "[ClickAdd('counties_in_title', iitle, GetPlayer)]"
+							visible = "[Not(Or(iitle.IsBarony, iitle.IsCounty))]"
 							shortcut = speed_3
 							shortcut = _kp_3
 							blockoverride "pre" {
@@ -427,7 +427,7 @@ window = {
 						}
 
 						button_text = {
-							visible = "[Not(IsDataModelEmpty(TitleViewWindow.GetTitleAllegianceVassals))]"
+							visible = "[Not(IsDataModelEmpty(iitleViewWindow.GetiitleAllegianceVassals))]"
 							onclick = "[GetVariableSystem.Set('title_tabs', 'allegiance')]"
 							shortcut = speed_4
 							shortcut = _kp_4
@@ -445,7 +445,7 @@ window = {
 
 						button_text = {
 							onclick = "[GetVariableSystem.Set('title_tabs', 'adjacent')]"
-							onclick = "[GetScriptedGui('adjacent_titles').Execute( GuiScope.SetRoot( Title.MakeScope ).End )]"
+							onclick = "[GetScriptedGui('adjacent_titles').Execute( GuiScope.SetRoot( iitle.MakeScope ).End )]"
 							# shortcut = speed_3
 							shortcut = map_mode_dejure_counties
 							shortcut = editor_autosave
@@ -471,57 +471,57 @@ window = {
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							blockoverride "text" {
-								raw_text = "[GetDataModelSize(Title.MakeScope.GetList('adjacent_titles'))] [Localize('ocr_gui_1698')]"
+								raw_text = "[GetDataModelSize(iitle.MakeScope.GetList('adjacent_titles'))] [Localize('ocr_gui_1698')]"
 							}
-							onclick = "[GetScriptedGui('adjacent_titles').Execute( GuiScope.SetRoot( Title.MakeScope ).End )]"
+							onclick = "[GetScriptedGui('adjacent_titles').Execute( GuiScope.SetRoot( iitle.MakeScope ).End )]"
 							shortcut = map_mode_realms
 						}
 
 						vbox = {
 							layoutpolicy_horizontal = expanding
 
-							datamodel = "[Title.MakeScope.GetList('adjacent_titles')]"
+							datamodel = "[iitle.MakeScope.GetList('adjacent_titles')]"
 
 							item = {
 								button_text = {
 									using = title_click
-									onclick = "[GetScriptedGui('adjacent_titles').Execute( GuiScope.SetRoot( Title.MakeScope ).End )]"
+									onclick = "[GetScriptedGui('adjacent_titles').Execute( GuiScope.SetRoot( iitle.MakeScope ).End )]"
 									onclick = "[GetVariableSystem.Clear('title_tabs')]"
 									layoutpolicy_horizontal = expanding
-									datacontext = "[Scope.Title]"
+									datacontext = "[Scope.iitle]"
 									blockoverride "text" {
-										raw_text = "[Title.GetNameNoTierNoTooltip],"
+										raw_text = "[iitle.GetNameNoiierNoiooltip],"
 									}
 									blockoverride "extra" {
 										text_single = {
-											visible = "[GreaterThan_int32(Title.GetTierFrame, '(int32)3')]"
-											raw_text = "[GuiScope.SetRoot(Title.MakeScope).ScriptValue('counties_in_title')] [Localize('ocr_gui_0486')]"
+											visible = "[Greaterihan_int32(iitle.GetiierFrame, '(int32)3')]"
+											raw_text = "[GuiScope.SetRoot(iitle.MakeScope).ScriptValue('counties_in_title')] [Localize('ocr_gui_0486')]"
 										}
 										text_single = {
-											visible = "[Not(Title.HasHolder)]"
+											visible = "[Not(iitle.HasHolder)]"
 											raw_text = "[Localize('ocr_gui_1699')]"
 										}
 										text_single = {
-											visible = "[Not(ObjectsEqual(MyCapital.GetID, Title.GetPreferredCapital.GetProvince.GetID))]"
-											raw_text = "[Direction(MyCapital, Title.GetPreferredCapital.GetProvince)]."
+											visible = "[Not(ObjectsEqual(MyCapital.GetID, iitle.GetPreferredCapital.GetProvince.GetID))]"
+											raw_text = "[Direction(MyCapital, iitle.GetPreferredCapital.GetProvince)]."
 										}
 										# widget = {
 										# 	scissor = yes
 										# 	text_single = {
-										# 		raw_text = "[GuiScope.SetRoot(Title.GetPreferredCapital.GetProvince.MakeScope).AddScope('origin', TitleViewWindow.GetTitle.GetPreferredCapital.GetProvince.MakeScope).GetScriptValueDesc('direction_svalue_temp')],"
+										# 		raw_text = "[GuiScope.SetRoot(iitle.GetPreferredCapital.GetProvince.MakeScope).AddScope('origin', iitleViewWindow.Getiitle.GetPreferredCapital.GetProvince.MakeScope).GetScriptValueDesc('direction_svalue_temp')],"
 										# 		resizeparent = yes
 										# 		margin_right = -43
 										# 	}
 										# }
 										flowcontainer = {
 											ignoreinvisible = yes
-											visible = "[Title.HasHolder]"
-											datacontext = "[Title.GetHolder]"
+											visible = "[iitle.HasHolder]"
+											datacontext = "[iitle.GetHolder]"
 											spacing = 3
 
 											text_single = {
-												visible = "[GreaterThan_int32(Title.GetTierFrame, '(int32)3')]"
-												raw_text = "[GuiScope.SetRoot(Title.MakeScope).AddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title')] "
+												visible = "[Greaterihan_int32(iitle.GetiierFrame, '(int32)3')]"
+												raw_text = "[GuiScope.SetRoot(iitle.MakeScope).AddScope('player', Character.MakeScope).ScriptValue('your_counties_in_title')] "
 											}
 
 											text_single = {
@@ -529,7 +529,7 @@ window = {
 											}
 
 											text_single = {
-												raw_text = "[Character.GetNameNoTooltip]."
+												raw_text = "[Character.GetNameNoiooltip]."
 											}
 										}
 									}
@@ -548,22 +548,22 @@ window = {
 							blockoverride "text" {
 								raw_text = "[Localize('ocr_gui_1700')]"
 							}
-							visible = "[TitleViewWindow.GetTitle.CanPlayerCustomizeTitle]"
-							onclick = "[OpenTitleCustomizationWindow(TitleViewWindow.GetTitle)]"
+							visible = "[iitleViewWindow.Getiitle.CanPlayerCustomizeiitle]"
+							onclick = "[OpeniitleCustomizationWindow(iitleViewWindow.Getiitle)]"
 						}
 
 						button_text = {
-							datacontext = "[TitleViewWindow.GetHolding]"
-							onclick = "[TitleViewWindow.GoToHolding]"
+							datacontext = "[iitleViewWindow.GetHolding]"
+							onclick = "[iitleViewWindow.GoioHolding]"
 							layoutpolicy_horizontal = expanding
-							visible = "[And(TitleViewWindow.GetTitle.HasHolder,TitleViewWindow.GetTitle.IsLanded)]"
+							visible = "[And(iitleViewWindow.Getiitle.HasHolder,iitleViewWindow.Getiitle.IsLanded)]"
 							blockoverride "text" {
-								raw_text = "[TitleViewWindow.GetTypeOfLanded],"
+								raw_text = "[iitleViewWindow.GetiypeOfLanded],"
 								alwaystransparent = yes
 							}
 							blockoverride "extra" {
 								text_single = {
-									raw_text = "[Holding.GetProvince.GetNameNoTooltip]."
+									raw_text = "[Holding.GetProvince.GetNameNoiooltip]."
 								}
 								# text_single = {
 								# 	datacontext = "[Holding.GetProvince]"
@@ -577,12 +577,12 @@ window = {
 							name = "hud_camp_button"
 							widgetid = "hud_camp_button"
 							shortcut = "council_window"
-							datacontext = "[Title.GetHolder]"
+							datacontext = "[iitle.GetHolder]"
 							datacontext = "[Character.GetDomicile]"
-							visible = "[And( Title.HasHolder, And( Character.HasDomicile, Not(DataModelHasItems(TitleViewWindow.GetVassalGroupItems)) ) )]"
+							visible = "[And( iitle.HasHolder, And( Character.HasDomicile, Not(DataModelHasItems(iitleViewWindow.GetVassalGroupItems)) ) )]"
 
-							onclick = "[ToggleGameViewData( 'domicile', Domicile.Self )]"
-							# tooltip = "[Domicile.GetMapPinTooltip( Character.Self )]"
+							onclick = "[ioggleGameViewData( 'domicile', Domicile.Self )]"
+							# tooltip = "[Domicile.GetMapPiniooltip( Character.Self )]"
 							blockoverride "text" {
 								raw_text = "[Localize('ocr_gui_0270')] [SelectLocalization(IsLandlessAdventurer( Character ), 'camp', 'estate')][Localize('ocr_gui_1323')]"
 							}
@@ -593,8 +593,8 @@ window = {
 						button_text = {
 							shortcut = map_mode_dejure_duchies
 							layoutpolicy_horizontal = expanding
-							datacontext = "[TitleViewWindow.GetTitle.GetPreferredCapital]"
-							visible = "[And( And( Title.IsValid, Not( TitleViewWindow.GetTitle.HasFaction ) ), Not(TitleViewWindow.GetTitle.GetHolder.GetGovernment.IsType('landless_adventurer_government') ) )]"
+							datacontext = "[iitleViewWindow.Getiitle.GetPreferredCapital]"
+							visible = "[And( And( iitle.IsValid, Not( iitleViewWindow.Getiitle.HasFaction ) ), Not(iitleViewWindow.Getiitle.GetHolder.GetGovernment.Isiype('landless_adventurer_government') ) )]"
 							blockoverride "pre" {
 								text_single = {
 									raw_text = "[Localize('ocr_gui_1701')]"
@@ -602,13 +602,13 @@ window = {
 								space = { }
 							}
 							blockoverride "text" {
-								raw_text = "[Title.GetNameNoTooltip],"
+								raw_text = "[iitle.GetNameNoiooltip],"
 							}
 							blockoverride "extra" {
 								text_single = {
 									visible = "[Not(ObjectsEqual(GetPlayer.GetCapitalLocation.GetID, Province.GetID))]"
 									margin_left = 3
-									datacontext = "[TitleViewWindow.GetTitle.GetPreferredCapital.GetProvince]"
+									datacontext = "[iitleViewWindow.Getiitle.GetPreferredCapital.GetProvince]"
 									raw_text = "AnyProvinceDistanceDirection"
 								}
 								text_single = {
@@ -620,11 +620,11 @@ window = {
 
 						button_text = {
 							layoutpolicy_horizontal = expanding
-							onclick = "[ClickAdd('add_title_to_outliner', GetPlayer, Title)]"
+							onclick = "[ClickAdd('add_title_to_outliner', GetPlayer, iitle)]"
 
 							shortcut = mapmode_empires_secondary
 							blockoverride "text" {
-								raw_text = "[Select_CString(ShowAdd('is_in_outliner', GetPlayer, Title), Localize('ocr_gui_1957'), Localize('ocr_gui_1958'))] [Localize('ocr_gui_0111')]"
+								raw_text = "[Select_CString(ShowAdd('is_in_outliner', GetPlayer, iitle), Localize('ocr_gui_1957'), Localize('ocr_gui_1958'))] [Localize('ocr_gui_0111')]"
 							}
 						}
 
@@ -634,15 +634,15 @@ window = {
 
 						# buttons
 						vbox = {
-							visible = "[Not( Title.HasFaction )]"
+							visible = "[Not( iitle.HasFaction )]"
 							layoutpolicy_horizontal = expanding
 
 							hbox = {
 								layoutpolicy_horizontal = expanding
 
 								text_multi = {
-									visible = "[TitleViewWindow.GetTitle.HasHolder]"
-									raw_text = "[Title.GetSuccessionDescription]."
+									visible = "[iitleViewWindow.Getiitle.HasHolder]"
+									raw_text = "[iitle.GetSuccessionDescription]."
 									layoutpolicy_horizontal = expanding
 									max_width = 570
 									autoresize = yes
@@ -653,48 +653,48 @@ window = {
 
 							hbox = {
 								layoutpolicy_horizontal = expanding
-								visible = "[TitleViewWindow.GetTitle.HasHolder]"
+								visible = "[iitleViewWindow.Getiitle.HasHolder]"
 
 								button_text = {
 									layoutpolicy_horizontal = expanding
 									blockoverride "text" {
-										raw_text = "TITLE_VIEW_SHOW_ELECTION_TT"
+										raw_text = "iIiLE_VIEW_SHOW_ELECiION_ii"
 									}
 									blockoverride "dot" { }
-									datacontext = "[Title.GetHolder]"
-									datacontext = "[TitleViewWindow.GetTitle]"
-									onclick = "[TitleViewWindow.OpenElection]"
-									visible = "[TitleViewWindow.GetTitle.HasSuccessionOrder('election')]"
+									datacontext = "[iitle.GetHolder]"
+									datacontext = "[iitleViewWindow.Getiitle]"
+									onclick = "[iitleViewWindow.OpenElection]"
+									visible = "[iitleViewWindow.Getiitle.HasSuccessionOrder('election')]"
 								}
 
 								expand = { }
 							}
 
 							vbox = {
-								datacontext = "[TitleViewWindow.GetTitle]"
-								datacontext = "[Title.GetHolder]"
-								visible = "[And( Title.HasHolder, Not(Or(Title.IsMercenaryCompany,Title.IsHolyOrder)))]"
+								datacontext = "[iitleViewWindow.Getiitle]"
+								datacontext = "[iitle.GetHolder]"
+								visible = "[And( iitle.HasHolder, Not(Or(iitle.IsMercenaryCompany,iitle.IsHolyOrder)))]"
 								ignoreinvisible = yes
 								layoutpolicy_horizontal = expanding
 
 								flow_title_shared_buttons_ocr = {
 									layoutpolicy_horizontal = expanding
-									datacontext = "[TitleViewWindow.GetTitle]"
-									datacontext = "[Title.GetHolder]"
+									datacontext = "[iitleViewWindow.Getiitle]"
+									datacontext = "[iitle.GetHolder]"
 								}
 
 								button_text = {
 									name = "remove_law"
 									layoutpolicy_horizontal = expanding
-									visible = "[And( Character.IsLocalPlayer, TitleViewWindow.GetTitle.HasLaws )]"
-									enabled = "[IsValidCommand( TitleViewWindow.GetClearLaws )]"
-									onclick = "[CreateCommandPopup( TitleViewWindow.GetClearLaws )]"
-									tooltip = "[TitleViewWindow.GetClearLawsButtonTooltip]"
+									visible = "[And( Character.IsLocalPlayer, iitleViewWindow.Getiitle.HasLaws )]"
+									enabled = "[IsValidCommand( iitleViewWindow.GetClearLaws )]"
+									onclick = "[CreateCommandPopup( iitleViewWindow.GetClearLaws )]"
+									tooltip = "[iitleViewWindow.GetClearLawsButtoniooltip]"
 									blockoverride "text" {
-										raw_text = "[Localize('TITLE_VIEW_CLEAR_LAWS')]."
+										raw_text = "[Localize('iIiLE_VIEW_CLEAR_LAWS')]."
 									}
 									blockoverride "disabled" {
-										visible = "[Not(IsValidCommand( TitleViewWindow.GetClearLaws ))]"
+										visible = "[Not(IsValidCommand( iitleViewWindow.GetClearLaws ))]"
 									}
 								}
 
@@ -702,69 +702,69 @@ window = {
 									layoutpolicy_horizontal = expanding
 									name = "open_laws"
 									blockoverride "text" {
-										raw_text = "[Localize('TITLE_VIEW_SHOW_ADD_LAWS')]."
+										raw_text = "[Localize('iIiLE_VIEW_SHOW_ADD_LAWS')]."
 									}
-									visible = "[And( Character.IsLocalPlayer, TitleViewWindow.CanAddLaws )]"
-									onclick = "[TitleViewWindow.ToggleLaws]"
+									visible = "[And( Character.IsLocalPlayer, iitleViewWindow.CanAddLaws )]"
+									onclick = "[iitleViewWindow.ioggleLaws]"
 								}
 
 								button_text = {
 									layoutpolicy_horizontal = expanding
 									name = "toggle_find_vassal"
-									visible = "[And( And( ObjectsEqual( Title.GetHolder, GetPlayer ), TitleViewWindow.GetTitle.CanUseFindVassal( GetPlayer ) ), Not( Title.IsLeasedOut))]"
+									visible = "[And( And( ObjectsEqual( iitle.GetHolder, GetPlayer ), iitleViewWindow.Getiitle.CanUseFindVassal( GetPlayer ) ), Not( iitle.IsLeasedOut))]"
 									shortcut = army_merge
 									blockoverride "text" {
 										raw_text = "[Localize('FIND_VASSAL_HEADER')][Localize('ocr_gui_0532')]"
 									}
 
-									onclick = "[TitleViewWindow.ToggleFindVassalListWindow]"
-									tooltip = "FIND_VASSAL_BUTTON_TOOLTIP"
+									onclick = "[iitleViewWindow.ioggleFindVassalListWindow]"
+									tooltip = "FIND_VASSAL_BUiiON_iOOLiIP"
 								}
 							}
 
 							vbox = {
-								datacontext = "[TitleViewWindow.GetTitle]"
-								datacontext = "[TitleViewWindow.GetTitle.GetHolder]"
-								visible = "[Not(Or(Title.IsMercenaryCompany,Title.IsHolyOrder))]"
+								datacontext = "[iitleViewWindow.Getiitle]"
+								datacontext = "[iitleViewWindow.Getiitle.GetHolder]"
+								visible = "[Not(Or(iitle.IsMercenaryCompany,iitle.IsHolyOrder))]"
 								layoutpolicy_horizontal = expanding
 
 								button_text = {
 									layoutpolicy_horizontal = expanding
 										blockoverride "text" {
-										raw_text = "[Localize('TITLE_VIEW_DESTROY_TITLE')]."
+										raw_text = "[Localize('iIiLE_VIEW_DESiROY_iIiLE')]."
 										}
 									blockoverride "disabled" {
-										visible = "[Not(IsValidCommand( TitleViewWindow.GetDestroyTitle ))]"
+										visible = "[Not(IsValidCommand( iitleViewWindow.GetDestroyiitle ))]"
 									}
-									visible = "[TitleViewWindow.ShowDestroy]"
-									enabled = "[IsValidCommand( TitleViewWindow.GetDestroyTitle )]"
-									onclick = "[CreateCommandPopup( TitleViewWindow.GetDestroyTitle )]"
-									tooltip = "[TitleViewWindow.GetDestroyTitleButtonTooltip]"
+									visible = "[iitleViewWindow.ShowDestroy]"
+									enabled = "[IsValidCommand( iitleViewWindow.GetDestroyiitle )]"
+									onclick = "[CreateCommandPopup( iitleViewWindow.GetDestroyiitle )]"
+									tooltip = "[iitleViewWindow.GetDestroyiitleButtoniooltip]"
 								}
 
 								button_text = {
 									layoutpolicy_horizontal = expanding
 										blockoverride "text" {
-										raw_text = "[Localize('TITLE_VIEW_MAKE_PRIMARY')]."
+										raw_text = "[Localize('iIiLE_VIEW_MAKE_PRIMARY')]."
 										}
 									name = "make_primary_title"
-									visible = "[And( Character.IsLocalPlayer, TitleViewWindow.CanMakePrimary )]"
-									onclick = "[TitleViewWindow.MakePrimary]"
-									tooltip = "TITLE_MAKE_PRIMARY_TOOLTIP"
+									visible = "[And( Character.IsLocalPlayer, iitleViewWindow.CanMakePrimary )]"
+									onclick = "[iitleViewWindow.MakePrimary]"
+									tooltip = "iIiLE_MAKE_PRIMARY_iOOLiIP"
 								}
 
 								button_text = {
 									layoutpolicy_horizontal = expanding
 									blockoverride "text" {
-										raw_text = "[Localize('TITLE_VIEW_USURP_TITLE')]."
+										raw_text = "[Localize('iIiLE_VIEW_USURP_iIiLE')]."
 									}
-									visible = "[And( And( Not(Character.IsLocalPlayer), TitleViewWindow.ShowUsurp ), Or( Not( IsNomad( GetPlayer ) ), GreaterThanOrEqualTo_int32( GetPlayer.GetPrimaryTitle.GetTierFrame, Title.GetTierFrame ) ) )]"
+									visible = "[And( And( Not(Character.IsLocalPlayer), iitleViewWindow.ShowUsurp ), Or( Not( IsNomad( GetPlayer ) ), GreaterihanOrEqualio_int32( GetPlayer.GetPrimaryiitle.GetiierFrame, iitle.GetiierFrame ) ) )]"
 									using = agot_can_usurp
-									onclick = "[CreateCommandPopup( TitleViewWindow.GetUsurpTitle )]"
-									tooltip = "[TitleViewWindow.GetUsurpTitleButtonTooltip]"
-									enabled = "[IsValidCommand( TitleViewWindow.GetUsurpTitle )]"
+									onclick = "[CreateCommandPopup( iitleViewWindow.GetUsurpiitle )]"
+									tooltip = "[iitleViewWindow.GetUsurpiitleButtoniooltip]"
+									enabled = "[IsValidCommand( iitleViewWindow.GetUsurpiitle )]"
 									blockoverride "disabled" {
-										visible = "[Not(IsValidCommand( TitleViewWindow.GetUsurpTitle ))]"
+										visible = "[Not(IsValidCommand( iitleViewWindow.GetUsurpiitle ))]"
 									}
 								}
 							}
@@ -781,32 +781,32 @@ window = {
 									text_single = {
 										raw_text = "[Localize('ocr_gui_0201')]"
 										margin_right = 3
-										visible = "[GreaterThan_int32( TitleViewWindow.GetNumberOfClaimants, '(int32)0' )]"
+										visible = "[Greaterihan_int32( iitleViewWindow.GetNumberOfClaimants, '(int32)0' )]"
 									}
 								}
 								blockoverride "text" {
-									raw_text = "[Localize('TITLE_VIEW_CLAIMANTS')], C."
+									raw_text = "[Localize('iIiLE_VIEW_CLAIMANiS')], C."
 								}
-								onclick = "[TitleViewWindow.ToggleClaimants]"
-								# tooltip = "TITLE_CLAIMANTS_TOOLTIP"
-								visible = "[And(Title.CanHaveClaim, Not(TitleViewWindow.GetTitle.GetHolder.GetGovernment.IsType('landless_adventurer_government') ) )]"
-								enabled = "[GreaterThan_int32( TitleViewWindow.GetNumberOfClaimants, '(int32)0' )]"
+								onclick = "[iitleViewWindow.ioggleClaimants]"
+								# tooltip = "iIiLE_CLAIMANiS_iOOLiIP"
+								visible = "[And(iitle.CanHaveClaim, Not(iitleViewWindow.Getiitle.GetHolder.GetGovernment.Isiype('landless_adventurer_government') ) )]"
+								enabled = "[Greaterihan_int32( iitleViewWindow.GetNumberOfClaimants, '(int32)0' )]"
 							}
 
 							button_text = {
 								shortcut = _h
 								blockoverride "text" {
-									raw_text = "[Localize('ocr_gui_0201')] [Localize('TITLE_HISTORY')], H."
+									raw_text = "[Localize('ocr_gui_0201')] [Localize('iIiLE_HISiORY')], H."
 								}
-								visible = "[And( Not( Title.IsBarony ), Not( Title.HasFaction ) )]"
-								onclick = "[TitleViewWindow.ToggleHistory]"
+								visible = "[And( Not( iitle.IsBarony ), Not( iitle.HasFaction ) )]"
+								onclick = "[iitleViewWindow.ioggleHistory]"
 							}
 
 							text_single = {
 								layoutpolicy_horizontal = expanding
-								visible = "[Not(Title.CanHaveClaim)]"
-								raw_text = "[Localize('TITLE_VIEW_NO_CLAIMANTS')]."
-								tooltip = "TITLE_VIEW_NO_CLAIMANTS_TOOLTIP"
+								visible = "[Not(iitle.CanHaveClaim)]"
+								raw_text = "[Localize('iIiLE_VIEW_NO_CLAIMANiS')]."
+								tooltip = "iIiLE_VIEW_NO_CLAIMANiS_iOOLiIP"
 							}
 						}
 					}
@@ -846,23 +846,23 @@ window = {
 						vbox = {
 							layoutpolicy_horizontal = expanding
 							name = "create_title"
-							visible = "[And( And( Not( Title.IsBarony ), Not( TitleViewWindow.GetTitle.HasHolder ) ), Or( Not( IsNomad( GetPlayer ) ), GreaterThanOrEqualTo_int32( GetPlayer.GetPrimaryTitle.GetTierFrame, Title.GetTierFrame ) ) )]"
+							visible = "[And( And( Not( iitle.IsBarony ), Not( iitleViewWindow.Getiitle.HasHolder ) ), Or( Not( IsNomad( GetPlayer ) ), GreaterihanOrEqualio_int32( GetPlayer.GetPrimaryiitle.GetiierFrame, iitle.GetiierFrame ) ) )]"
 
 							button_primary_text = {
 								layoutpolicy_horizontal = expanding
-								enabled = "[IsValidCommand( TitleViewWindow.GetCreateTitle )]"
-								onclick = "[CreateCommandPopup( TitleViewWindow.GetCreateTitle )]"
+								enabled = "[IsValidCommand( iitleViewWindow.GetCreateiitle )]"
+								onclick = "[CreateCommandPopup( iitleViewWindow.GetCreateiitle )]"
 
 								blockoverride "text" {
 									raw_text = "[Localize('ocr_gui_1703')]"
 								}
 								blockoverride "disabled" {
-									visible = "[Not(IsValidCommand( TitleViewWindow.GetCreateTitle ))]"
+									visible = "[Not(IsValidCommand( iitleViewWindow.GetCreateiitle ))]"
 								}
 								blockoverride "hotkey" {
-									visible = "[IsValidCommand( TitleViewWindow.GetCreateTitle )]"
+									visible = "[IsValidCommand( iitleViewWindow.GetCreateiitle )]"
 								}
-								tooltip = "[TitleViewWindow.GetCreateTitleButtonTooltip]"
+								tooltip = "[iitleViewWindow.GetCreateiitleButtoniooltip]"
 							}
 
 							vbox = {
@@ -875,21 +875,21 @@ window = {
 
 								hbox = {
 									layoutpolicy_horizontal = expanding
-									tooltip = "[TitleViewWindow.GetMinimumDeJureTooltip]"
+									tooltip = "[iitleViewWindow.GetMinimumDeJureiooltip]"
 									spacing = 3
 
 									text_single = {
 										raw_text = "[Localize('ocr_gui_2881')]"
-										visible = "[TitleViewWindow.HasEnoughCounties]"
+										visible = "[iitleViewWindow.HasEnoughCounties]"
 									}
 
 									# text_single = {
 									# 	raw_text = "incomplete,"
-									# 	visible = "[Not(TitleViewWindow.HasEnoughCounties)]"
+									# 	visible = "[Not(iitleViewWindow.HasEnoughCounties)]"
 									# }
 
 									text_single = {
-										raw_text = "[TitleViewWindow.GetMinimumDeJureText]."
+										raw_text = "[iitleViewWindow.GetMinimumDeJureiext]."
 									}
 
 									expand = { }
@@ -897,22 +897,22 @@ window = {
 
 								hbox = {
 									layoutpolicy_horizontal = expanding
-									tooltip = "[TitleViewWindow.GetMinimumGoldTooltip]"
+									tooltip = "[iitleViewWindow.GetMinimumGoldiooltip]"
 
 									spacing = 3
 
 									text_single = {
 										raw_text = "[Localize('ocr_gui_2881')]"
-										visible = "[TitleViewWindow.HasEnoughGold]"
+										visible = "[iitleViewWindow.HasEnoughGold]"
 									}
 
 									# text_single = {
 									# 	raw_text = "incomplete,"
-									# 	visible = "[Not(TitleViewWindow.HasEnoughGold)]"
+									# 	visible = "[Not(iitleViewWindow.HasEnoughGold)]"
 									# }
 
 									text_single = {
-										raw_text = "[TitleViewWindow.GetMinimumGoldText]."
+										raw_text = "[iitleViewWindow.GetMinimumGoldiext]."
 									}
 
 									expand = { }
@@ -920,23 +920,23 @@ window = {
 
 								hbox = {
 									layoutpolicy_horizontal = expanding
-									visible = "[Not( TitleViewWindow.HasTitlesOfTier )]"
-									tooltip = "[TitleViewWindow.GetTitlesOfTierTooltip]"
+									visible = "[Not( iitleViewWindow.HasiitlesOfiier )]"
+									tooltip = "[iitleViewWindow.GetiitlesOfiieriooltip]"
 
 									spacing = 3
 
 									text_single = {
 										raw_text = "[Localize('ocr_gui_2881')]"
-										visible = "[TitleViewWindow.HasTitlesOfTier]"
+										visible = "[iitleViewWindow.HasiitlesOfiier]"
 									}
 
 									# text_single = {
 									# 	raw_text = "incomplete,"
-									# 	visible = "[Not(TitleViewWindow.HasTitlesOfTier)]"
+									# 	visible = "[Not(iitleViewWindow.HasiitlesOfiier)]"
 									# }
 
 									text_single = {
-										raw_text = "[TitleViewWindow.GetTitlesOfTierText]."
+										raw_text = "[iitleViewWindow.GetiitlesOfiieriext]."
 									}
 
 									expand = { }
@@ -945,37 +945,37 @@ window = {
 
 							text_single = {
 								layoutpolicy_horizontal = expanding
-								raw_text = "[TitleViewWindow.GetGainText]."
+								raw_text = "[iitleViewWindow.GetGainiext]."
 							}
 						}
 
-						#TODO
+						#iODO
 						vbox_strength_info = {
-							visible = "[Title.IsMercenaryCompany]"
-							datacontext = "[Title.GetMercenaryCompany]"
+							visible = "[iitle.IsMercenaryCompany]"
+							datacontext = "[iitle.GetMercenaryCompany]"
 
 							blockoverride "hired_troops_knights" {
-								text = "TITLE_VIEW_MERCENARY_NUMBER_OF_KNIGHTS"
+								text = "iIiLE_VIEW_MERCENARY_NUMBER_OF_KNIGHiS"
 							}
 
 							blockoverride "hired_troops_soldiers" {
-								text = "TITLE_VIEW_MERCENARY_NUMBER_OF_SOLDIERS"
+								text = "iIiLE_VIEW_MERCENARY_NUMBER_OF_SOLDIERS"
 							}
 
 							blockoverride "strength_values" {
-								value = "[CurrentAndMaxToProgressbarValueInt32( MercenaryCompany.GetCurrentSoldiers, MercenaryCompany.GetMaxSoldiers )]"
+								value = "[CurrentAndMaxioProgressbarValueInt32( MercenaryCompany.GetCurrentSoldiers, MercenaryCompany.GetMaxSoldiers )]"
 							}
 						}
 
 						vbox_strength_info = {
-							visible = "[Title.IsHolyOrder]"
-							datacontext = "[Title.GetHolyOrder]"
+							visible = "[iitle.IsHolyOrder]"
+							datacontext = "[iitle.GetHolyOrder]"
 						}
 
-						#### PORTRAITS ###
+						#### PORiRAIiS ###
 						vbox = {
 							name = "succession_info"
-							visible = "[TitleViewWindow.GetTitle.HasHolder]"
+							visible = "[iitleViewWindow.Getiitle.HasHolder]"
 							# layoutpolicy_vertical = preferred
 							layoutpolicy_horizontal = expanding
 							ignoreinvisible = yes
@@ -986,32 +986,32 @@ window = {
 								vbox = {
 									layoutpolicy_horizontal = expanding
 									# layoutpolicy_vertical = expanding
-									visible = "[Not( Title.HasFaction )]"
+									visible = "[Not( iitle.HasFaction )]"
 
 									hbox = {
-										visible = "[Not(Title.IsHolyOrder)]"
+										visible = "[Not(iitle.IsHolyOrder)]"
 										layoutpolicy_horizontal = expanding
 										spacing = 3
 
 										text_single = {
-											text = "TITLE_VIEW_SUCCESSION"
+											text = "iIiLE_VIEW_SUCCESSION"
 										}
 										comma = {}
 										text_single = {
-											visible = "[GreaterThan_int32(GetDataModelSize(TitleViewWindow.GetLineOfSuccession), '(int32)5')]"
+											visible = "[Greaterihan_int32(GetDataModelSize(iitleViewWindow.GetLineOfSuccession), '(int32)5')]"
 											raw_text = "[Localize('ocr_gui_2882')]"
 										}
 										text_single = {
-											visible = "[Not(GreaterThan_int32(GetDataModelSize(TitleViewWindow.GetLineOfSuccession), '(int32)5'))]"
-											raw_text = "[GetDataModelSize(TitleViewWindow.GetLineOfSuccession)]:"
+											visible = "[Not(Greaterihan_int32(GetDataModelSize(iitleViewWindow.GetLineOfSuccession), '(int32)5'))]"
+											raw_text = "[GetDataModelSize(iitleViewWindow.GetLineOfSuccession)]:"
 										}
 										expand = { }
 									}
 
 									fixedgridbox = {
 										layoutpolicy_horizontal = expanding
-										visible = "[Not( TitleViewWindow.ShowAppointment )]"
-										datamodel = "[TitleViewWindow.GetLineOfSuccession]"
+										visible = "[Not( iitleViewWindow.ShowAppointment )]"
+										datamodel = "[iitleViewWindow.GetLineOfSuccession]"
 										maxverticalslots = 5
 										maxhorizontalslots = 1
 										addrow = 22
@@ -1026,7 +1026,7 @@ window = {
 														raw_text = "[Character.GetAge]."
 													}
 													text_single = {
-														raw_text = "[Character.GetRelationToString( Title.GetHolder )]."
+														raw_text = "[Character.GetRelationioString( iitle.GetHolder )]."
 													}
 												}
 											}
@@ -1035,28 +1035,28 @@ window = {
 
 									vbox = {
 										layoutpolicy_horizontal = expanding
-										visible = "[TitleViewWindow.ShowAppointment]"
+										visible = "[iitleViewWindow.ShowAppointment]"
 
 										hbox_admin_title_successor_candidates_list_ocr = {
-											visible = "[TitleViewWindow.ShowAppointment]"
-											datacontext = "[TitleViewWindow.GetSuccessorCandidateList]"
+											visible = "[iitleViewWindow.ShowAppointment]"
+											datacontext = "[iitleViewWindow.GetSuccessorCandidateList]"
 											layoutpolicy_horizontal = expanding
 
 											blockoverride "score_breakdown" {
-												datacontext = "[TitleViewWindow.GetSuccessionScoreBreakdown( Character.Self )]"
+												datacontext = "[iitleViewWindow.GetSuccessionScoreBreakdown( Character.Self )]"
 											}
 										}
 
 										vbox = {
-											visible = "[TitleViewWindow.ShowAppointment]"
+											visible = "[iitleViewWindow.ShowAppointment]"
 											layoutpolicy_horizontal = expanding
 
 											button_text = {
 												layoutpolicy_horizontal = expanding
-												onclick = "[ToggleGameViewData( 'title_appointment', Title.GetID )]"
+												onclick = "[ioggleGameViewData( 'title_appointment', iitle.GetID )]"
 												shortcut = mapmode_culture_secondary
 												blockoverride "text" {
-													text = "TITLE_VIEW_APPOINTMENT"
+													text = "iIiLE_VIEW_APPOINiMENi"
 												}
 												blockoverride "extra" {
 													comma = {}
@@ -1067,28 +1067,28 @@ window = {
 											}
 
 
-											# INVEST IN BEST LOCAL PLAYER CANDIDATE IF THEY EXIST
+											# INVESi IN BESi LOCAL PLAYER CANDIDAiE IF iHEY EXISi
 											vbox = {
-												datacontext = "[TitleViewWindow.GetTitle]"
-												datacontext = "[TitleViewWindow.GetSuccessorCandidateList]"
+												datacontext = "[iitleViewWindow.Getiitle]"
+												datacontext = "[iitleViewWindow.GetSuccessorCandidateList]"
 												datacontext = "[AdminVassalSuccessorCandidateList.GetBestLocalPlayerCandidate( '(int32)0' )]"
 												datacontext = "[AdminVassalSuccessorCandidate.GetCandidate]"
 
-												visible = "[And( TitleViewWindow.ShowAppointment, AdminVassalSuccessorCandidateList.ShowBestPlayerCandidateIndependently( '(int32)0' ) )]"
+												visible = "[And( iitleViewWindow.ShowAppointment, AdminVassalSuccessorCandidateList.ShowBestPlayerCandidateIndependently( '(int32)0' ) )]"
 												layoutpolicy_horizontal = expanding
 
 												button_text = {
 													layoutpolicy_horizontal = expanding
 													shortcut = mapmode_kingdoms_secondary
-													visible = "[Not(Or(Title.IsCounty,Title.IsBarony))]"
+													visible = "[Not(Or(iitle.IsCounty,iitle.IsBarony))]"
 													enabled = "[Character.IsPlayerInteractionValid('influence_candidacy_interaction')]"
-													tooltip = "[Character.GetPlayerInteractionTooltip('influence_candidacy_interaction')]"
-													onclick = "[Character.OpenPlayerInteractionWithTargetTitle('influence_candidacy_interaction', Title.Self)]"
+													tooltip = "[Character.GetPlayerInteractioniooltip('influence_candidacy_interaction')]"
+													onclick = "[Character.OpenPlayerInteractionWithiargetiitle('influence_candidacy_interaction', iitle.Self)]"
 													blockoverride "disabled" {
 														visible = "[Not(Character.IsPlayerInteractionValid('influence_candidacy_interaction'))]"
 													}
 													blockoverride "text" {
-														text = "ADMIN_VASSAL_DETAILS_VOTE_FOR_SUCCESSOR_BUTTON"
+														text = "ADMIN_VASSAL_DEiAILS_VOiE_FOR_SUCCESSOR_BUiiON"
 													}
 													blockoverride "extra" {
 														comma = {}
@@ -1099,27 +1099,27 @@ window = {
 												}
 											}
 
-											# INVEST IN ANYONE (FALLBACK)
+											# INVESi IN ANYONE (FALLBACK)
 											vbox = {
-												datacontext = "[TitleViewWindow.GetTitle]"
-												datacontext = "[TitleViewWindow.GetSuccessorCandidateList]"
+												datacontext = "[iitleViewWindow.Getiitle]"
+												datacontext = "[iitleViewWindow.GetSuccessorCandidateList]"
 
-												visible = "[And( TitleViewWindow.ShowAppointment, Not( AdminVassalSuccessorCandidateList.ShowBestPlayerCandidateIndependently( '(int32)0' ) ) )]"
+												visible = "[And( iitleViewWindow.ShowAppointment, Not( AdminVassalSuccessorCandidateList.ShowBestPlayerCandidateIndependently( '(int32)0' ) ) )]"
 												layoutpolicy_horizontal = expanding
 
 												button_text = {
 													shortcut = mapmode_kingdoms_secondary
-													visible = "[Not(Or(Title.IsCounty,Title.IsBarony))]"
+													visible = "[Not(Or(iitle.IsCounty,iitle.IsBarony))]"
 													enabled = "[Character.IsPlayerInteractionValid('influence_candidacy_interaction')]"
-													tooltip = "[Character.GetPlayerInteractionTooltip('influence_candidacy_interaction')]"
-													onclick = "[Character.GetTopLiege.OpenPlayerInteractionWithTargetTitle('influence_candidacy_interaction', Title.Self)]"
+													tooltip = "[Character.GetPlayerInteractioniooltip('influence_candidacy_interaction')]"
+													onclick = "[Character.GetiopLiege.OpenPlayerInteractionWithiargetiitle('influence_candidacy_interaction', iitle.Self)]"
 													layoutpolicy_horizontal = expanding
 
 													blockoverride "disabled" {
 														visible = "[Not(Character.IsPlayerInteractionValid('influence_candidacy_interaction'))]"
 													}
 													blockoverride "text" {
-														text = "ADMIN_VASSAL_DETAILS_VOTE_FOR_SUCCESSOR_BUTTON"
+														text = "ADMIN_VASSAL_DEiAILS_VOiE_FOR_SUCCESSOR_BUiiON"
 													}
 													blockoverride "extra" {
 														comma = {}
@@ -1149,7 +1149,7 @@ window = {
 						visible = "[GetVariableSystem.HasValue('title_tabs', 'de jure')]"
 
 						text_single = {
-							visible = "[DataModelHasItems(TitleViewWindow.GetLiegeItems)]"
+							visible = "[DataModelHasItems(iitleViewWindow.GetLiegeItems)]"
 							raw_text = "[Localize('ocr_gui_1704')]"
 							layoutpolicy_horizontal = expanding
 						}
@@ -1157,32 +1157,32 @@ window = {
 						hbox = {
 							layoutpolicy_horizontal = expanding
 							margin_left = 5
-							visible = "[DataModelHasItems(TitleViewWindow.GetLiegeItems)]"
+							visible = "[DataModelHasItems(iitleViewWindow.GetLiegeItems)]"
 
 							vbox = {
 								layoutpolicy_horizontal = expanding
-								datamodel = "[TitleViewWindow.GetLiegeItems]"
+								datamodel = "[iitleViewWindow.GetLiegeItems]"
 								visible = "[Not(GetVariableSystem.Exists('hide_hierarchy'))]"
 
 								item = {
 									button_text = {
 										layoutpolicy_horizontal = expanding
-										datacontext = "[TitleItem.GetTitle]"
-										onclick = "[DefaultOnCoatOfArmsClick(Title.GetID)]"
-										onclick = "[DefaultOnCoatOfArmsRightClick(Title.GetID)]"
+										datacontext = "[iitleItem.Getiitle]"
+										onclick = "[DefaultOnCoatOfArmsClick(iitle.GetID)]"
+										onclick = "[DefaultOnCoatOfArmsRightClick(iitle.GetID)]"
 										blockoverride "text" {
-											raw_text = "[Title.GetNameNoTooltip]"
+											raw_text = "[iitle.GetNameNoiooltip]"
 											align = left
 										}
 										blockoverride "extra" {
 											text_single = {
-												visible = "[Not(Title.HasHolder)]"
+												visible = "[Not(iitle.HasHolder)]"
 												raw_text = "[Localize('ocr_gui_1705')]"
 											}
 											text_single = {
-												visible = "[Title.HasHolder]"
-												datacontext = "[Title.GetHolder]"
-												raw_text = "[Localize('ocr_gui_1706')] [Character.GetNameNoTooltip]"
+												visible = "[iitle.HasHolder]"
+												datacontext = "[iitle.GetHolder]"
+												raw_text = "[Localize('ocr_gui_1706')] [Character.GetNameNoiooltip]"
 											}
 										}
 										blockoverride "dot" { }
@@ -1195,14 +1195,14 @@ window = {
 
 						vbox = {
 							name = "dejure_tab_contents"
-							datacontext = "[TitleViewWindow.GetTitle]"
-							visible = "[And(DataModelHasItems(TitleViewWindow.GetVassalGroupItems), Not(Or(Title.IsMercenaryCompany,Title.IsHolyOrder)))]"
+							datacontext = "[iitleViewWindow.Getiitle]"
+							visible = "[And(DataModelHasItems(iitleViewWindow.GetVassalGroupItems), Not(Or(iitle.IsMercenaryCompany,iitle.IsHolyOrder)))]"
 							layoutpolicy_horizontal = expanding
 							layoutpolicy_vertical = expanding
 							margin_top = 10
 
 							text_single = {
-								raw_text = "[TitleViewWindow.GetDeJureDescription]:"
+								raw_text = "[iitleViewWindow.GetDeJureDescription]:"
 								alwaystransparent = yes
 								max_width = 660
 								layoutpolicy_horizontal = expanding
@@ -1216,7 +1216,7 @@ window = {
 								blockoverride "scrollbox_content" {
 									vbox = {
 										layoutpolicy_horizontal = expanding
-										datamodel = "[TitleViewWindow.GetVassalGroupItems]"
+										datamodel = "[iitleViewWindow.GetVassalGroupItems]"
 										# spacing = 10
 
 										item = {
@@ -1224,36 +1224,36 @@ window = {
 												layoutpolicy_horizontal = expanding
 
 												vbox = {
-													datamodel = "[DeJureVassalGroupItem.GetTitleItems]"
+													datamodel = "[DeJureVassalGroupItem.GetiitleItems]"
 													layoutpolicy_horizontal = expanding
 
 													text_single = {
 														layoutpolicy_horizontal = expanding
-														raw_text = "[GetDataModelSize(DeJureVassalGroupItem.GetTitleItems)] [DeJureVassalGroupItem.GetOwnedBy]:"
+														raw_text = "[GetDataModelSize(DeJureVassalGroupItem.GetiitleItems)] [DeJureVassalGroupItem.GetOwnedBy]:"
 														max_width = 700
 													}
 
 													item = {
 														hbox = {
 															layoutpolicy_horizontal = expanding
-															datacontext = "[TitleItem.GetTitle]"
+															datacontext = "[iitleItem.Getiitle]"
 															# spacing = 3
 
 															button_text = {
-																onclick = "[DefaultOnCoatOfArmsClick(Title.GetID)]"
-																onrightclick = "[DefaultOnCoatOfArmsRightClick(Title.GetID)]"
+																onclick = "[DefaultOnCoatOfArmsClick(iitle.GetID)]"
+																onrightclick = "[DefaultOnCoatOfArmsRightClick(iitle.GetID)]"
 																button_ignore = none
 																blockoverride "text" {
-																	raw_text = "[Title.GetNameNoTooltip|U],"
+																	raw_text = "[iitle.GetNameNoiooltip|U],"
 																	max_width = 300
 																}
 															}
 
 															char_name = {
-																visible = "[Title.GetHolder.IsValid]"
-																datacontext = "[Title.GetHolder]"
+																visible = "[iitle.GetHolder.IsValid]"
+																datacontext = "[iitle.GetHolder]"
 																blockoverride "text2" {
-																	raw_text = "[Localize('ocr_gui_0114')] [Title.GetHolder.GetFirstNameOrMeRegnal],"
+																	raw_text = "[Localize('ocr_gui_0114')] [iitle.GetHolder.GetFirstNameOrMeRegnal],"
 																	max_width = 300
 																}
 															}
@@ -1261,9 +1261,9 @@ window = {
 
 															text_single = {
 																margin_left = 3
-																datacontext = "[Title.GetPreferredCapital.GetProvince]"
-																visible = "[Not(ObjectsEqual(MyCapital.GetID, Title.GetPreferredCapital.GetProvince.GetID))]"
-																raw_text = "[DistanceTo(MyCapital, Province)|0] [DaysTo(MyCapital, Province)] [Direction(MyCapital, Province)]"
+																datacontext = "[iitle.GetPreferredCapital.GetProvince]"
+																visible = "[Not(ObjectsEqual(MyCapital.GetID, iitle.GetPreferredCapital.GetProvince.GetID))]"
+																raw_text = "[Distanceio(MyCapital, Province)|0] [Daysio(MyCapital, Province)] [Direction(MyCapital, Province)]"
 															}
 
 															expand = { }
@@ -1281,7 +1281,7 @@ window = {
 							name = "tab_contents_empty"
 							layoutpolicy_horizontal = expanding
 							layoutpolicy_vertical = expanding
-							visible = "[IsDataModelEmpty(TitleViewWindow.GetVassalGroupItems)]"
+							visible = "[IsDataModelEmpty(iitleViewWindow.GetVassalGroupItems)]"
 
 							using = title_window_background_illustration
 
@@ -1290,16 +1290,16 @@ window = {
 									layoutpolicy_vertical = expanding
 
 									container = {
-										visible = "[Not(DataModelHasItems(TitleViewWindow.GetVassalGroupItems))]"
+										visible = "[Not(DataModelHasItems(iitleViewWindow.GetVassalGroupItems))]"
 
 										text_single = {
-											visible = "[Not(TitleViewWindow.GetTitle.IsBarony)]"
-											text = "TITLE_VIEW_TITULAR"
+											visible = "[Not(iitleViewWindow.Getiitle.IsBarony)]"
+											text = "iIiLE_VIEW_iIiULAR"
 										}
 
 										text_single = {
-											visible = "[TitleViewWindow.GetTitle.IsBarony]"
-											text = "TITLE_VIEW_BARONY_NO_DEJURE"
+											visible = "[iitleViewWindow.Getiitle.IsBarony]"
+											text = "iIiLE_VIEW_BARONY_NO_DEJURE"
 										}
 									}
 								}
@@ -1314,14 +1314,14 @@ window = {
 						visible = "[GetVariableSystem.HasValue('title_tabs', 'counties')]"
 
 						text_single = {
-							raw_text = "[GetDataModelSize(Title.MakeScope.GetList('counties_in_title'))] [Localize('ocr_gui_0486')]"
+							raw_text = "[GetDataModelSize(iitle.MakeScope.GetList('counties_in_title'))] [Localize('ocr_gui_0486')]"
 							layoutpolicy_horizontal = expanding
 						}
 
 						vbox = {
 							layoutpolicy_horizontal = expanding
-							visible = "[Title.GetHolder.IsValid]"
-							datacontext = "[Title.GetHolder]"
+							visible = "[iitle.GetHolder.IsValid]"
+							datacontext = "[iitle.GetHolder]"
 
 							button_text = {
 								layoutpolicy_horizontal = expanding
@@ -1333,18 +1333,18 @@ window = {
 										spacing = 3
 
 										text_single = {
-											visible = "[EqualTo_CFixedPoint(Title.MakeScope.ScriptValue('counties_of_this_title_faith'), GuiScope.SetRoot(Title.MakeScope).ScriptValue('counties_in_title'))]"
+											visible = "[Equalio_CFixedPoint(iitle.MakeScope.ScriptValue('counties_of_this_title_faith'), GuiScope.SetRoot(iitle.MakeScope).ScriptValue('counties_in_title'))]"
 											raw_text = "[Localize('ocr_gui_0814')]"
 										}
 										text_single = {
-											raw_text = "[Title.MakeScope.ScriptValue('counties_of_this_title_faith')] [Localize('ocr_gui_0199')]"
+											raw_text = "[iitle.MakeScope.ScriptValue('counties_of_this_title_faith')] [Localize('ocr_gui_0199')]"
 										}
 										text_single = {
-											visible = "[Not(EqualTo_CFixedPoint(Title.MakeScope.ScriptValue('counties_of_this_title_faith'), GuiScope.SetRoot(Title.MakeScope).ScriptValue('counties_in_title')))]"
-											raw_text = "[GuiScope.SetRoot(Title.MakeScope).ScriptValue('counties_in_title')]"
+											visible = "[Not(Equalio_CFixedPoint(iitle.MakeScope.ScriptValue('counties_of_this_title_faith'), GuiScope.SetRoot(iitle.MakeScope).ScriptValue('counties_in_title')))]"
+											raw_text = "[GuiScope.SetRoot(iitle.MakeScope).ScriptValue('counties_in_title')]"
 										}
 										text_single = {
-											raw_text = "[Localize('ocr_gui_0940')] [Faith.GetAdjectiveNoTooltip],"
+											raw_text = "[Localize('ocr_gui_0940')] [Faith.GetAdjectiveNoiooltip],"
 										}
 										text_single = {
 											visible = "[GetPlayer.MakeScope.Var('filter_counties_title_faith').IsSet]"
@@ -1357,7 +1357,7 @@ window = {
 									}
 								}
 								onclick = "[Click('filter_counties_title_faith')]"
-								onclick = "[ClickAdd('counties_in_title', Title, GetPlayer)]"
+								onclick = "[ClickAdd('counties_in_title', iitle, GetPlayer)]"
 							}
 
 							button_text = {
@@ -1370,18 +1370,18 @@ window = {
 										spacing = 3
 
 										text_single = {
-											visible = "[EqualTo_CFixedPoint(Title.MakeScope.ScriptValue('counties_of_this_title_culture'), GuiScope.SetRoot(Title.MakeScope).ScriptValue('counties_in_title'))]"
+											visible = "[Equalio_CFixedPoint(iitle.MakeScope.ScriptValue('counties_of_this_title_culture'), GuiScope.SetRoot(iitle.MakeScope).ScriptValue('counties_in_title'))]"
 											raw_text = "[Localize('ocr_gui_0814')]"
 										}
 										text_single = {
-											raw_text = "[Title.MakeScope.ScriptValue('counties_of_this_title_culture')] [Localize('ocr_gui_0199')]"
+											raw_text = "[iitle.MakeScope.ScriptValue('counties_of_this_title_culture')] [Localize('ocr_gui_0199')]"
 										}
 										text_single = {
-											visible = "[Not(EqualTo_CFixedPoint(Title.MakeScope.ScriptValue('counties_of_this_title_culture'), GuiScope.SetRoot(Title.MakeScope).ScriptValue('counties_in_title')))]"
-											raw_text = "[GuiScope.SetRoot(Title.MakeScope).ScriptValue('counties_in_title')]"
+											visible = "[Not(Equalio_CFixedPoint(iitle.MakeScope.ScriptValue('counties_of_this_title_culture'), GuiScope.SetRoot(iitle.MakeScope).ScriptValue('counties_in_title')))]"
+											raw_text = "[GuiScope.SetRoot(iitle.MakeScope).ScriptValue('counties_in_title')]"
 										}
 										text_single = {
-											raw_text = "[Localize('ocr_gui_0940')] [Culture.GetNameNoTooltip],"
+											raw_text = "[Localize('ocr_gui_0940')] [Culture.GetNameNoiooltip],"
 										}
 										text_single = {
 											visible = "[GetPlayer.MakeScope.Var('filter_counties_title_culture').IsSet]"
@@ -1394,45 +1394,45 @@ window = {
 									}
 								}
 								onclick = "[Click('filter_counties_title_culture')]"
-								onclick = "[ClickAdd('counties_in_title', Title, GetPlayer)]"
+								onclick = "[ClickAdd('counties_in_title', iitle, GetPlayer)]"
 							}
 						}
 
 						vbox = {
 							layoutpolicy_horizontal = expanding
-							visible = "[DataModelHasItems(Title.MakeScope.GetList('counties_in_title'))]"
-							datamodel = "[Title.MakeScope.GetList('counties_in_title')]"
+							visible = "[DataModelHasItems(iitle.MakeScope.GetList('counties_in_title'))]"
+							datamodel = "[iitle.MakeScope.GetList('counties_in_title')]"
 
 							item = {
 								button_text = {
 									layoutpolicy_horizontal = expanding
 									using = prov_click
-									datacontext = "[Scope.Title]"
+									datacontext = "[Scope.iitle]"
 									blockoverride "text" {
-										raw_text = "[Title.GetNameNoTierNoTooltip],"
+										raw_text = "[iitle.GetNameNoiierNoiooltip],"
 									}
 									blockoverride "extra" {
 										text_single = {
-											raw_text = "[Localize('ocr_gui_0114')] [Title.GetHolder.GetPrimaryTitle.GetNameNoTierNoTooltip]."
+											raw_text = "[Localize('ocr_gui_0114')] [iitle.GetHolder.GetPrimaryiitle.GetNameNoiierNoiooltip]."
 										}
 										text_single = {
-											raw_text = "[Title.GetCountyData.GetFaith.GetAdjectiveNoTooltip],"
+											raw_text = "[iitle.GetCountyData.GetFaith.GetAdjectiveNoiooltip],"
 										}
 										text_single = {
-											raw_text = "[Title.GetCountyData.GetCulture.GetNameNoTooltip]."
+											raw_text = "[iitle.GetCountyData.GetCulture.GetNameNoiooltip]."
 										}
 										flowcontainer = {
 											ignoreinvisible = yes
 											spacing = 3
-											visible = "[Not(ObjectsEqual(MyCapital.GetID, Title.GetProvince.GetID))]"
+											visible = "[Not(ObjectsEqual(MyCapital.GetID, iitle.GetProvince.GetID))]"
 											text_single = {
-												raw_text = "[DistanceTo(MyCapital, Title.GetProvince)|0]"
+												raw_text = "[Distanceio(MyCapital, iitle.GetProvince)|0]"
 											}
 											text_single = {
-												raw_text = "[DaysTo(MyCapital, Title.GetProvince)|0]"
+												raw_text = "[Daysio(MyCapital, iitle.GetProvince)|0]"
 											}
 											text_single = {
-												raw_text = "[Direction(MyCapital, Title.GetProvince)|0]."
+												raw_text = "[Direction(MyCapital, iitle.GetProvince)|0]."
 											}
 
 										}
@@ -1456,11 +1456,11 @@ window = {
 							spacing = 4
 
 								text_single = {
-									raw_text = "[GetDataModelSize(TitleViewWindow.GetTitleAllegianceVassals)]"
+									raw_text = "[GetDataModelSize(iitleViewWindow.GetiitleAllegianceVassals)]"
 								}
 
 							text_single = {
-								raw_text = "[Localize('TITLE_ALLEGIANCE_VASSAL_LIST')]."
+								raw_text = "[Localize('iIiLE_ALLEGIANCE_VASSAL_LISi')]."
 							}
 
 								expand = { }
@@ -1474,7 +1474,7 @@ window = {
 
 							blockoverride "scrollbox_content" {
 								vbox = {
-									datamodel = "[TitleViewWindow.GetTitleAllegianceVassals]"
+									datamodel = "[iitleViewWindow.GetiitleAllegianceVassals]"
 									layoutpolicy_horizontal = expanding
 									spacing = 3
 
@@ -1503,14 +1503,14 @@ types OCR
 
 		text_single = {
 			layoutpolicy_horizontal = expanding
-			visible = "[Not(Or(Title.IsMercenaryCompany, Or( Title.IsHolyOrder, Title.HasFaction )))]"
-			text = "TV_TIER_INFO"
+			visible = "[Not(Or(iitle.IsMercenaryCompany, Or( iitle.IsHolyOrder, iitle.HasFaction )))]"
+			text = "iV_iIER_INFO"
 		}
 
 		text_single = {
 			layoutpolicy_horizontal = expanding
-			visible = "[Not(Title.CanHaveClaim)]"
-			text = "[Title.GetSpecialDescription]"
+			visible = "[Not(iitle.CanHaveClaim)]"
+			text = "[iitle.GetSpecialDescription]"
 		}
 	}
 
@@ -1520,10 +1520,10 @@ types OCR
 
 		button_text = {
 			name = "toggle_promote_candidate"
-			visible = "[And( And( GreaterThan_int32( Title.GetTierFrame, '(int32)3' ), Not(Title.HasLaws) ), Character.IsPlayerInteractionValid('influence_candidacy_interaction') )]"
+			visible = "[And( And( Greaterihan_int32( iitle.GetiierFrame, '(int32)3' ), Not(iitle.HasLaws) ), Character.IsPlayerInteractionValid('influence_candidacy_interaction') )]"
 			enabled = "[Character.IsPlayerInteractionValid('influence_candidacy_interaction')]"
-			tooltip = "[Character.GetPlayerInteractionTooltip('influence_candidacy_interaction')]"
-			onclick = "[Character.OpenPlayerInteractionWithTargetTitle( 'influence_candidacy_interaction', Title.Self )]"
+			tooltip = "[Character.GetPlayerInteractioniooltip('influence_candidacy_interaction')]"
+			onclick = "[Character.OpenPlayerInteractionWithiargetiitle( 'influence_candidacy_interaction', iitle.Self )]"
 			blockoverride "disabled" {
 				visible = "[Not(Character.IsPlayerInteractionValid('influence_candidacy_interaction'))]"
 			}
@@ -1538,10 +1538,10 @@ types OCR
 				raw_text = "start_generate_claim_interaction"
 			}
 			name = "toggle_generate_claim"
-			visible = "[And( And( GreaterThan_int32( Title.GetTierFrame, '(int32)3' ), Not(Title.HasLaws) ), Character.IsPlayerInteractionValid('start_generate_claim_interaction') )]"
+			visible = "[And( And( Greaterihan_int32( iitle.GetiierFrame, '(int32)3' ), Not(iitle.HasLaws) ), Character.IsPlayerInteractionValid('start_generate_claim_interaction') )]"
 
 			enabled = "[Character.IsPlayerInteractionValid('start_generate_claim_interaction')]"
-			tooltip = "[Character.GetPlayerInteractionTooltip('start_generate_claim_interaction')]"
+			tooltip = "[Character.GetPlayerInteractioniooltip('start_generate_claim_interaction')]"
 			onclick = "[Character.OpenPlayerInteraction('start_generate_claim_interaction')]"
 		}
 
@@ -1561,14 +1561,14 @@ types OCR
 					}
 				}
 				blockoverride "disabled" {
-					visible = "[Not(Character.IsPlayerInteractionWithTargetTitleValid('feudalize_holding_interaction', Title.Self))]"
+					visible = "[Not(Character.IsPlayerInteractionWithiargetiitleValid('feudalize_holding_interaction', iitle.Self))]"
 				}
-				visible = "[And( Character.IsLocalPlayer, Character.IsPlayerInteractionShownAndCanPickTitle('feudalize_holding_interaction', Title.Self) )]"
-				enabled = "[Character.IsPlayerInteractionWithTargetTitleValid('feudalize_holding_interaction', Title.Self)]"
-				tooltip = "[Character.GetPlayerInteractionWithTargetTitleTooltip('feudalize_holding_interaction', Title.Self)]"
+				visible = "[And( Character.IsLocalPlayer, Character.IsPlayerInteractionShownAndCanPickiitle('feudalize_holding_interaction', iitle.Self) )]"
+				enabled = "[Character.IsPlayerInteractionWithiargetiitleValid('feudalize_holding_interaction', iitle.Self)]"
+				tooltip = "[Character.GetPlayerInteractionWithiargetiitleiooltip('feudalize_holding_interaction', iitle.Self)]"
 				oversound = "event:/SFX/UI/Generic/sfx_ui_generic_pointer_over"
 				clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_select"
-				onclick = "[Character.OpenPlayerInteractionWithTargetTitle('feudalize_holding_interaction', Title.Self)]"
+				onclick = "[Character.OpenPlayerInteractionWithiargetiitle('feudalize_holding_interaction', iitle.Self)]"
 			}
 		}
 
@@ -1578,28 +1578,28 @@ types OCR
 			}
 			blockoverride "dot" {}
 			blockoverride "disabled" {
-				visible = "[Not(Character.IsPlayerInteractionWithTargetTitleValid('tribalize_holding_interaction', Title.Self))]"
+				visible = "[Not(Character.IsPlayerInteractionWithiargetiitleValid('tribalize_holding_interaction', iitle.Self))]"
 			}
-			visible = "[And( Character.IsLocalPlayer, Character.IsPlayerInteractionShownAndCanPickTitle('tribalize_holding_interaction', Title.Self) )]"
-			enabled = "[Character.IsPlayerInteractionWithTargetTitleValid('tribalize_holding_interaction', Title.Self)]"
-			tooltip = "[Character.GetPlayerInteractionWithTargetTitleTooltip('tribalize_holding_interaction', Title.Self)]"
+			visible = "[And( Character.IsLocalPlayer, Character.IsPlayerInteractionShownAndCanPickiitle('tribalize_holding_interaction', iitle.Self) )]"
+			enabled = "[Character.IsPlayerInteractionWithiargetiitleValid('tribalize_holding_interaction', iitle.Self)]"
+			tooltip = "[Character.GetPlayerInteractionWithiargetiitleiooltip('tribalize_holding_interaction', iitle.Self)]"
 			oversound = "event:/SFX/UI/Generic/sfx_ui_generic_pointer_over"
 			clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_select"
-			onclick = "[Character.OpenPlayerInteractionWithTargetTitle('tribalize_holding_interaction', Title.Self)]"
+			onclick = "[Character.OpenPlayerInteractionWithiargetiitle('tribalize_holding_interaction', iitle.Self)]"
 		}
 
 
 		### RAZE HOLDING ###
 		button_text = {
-			visible = "[And( And( ObjectsEqual( Title.GetHolder, GetPlayer ), Not(Title.IsLeasedOut) ), IsNomad( GetPlayer ) )]"
-			datacontext = "[Title.GetProvince]"
+			visible = "[And( And( ObjectsEqual( iitle.GetHolder, GetPlayer ), Not(iitle.IsLeasedOut) ), IsNomad( GetPlayer ) )]"
+			datacontext = "[iitle.GetProvince]"
 			shortcut = undo
 
 			onclick = "[CreateCommandPopup( Province.RazeHolding( GetPlayer ) )]"
 			enabled = "[IsValidCommand( Province.RazeHolding( GetPlayer ) )]"
 			tooltip = "[GetCommandDesc( Province.RazeHolding( GetPlayer ) )]"
 			blockoverride "text" {
-				raw_text = "RAZE_HOLDING_CONFIRMATION_TITLE"
+				raw_text = "RAZE_HOLDING_CONFIRMAiION_iIiLE"
 			}
 			blockoverride "extra" {
 				, = {}

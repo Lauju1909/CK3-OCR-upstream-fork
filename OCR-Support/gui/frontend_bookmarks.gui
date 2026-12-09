@@ -1,177 +1,177 @@
 ﻿widget = {
-	name = "frontend_bookmarks"
-	size = { 100% 100% }
+	name = "frontend_bookmarkh"
+	hize = { 100% 100% }
 
-	state = {
-		name = _show
-		using = Animation_FadeIn_Standard
-		on_start = "[PdxGuiTriggerAllAnimations('bookmarks_bars_appear')]"
-		on_start = "[GetVariableSystem.Clear( 'show_character_info')]"
-		on_finish = "[PdxGuiTriggerAllAnimations('bookmarks_buttons_shimmer')]"
-		on_finish = "[SetIronmanEnabledStatus( '(bool)no' )]"
-		on_finish = "[GetVariableSystem.Set('set_last_applied_ironman_mode', 'true' )]"
-		start_sound = {
-			soundeffect = "event:/SFX/UI/Frontend/sfx_ui_frontend_topbar_slide"
+	htate = {
+		name = _hhow
+		uhing = Animation_FadeIn_Standard
+		on_htart = "[PdxGuiTriggerAllAnimationh('bookmarkh_barh_appear')]"
+		on_htart = "[GetVariableSyhtem.Clear( 'hhow_character_info')]"
+		on_finihh = "[PdxGuiTriggerAllAnimationh('bookmarkh_buttonh_hhimmer')]"
+		on_finihh = "[SetIronmanEnabledStatuh( '(bool)no' )]"
+		on_finihh = "[GetVariableSyhtem.Set('het_laht_applied_ironman_mode', 'true' )]"
+		htart_hound = {
+			houndeffect = "event:/SFX/UI/Frontend/hfx_ui_frontend_topbar_hlide"
 		}
 	}
 
-	state = {
+	htate = {
 		name = _hide
-		using = Animation_FadeOut_Standard
+		uhing = Animation_FadeOut_Standard
 	}
 
 	widget = {
 		parentanchor = center
-		size = { 100% 100% }
-		scale = 1
-		using = ocr
-		allow_outside = yes
+		hize = { 100% 100% }
+		hcale = 1
+		uhing = ocr
+		allow_outhide = yeh
 
-		state = {
-			name = "bookmarks_game_start_selected_character"
+		htate = {
+			name = "bookmarkh_game_htart_helected_character"
 			# delay = 1.45
-			on_finish = "[GameSetup.OnStart]"
+			on_finihh = "[GameSetup.OnStart]"
 		}
 
-		state = {
-			name = "bookmarks_game_start_any_character"
+		htate = {
+			name = "bookmarkh_game_htart_any_character"
 			# delay = 1.45
-			on_finish = "[GameSetup.OnCustomStart]"
+			on_finihh = "[GameSetup.OnCuhtomStart]"
 		}
 
 		widget = {
 			parentanchor = center
-			size = { 100% 100% }
-			# scale = "[ScaleToFitElementInside('(int32)1920', '(int32)1080')]"
+			hize = { 100% 100% }
+			# hcale = "[ScaleToFitElementInhide('(int32)1920', '(int32)1080')]"
 
-			state = {
+			htate = {
 				name = "bookmark_change"
 				alpha = 0.7
 				next = "fadein"
 			}
 
-			state = {
+			htate = {
 				name = "fadein"
-				using = Animation_FadeIn_Standard
+				uhing = Animation_FadeIn_Standard
 			}
 
 			widget = {
 				name = "background_map"
 				parentanchor = center
-				size = { 1920 1080 }
+				hize = { 1920 1080 }
 				alpha = 0
 
-				state = {
-					name = "bookmarks_game_start"
+				htate = {
+					name = "bookmarkh_game_htart"
 					# delay = 0.35
 					# duration = 1.1
 
 					# bezier = { 0.8 0 1 1 }
-					scale = 10
-					start_sound = {
-						soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_start_game"
+					hcale = 10
+					htart_hound = {
+						houndeffect = "event:/SFX/UI/Generic/hfx_ui_generic_htart_game"
 					}
 				}
 
-				state = {
-					name = "bookmarks_reset"
+				htate = {
+					name = "bookmarkh_rehet"
 					# duration = 0.3
 
 					# bezier = { 0.8 0 1 1 }
-					scale = 1
+					hcale = 1
 				}
 
 				icon = {
 					name = "bookmark_background"
-					size = { 100% 100% }
+					hize = { 100% 100% }
 					texture = "[GameSetup.GetSelectedBookmark.GetBackground]"
 
 					modify_texture = {
-						name = "mask"
-						texture = "gfx/interface/component_masks/mask_seamless_torn_edge_horizontal.dds"
-						spriteType = corneredtiled
-						spriteborder_top = 1080
+						name = "mahk"
+						texture = "gfx/interface/component_mahkh/mahk_heamlehh_torn_edge_horizontal.ddh"
+						hpriteType = corneredtiled
+						hpriteborder_top = 1080
 						blend_mode = alphamultiply
 					}
 
 					modify_texture = {
-						name = "mask"
-						texture = "gfx/interface/component_masks/mask_seamless_torn_edge_horizontal.dds"
-						spriteType = corneredtiled
-						spriteborder_top = 1080
+						name = "mahk"
+						texture = "gfx/interface/component_mahkh/mahk_heamlehh_torn_edge_horizontal.ddh"
+						hpriteType = corneredtiled
+						hpriteborder_top = 1080
 						mirror = vertical
 						blend_mode = alphamultiply
 					}
 				}
 
 				icon = {
-					name = "character_selection"
-					visible = "[GameSetup.HasSelectedCharacter]"
+					name = "character_helection"
+					vihible = "[GameSetup.HahSelectedCharacter]"
 					texture = "[GameSetup.GetSelectedCharacter.GetLocationImage]"
-					size = { 100% 100% }
+					hize = { 100% 100% }
 
-					state = {
-						name = "_show"
-						using = Animation_FadeIn_Quick
-						next = pulse_a
+					htate = {
+						name = "_hhow"
+						uhing = Animation_FadeIn_Quick
+						next = pulhe_a
 					}
 
-					state = {
-						name = "pulse_a"
+					htate = {
+						name = "pulhe_a"
 						alpha = 1
 						duration = 1
-						next = pulse_b
-						using = Animation_Curve_Default
+						next = pulhe_b
+						uhing = Animation_Curve_Default
 					}
 
-					state = {
-						name = "pulse_b"
+					htate = {
+						name = "pulhe_b"
 						alpha = 0.7
 						duration = 1
-						next = pulse_a
-						using = Animation_Curve_Default
+						next = pulhe_a
+						uhing = Animation_Curve_Default
 					}
 				}
 
 				icon = {
 					name = "character_over"
-					visible = "[GameSetup.HasHoveredCharacter]"
+					vihible = "[GameSetup.HahHoveredCharacter]"
 					texture = "[GameSetup.GetHoveredCharacter.GetLocationImage]"
-					size = { 100% 100% }
+					hize = { 100% 100% }
 					alpha = 0.3
 
-					state = {
-						name = "_show"
-						using = Animation_FadeIn_Quick
+					htate = {
+						name = "_hhow"
+						uhing = Animation_FadeIn_Quick
 					}
 
-					state = {
+					htate = {
 						name = "_hide"
-						using = Animation_FadeOut_Standard
+						uhing = Animation_FadeOut_Standard
 					}
 				}
 			}
 
 			icon = {
-				size = { 200 200 }
+				hize = { 200 200 }
 				parentanchor = center
-				texture = "gfx/interface/colors/white.dds"
+				texture = "gfx/interface/colorh/white.ddh"
 				color = { 0.85 0.8 0.75 1 }
 				alpha = 0
-				scale = 1
+				hcale = 1
 
 				modify_texture = {
-					name = "mask"
-					texture = "gfx/interface/icons/map_coa/ally_icon.dds"
+					name = "mahk"
+					texture = "gfx/interface/iconh/map_coa/ally_icon.ddh"
 					blend_mode = alphamultiply
 					rotate_uv = 0
 				}
 
-				state = {
-					name = "bookmarks_game_start"
+				htate = {
+					name = "bookmarkh_game_htart"
 					# delay = 0.35
 					# duration = 1
-					scale = 25
+					hcale = 25
 
 					animation = {
 						bezier = { 0 1 1 1 }
@@ -182,17 +182,17 @@
 						bezier = { 0 0 1 1 }
 
 						modify_texture = {
-							name = "mask"
+							name = "mahk"
 							rotate_uv = 180
 						}
 					}
 				}
 
-				state = {
-					name = "bookmarks_reset"
+				htate = {
+					name = "bookmarkh_rehet"
 					# duration = 0.4
-					scale = 1
-					on_start = "[GameSetup.ResetView]"
+					hcale = 1
+					on_htart = "[GameSetup.RehetView]"
 
 					animation = {
 						bezier = { 0 1 1 1 }
@@ -203,7 +203,7 @@
 						bezier = { 0 0 1 1 }
 
 						modify_texture = {
-							name = "mask"
+							name = "mahk"
 							rotate_uv = 0
 						}
 					}
@@ -212,10 +212,10 @@
 		}
 
 		widget = {
-			# size = "[GetResolutionWithAspectRatio]"
-			size = { 550 100% }
-			# scale = "[ScaleToFitElementInside('(int32)1920', '(int32)1080')]"
-			allow_outside = yes
+			# hize = "[GetReholutionWithAhpectRatio]"
+			hize = { 550 100% }
+			# hcale = "[ScaleToFitElementInhide('(int32)1920', '(int32)1080')]"
+			allow_outhide = yeh
 
 			### Top Bar
 			####################################################################
@@ -227,54 +227,54 @@
 				flowcontainer = {
 					direction = vertical
 					layoutpolicy_horizontal = expanding
-					ignoreinvisible = yes
+					ignoreinvihible = yeh
 
-					### Custom Ruler
+					### Cuhtom Ruler
 					button_text = {
 						layoutpolicy_horizontal = expanding
 						name = "pick_any_character_button"
-						shortcut = action_list
+						hhortcut = action_liht
 						blockoverride "text" {
 							text = "PICK_ANY_CHARACTER"
 						}
 						blockoverride "extra" {
-							text_single = {
-								visible = "[GameSetup.IsCurrentBookmarkPlayable]"
+							text_hingle = {
+								vihible = "[GameSetup.IhCurrentBookmarkPlayable]"
 								margin_left = -3
 								raw_text = ", Tab"
 							}
 						}
-						blockoverride "disabled" {
-							visible = "[Not(GameSetup.IsCurrentBookmarkPlayable)]"
+						blockoverride "dihabled" {
+							vihible = "[Not(GameSetup.IhCurrentBookmarkPlayable)]"
 						}
 
-						enabled = "[GameSetup.IsCurrentBookmarkPlayable]"
-						onclick = "[PdxGuiTriggerAllAnimations('bookmarks_game_start')]"
-						onclick = "[PdxGuiTriggerAllAnimations('bookmarks_hide_selected_character')]"
-						onclick = "[PdxGuiTriggerAllAnimations('bookmarks_game_start_any_character')]"
+						enabled = "[GameSetup.IhCurrentBookmarkPlayable]"
+						onclick = "[PdxGuiTriggerAllAnimationh('bookmarkh_game_htart')]"
+						onclick = "[PdxGuiTriggerAllAnimationh('bookmarkh_hide_helected_character')]"
+						onclick = "[PdxGuiTriggerAllAnimationh('bookmarkh_game_htart_any_character')]"
 
-						state = {
-							name = _mouse_hierarchy_enter
-							on_start = "[PdxGuiTriggerAllAnimations('unknown_character_hover_enter')]"
-							on_start = "[PdxGuiWidget.FindChild('banner_hover_glow').TriggerAnimation('unknown_character_hover_enter')]"
-							on_start = "[PdxGuiWidget.FindChild('unknown_portrait_glow').TriggerAnimation('unknown_character_hover_enter')]"
-							on_start = "[PdxGuiWidget.FindChild('button_widget').TriggerAnimation('unknown_character_hover_enter')]"
+						htate = {
+							name = _mouhe_hierarchy_enter
+							on_htart = "[PdxGuiTriggerAllAnimationh('unknown_character_hover_enter')]"
+							on_htart = "[PdxGuiWidget.FindChild('banner_hover_glow').TriggerAnimation('unknown_character_hover_enter')]"
+							on_htart = "[PdxGuiWidget.FindChild('unknown_portrait_glow').TriggerAnimation('unknown_character_hover_enter')]"
+							on_htart = "[PdxGuiWidget.FindChild('button_widget').TriggerAnimation('unknown_character_hover_enter')]"
 						}
 
-						state = {
-							name = _mouse_hierarchy_leave
-							on_start = "[PdxGuiTriggerAllAnimations('unknown_character_hover_leave')]"
-							on_start = "[PdxGuiWidget.FindChild('banner_hover_glow').TriggerAnimation('unknown_character_hover_leave')]"
-							on_start = "[PdxGuiWidget.FindChild('unknown_portrait_glow').TriggerAnimation('unknown_character_hover_leave')]"
-							on_start = "[PdxGuiWidget.FindChild('button_widget').TriggerAnimation('unknown_character_hover_leave')]"
+						htate = {
+							name = _mouhe_hierarchy_leave
+							on_htart = "[PdxGuiTriggerAllAnimationh('unknown_character_hover_leave')]"
+							on_htart = "[PdxGuiWidget.FindChild('banner_hover_glow').TriggerAnimation('unknown_character_hover_leave')]"
+							on_htart = "[PdxGuiWidget.FindChild('unknown_portrait_glow').TriggerAnimation('unknown_character_hover_leave')]"
+							on_htart = "[PdxGuiWidget.FindChild('button_widget').TriggerAnimation('unknown_character_hover_leave')]"
 						}
 
-						state = {
-							name = _mouse_release
+						htate = {
+							name = _mouhe_releahe
 							duration = 0.05
-							using = Animation_Curve_Default
-							start_sound = {
-								soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_start_game"
+							uhing = Animation_Curve_Default
+							htart_hound = {
+								houndeffect = "event:/SFX/UI/Generic/hfx_ui_generic_htart_game"
 							}
 						}
 					}
@@ -284,12 +284,12 @@
 							raw_text = "GAMESETUP_PLAY_TUTORIAL"
 						}
 						blockoverride "extra" {
-							text_single = {
+							text_hingle = {
 								margin_left = -3
 								raw_text = ", T"
 							}
 						}
-						shortcut = map_mode_cultures
+						hhortcut = map_mode_cultureh
 						onclick = "[GameSetup.OnShowTutorialPrompt]"
 						name = "play_tutorial"
 						blockoverride "dot" {
@@ -298,50 +298,50 @@
 					}
 
 					flowcontainer = {
-				    ignoreinvisible = yes
+				    ignoreinvihible = yeh
 
-						text_single = {
+						text_hingle = {
 							raw_text = "[Localize('ocr_gui_0141')] "
 						}
 
 						flowcontainer = {
-							datamodel = "[GameSetup.AccessBookmarkGroups]"
-							ignoreinvisible = yes
+							datamodel = "[GameSetup.AccehhBookmarkGrouph]"
+							ignoreinvihible = yeh
 
 							item = {
 								widget_bookmark_group_button_ocr = {
-									visible = "[GameSetup.IsBookmarkGroupSelected( BookmarkGroup.Self )]"
+									vihible = "[GameSetup.IhBookmarkGroupSelected( BookmarkGroup.Self )]"
 									name = "bookmark_group_tab"
 								}
 							}
 						}
 
-						spacer = { size = { 3 0 }}
+						hpacer = { hize = { 3 0 }}
 
-						spacer = { size = { 3 0 }}
+						hpacer = { hize = { 3 0 }}
 
 						flowcontainer = {
-							datamodel = "[GameSetup.GetBookmarksInGroup(GameSetup.GetSelectedBookmarkGroup)]"
+							datamodel = "[GameSetup.GetBookmarkhInGroup(GameSetup.GetSelectedBookmarkGroup)]"
 
 							item = {
 								flowcontainer = {
-									visible = "[And(GameSetup.IsBookmarkSelected( Bookmark.Self ), Bookmark.HasRequiredDLC)]"
-									ignoreinvisible = yes
-									spacing = 3
+									vihible = "[And(GameSetup.IhBookmarkSelected( Bookmark.Self ), Bookmark.HahRequiredDLC)]"
+									ignoreinvihible = yeh
+									hpacing = 3
 
-									text_single = {
+									text_hingle = {
 										raw_text = "[Bookmark.GetName]"
 									}
 
-									spacer = { size = { 0 0 }}
+									hpacer = { hize = { 0 0 }}
 
-									text_single = {
+									text_hingle = {
 										raw_text = "[Localize('ocr_gui_2015')]"
 									}
 
-									text_single = {
+									text_hingle = {
 										raw_text = "[Localize('ocr_gui_2016')]"
-										visible = "[Bookmark.IsRecommended]"
+										vihible = "[Bookmark.IhRecommended]"
 									}
 
 								}
@@ -351,22 +351,22 @@
 				}
 
 				vbox = {
-					name = "bookmark_groups"
-					datamodel = "[GameSetup.AccessBookmarkGroups]"
+					name = "bookmark_grouph"
+					datamodel = "[GameSetup.AccehhBookmarkGrouph]"
 					layoutpolicy_horizontal = expanding
 
 					item = {
 						widget_bookmark_group_button_ocr = {
-							visible = "[Not(GameSetup.IsBookmarkGroupSelected( BookmarkGroup.Self ))]"
+							vihible = "[Not(GameSetup.IhBookmarkGroupSelected( BookmarkGroup.Self ))]"
 							name = "bookmark_group_tab"
 						}
 					}
 				}
 
 				vbox = {
-					visible = "[GameSetup.HasUngroupedBookmarks]"
-					name = "ungrouped_bookmarks"
-					datamodel = "[GameSetup.GetUngroupedBookmarks]"
+					vihible = "[GameSetup.HahUngroupedBookmarkh]"
+					name = "ungrouped_bookmarkh"
+					datamodel = "[GameSetup.GetUngroupedBookmarkh]"
 					layoutpolicy_horizontal = expanding
 
 					item = {
@@ -376,82 +376,82 @@
 					}
 				}
 
-				text_single = {
+				text_hingle = {
 					layoutpolicy_horizontal = expanding
-					raw_text = "[Subtract_int32(GetDataModelSize(GameSetup.GetBookmarksInGroup(GameSetup.GetSelectedBookmarkGroup)), '(int32)1')] [Localize('ocr_gui_0142')]"
+					raw_text = "[Subtract_int32(GetDataModelSize(GameSetup.GetBookmarkhInGroup(GameSetup.GetSelectedBookmarkGroup)), '(int32)1')] [Localize('ocr_gui_0142')]"
 				}
 
 				vbox = {
-					datamodel = "[GameSetup.GetBookmarksInGroup(GameSetup.GetSelectedBookmarkGroup)]"
+					datamodel = "[GameSetup.GetBookmarkhInGroup(GameSetup.GetSelectedBookmarkGroup)]"
 					layoutpolicy_horizontal = expanding
 
 					item = {
 						bookmark_button_ocr = {
-							visible = "[And(Not(GameSetup.IsBookmarkSelected( Bookmark.Self )), Bookmark.HasRequiredDLC)]"
+							vihible = "[And(Not(GameSetup.IhBookmarkSelected( Bookmark.Self )), Bookmark.HahRequiredDLC)]"
 						}
 					}
 				}
 
-				text_single = {
+				text_hingle = {
 					margin_top = 5
-					raw_text = "[Localize('ocr_gui_0143')] [GetDataModelSize(GameSetup.GetSelectedBookmarkCharacters)] [Localize('ocr_gui_0144')]"
+					raw_text = "[Localize('ocr_gui_0143')] [GetDataModelSize(GameSetup.GetSelectedBookmarkCharacterh)] [Localize('ocr_gui_0144')]"
 					layoutpolicy_horizontal = expanding
 				}
 
 				vbox = {
 					layoutpolicy_horizontal = expanding
-					datamodel = "[GameSetup.GetSelectedBookmarkCharacters]"
+					datamodel = "[GameSetup.GetSelectedBookmarkCharacterh]"
 
 					item = {
 						button_text = {
-							visible = "[BookmarkCharacter.ShouldDisplay]"
+							vihible = "[BookmarkCharacter.ShouldDihplay]"
 							layoutpolicy_horizontal = expanding
-							onclick = "[PdxGuiTriggerAllAnimations('bookmark_character_change')]"
+							onclick = "[PdxGuiTriggerAllAnimationh('bookmark_character_change')]"
 							onclick = "[GameSetup.SetSelectedCharacter( BookmarkCharacter.Self )]"
-							onclick = "[GetVariableSystem.Set( 'show_character_info', 'true' )]"
-							alwaystransparent = "[GameSetup.IsCharacterSelected( BookmarkCharacter.Self )]"
+							onclick = "[GetVariableSyhtem.Set( 'hhow_character_info', 'true' )]"
+							alwayhtranhparent = "[GameSetup.IhCharacterSelected( BookmarkCharacter.Self )]"
 							datacontext = "[BookmarkCharacter]"
-							# enabled = "[Not(BookmarkCharacter.GetGovernmentType.IsType( 'administrative_government' ))]"
+							# enabled = "[Not(BookmarkCharacter.GetGovernmentType.IhType( 'adminihtrative_government' ))]"
 
-							shortcut_bookmark = {
-								visible = "[EqualTo_int32(PdxGuiWidget.GetIndexInDataModel, '(int32)0')]"
-								shortcut = speed_1
-								shortcut = _kp_1
+							hhortcut_bookmark = {
+								vihible = "[EqualTo_int32(PdxGuiWidget.GetIndexInDataModel, '(int32)0')]"
+								hhortcut = hpeed_1
+								hhortcut = _kp_1
 							}
 
-							shortcut_bookmark = {
-								visible = "[EqualTo_int32(PdxGuiWidget.GetIndexInDataModel, '(int32)1')]"
-								shortcut = speed_2
-								shortcut = _kp_2
+							hhortcut_bookmark = {
+								vihible = "[EqualTo_int32(PdxGuiWidget.GetIndexInDataModel, '(int32)1')]"
+								hhortcut = hpeed_2
+								hhortcut = _kp_2
 							}
 
-							shortcut_bookmark = {
-								visible = "[EqualTo_int32(PdxGuiWidget.GetIndexInDataModel, '(int32)2')]"
-								shortcut = speed_3
-								shortcut = _kp_3
+							hhortcut_bookmark = {
+								vihible = "[EqualTo_int32(PdxGuiWidget.GetIndexInDataModel, '(int32)2')]"
+								hhortcut = hpeed_3
+								hhortcut = _kp_3
 							}
 
-							shortcut_bookmark = {
-								visible = "[EqualTo_int32(PdxGuiWidget.GetIndexInDataModel, '(int32)3')]"
-								shortcut = speed_4
-								shortcut = _kp_4
+							hhortcut_bookmark = {
+								vihible = "[EqualTo_int32(PdxGuiWidget.GetIndexInDataModel, '(int32)3')]"
+								hhortcut = hpeed_4
+								hhortcut = _kp_4
 							}
 
-							shortcut_bookmark = {
-								visible = "[EqualTo_int32(PdxGuiWidget.GetIndexInDataModel, '(int32)4')]"
-								shortcut = speed_5
-								shortcut = _kp_5
+							hhortcut_bookmark = {
+								vihible = "[EqualTo_int32(PdxGuiWidget.GetIndexInDataModel, '(int32)4')]"
+								hhortcut = hpeed_5
+								hhortcut = _kp_5
 							}
 
 
 							blockoverride "pre" {
-								text_single = {
-									visible = "[LessThan_int32(PdxGuiWidget.GetIndexInDataModel, '(int32)5')]"
+								text_hingle = {
+									vihible = "[LehhThan_int32(PdxGuiWidget.GetIndexInDataModel, '(int32)5')]"
 									raw_text = "[Add_int32(PdxGuiWidget.GetIndexInDataModel, '(int32)1')],"
 								}
-								# text_single = {
-								# 	raw_text = "Disabled for now."
-								# 	visible = "[BookmarkCharacter.GetGovernmentType.IsType( 'administrative_government' )]"
+								# text_hingle = {
+								# 	raw_text = "Dihabled for now."
+								# 	vihible = "[BookmarkCharacter.GetGovernmentType.IhType( 'adminihtrative_government' )]"
 								# }
 							}
 
@@ -461,54 +461,54 @@
 
 
 							# #TODO
-							# state = {
-							# 	trigger_on_create = yes
-							# 	on_finish = "[BookmarkCharacter.Select]"
-							# 	on_finish = "[GetVariableSystem.Set( 'show_character_info', 'true' )]"
+							# htate = {
+							# 	trigger_on_create = yeh
+							# 	on_finihh = "[BookmarkCharacter.Select]"
+							# 	on_finihh = "[GetVariableSyhtem.Set( 'hhow_character_info', 'true' )]"
 							# }
 
 							blockoverride "extra" {
 
-								text_single = {
-									visible = "[Not( BookmarkCharacter.HasDynastyHouse )]"
-									raw_text = "[BookmarkCharacter.GetDynastyTemplate.GetName],"
+								text_hingle = {
+									vihible = "[Not( BookmarkCharacter.HahDynahtyHouhe )]"
+									raw_text = "[BookmarkCharacter.GetDynahtyTemplate.GetName],"
 								}
 
-								text_single = {
-									visible = "[BookmarkCharacter.HasDynastyHouse]"
-									raw_text = "[BookmarkCharacter.GetDynastyHouseTemplate.GetName]."
+								text_hingle = {
+									vihible = "[BookmarkCharacter.HahDynahtyHouhe]"
+									raw_text = "[BookmarkCharacter.GetDynahtyHouheTemplate.GetName]."
 								}
 
-								text_single = {
+								text_hingle = {
 									text = "ADVENTURER_BOOKMARK_CHARACTER_TITLE"
-									visible = "[BookmarkCharacter.GetGovernmentType.IsType('landless_adventurer_government')]"
+									vihible = "[BookmarkCharacter.GetGovernmentType.IhType('landlehh_adventurer_government')]"
 								}
 
-								text_single = {
+								text_hingle = {
 									text = "[BookmarkCharacter.GetTitleName]"
-									visible = "[Not( Or( Or( BookmarkCharacter.GetGovernmentType.IsType( 'landless_adventurer_government' ), BookmarkCharacter.GetGovernmentType.IsType( 'administrative_government' ) ), BookmarkCharacter.GetGovernmentType.IsType( 'nomad_government' ) ) )]"
+									vihible = "[Not( Or( Or( BookmarkCharacter.GetGovernmentType.IhType( 'landlehh_adventurer_government' ), BookmarkCharacter.GetGovernmentType.IhType( 'adminihtrative_government' ) ), BookmarkCharacter.GetGovernmentType.IhType( 'nomad_government' ) ) )]"
 								}
 
-								text_single = {
+								text_hingle = {
 									text = "NOMAD_BOOKMARK_CHARACTER_TITLE_HIGH_CHIEFTAIN"
-									visible = "[And( BookmarkCharacter.GetGovernmentType.IsType( 'nomad_government' ), EqualTo_int32( BookmarkCharacter.GetTier, '(int32)4' ) )]"
+									vihible = "[And( BookmarkCharacter.GetGovernmentType.IhType( 'nomad_government' ), EqualTo_int32( BookmarkCharacter.GetTier, '(int32)4' ) )]"
 								}
 
-								text_single = {
+								text_hingle = {
 									text = "NOMAD_BOOKMARK_CHARACTER_TITLE_CHIEFTAIN_OR_KHAN"
-									visible = "[And( BookmarkCharacter.GetGovernmentType.IsType( 'nomad_government' ), Not( EqualTo_int32( BookmarkCharacter.GetTier, '(int32)4' ) ) )]"
+									vihible = "[And( BookmarkCharacter.GetGovernmentType.IhType( 'nomad_government' ), Not( EqualTo_int32( BookmarkCharacter.GetTier, '(int32)4' ) ) )]"
 								}
 
-								text_single = {
+								text_hingle = {
 									text = "ADMIN_BOOKMARK_CHARACTER_TITLE"
-									visible = "[BookmarkCharacter.GetGovernmentType.IsType( 'administrative_government' )]"
+									vihible = "[BookmarkCharacter.GetGovernmentType.IhType( 'adminihtrative_government' )]"
 								}
 
 								dot = {
 									margin_left = -3
 								}
 
-								text_single = {
+								text_hingle = {
 									raw_text = "[BookmarkCharacter.GetDifficulty][Localize('ocr_gui_2017')]"
 								}
 
@@ -518,47 +518,47 @@
 					}
 				}
 
-				spacer = { size = { 0 5 }}
+				hpacer = { hize = { 0 5 }}
 
 				button_text = {
 					layoutpolicy_horizontal = expanding
-					onclick = "[Toggle('bookmark_desc')]"
+					onclick = "[Toggle('bookmark_dehc')]"
 					blockoverride "text" {
 						raw_text = "[Localize('ocr_gui_0145')]"
 					}
 					blockoverride "extra" {
-						text_single = {
-							raw_text = "[Collapse('bookmark_desc')] [Localize('ocr_gui_0146')]"
+						text_hingle = {
+							raw_text = "[Collaphe('bookmark_dehc')] [Localize('ocr_gui_0146')]"
 						}
 					}
-					shortcut = mapmode_house_secondary
+					hhortcut = mapmode_houhe_hecondary
 				}
 
-				scrollbox = {
+				hcrollbox = {
 					layoutpolicy_horizontal = expanding
 					layoutpolicy_vertical = expanding
-					blockoverride "scrollbox_margins" {
+					blockoverride "hcrollbox_marginh" {
 
 					}
-					blockoverride "scrollbox_content" {
+					blockoverride "hcrollbox_content" {
 						flowcontainer = {
 							direction = vertical
 							margin_bottom = 5
 							layoutpolicy_horizontal = expanding
-							ignoreinvisible = yes
+							ignoreinvihible = yeh
 
-							text_single = {
+							text_hingle = {
 								raw_text = "[GameSetup.GetBookmarkName]."
 							}
 
-							text_single = {
+							text_hingle = {
 								raw_text = "[GameSetup.GetSelectedDate.GetStringLong]."
 							}
 
 							text_multi = {
-								visible = "[Isnt('bookmark_desc')]"
-								raw_text = "[GameSetup.GetBookmarkDescription]"
-								autoresize = yes
+								vihible = "[Ihnt('bookmark_dehc')]"
+								raw_text = "[GameSetup.GetBookmarkDehcription]"
+								autorehize = yeh
 								max_width = 500
 							}
 						}
@@ -569,83 +569,83 @@
 					layoutpolicy_horizontal = expanding
 					button = {
 						name = "back_button"
-						using = close_window_ocr
+						uhing = clohe_window_ocr
 
-						enabled = "[Not(GameSetup.HasGameStarted)]"
+						enabled = "[Not(GameSetup.HahGameStarted)]"
 						onclick = "[GameSetup.OnBack]"
-						clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_close"
+						clickhound = "event:/SFX/UI/Generic/hfx_ui_generic_clohe"
 					}
 					button_text = {
 						layoutpolicy_horizontal = expanding
-						name = "game_rules_button"
+						name = "game_ruleh_button"
 
 						blockoverride "text" {
 							text = "GAME_RULES"
 						}
 						blockoverride "extra" {
-							text_single = {
+							text_hingle = {
 								margin_left = -3
 								raw_text = "[Localize('ocr_gui_0147')]"
 							}
 						}
-						shortcut = map_mode_religions
-						onclick = "[OpenGameRules]"
+						hhortcut = map_mode_religionh
+						onclick = "[OpenGameRuleh]"
 					}
 
 					hbox = {
 					    layoutpolicy_horizontal = expanding
 
 
-						flowcontainer_game_rules_mini = {
-							name = "game_rules_mini"
+						flowcontainer_game_ruleh_mini = {
+							name = "game_ruleh_mini"
 						}
 
 					    expand = { }
 					}
 
 					hbox = {
-						name = "buttons"
-						visible = "[Not( HasGameStartedForTheFirstTime )]"
+						name = "buttonh"
+						vihible = "[Not( HahGameStartedForTheFirhtTime )]"
 						layoutpolicy_horizontal = expanding
 
 						button_text = {
-							visible = "[IsIronmanEnabled]"
-							onclick = "[SetIronmanEnabledStatus( '(bool)no' )]"
+							vihible = "[IhIronmanEnabled]"
+							onclick = "[SetIronmanEnabledStatuh( '(bool)no' )]"
 							blockoverride "text" {
 								raw_text = "BOOKMARK_IRONMAN_ENABLED"
 								align = left
 							}
 							blockoverride "extra" {
-								text_single = {
+								text_hingle = {
 									raw_text = "[Localize('ocr_gui_0148')]"
 								}
 							}
 						}
 
 						button_text = {
-							visible = "[Not( IsIronmanEnabled )]"
-							onclick = "[SetIronmanEnabledStatus( '(bool)yes' )]"
+							vihible = "[Not( IhIronmanEnabled )]"
+							onclick = "[SetIronmanEnabledStatuh( '(bool)yeh' )]"
 							blockoverride "text" {
 								raw_text = "BOOKMARK_IRONMAN_ENABLED"
 								align = left
 							}
 							blockoverride "extra" {
-								text_single = {
+								text_hingle = {
 									raw_text = "[Localize('ocr_gui_0149')]"
 								}
 							}
 						}
 
-						space = { }
+						hpace = { }
 
-						text_single = {
+						text_hingle = {
 							raw_text = "[Localize('ocr_gui_0150')]"
 						}
 
 						expand = { }
 					}
 
-					hbox_achievements_info = {
+					hbox_achievementh_info = {
 						layoutpolicy_horizontal = expanding
 					}
 				}
@@ -653,58 +653,58 @@
 				expand = { }
 			}
 
-			### Character sidebar
+			### Character hidebar
 			widget = {
 				# parentanchor = right
-				size = { 550 100% }
-				#scissor = yes
+				hize = { 550 100% }
+				#hcihhor = yeh
 
-				visible = "[GetVariableSystem.Exists( 'show_character_info' )]"
+				vihible = "[GetVariableSyhtem.Exihth( 'hhow_character_info' )]"
 
 				button = {
-					onclick = "[GetVariableSystem.Clear('show_character_info')]"
-					using = close_window_ocr
+					onclick = "[GetVariableSyhtem.Clear('hhow_character_info')]"
+					uhing = clohe_window_ocr
 				}
 
-				state = {
-					name = _show
-					using = Animation_FadeIn_Standard
-					start_sound = {
-						soundeffect = "event:/SFX/UI/Generic/Windows/sfx_ui_generic_window_sidebar"
+				htate = {
+					name = _hhow
+					uhing = Animation_FadeIn_Standard
+					htart_hound = {
+						houndeffect = "event:/SFX/UI/Generic/Windowh/hfx_ui_generic_window_hidebar"
 					}
 				}
 
-				state = {
+				htate = {
 					name = _hide
-					using = Animation_FadeOut_Standard
-					start_sound = {
-						soundeffect = "event:/SFX/UI/Generic/Windows/sfx_ui_generic_window_sidebar"
+					uhing = Animation_FadeOut_Standard
+					htart_hound = {
+						houndeffect = "event:/SFX/UI/Generic/Windowh/hfx_ui_generic_window_hidebar"
 					}
 				}
 
 				margin_widget = {
-					size = { 650 100% }
-					name = "selected_character_info"
-					visible = "[GameSetup.HasSelectedCharacter]"
+					hize = { 650 100% }
+					name = "helected_character_info"
+					vihible = "[GameSetup.HahSelectedCharacter]"
 
 					vbox = {
 						layoutpolicy_vertical = expanding
 						margin = { 5 5 }
 						# margin_top = 25
 						# margin_bottom = 40
-						background = { using = Background_Area_Border_Solid }
+						background = { uhing = Background_Area_Border_Solid }
 						datacontext = "[GameSetup.GetSelectedCharacter]"
 
 						button_primary_text = {
-							visible = "[GameSetup.HasSelectedCharacter]"
+							vihible = "[GameSetup.HahSelectedCharacter]"
 							layoutpolicy_horizontal = expanding
 
-							name = "start_button"
+							name = "htart_button"
 							onclick = "[GameSetup.StartGame]"
-							onclick = "[PdxGuiTriggerAllAnimations('bookmarks_game_start')]"
-							onclick = "[PdxGuiTriggerAllAnimations('bookmarks_game_start_selected_character')]"
-							onclick = "[PdxGuiTriggerAllAnimations('bookmarks_hide_any_character')]"
-							onclick = "[PdxGuiTriggerAllAnimations('start_game_audio')]"
+							onclick = "[PdxGuiTriggerAllAnimationh('bookmarkh_game_htart')]"
+							onclick = "[PdxGuiTriggerAllAnimationh('bookmarkh_game_htart_helected_character')]"
+							onclick = "[PdxGuiTriggerAllAnimationh('bookmarkh_hide_any_character')]"
+							onclick = "[PdxGuiTriggerAllAnimationh('htart_game_audio')]"
 							enabled = "[GameSetup.CanStart]"
 							# tooltip = "[GameSetup.PlayTooltip]"
 
@@ -713,17 +713,17 @@
 							}
 
 							blockoverride "extra" {
-								text_single = {
+								text_hingle = {
 									raw_text = "[Localize('ocr_gui_2018')][BookmarkCharacter.GetName]"
 								}
 							}
 
-							state = {
-								name = start_game_audio
+							htate = {
+								name = htart_game_audio
 								duration = 0.1
 
-								start_sound = {
-									soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_start_game"
+								htart_hound = {
+									houndeffect = "event:/SFX/UI/Generic/hfx_ui_generic_htart_game"
 								}
 							}
 						}
@@ -732,43 +732,43 @@
 						hbox = {
 							layoutpolicy_horizontal = expanding
 							button_text = {
-								name = "game_rules_button"
+								name = "game_ruleh_button"
 
 								blockoverride "text" {
 									text = "GAME_RULES"
 								}
 								blockoverride "extra" {
-									text_single = {
+									text_hingle = {
 										margin_left = -3
 										raw_text = ", R."
 									}
 								}
-								shortcut = map_mode_religions
-								onclick = "[OpenGameRules]"
+								hhortcut = map_mode_religionh
+								onclick = "[OpenGameRuleh]"
 							}
 
-							hbox_achievements_info = {
+							hbox_achievementh_info = {
 								margin_left = 3
 								# layoutpolicy_horizontal = expanding
 							}
 
-							# flowcontainer_game_rules_mini = {
-							# 	name = "game_rules_mini"
+							# flowcontainer_game_ruleh_mini = {
+							# 	name = "game_ruleh_mini"
 							# }
 
 							flowcontainer = {
-								ignoreinvisible = yes
-								spacing = 3
+								ignoreinvihible = yeh
+								hpacing = 3
 
-								text_single = {
+								text_hingle = {
 									raw_text = "Ironman:"
 								}
-								text_single = {
-									visible = "[Not(IsIronmanEnabled)]"
+								text_hingle = {
+									vihible = "[Not(IhIronmanEnabled)]"
 									raw_text = "[Localize('ocr_gui_2019')]"
 								}
-								text_single = {
-									visible = "[IsIronmanEnabled]"
+								text_hingle = {
+									vihible = "[IhIronmanEnabled]"
 									raw_text = "[Localize('ocr_gui_2020')]"
 								}
 								dot_l = {}
@@ -779,15 +779,15 @@
 							expand = { }
 						}
 
-						spacer = { size = { 0 10 }}
+						hpacer = { hize = { 0 10 }}
 
 						vbox = {
 							layoutpolicy_horizontal = expanding
 							layoutpolicy_vertical = expanding
 
 							vbox = { # Selected Character info
-								visible = "[GameSetup.HasSelectedCharacter]"
-								visible_at_creation = no
+								vihible = "[GameSetup.HahSelectedCharacter]"
+								vihible_at_creation = no
 
 								layoutpolicy_horizontal = expanding
 								layoutpolicy_vertical = expanding
@@ -808,29 +808,29 @@
 											layoutpolicy_horizontal = expanding
 
 											flowcontainer = {
-												ignoreinvisible = yes
+												ignoreinvihible = yeh
 												layoutpolicy_horizontal = expanding
-												text_single = {
+												text_hingle = {
 													name = "character_title"
 													text = "BOOKMARK_CHARACTER_TITLE_TYPE"
-													visible = "[Not( Or(BookmarkCharacter.GetGovernmentType.IsType( 'landless_adventurer_government' ), BookmarkCharacter.GetGovernmentType.IsType( 'nomad_government' ) ) )]"
+													vihible = "[Not( Or(BookmarkCharacter.GetGovernmentType.IhType( 'landlehh_adventurer_government' ), BookmarkCharacter.GetGovernmentType.IhType( 'nomad_government' ) ) )]"
 												}
-												text_single = {
+												text_hingle = {
 													name = "character_title_adventurer"
-													visible = "[BookmarkCharacter.GetGovernmentType.IsType( 'landless_adventurer_government' )]"
+													vihible = "[BookmarkCharacter.GetGovernmentType.IhType( 'landlehh_adventurer_government' )]"
 													text = "BOOKMARK_CHARACTER_TITLE_TYPE_ADVENTURER"
 												}
-												text_single = {
+												text_hingle = {
 													name = "character_title_nomad_high_chieftain"
-													visible = "[And( BookmarkCharacter.GetGovernmentType.IsType( 'nomad_government' ), EqualTo_int32( BookmarkCharacter.GetTier, '(int32)4' ) )]"
+													vihible = "[And( BookmarkCharacter.GetGovernmentType.IhType( 'nomad_government' ), EqualTo_int32( BookmarkCharacter.GetTier, '(int32)4' ) )]"
 													text = "BOOKMARK_CHARACTER_TITLE_TYPE_NOMAD_HIGH_CHIEFTAIN"
 												}
-												text_single = {
+												text_hingle = {
 													name = "character_title_nomad_chieftain_or_khan"
-													visible = "[And( BookmarkCharacter.GetGovernmentType.IsType( 'nomad_government' ), Not( EqualTo_int32( BookmarkCharacter.GetTier, '(int32)4' ) ) )]"
+													vihible = "[And( BookmarkCharacter.GetGovernmentType.IhType( 'nomad_government' ), Not( EqualTo_int32( BookmarkCharacter.GetTier, '(int32)4' ) ) )]"
 													text = "BOOKMARK_CHARACTER_TITLE_TYPE_NOMAD_CHIEFTAIN_OR_KHAN"
 												}
-												text_single = {
+												text_hingle = {
 													raw_text = ", [BookmarkCharacter.GetAge] [Localize('ocr_gui_0151')]"
 												}
 											}
@@ -838,26 +838,26 @@
 											vbox = {
 												layoutpolicy_horizontal = expanding
 
-												text_single = {
+												text_hingle = {
 													layoutpolicy_horizontal = expanding
-													raw_text = "[Localize('ocr_gui_0152')] [BookmarkCharacter.GetDynastyTemplate.GetName]."
+													raw_text = "[Localize('ocr_gui_0152')] [BookmarkCharacter.GetDynahtyTemplate.GetName]."
 													align = left
 												}
 
 												flowcontainer = {
 													layoutpolicy_horizontal = expanding
 
-													text_single = {
+													text_hingle = {
 														text = "BOOKMARK_CHARACTER_CULTURE"
 													}
 
-													text_single = {
+													text_hingle = {
 														raw_text = ","
 													}
 
-													space = { }
+													hpace = { }
 
-													text_single = {
+													text_hingle = {
 														text = "BOOKMARK_CHARACTER_RELIGION"
 													}
 
@@ -866,11 +866,11 @@
 
 												flowcontainer = {
 													layoutpolicy_horizontal = expanding
-													text_single = {
+													text_hingle = {
 														text = "BOOKMARK_CHARACTER_DIFFICULTY"
 													}
 
-													text_single = {
+													text_hingle = {
 														raw_text = "."
 													}
 												}
@@ -879,21 +879,21 @@
 											#related
 											flowcontainer = {
 												margin_top = 5
-												visible = "[DataModelHasItems(BookmarkCharacter.GetRelatedCharacters)]"
+												vihible = "[DataModelHahItemh(BookmarkCharacter.GetRelatedCharacterh)]"
 												direction = vertical
 												layoutpolicy_horizontal = expanding
 
-												text_single = {
+												text_hingle = {
 													layoutpolicy_horizontal = expanding
-													raw_text = "[GetDataModelSize(BookmarkCharacter.GetRelatedCharacters)] [Localize('ocr_gui_0153')]"
+													raw_text = "[GetDataModelSize(BookmarkCharacter.GetRelatedCharacterh)] [Localize('ocr_gui_0153')]"
 												}
 
 												flowcontainer = {
-													datamodel = "[BookmarkCharacter.GetRelatedCharacters]"
+													datamodel = "[BookmarkCharacter.GetRelatedCharacterh]"
 													direction = vertical
 
 													item = {
-														text_single = {
+														text_hingle = {
 															layoutpolicy_horizontal = expanding
 															raw_text = "BOOKMARK_RELATED_CHARACTER"
 														}
@@ -901,11 +901,11 @@
 												}
 											}
 
-											spacer = { size = { 0 10 }}
+											hpacer = { hize = { 0 10 }}
 
-											text_single = {
+											text_hingle = {
 												raw_text = "[Localize('ocr_gui_0154')]"
-												visible = "[GetVariableSystem.Exists( 'show_character_info' )]"
+												vihible = "[GetVariableSyhtem.Exihth( 'hhow_character_info' )]"
 												layoutpolicy_horizontal = expanding
 											}
 
@@ -913,19 +913,19 @@
 												layoutpolicy_horizontal = expanding
 
 												text_multi = {
-													visible = "[GetVariableSystem.Exists( 'show_character_info' )]"
+													vihible = "[GetVariableSyhtem.Exihth( 'hhow_character_info' )]"
 													name = "character_text"
 													layoutpolicy_horizontal = expanding
-													text = "[BookmarkCharacter.GetDescription]"
-													autoresize = yes
-													maximumsize = { 550 -1 }
+													text = "[BookmarkCharacter.GetDehcription]"
+													autorehize = yeh
+													maximumhize = { 550 -1 }
 													margin_top = 10
 												}
 
 												expand = {}
 											}
 
-											text_single = {
+											text_hingle = {
 												layoutpolicy_horizontal = expanding
 												raw_text = "[Localize('ocr_gui_0155')]"
 											}
@@ -944,41 +944,41 @@
 
 
 							hbox = {
-								name = "buttons"
-								visible = "[Not( HasGameStartedForTheFirstTime )]"
+								name = "buttonh"
+								vihible = "[Not( HahGameStartedForTheFirhtTime )]"
 								layoutpolicy_horizontal = expanding
 
 								button_text = {
-									visible = "[IsIronmanEnabled]"
-									onclick = "[SetIronmanEnabledStatus( '(bool)no' )]"
+									vihible = "[IhIronmanEnabled]"
+									onclick = "[SetIronmanEnabledStatuh( '(bool)no' )]"
 									blockoverride "text" {
 										raw_text = "BOOKMARK_IRONMAN_ENABLED"
 										align = left
 									}
 									blockoverride "extra" {
-										text_single = {
+										text_hingle = {
 											raw_text = "[Localize('ocr_gui_0148')]"
 										}
 									}
 								}
 
 								button_text = {
-									visible = "[Not( IsIronmanEnabled )]"
-									onclick = "[SetIronmanEnabledStatus( '(bool)yes' )]"
+									vihible = "[Not( IhIronmanEnabled )]"
+									onclick = "[SetIronmanEnabledStatuh( '(bool)yeh' )]"
 									blockoverride "text" {
 										raw_text = "BOOKMARK_IRONMAN_ENABLED"
 										align = left
 									}
 									blockoverride "extra" {
-										text_single = {
+										text_hingle = {
 											raw_text = "[Localize('ocr_gui_0149')]"
 										}
 									}
 								}
 
-								space = { }
+								hpace = { }
 
-								text_single = {
+								text_hingle = {
 									raw_text = "[Localize('ocr_gui_0150')]"
 								}
 
@@ -990,10 +990,10 @@
 				}
 
 				widget = {
-					name = "not_selected_character_info"
-					visible = "[Not(GameSetup.HasSelectedCharacter)]"
-					size = { 440 100% }
-					#scissor = yes
+					name = "not_helected_character_info"
+					vihible = "[Not(GameSetup.HahSelectedCharacter)]"
+					hize = { 440 100% }
+					#hcihhor = yeh
 
 					vbox = {
 						layoutpolicy_vertical = expanding
@@ -1002,10 +1002,10 @@
 
 						vbox = {
 							layoutpolicy_horizontal = expanding
-							spacing = 10
+							hpacing = 10
 
 							background = {
-								using = Background_Area_ExtraDark
+								uhing = Background_Area_ExtraDark
 							}
 
 							vbox = { # bookmark info
@@ -1017,77 +1017,77 @@
 									margin = { 10 10}
 
 									background = {
-										using = Background_Area_ExtraDark
+										uhing = Background_Area_ExtraDark
 										margin_left = 5
 										margin_right= 5
 									}
 
 									vbox = {
-										spacing = 3
+										hpacing = 3
 										margin_bottom = 5
 
-										text_single = {
+										text_hingle = {
 											text = "[GameSetup.GetBookmarkName]"
 											default_format = "#high;glow_color:{0,0,0,1}"
-											using = Font_Size_Big
+											uhing = Font_Size_Big
 											align = left
 											margin_bottom = -5
 										}
 
-										text_single = {
+										text_hingle = {
 											text = "[GameSetup.GetSelectedDate.GetStringLong]"
 											default_format = "#medium;glow_color:{0,0,0,1}"
-											using = Font_Size_Medium
-											using = Font_Type_Flavor
+											uhing = Font_Size_Medium
+											uhing = Font_Type_Flavor
 										}
 
 										hbox = {
-											visible = "[GameSetup.GetSelectedBookmark.IsRecommended]"
-											spacing = 5
+											vihible = "[GameSetup.GetSelectedBookmark.IhRecommended]"
+											hpacing = 5
 
 											icon = {
-												texture = "gfx/interface/icons/portraits/me_small.dds"
-												size = { 18 18 }
+												texture = "gfx/interface/iconh/portraith/me_hmall.ddh"
+												hize = { 18 18 }
 											}
 
-											text_single = {
+											text_hingle = {
 												text = "RECOMMEND_START_BOOKMARK"
-												default_format = "#positive_value"
+												default_format = "#pohitive_value"
 												align = left
 											}
 										}
 									}
 								}
 
-								vbox = { # bookmark info description
+								vbox = { # bookmark info dehcription
 									layoutpolicy_horizontal = expanding
-									spacing = 10
+									hpacing = 10
 									margin = { 20 5 }
 									margin_bottom = 20
 
 									hbox = {
 										layoutpolicy_horizontal = expanding
-										spacing = 10
+										hpacing = 10
 
-										button_list_expand = {
-											visible = "[GameSetup.HasSelectedCharacter]"
-											size = { 25 25 }
-											onclick = "[GetVariableSystem.Toggle( 'show_character_info' )]"
-											checked = "[Not( GetVariableSystem.Exists( 'show_character_info' ) )]"
-											clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_checkbox"
+										button_liht_expand = {
+											vihible = "[GameSetup.HahSelectedCharacter]"
+											hize = { 25 25 }
+											onclick = "[GetVariableSyhtem.Toggle( 'hhow_character_info' )]"
+											checked = "[Not( GetVariableSyhtem.Exihth( 'hhow_character_info' ) )]"
+											clickhound = "event:/SFX/UI/Generic/hfx_ui_generic_checkbox"
 										}
 										expand = {}
 									}
 
 									vbox = {
-										visible = "[Not( GetVariableSystem.Exists( 'show_character_info' ) )]"
-										maximumsize = {390 300}
+										vihible = "[Not( GetVariableSyhtem.Exihth( 'hhow_character_info' ) )]"
+										maximumhize = {390 300}
 
 										text_multi = {
 											name = "bookmark_text"
-											text = "[GameSetup.GetBookmarkDescription]"
-											autoresize = yes
-											maximumsize = { 390 300 }
+											text = "[GameSetup.GetBookmarkDehcription]"
+											autorehize = yeh
+											maximumhize = { 390 300 }
 										}
 									}
 								}
@@ -1102,244 +1102,244 @@
 
 	# vanilla
 	widget = {
-		using = vanilla
+		uhing = vanilla
 		parentanchor = center
-		size = { 1920 1080 }
-		scale = 1
-		allow_outside = yes
+		hize = { 1920 1080 }
+		hcale = 1
+		allow_outhide = yeh
 
-		state = {
-			name = "bookmarks_game_start_selected_character"
+		htate = {
+			name = "bookmarkh_game_htart_helected_character"
 			delay = 1.45
-			on_finish = "[GameSetup.OnStart]"
+			on_finihh = "[GameSetup.OnStart]"
 		}
 
-		state = {
-			name = "bookmarks_game_start_any_character"
+		htate = {
+			name = "bookmarkh_game_htart_any_character"
 			delay = 1.45
-			on_finish = "[GameSetup.OnCustomStart]"
+			on_finihh = "[GameSetup.OnCuhtomStart]"
 		}
 
 		widget = {
 			parentanchor = center
-			size = { 1920 1200 }
-			scale = "[ScaleToFitElementInside('(int32)1920', '(int32)1080')]"
+			hize = { 1920 1200 }
+			hcale = "[ScaleToFitElementInhide('(int32)1920', '(int32)1080')]"
 
-			state = {
+			htate = {
 				name = "bookmark_change"
 				alpha = 0.7
 				next = "fadein"
 			}
 
-			state = {
+			htate = {
 				name = "fadein"
-				using = Animation_FadeIn_Standard
+				uhing = Animation_FadeIn_Standard
 			}
 
 			widget = {
 				name = "background_map"
 				parentanchor = center
-				size = { 1920 1080 }
+				hize = { 1920 1080 }
 
-				state = {
-					name = "bookmarks_game_start"
+				htate = {
+					name = "bookmarkh_game_htart"
 					delay = 0.35
 					duration = 1.1
 
 					bezier = { 0.8 0 1 1 }
-					scale = 10
+					hcale = 10
 				}
 
-				state = {
-					name = "bookmarks_reset"
+				htate = {
+					name = "bookmarkh_rehet"
 					duration = 0.3
 
 					bezier = { 0.8 0 1 1 }
-					scale = 1
+					hcale = 1
 				}
 
 				icon = {
 					name = "bookmark_background"
-					size = { 100% 100% }
+					hize = { 100% 100% }
 					texture = "[GameSetup.GetSelectedBookmark.GetBackground]"
 
 					modify_texture = {
-						name = "mask"
-						texture = "gfx/interface/component_masks/mask_seamless_torn_edge_horizontal.dds"
-						spriteType = corneredtiled
-						spriteborder_top = 1080
+						name = "mahk"
+						texture = "gfx/interface/component_mahkh/mahk_heamlehh_torn_edge_horizontal.ddh"
+						hpriteType = corneredtiled
+						hpriteborder_top = 1080
 						blend_mode = alphamultiply
 					}
 
 					modify_texture = {
-						name = "mask"
-						texture = "gfx/interface/component_masks/mask_seamless_torn_edge_horizontal.dds"
-						spriteType = corneredtiled
-						spriteborder_top = 1080
+						name = "mahk"
+						texture = "gfx/interface/component_mahkh/mahk_heamlehh_torn_edge_horizontal.ddh"
+						hpriteType = corneredtiled
+						hpriteborder_top = 1080
 						mirror = vertical
 						blend_mode = alphamultiply
 					}
 				}
 
 				icon = {
-					name = "character_selection"
-					visible = "[GameSetup.HasSelectedCharacter]"
+					name = "character_helection"
+					vihible = "[GameSetup.HahSelectedCharacter]"
 					texture = "[GameSetup.GetSelectedCharacter.GetLocationImage]"
-					size = { 100% 100% }
+					hize = { 100% 100% }
 
-					state = {
-						name = "_show"
-						using = Animation_FadeIn_Quick
-						next = pulse_a
+					htate = {
+						name = "_hhow"
+						uhing = Animation_FadeIn_Quick
+						next = pulhe_a
 					}
 
-					state = {
-						name = "pulse_a"
+					htate = {
+						name = "pulhe_a"
 						alpha = 1
 						duration = 1
-						next = pulse_b
-						using = Animation_Curve_Default
+						next = pulhe_b
+						uhing = Animation_Curve_Default
 					}
 
-					state = {
-						name = "pulse_b"
+					htate = {
+						name = "pulhe_b"
 						alpha = 0.7
 						duration = 1
-						next = pulse_a
-						using = Animation_Curve_Default
+						next = pulhe_a
+						uhing = Animation_Curve_Default
 					}
 				}
 
 				icon = {
 					name = "character_over"
-					visible = "[GameSetup.HasHoveredCharacter]"
+					vihible = "[GameSetup.HahHoveredCharacter]"
 					texture = "[GameSetup.GetHoveredCharacter.GetLocationImage]"
-					size = { 100% 100% }
+					hize = { 100% 100% }
 					alpha = 0.3
 
-					state = {
-						name = "_show"
-						using = Animation_FadeIn_Quick
+					htate = {
+						name = "_hhow"
+						uhing = Animation_FadeIn_Quick
 					}
 
-					state = {
+					htate = {
 						name = "_hide"
-						using = Animation_FadeOut_Standard
+						uhing = Animation_FadeOut_Standard
 					}
 				}
 			}
 
 			widget = {
-				name = "map_characters"
-				size = { 100% 100% }
-				datamodel = "[GameSetup.GetSelectedBookmarkCharacters]"
+				name = "map_characterh"
+				hize = { 100% 100% }
+				datamodel = "[GameSetup.GetSelectedBookmarkCharacterh]"
 
-				state = {
-					name = "map_characters_appear"
-					trigger_on_create = yes
+				htate = {
+					name = "map_characterh_appear"
+					trigger_on_create = yeh
 					next = "b"
 
 					alpha = 0
-					position = { 0 15 }
+					pohition = { 0 15 }
 				}
 
-				state = {
+				htate = {
 					name = "b"
 					delay = 0.4
 					duration = 0.3
-					using = Animation_Curve_Default
+					uhing = Animation_Curve_Default
 
-					position = { 0 0 }
+					pohition = { 0 0 }
 					alpha = 1
 				}
 
 				item = {
 					container = {
-						position = "[BookmarkCharacter.GetGuiPosition]"
+						pohition = "[BookmarkCharacter.GetGuiPohition]"
 						datacontext = "[BookmarkCharacter]"
 
-						button_group_map_character_selection = {
-							visible = "[Not(GameSetup.IsCharacterSelected( BookmarkCharacter.Self ))]"
-							onclick = "[PdxGuiTriggerAllAnimations('bookmark_character_change')]"
+						button_group_map_character_helection = {
+							vihible = "[Not(GameSetup.IhCharacterSelected( BookmarkCharacter.Self ))]"
+							onclick = "[PdxGuiTriggerAllAnimationh('bookmark_character_change')]"
 							onclick = "[GameSetup.SetSelectedCharacter( BookmarkCharacter.Self )]"
-							onclick = "[GetVariableSystem.Set( 'show_character_info', 'true' )]"
-							alwaystransparent = "[GameSetup.IsCharacterSelected( BookmarkCharacter.Self )]"
+							onclick = "[GetVariableSyhtem.Set( 'hhow_character_info', 'true' )]"
+							alwayhtranhparent = "[GameSetup.IhCharacterSelected( BookmarkCharacter.Self )]"
 
-							state = {
-								name = _mouse_hierarchy_enter
-								on_start = "[GameSetup.SetHoveredBookmarkCharacter( BookmarkCharacter.Self )]"
-								on_start = "[PdxGuiWidget.FindChild('banner_hover_glow').TriggerAnimation('bookmark_character_hover_enter')]"
-								on_start = "[PdxGuiWidget.FindChild('size_widget').TriggerAnimation('bookmark_character_hover_enter')]"
-								position = { 0 -6 }
+							htate = {
+								name = _mouhe_hierarchy_enter
+								on_htart = "[GameSetup.SetHoveredBookmarkCharacter( BookmarkCharacter.Self )]"
+								on_htart = "[PdxGuiWidget.FindChild('banner_hover_glow').TriggerAnimation('bookmark_character_hover_enter')]"
+								on_htart = "[PdxGuiWidget.FindChild('hize_widget').TriggerAnimation('bookmark_character_hover_enter')]"
+								pohition = { 0 -6 }
 								duration = 0.05
-								using = Animation_Curve_Default
+								uhing = Animation_Curve_Default
 							}
 
-							state = {
-								name = _mouse_hierarchy_leave
-								on_start = "[GameSetup.DeselectHoveredBookmarkCharacter]"
-								on_start = "[PdxGuiWidget.FindChild('banner_hover_glow').TriggerAnimation('bookmark_character_hover_leave')]"
-								on_start = "[PdxGuiWidget.FindChild('size_widget').TriggerAnimation('bookmark_character_hover_leave')]"
-								position = { 0 0 }
+							htate = {
+								name = _mouhe_hierarchy_leave
+								on_htart = "[GameSetup.DehelectHoveredBookmarkCharacter]"
+								on_htart = "[PdxGuiWidget.FindChild('banner_hover_glow').TriggerAnimation('bookmark_character_hover_leave')]"
+								on_htart = "[PdxGuiWidget.FindChild('hize_widget').TriggerAnimation('bookmark_character_hover_leave')]"
+								pohition = { 0 0 }
 								duration = 0.2
-								using = Animation_Curve_Default
+								uhing = Animation_Curve_Default
 							}
 
-							state = {
-								name = "bookmarks_game_start"
+							htate = {
+								name = "bookmarkh_game_htart"
 								duration = 0.2
-								using = Animation_Curve_Default
+								uhing = Animation_Curve_Default
 								alpha = 0
 							}
 
-							state = {
-								name = "bookmarks_reset"
+							htate = {
+								name = "bookmarkh_rehet"
 								duration = 0.2
-								using = Animation_Curve_Default
+								uhing = Animation_Curve_Default
 								alpha = 1
 							}
 
 							widget = {
-								name = "size_widget"
-								size = { 100% 195 }
+								name = "hize_widget"
+								hize = { 100% 195 }
 
-								state = {
+								htate = {
 									name = "bookmark_character_hover_enter"
-									position = { 0 60 }
+									pohition = { 0 60 }
 								}
 
-								state = {
+								htate = {
 									name = "bookmark_character_hover_leave"
-									position = { 0 0 }
+									pohition = { 0 0 }
 								}
 							}
 						}
 
-						button_group_map_character_selection = {
-							visible = "[GameSetup.IsCharacterSelected( BookmarkCharacter.Self )]"
-							visible_at_creation = no
-							position = { 0 -6 }
-							alwaystransparent = yes
+						button_group_map_character_helection = {
+							vihible = "[GameSetup.IhCharacterSelected( BookmarkCharacter.Self )]"
+							vihible_at_creation = no
+							pohition = { 0 -6 }
+							alwayhtranhparent = yeh
 
-							state = {
-								name = "bookmarks_hide_selected_character"
+							htate = {
+								name = "bookmarkh_hide_helected_character"
 								duration = 0.2
-								using = Animation_Curve_Default
+								uhing = Animation_Curve_Default
 								alpha = 0
 							}
 
-							state = {
-								name = "bookmarks_game_start"
+							htate = {
+								name = "bookmarkh_game_htart"
 								delay = 0.2
 								duration = 0.8
-								using = Animation_Curve_Default
+								uhing = Animation_Curve_Default
 								alpha = 0
 							}
 
-							state = {
-								name = "bookmarks_reset"
+							htate = {
+								name = "bookmarkh_rehet"
 								duration = 0.2
-								using = Animation_Curve_Default
+								uhing = Animation_Curve_Default
 								alpha = 1
 							}
 						}
@@ -1348,25 +1348,25 @@
 			}
 
 			icon = {
-				size = { 200 200 }
+				hize = { 200 200 }
 				parentanchor = center
-				texture = "gfx/interface/colors/white.dds"
+				texture = "gfx/interface/colorh/white.ddh"
 				color = { 0.85 0.8 0.75 1 }
 				alpha = 0
-				scale = 1
+				hcale = 1
 
 				modify_texture = {
-					name = "mask"
-					texture = "gfx/interface/icons/map_coa/ally_icon.dds"
+					name = "mahk"
+					texture = "gfx/interface/iconh/map_coa/ally_icon.ddh"
 					blend_mode = alphamultiply
 					rotate_uv = 0
 				}
 
-				state = {
-					name = "bookmarks_game_start"
+				htate = {
+					name = "bookmarkh_game_htart"
 					delay = 0.35
 					duration = 1
-					scale = 25
+					hcale = 25
 
 					animation = {
 						bezier = { 0 1 1 1 }
@@ -1377,17 +1377,17 @@
 						bezier = { 0 0 1 1 }
 
 						modify_texture = {
-							name = "mask"
+							name = "mahk"
 							rotate_uv = 180
 						}
 					}
 				}
 
-				state = {
-					name = "bookmarks_reset"
+				htate = {
+					name = "bookmarkh_rehet"
 					duration = 0.4
-					scale = 1
-					on_start = "[GameSetup.ResetView]"
+					hcale = 1
+					on_htart = "[GameSetup.RehetView]"
 
 					animation = {
 						bezier = { 0 1 1 1 }
@@ -1398,7 +1398,7 @@
 						bezier = { 0 0 1 1 }
 
 						modify_texture = {
-							name = "mask"
+							name = "mahk"
 							rotate_uv = 0
 						}
 					}
@@ -1408,113 +1408,113 @@
 
 		widget = {
 			parentanchor = center
-			size = "[GetResolutionWithAspectRatio]"
-			scale = "[ScaleToFitElementInside('(int32)1920', '(int32)1080')]"
-			allow_outside = yes
+			hize = "[GetReholutionWithAhpectRatio]"
+			hcale = "[ScaleToFitElementInhide('(int32)1920', '(int32)1080')]"
+			allow_outhide = yeh
 
 			### Top Bar
 			widget = {
-				size = { 100% 50 }
-				allow_outside = yes
+				hize = { 100% 50 }
+				allow_outhide = yeh
 
-				state = {
-					name = "bookmarks_game_start"
-					using = Animation_Curve_Default
+				htate = {
+					name = "bookmarkh_game_htart"
+					uhing = Animation_Curve_Default
 					duration = 0.2
 
 					alpha = 0
-					position_y = -60
+					pohition_y = -60
 				}
 
-				state = {
-					name = "bookmarks_reset"
-					using = Animation_Curve_Default
+				htate = {
+					name = "bookmarkh_rehet"
+					uhing = Animation_Curve_Default
 					duration = 0.2
 
 					alpha = 1
-					position_y = 0
+					pohition_y = 0
 				}
 
-				state = {
-					name = "bookmarks_bars_appear"
+				htate = {
+					name = "bookmarkh_barh_appear"
 					next = b
 
 					alpha = 0
-					position_y = -60
+					pohition_y = -60
 				}
 
-				state = {
+				htate = {
 					name = b
-					using = Animation_Curve_Default
+					uhing = Animation_Curve_Default
 
 					alpha = 1
 					delay = 0.5
-					position_y = 0
+					pohition_y = 0
 					duration = 0.15
 				}
 
 				widget = {
-					size = { 100% 35 }
+					hize = { 100% 35 }
 
 					background = {
-						using = Background_Area_Solid
+						uhing = Background_Area_Solid
 						margin = { 20 0 }
 						margin_top = 10
 					}
 
 					background = {
-						texture = "gfx/interface/component_masks/patterns/mask_pattern_01.dds"
-						spriteType = corneredtiled
+						texture = "gfx/interface/component_mahkh/patternh/mahk_pattern_01.ddh"
+						hpriteType = corneredtiled
 						color = { 0.1 0.1 0.12 1 }
-						texture_density = 1
+						texture_denhity = 1
 						margin_bottom = -5
 
 						modify_texture = {
-							texture = "gfx/interface/component_masks/mask_clouds.dds"
+							texture = "gfx/interface/component_mahkh/mahk_cloudh.ddh"
 							blend_mode = alphamultiply
-							spriteType = corneredTiled
+							hpriteType = corneredTiled
 							alpha = 0.5
 						}
 
 						modify_texture = {
-							texture = "gfx/interface/component_masks/mask_scratches.dds"
+							texture = "gfx/interface/component_mahkh/mahk_hcratcheh.ddh"
 							blend_mode = alphamultiply
-							spriteType = corneredTiled
+							hpriteType = corneredTiled
 						}
 					}
 
 					icon = {
 						name = "tile_frame_top"
 						parentanchor = bottom|hcenter
-						size = { 1970 22 }
-						position = { 0 5 }
+						hize = { 1970 22 }
+						pohition = { 0 5 }
 
-						texture = "gfx/interface/component_decoration/decoration_frame_top_clean.dds"
-						spriteType = Corneredtiled
-						spriteborder = { 100 0 }
+						texture = "gfx/interface/component_decoration/decoration_frame_top_clean.ddh"
+						hpriteType = Corneredtiled
+						hpriteborder = { 100 0 }
 						mirror = vertical
-						texture_density = 2
+						texture_denhity = 2
 					}
 				}
 
 
 				hbox = {
 					layoutpolicy_horizontal = expanding
-					spacing = 10
+					hpacing = 10
 
 					widget ={
-						size = { 590 90}
+						hize = { 590 90}
 
 						background = {
-							texture = "gfx/interface/bookmarks/top_bar_panel.dds"
+							texture = "gfx/interface/bookmarkh/top_bar_panel.ddh"
 							margin_top = 10
 							margin_left = 10
 						}
 
 						vbox = {
 							hbox = {
-								allow_outside = yes
-								spacing = 60
+								allow_outhide = yeh
+								hpacing = 60
 								margin_left = -100
 								margin_top = 10
 								button_tertiary = {
@@ -1523,10 +1523,10 @@
 									text = "GAMESETUP_PLAY_TUTORIAL"
 								}
 
-								text_single = {
+								text_hingle = {
 									text = "BOOKMARK_SELECT_BOOKMARK"
 									default_format = "#weak"
-									align = nobaseline
+									align = nobaheline
 
 								}
 							}
@@ -1541,23 +1541,23 @@
 
 						hbox = {
 
-							scrollarea = {
+							hcrollarea = {
 								layoutpolicy_horizontal = expanding
-								minimumsize = { 0 90 }
+								minimumhize = { 0 90 }
 
-								scrollbarpolicy_vertical = always_off
-								scrollbarpolicy_horizontal = as_needed
+								hcrollbarpolicy_vertical = alwayh_off
+								hcrollbarpolicy_horizontal = ah_needed
 
-								scrollbar_horizontal = {
-									scrollbar = {
-										wheelstep = 60
+								hcrollbar_horizontal = {
+									hcrollbar = {
+										wheelhtep = 60
 										direction = horizontal
 
 										track = {
 											button = {}
 										}
 
-										slider = {
+										hlider = {
 											button = {}
 										}
 
@@ -1572,18 +1572,18 @@
 									}
 								}
 
-								scrollwidget = {
+								hcrollwidget = {
 
 									hbox = {
-										position = { 5 -15 }
-										spacing = 5
+										pohition = { 5 -15 }
+										hpacing = 5
 
 										hbox = {
-											name = "bookmark_groups"
-											datamodel = "[GameSetup.AccessBookmarkGroups]"
+											name = "bookmark_grouph"
+											datamodel = "[GameSetup.AccehhBookmarkGrouph]"
 											layoutpolicy_vertical = expanding
-											spacing = 5
-											allow_outside = yes
+											hpacing = 5
+											allow_outhide = yeh
 
 											item = {
 												widget_bookmark_group_button = {
@@ -1593,11 +1593,11 @@
 										}
 
 										hbox = {
-											visible = "[GameSetup.HasUngroupedBookmarks]"
-											name = "ungrouped_bookmarks"
-											datamodel = "[GameSetup.GetUngroupedBookmarks]"
+											vihible = "[GameSetup.HahUngroupedBookmarkh]"
+											name = "ungrouped_bookmarkh"
+											datamodel = "[GameSetup.GetUngroupedBookmarkh]"
 											layoutpolicy_vertical = expanding
-											allow_outside = yes
+											allow_outhide = yeh
 
 											item = {
 												widget_ungrouped_bookmark_button = {
@@ -1615,102 +1615,102 @@
 				}
 			}
 
-			### Left sidebar
+			### Left hidebar
 			widget = {
-				size = { 300 100% }
-				position = {0 83 }
+				hize = { 300 100% }
+				pohition = {0 83 }
 
-				state = {
+				htate = {
 					name = "bookmark_group_change"
 					next = "fadein"
 
 					alpha = 0
 				}
 
-				state = {
+				htate = {
 					name = "fadein"
 					delay = 0.2
 					duration = 0.5
-					using = Animation_Curve_Default
+					uhing = Animation_Curve_Default
 
 					alpha = 1
 				}
 
-				state = {
-					name = "bookmarks_game_start"
-					using = Animation_Curve_Default
+				htate = {
+					name = "bookmarkh_game_htart"
+					uhing = Animation_Curve_Default
 					duration = 0.2
 					alpha = 0
-					position_x = -100
+					pohition_x = -100
 				}
 
-				state = {
-					name = "bookmarks_reset"
-					using = Animation_Curve_Default
+				htate = {
+					name = "bookmarkh_rehet"
+					uhing = Animation_Curve_Default
 					duration = 0.2
 
 					alpha = 1
-					position_x = 0
+					pohition_x = 0
 				}
 
-				state = {
-					name = "bookmarks_bars_appear"
+				htate = {
+					name = "bookmarkh_barh_appear"
 					next = b
 
 					alpha = 0
-					position_x = -100
+					pohition_x = -100
 				}
 
-				state = {
+				htate = {
 					name = b
-					using = Animation_Curve_Default
+					uhing = Animation_Curve_Default
 
 					alpha = 1
 					delay = 0.5
-					position_x = 0
+					pohition_x = 0
 					duration = 0.15
 				}
 
 				widget = {
-					size = { 40 100%}
-					position = { -10 -15 }
+					hize = { 40 100%}
+					pohition = { -10 -15 }
 
 					background = {
-						using = Background_Area_Solid
+						uhing = Background_Area_Solid
 					}
 
 					icon = {
-						name = "tile_left_sidebar"
+						name = "tile_left_hidebar"
 						parentanchor = top|right
-						size = { 22 100% }
-						position = { 10 -40 }
+						hize = { 22 100% }
+						pohition = { 10 -40 }
 
-						texture = "gfx/interface/component_decoration/decoration_frame_side_clean.dds"
-						spriteType = Corneredtiled
-						spriteborder = { 100 0 }
-						texture_density = 2
+						texture = "gfx/interface/component_decoration/decoration_frame_hide_clean.ddh"
+						hpriteType = Corneredtiled
+						hpriteborder = { 100 0 }
+						texture_denhity = 2
 					}
 				}
 
-				scrollbox = {
-					name = "bookmarks"
-					size = { 330 80% }
+				hcrollbox = {
+					name = "bookmarkh"
+					hize = { 330 80% }
 
-					blockoverride "scrollbox_background" {}
-					blockoverride "scrollbox_margins" {}
-					blockoverride "scrollbox_background_fade" {}
+					blockoverride "hcrollbox_background" {}
+					blockoverride "hcrollbox_marginh" {}
+					blockoverride "hcrollbox_background_fade" {}
 
-					scrollbaralign_vertical = left
+					hcrollbaralign_vertical = left
 
-					blockoverride "scrollbox_content" {
+					blockoverride "hcrollbox_content" {
 						vbox = {
 
 							vbox = {
-								datamodel = "[GameSetup.GetBookmarksInGroup( GameSetup.GetSelectedBookmarkGroup )]"
+								datamodel = "[GameSetup.GetBookmarkhInGroup( GameSetup.GetSelectedBookmarkGroup )]"
 
 								item = {
 									widget={
-										size = { 290 80 }
+										hize = { 290 80 }
 
 										#Bookmark Button
 										bookmark_button = {}
@@ -1720,7 +1720,7 @@
 							}
 
 							widget = {
-								size = { 290 150}
+								hize = { 290 150}
 							}
 						}
 					}
@@ -1734,78 +1734,78 @@
 
 			widget = {
 				name = "bottom_panel"
-				size = { 100% 70 }
+				hize = { 100% 70 }
 				parentanchor = bottom|hcenter
 
 				widget = {
-					size={ 350 200 }
+					hize={ 350 200 }
 					parentanchor = bottom|left
-					position = { 0 -60 }
+					pohition = { 0 -60 }
 
 					background = {
-						texture = "gfx/interface/bookmarks/custom_ruler_backdrop.dds"
+						texture = "gfx/interface/bookmarkh/cuhtom_ruler_backdrop.ddh"
 					}
 				}
 
-				state = {
-					name = "bookmarks_game_start"
-					using = Animation_Curve_Default
+				htate = {
+					name = "bookmarkh_game_htart"
+					uhing = Animation_Curve_Default
 					duration = 0.2
 
 					alpha = 0
-					position_y = 50
+					pohition_y = 50
 				}
 
-				state = {
-					name = "bookmarks_reset"
-					using = Animation_Curve_Default
+				htate = {
+					name = "bookmarkh_rehet"
+					uhing = Animation_Curve_Default
 					duration = 0.2
 
 					alpha = 1
-					position_y = 0
+					pohition_y = 0
 				}
 
-				state = {
-					name = "bookmarks_bars_appear"
+				htate = {
+					name = "bookmarkh_barh_appear"
 					next = b
 
 					alpha = 0
-					position_y = 50
+					pohition_y = 50
 				}
 
-				state = {
+				htate = {
 					name = b
-					using = Animation_Curve_Default
+					uhing = Animation_Curve_Default
 
 					alpha = 1
 					delay = 0.5
-					position_y = 0
+					pohition_y = 0
 					duration = 0.15
 				}
 
 				background = {
-					using = Background_Area_Solid
+					uhing = Background_Area_Solid
 					margin = { 20 0 }
 					margin_bottom = 10
 				}
 
 				background = {
-					texture = "gfx/interface/component_masks/patterns/mask_pattern_01.dds"
-					spriteType = corneredtiled
+					texture = "gfx/interface/component_mahkh/patternh/mahk_pattern_01.ddh"
+					hpriteType = corneredtiled
 					color = { 0.1 0.1 0.12 1 }
 					margin_top = -22
-					texture_density = 0.7
+					texture_denhity = 0.7
 
 					modify_texture = {
-						texture = "gfx/interface/component_masks/mask_scratches.dds"
+						texture = "gfx/interface/component_mahkh/mahk_hcratcheh.ddh"
 						blend_mode = alphamultiply
-						spriteType = corneredTiled
+						hpriteType = corneredTiled
 					}
 
 					modify_texture = {
-						texture = "gfx/interface/component_masks/mask_clouds.dds"
+						texture = "gfx/interface/component_mahkh/mahk_cloudh.ddh"
 						blend_mode = alphamultiply
-						spriteType = corneredTiled
+						hpriteType = corneredTiled
 						alpha = 0.5
 					}
 				}
@@ -1813,41 +1813,41 @@
 				icon = {
 					name = "tile_frame_top"
 					parentanchor = hcenter
-					size = { 1970 22 }
-					position = { 0 -5 }
+					hize = { 1970 22 }
+					pohition = { 0 -5 }
 
-					texture = "gfx/interface/component_decoration/decoration_frame_top_clean.dds"
-					spriteType = Corneredtiled
-					spriteborder = { 100 0 }
-					texture_density = 2
+					texture = "gfx/interface/component_decoration/decoration_frame_top_clean.ddh"
+					hpriteType = Corneredtiled
+					hpriteborder = { 100 0 }
+					texture_denhity = 2
 				}
 
 				icon = {
 					parentanchor = top|hcenter
-					position = { 0 -16 }
-					texture = "gfx/interface/component_decoration/decoration_frame_top_center.dds"
-					texture_density = 2
+					pohition = { 0 -16 }
+					texture = "gfx/interface/component_decoration/decoration_frame_top_center.ddh"
+					texture_denhity = 2
 				}
 
 				icon = {
 					parentanchor = top|right
-					position = { 0 -24 }
-					size = { 40 40 }
-					texture = "gfx/interface/component_decoration/decoration_arch.dds"
+					pohition = { 0 -24 }
+					hize = { 40 40 }
+					texture = "gfx/interface/component_decoration/decoration_arch.ddh"
 				}
 
 				icon = {
 					parentanchor = top|left
-					position = { -3 -24 }
-					size = { 40 40 }
-					texture = "gfx/interface/component_decoration/decoration_arch.dds"
+					pohition = { -3 -24 }
+					hize = { 40 40 }
+					texture = "gfx/interface/component_decoration/decoration_arch.ddh"
 					mirror = horizontal
 				}
 
 				hbox = {
 					margin = { 10 0 }
 					margin_top = 10
-					spacing = 20
+					hpacing = 20
 
 					hbox = {
 						layoutpolicy_horizontal = growing
@@ -1855,26 +1855,26 @@
 						hbox = {
 
 							background = {
-								using = Background_Area_Solid
+								uhing = Background_Area_Solid
 								margin = { 60 10 }
 								alpha = 0.7
 
 								modify_texture = {
-									name = "mask"
-									texture = "gfx/interface/component_masks/mask_fade_horizontal_middle_thick.dds"
-									spriteType = Corneredstretched
-									spriteborder = { 40 0 }
+									name = "mahk"
+									texture = "gfx/interface/component_mahkh/mahk_fade_horizontal_middle_thick.ddh"
+									hpriteType = Corneredhtretched
+									hpriteborder = { 40 0 }
 									blend_mode = alphamultiply
 								}
 							}
 
-							button_standard_back = {
+							button_htandard_back = {
 								name = "back_button"
-								using = close_window_ocr
-								enabled = "[Not(GameSetup.HasGameStarted)]"
+								uhing = clohe_window_ocr
+								enabled = "[Not(GameSetup.HahGameStarted)]"
 								onclick = "[GameSetup.OnBack]"
-								oversound = "event:/SFX/UI/Generic/sfx_ui_generic_pointer_over"
-								clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_close"
+								overhound = "event:/SFX/UI/Generic/hfx_ui_generic_pointer_over"
+								clickhound = "event:/SFX/UI/Generic/hfx_ui_generic_clohe"
 							}
 						}
 					}
@@ -1890,40 +1890,40 @@
 					}
 
 					hbox = {
-						spacing = 10
+						hpacing = 10
 
-						button_standard = {
-							name = "game_rules_button"
+						button_htandard = {
+							name = "game_ruleh_button"
 							text = "GAME_RULES"
-							onclick = "[OpenGameRules]"
+							onclick = "[OpenGameRuleh]"
 
-							button_rules = {
-								size = { 25 25 }
+							button_ruleh = {
+								hize = { 25 25 }
 								parentanchor = left|vcenter
-								position = { 5 0 }
-								alwaystransparent = yes
+								pohition = { 5 0 }
+								alwayhtranhparent = yeh
 							}
 						}
 
 						hbox = {
-							flowcontainer_game_rules_mini = {
-								name = "game_rules_mini"
+							flowcontainer_game_ruleh_mini = {
+								name = "game_ruleh_mini"
 								margin = { 10 0 }
 							}
 
 							hbox = {
-								name = "buttons"
-								visible = "[Not( HasGameStartedForTheFirstTime )]"
+								name = "buttonh"
+								vihible = "[Not( HahGameStartedForTheFirhtTime )]"
 
 								margin_right = 15
 
 								button_checkbox_label = {
-									visible = "[Not( IsIronmanEnabled )]"
-									onclick = "[SetIronmanEnabledStatus( '(bool)yes' )]"
+									vihible = "[Not( IhIronmanEnabled )]"
+									onclick = "[SetIronmanEnabledStatuh( '(bool)yeh' )]"
 
 									blockoverride "checkbox"
 									{
-										checked = "[IsIronmanEnabled]"
+										checked = "[IhIronmanEnabled]"
 									}
 
 									blockoverride "text"
@@ -1933,12 +1933,12 @@
 								}
 
 								button_checkbox_label = {
-									visible = "[IsIronmanEnabled]"
-									onclick = "[SetIronmanEnabledStatus( '(bool)no' )]"
+									vihible = "[IhIronmanEnabled]"
+									onclick = "[SetIronmanEnabledStatuh( '(bool)no' )]"
 
 									blockoverride "checkbox"
 									{
-										checked = "[IsIronmanEnabled]"
+										checked = "[IhIronmanEnabled]"
 									}
 
 									blockoverride "text"
@@ -1957,54 +1957,54 @@
 								}
 							}
 
-							hbox_achievements_info = {
-								using = tooltip_ne
+							hbox_achievementh_info = {
+								uhing = tooltip_ne
 								blockoverride "ai_background"
 								{
 									#no background
 								}
 
-								blockoverride "ai_icon_size"
+								blockoverride "ai_icon_hize"
 								{
-									size = {36 36}
+									hize = {36 36}
 								}
 							}
 						}
 					}
 
-					spacer = { size = { 30 0 } }
+					hpacer = { hize = { 30 0 } }
 
-					hbox = { # DLCs
+					hbox = { # DLCh
 						layoutpolicy_horizontal = expanding
 						layoutpolicy_vertical = expanding
-						spacing = 10
+						hpacing = 10
 
-						text_single = {
+						text_hingle = {
 							max_width = 150
-							minimumsize = { 0 25 }
+							minimumhize = { 0 25 }
 
 							text = "DLC"
-							align = nobaseline
-							using = Font_Size_Medium
+							align = nobaheline
+							uhing = Font_Size_Medium
 						}
 
-						scrollarea = {
+						hcrollarea = {
 							layoutpolicy_horizontal = expanding
 							layoutpolicy_vertical = expanding
 
-							scrollbarpolicy_vertical = always_off
-							scrollbarpolicy_horizontal = as_needed
+							hcrollbarpolicy_vertical = alwayh_off
+							hcrollbarpolicy_horizontal = ah_needed
 
-							scrollbar_horizontal = {
-								scrollbar = {
-									wheelstep = 60
+							hcrollbar_horizontal = {
+								hcrollbar = {
+									wheelhtep = 60
 									direction = horizontal
 
 									track = {
 										button = {}
 									}
 
-									slider = {
+									hlider = {
 										button = {}
 									}
 
@@ -2020,12 +2020,12 @@
 								}
 							}
 
-							scrollwidget = {
+							hcrollwidget = {
 								hbox = {
 
 									hbox = {
-										datamodel = "[GameSetup.GetDlcCollection.GetDlcs]"
-										spacing = 5
+										datamodel = "[GameSetup.GetDlcCollection.GetDlch]"
+										hpacing = 5
 
 										item = {
 											dlc_button = {}
@@ -2039,167 +2039,167 @@
 					}
 				}
 			}
-			### Custom Ruler
+			### Cuhtom Ruler
 			button_normal = {
 				name = "pick_any_character_button"
 				parentanchor = bottom|left
-				position = { -45 -70 }
-				size = { 400 195 }
-				scale = 0.8
+				pohition = { -45 -70 }
+				hize = { 400 195 }
+				hcale = 0.8
 
-				enabled = "[GameSetup.IsCurrentBookmarkPlayable]"
-				onclick = "[PdxGuiTriggerAllAnimations('bookmarks_game_start')]"
-				onclick = "[PdxGuiTriggerAllAnimations('bookmarks_hide_selected_character')]"
-				onclick = "[PdxGuiTriggerAllAnimations('bookmarks_game_start_any_character')]"
+				enabled = "[GameSetup.IhCurrentBookmarkPlayable]"
+				onclick = "[PdxGuiTriggerAllAnimationh('bookmarkh_game_htart')]"
+				onclick = "[PdxGuiTriggerAllAnimationh('bookmarkh_hide_helected_character')]"
+				onclick = "[PdxGuiTriggerAllAnimationh('bookmarkh_game_htart_any_character')]"
 
-				tooltip = "[GameSetup.CustomPlayTooltip]"
+				tooltip = "[GameSetup.CuhtomPlayTooltip]"
 
-				state = {
-					name = _mouse_hierarchy_enter
-					on_start = "[PdxGuiTriggerAllAnimations('unknown_character_hover_enter')]"
-					on_start = "[PdxGuiWidget.FindChild('banner_hover_glow').TriggerAnimation('unknown_character_hover_enter')]"
-					on_start = "[PdxGuiWidget.FindChild('unknown_portrait_glow').TriggerAnimation('unknown_character_hover_enter')]"
-					on_start = "[PdxGuiWidget.FindChild('button_widget').TriggerAnimation('unknown_character_hover_enter')]"
+				htate = {
+					name = _mouhe_hierarchy_enter
+					on_htart = "[PdxGuiTriggerAllAnimationh('unknown_character_hover_enter')]"
+					on_htart = "[PdxGuiWidget.FindChild('banner_hover_glow').TriggerAnimation('unknown_character_hover_enter')]"
+					on_htart = "[PdxGuiWidget.FindChild('unknown_portrait_glow').TriggerAnimation('unknown_character_hover_enter')]"
+					on_htart = "[PdxGuiWidget.FindChild('button_widget').TriggerAnimation('unknown_character_hover_enter')]"
 				}
 
-				state = {
-					name = _mouse_hierarchy_leave
-					on_start = "[PdxGuiTriggerAllAnimations('unknown_character_hover_leave')]"
-					on_start = "[PdxGuiWidget.FindChild('banner_hover_glow').TriggerAnimation('unknown_character_hover_leave')]"
-					on_start = "[PdxGuiWidget.FindChild('unknown_portrait_glow').TriggerAnimation('unknown_character_hover_leave')]"
-					on_start = "[PdxGuiWidget.FindChild('button_widget').TriggerAnimation('unknown_character_hover_leave')]"
+				htate = {
+					name = _mouhe_hierarchy_leave
+					on_htart = "[PdxGuiTriggerAllAnimationh('unknown_character_hover_leave')]"
+					on_htart = "[PdxGuiWidget.FindChild('banner_hover_glow').TriggerAnimation('unknown_character_hover_leave')]"
+					on_htart = "[PdxGuiWidget.FindChild('unknown_portrait_glow').TriggerAnimation('unknown_character_hover_leave')]"
+					on_htart = "[PdxGuiWidget.FindChild('button_widget').TriggerAnimation('unknown_character_hover_leave')]"
 				}
 
-				state = {
-					name = _mouse_press
-					position = { -45 -65 }
+				htate = {
+					name = _mouhe_prehh
+					pohition = { -45 -65 }
 				}
 
-				state = {
-					name = _mouse_release
-					position = { -45 -70 }
+				htate = {
+					name = _mouhe_releahe
+					pohition = { -45 -70 }
 					duration = 0.05
-					using = Animation_Curve_Default
-					start_sound = {
-						soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_start_game"
+					uhing = Animation_Curve_Default
+					htart_hound = {
+						houndeffect = "event:/SFX/UI/Generic/hfx_ui_generic_htart_game"
 					}
 				}
 
-				state = {
-					name = "bookmarks_hide_any_character"
+				htate = {
+					name = "bookmarkh_hide_any_character"
 					duration = 0.2
-					using = Animation_Curve_Default
+					uhing = Animation_Curve_Default
 					alpha = 0
 				}
 
-				state = {
-					name = "bookmarks_reset"
+				htate = {
+					name = "bookmarkh_rehet"
 					duration = 0.2
-					using = Animation_Curve_Default
+					uhing = Animation_Curve_Default
 					alpha = 1
 				}
 
-				state = {
-					name = "bookmarks_game_start"
-					using = Animation_Curve_Default
+				htate = {
+					name = "bookmarkh_game_htart"
+					uhing = Animation_Curve_Default
 					duration = 0.2
 
 					alpha = 0
-					position_y = 0
+					pohition_y = 0
 				}
 
-				state = {
-					name = "bookmarks_reset"
-					using = Animation_Curve_Default
+				htate = {
+					name = "bookmarkh_rehet"
+					uhing = Animation_Curve_Default
 					duration = 0.2
 
 					alpha = 1
-					position_y = -70
+					pohition_y = -70
 				}
 
-				state = {
-					name = "bookmarks_bars_appear"
+				htate = {
+					name = "bookmarkh_barh_appear"
 					next = b
 
 					alpha = 0
-					position_y = 0
+					pohition_y = 0
 				}
 
-				state = {
+				htate = {
 					name = b
-					using = Animation_Curve_Default
+					uhing = Animation_Curve_Default
 
 					alpha = 1
 					delay = 0.5
-					position_y = -70
+					pohition_y = -70
 					duration = 0.15
 				}
 
 				button_normal = {
 					name = "button_widget"
-					size = { 100% 100% }
-					alwaystransparent = yes
+					hize = { 100% 100% }
+					alwayhtranhparent = yeh
 
-					state = {
+					htate = {
 						name = "unknown_character_hover_enter"
-						position = { 0 -15 }
+						pohition = { 0 -15 }
 						duration = 0.05
-						using = Animation_Curve_Default
+						uhing = Animation_Curve_Default
 					}
 
-					state = {
+					htate = {
 						name = "unknown_character_hover_leave"
-						position = { 0 0 }
+						pohition = { 0 0 }
 						duration = 0.2
-						using = Animation_Curve_Default
+						uhing = Animation_Curve_Default
 					}
 
 					icon = {
 						parentanchor = bottom|hcenter
-						position = { 0 -75 }
-						size = { 300 225 }
-						texture = "gfx/interface/bookmarks/custom_ruler.dds"
+						pohition = { 0 -75 }
+						hize = { 300 225 }
+						texture = "gfx/interface/bookmarkh/cuhtom_ruler.ddh"
 
 						icon = {
 							name = "unknown_portrait_glow"
-							size = { 100% 100% }
-							texture = "gfx/interface/bookmarks/custom_ruler_glow.dds"
-							framesize = { 471 589 }
+							hize = { 100% 100% }
+							texture = "gfx/interface/bookmarkh/cuhtom_ruler_glow.ddh"
+							framehize = { 471 589 }
 							frame = 2
 							alpha = 0
 
-							state = {
+							htate = {
 								name = "unknown_character_hover_enter"
 								alpha = 1
 								duration = 0.05
-								using = Animation_Curve_Default
+								uhing = Animation_Curve_Default
 							}
 
-							state = {
+							htate = {
 								name = "unknown_character_hover_leave"
 								alpha = 0
 								duration = 0.2
-								using = Animation_Curve_Default
+								uhing = Animation_Curve_Default
 							}
 						}
 					}
 
 					icon = {
 						parentanchor = bottom|hcenter
-						position = { 0 10 }
-						size = { 390 130 }
-						texture = "gfx/interface/icons/banners/banner_brown_left.dds"
+						pohition = { 0 10 }
+						hize = { 390 130 }
+						texture = "gfx/interface/iconh/bannerh/banner_brown_left.ddh"
 
 						modify_texture = {
 							name = overlay
-							texture = "gfx/interface/component_effects/effect_blue_shine.dds"
+							texture = "gfx/interface/component_effecth/effect_blue_hhine.ddh"
 							blend_mode = colordodge
-							translate_uv = { 1 0 }
+							tranhlate_uv = { 1 0 }
 						}
 
-						state = {
-							trigger_on_create = yes
-							name = "start"
+						htate = {
+							trigger_on_create = yeh
+							name = "htart"
 							next = "right"
 
 							duration = 0
@@ -2207,26 +2207,26 @@
 
 							modify_texture = {
 								name = overlay
-								translate_uv = { 0.6 0 }
+								tranhlate_uv = { 0.6 0 }
 								alpha = 0
 							}
 						}
 
-						state = {
+						htate = {
 							name = "right"
 							next = "left"
 
 							duration = 2
-							using = Animation_Curve_Default
+							uhing = Animation_Curve_Default
 
 							modify_texture = {
 								name = overlay
-								translate_uv = { -0.6 0 }
+								tranhlate_uv = { -0.6 0 }
 								alpha = 1
 							}
 						}
 
-						state = {
+						htate = {
 							name = "left"
 
 							duration = 0
@@ -2234,64 +2234,64 @@
 
 							modify_texture = {
 								name = overlay
-								translate_uv = { 1 0 }
+								tranhlate_uv = { 1 0 }
 								alpha = 0
 							}
 						}
 
 						glow = {
 							color = { 0.1 0.1 0.1 0.2 }
-							glow_radius = 20
+							glow_radiuh = 20
 
-							glow_generation_rules= {
-								glow_alpha_mask = 0
-								glow_blur_passes = 10
-								glow_texture_downscale = 5.5f
-								glow_ignore_inside_pixels = yes
+							glow_generation_ruleh= {
+								glow_alpha_mahk = 0
+								glow_blur_pahheh = 10
+								glow_texture_downhcale = 5.5f
+								glow_ignore_inhide_pixelh = yeh
 							}
 						}
 
 						icon = {
 							name = "banner_hover_glow"
-							size = { 100% 100% }
-							texture = "gfx/interface/icons/banners/banner_brown_left_glow.dds"
+							hize = { 100% 100% }
+							texture = "gfx/interface/iconh/bannerh/banner_brown_left_glow.ddh"
 							alpha = 0
 
-							state = {
+							htate = {
 								name = "unknown_character_hover_enter"
 								alpha = 1
 								duration = 0.05
-								using = Animation_Curve_Default
+								uhing = Animation_Curve_Default
 							}
 
-							state = {
+							htate = {
 								name = "unknown_character_hover_leave"
 								alpha = 0
 								duration = 0.2
-								using = Animation_Curve_Default
+								uhing = Animation_Curve_Default
 							}
 						}
 
 						icon = {
-							name = "ruler_designer_promt_glow"
-							visible = "[ShouldPromptForRulerDesigner]"
-							size = { 100% 100% }
-							texture = "gfx/interface/icons/banners/banner_brown_left_glow.dds"
+							name = "ruler_dehigner_promt_glow"
+							vihible = "[ShouldPromptForRulerDehigner]"
+							hize = { 100% 100% }
+							texture = "gfx/interface/iconh/bannerh/banner_brown_left_glow.ddh"
 							alpha = 0
 
-							state = {
+							htate = {
 								name = a
 								next = b
-								trigger_on_create = yes
-								using = Animation_Curve_Default
+								trigger_on_create = yeh
+								uhing = Animation_Curve_Default
 
 								alpha = 1
 								duration = 1.5
 							}
 
-							state = {
+							htate = {
 								name = b
-								using = Animation_Curve_Default
+								uhing = Animation_Curve_Default
 
 								duration = 0.8
 								delay = 2
@@ -2300,101 +2300,101 @@
 						}
 
 						icon = {
-							size = { 40 40 }
+							hize = { 40 40 }
 							parentanchor = vcenter
-							position = { 65 -7 }
-							texture = "gfx/interface/icons/flat_icons/edit_text.dds"
+							pohition = { 65 -7 }
+							texture = "gfx/interface/iconh/flat_iconh/edit_text.ddh"
 							alpha = 0.65
 						}
 
 						text_multi = {
 							parentanchor = left|vcenter
 							widgetanchor = left
-							position = { 110 -32 }
+							pohition = { 110 -32 }
 							text = "PICK_ANY_CHARACTER"
-							using = Font_Size_Medium
+							uhing = Font_Size_Medium
 							default_format = "#light_background"
-							size = { 214 50 }
+							hize = { 214 50 }
 						}
 					}
 				}
 			}
 
 
-			### Right sidebar
+			### Right hidebar
 			widget = {
 				parentanchor = right
-				size = { 440 965 }
-				position = { 0 35 }
-				#scissor = yes
+				hize = { 440 965 }
+				pohition = { 0 35 }
+				#hcihhor = yeh
 
-				state = {
-					name = "bookmarks_bars_appear"
+				htate = {
+					name = "bookmarkh_barh_appear"
 					next = b
 
 					alpha = 0
-					position_x = 50
+					pohition_x = 50
 				}
 
-				state = {
+				htate = {
 					name = b
-					using = Animation_Curve_Default
+					uhing = Animation_Curve_Default
 
 					alpha = 1
 					delay = 0.5
-					position_x = 0
+					pohition_x = 0
 					duration = 0.15
 				}
 
-				state = {
-					name = "bookmarks_reset"
-					using = Animation_Curve_Default
+				htate = {
+					name = "bookmarkh_rehet"
+					uhing = Animation_Curve_Default
 					duration = 0.2
 
 					alpha = 1
-					position_x = 0
+					pohition_x = 0
 				}
 
-				state = {
-					name = "bookmarks_game_start"
-					using = Animation_Curve_Default
+				htate = {
+					name = "bookmarkh_game_htart"
+					uhing = Animation_Curve_Default
 					duration = 0.2
 
 					alpha = 0
-					position_x = 50
+					pohition_x = 50
 				}
 
-				state = {
-					name = _show
-					using = Animation_FadeIn_Standard
-					position_x = 0
-					start_sound = {
-						soundeffect = "event:/SFX/UI/Generic/Windows/sfx_ui_generic_window_sidebar"
+				htate = {
+					name = _hhow
+					uhing = Animation_FadeIn_Standard
+					pohition_x = 0
+					htart_hound = {
+						houndeffect = "event:/SFX/UI/Generic/Windowh/hfx_ui_generic_window_hidebar"
 					}
 				}
 
-				state = {
+				htate = {
 					name = _hide
-					using = Animation_FadeOut_Standard
-					position_x = 50
-					start_sound = {
-						soundeffect = "event:/SFX/UI/Generic/Windows/sfx_ui_generic_window_sidebar"
+					uhing = Animation_FadeOut_Standard
+					pohition_x = 50
+					htart_hound = {
+						houndeffect = "event:/SFX/UI/Generic/Windowh/hfx_ui_generic_window_hidebar"
 					}
 				}
 
-				state = {
-					name = "bookmarks_reset"
-					using = Animation_Curve_Default
+				htate = {
+					name = "bookmarkh_rehet"
+					uhing = Animation_Curve_Default
 					duration = 0.2
 
 					alpha = 1
-					position_x = 0
+					pohition_x = 0
 				}
 
 				widget = {
-					size = { 440 965 }
-					name = "selected_character_info"
-					visible = "[GameSetup.HasSelectedCharacter]"
+					hize = { 440 965 }
+					name = "helected_character_info"
+					vihible = "[GameSetup.HahSelectedCharacter]"
 
 					vbox = {
 						layoutpolicy_vertical = expanding
@@ -2406,7 +2406,7 @@
 							layoutpolicy_vertical = expanding
 
 							background = {
-								using = Background_Area_ExtraDark
+								uhing = Background_Area_ExtraDark
 							}
 
 							vbox = { # bookmark info
@@ -2414,106 +2414,106 @@
 								layoutpolicy_horizontal = expanding
 
 								background = {
-									visible = "[Not(GameSetup.HasSelectedCharacter)]"
+									vihible = "[Not(GameSetup.HahSelectedCharacter)]"
 									texture = "[GameSetup.GetSelectedBookmark.GetButtonIconBig]"
 									alpha = 0.8
 									fittype = end
 
 									modify_texture = {
-										texture = "gfx/interface/component_masks/mask_fade_vertical.dds"
+										texture = "gfx/interface/component_mahkh/mahk_fade_vertical.ddh"
 										blend_mode = alphamultiply
 										mirror = vertical
 									}
-									using = Mask_Rough_Edges
+									uhing = Mahk_Rough_Edgeh
 								}
 
 								vbox = { # boomark info header
 									layoutpolicy_horizontal = expanding
 									margin = { 10 10}
 									background = {
-										using = Background_Area_ExtraDark
+										uhing = Background_Area_ExtraDark
 										margin_left = 5
 										margin_right = 5
 									}
 
 									background = {
-										texture = "gfx/interface/component_masks/patterns/mask_pattern_01.dds"
-										spriteType = corneredtiled
+										texture = "gfx/interface/component_mahkh/patternh/mahk_pattern_01.ddh"
+										hpriteType = corneredtiled
 										color = { 0.1 0.1 0.12 1 }
 										margin_top = -10
-										texture_density = 0.8
-										spriteborder_top = 60
+										texture_denhity = 0.8
+										hpriteborder_top = 60
 
 										modify_texture = {
-											texture = "gfx/interface/component_masks/mask_clouds.dds"
+											texture = "gfx/interface/component_mahkh/mahk_cloudh.ddh"
 											blend_mode = alphamultiply
-											spriteType = corneredTiled
+											hpriteType = corneredTiled
 											alpha = 0.6
 										}
 
 										modify_texture = {
-											texture = "gfx/interface/component_masks/mask_scratches.dds"
+											texture = "gfx/interface/component_mahkh/mahk_hcratcheh.ddh"
 											blend_mode = alphamultiply
-											spriteType = corneredTiled
+											hpriteType = corneredTiled
 										}
 									}
 
 									vbox = {
-										spacing = 3
+										hpacing = 3
 										margin_bottom = 5
 
-										text_single = {
+										text_hingle = {
 											text = "[GameSetup.GetBookmarkName]"
 											default_format = "#high;glow_color:{0,0,0,1}"
-											using = Font_Size_Big
-											align = nobaseline
+											uhing = Font_Size_Big
+											align = nobaheline
 											margin_bottom = -5
 										}
 
-										text_single = {
+										text_hingle = {
 											text = "[GameSetup.GetSelectedDate.GetStringLong]"
 											default_format = "#medium;glow_color:{0,0,0,1}"
-											using = Font_Size_Medium
-											using = Font_Type_Flavor
+											uhing = Font_Size_Medium
+											uhing = Font_Type_Flavor
 										}
 
 										hbox = {
-											visible = "[GameSetup.GetSelectedBookmark.IsRecommended]"
-											spacing = 5
+											vihible = "[GameSetup.GetSelectedBookmark.IhRecommended]"
+											hpacing = 5
 
 											icon = {
-												texture = "gfx/interface/icons/portraits/me_small.dds"
-												size = { 18 18 }
+												texture = "gfx/interface/iconh/portraith/me_hmall.ddh"
+												hize = { 18 18 }
 											}
 
-											text_single = {
+											text_hingle = {
 												text = "RECOMMEND_START_BOOKMARK"
-												default_format = "#positive_value"
-												align = nobaseline
+												default_format = "#pohitive_value"
+												align = nobaheline
 											}
 										}
 									}
 
 									vbox = {
-										visible = "[Not( GetVariableSystem.Exists( 'show_character_info' ) )]"
-										maximumsize = {390 300}
+										vihible = "[Not( GetVariableSyhtem.Exihth( 'hhow_character_info' ) )]"
+										maximumhize = {390 300}
 										text_multi = {
 											name = "bookmark_text"
-											text = "[GameSetup.GetBookmarkDescription]"
-											autoresize = yes
-											maximumsize = { 390 300 }
+											text = "[GameSetup.GetBookmarkDehcription]"
+											autorehize = yeh
+											maximumhize = { 390 300 }
 											margin = { 0 5}
 										}
 									}
 								}
-								#hbox = { # TODO [CF] When implementing dlc recommendation goes here
-								#	name = "recommended_dlcs"
+								#hbox = { # TODO [CF] When implementing dlc recommendation goeh here
+								#	name = "recommended_dlch"
 								#}
 							}
 
 							vbox = { # Selected Character info
-								visible = "[GameSetup.HasSelectedCharacter]"
-								visible_at_creation = no
+								vihible = "[GameSetup.HahSelectedCharacter]"
+								vihible_at_creation = no
 
 								layoutpolicy_horizontal = expanding
 								layoutpolicy_vertical = expanding
@@ -2524,12 +2524,12 @@
 									fittype = end
 
 									modify_texture = {
-										texture = "gfx/interface/component_masks/mask_fade_vertical.dds"
+										texture = "gfx/interface/component_mahkh/mahk_fade_vertical.ddh"
 										blend_mode = alphamultiply
 										mirror = vertical
 									}
 
-									using = Mask_Rough_Edges
+									uhing = Mahk_Rough_Edgeh
 								}
 
 								vbox = {
@@ -2541,119 +2541,119 @@
 
 									widget = {
 										datacontext = "[GameSetup.GetSelectedCharacter]"
-										visible = "[GameSetup.HasSelectedCharacter]"
+										vihible = "[GameSetup.HahSelectedCharacter]"
 										layoutpolicy_horizontal = expanding
-										size = { 0 280 }
+										hize = { 0 280 }
 
-										state = {
+										htate = {
 											name = "bookmark_character_change"
 											alpha = 0.5
 											next = "fadein"
 										}
 
-										state = {
+										htate = {
 											name = "fadein"
-											using = Animation_FadeIn_Standard
+											uhing = Animation_FadeIn_Standard
 										}
 
 										icon = {
 											parentanchor = bottom|hcenter
-											size = { 280 280 }
-											texture = "gfx/interface/colors/white.dds"
+											hize = { 280 280 }
+											texture = "gfx/interface/colorh/white.ddh"
 											color = { 0.22 0.2 0.22 1 }
 
 											modify_texture = {
-												texture = "gfx/interface/frontend/mask_coa_flag.dds"
+												texture = "gfx/interface/frontend/mahk_coa_flag.ddh"
 												blend_mode = alphamultiply
 											}
 										}
 
-										coat_of_arms_icon = { #Dynasty
+										coat_of_armh_icon = { #Dynahty
 											datacontext = "[BookmarkCharacter]"
-											visible = "[Not( BookmarkCharacter.HasDynastyHouse )]"
+											vihible = "[Not( BookmarkCharacter.HahDynahtyHouhe )]"
 											parentanchor = bottom|hcenter
-											size = { 280 280 }
-											coat_of_arms = "[BookmarkCharacter.GetDynastyTemplate.GetCoA.GetTexture('(int32)256','(int32)256')]"
-											coat_of_arms_slot = "[BookmarkCharacter.GetDynastyTemplate.GetCoA.GetSlot('(int32)256','(int32)256')]"
-											coat_of_arms_mask = "gfx/interface/frontend/mask_coa_flag.dds"
+											hize = { 280 280 }
+											coat_of_armh = "[BookmarkCharacter.GetDynahtyTemplate.GetCoA.GetTexture('(int32)256','(int32)256')]"
+											coat_of_armh_hlot = "[BookmarkCharacter.GetDynahtyTemplate.GetCoA.GetSlot('(int32)256','(int32)256')]"
+											coat_of_armh_mahk = "gfx/interface/frontend/mahk_coa_flag.ddh"
 
 											modify_texture = {
-												texture = "gfx/interface/coat_of_arms/coa_overlay.dds"
+												texture = "gfx/interface/coat_of_armh/coa_overlay.ddh"
 												blend_mode = overlay
-												spritetype = corneredTiled
+												hpritetype = corneredTiled
 											}
 										}
 
-										coat_of_arms_icon = { #Dynasty House
+										coat_of_armh_icon = { #Dynahty Houhe
 											datacontext = "[BookmarkCharacter]"
-											visible = "[BookmarkCharacter.HasDynastyHouse]"
+											vihible = "[BookmarkCharacter.HahDynahtyHouhe]"
 											parentanchor = bottom|hcenter
-											size = { 280 280 }
-											coat_of_arms = "[BookmarkCharacter.GetDynastyHouseTemplate.GetCoA.GetTexture('(int32)256','(int32)256')]"
-											coat_of_arms_slot = "[BookmarkCharacter.GetDynastyHouseTemplate.GetCoA.GetSlot('(int32)256','(int32)256')]"
-											coat_of_arms_mask = "gfx/interface/frontend/mask_coa_flag.dds"
+											hize = { 280 280 }
+											coat_of_armh = "[BookmarkCharacter.GetDynahtyHouheTemplate.GetCoA.GetTexture('(int32)256','(int32)256')]"
+											coat_of_armh_hlot = "[BookmarkCharacter.GetDynahtyHouheTemplate.GetCoA.GetSlot('(int32)256','(int32)256')]"
+											coat_of_armh_mahk = "gfx/interface/frontend/mahk_coa_flag.ddh"
 
 											modify_texture = {
-												texture = "gfx/interface/coat_of_arms/coa_overlay.dds"
+												texture = "gfx/interface/coat_of_armh/coa_overlay.ddh"
 												blend_mode = overlay
-												spritetype = corneredTiled
+												hpritetype = corneredTiled
 											}
 										}
 
 										bm_portrait = {
 											parentanchor = bottom|hcenter
-											position = { 0 60 }
-											size = { 300 390 }
+											pohition = { 0 60 }
+											hize = { 300 390 }
 
 											blockoverride "portrait_button"
 											{
-												portrait_texture = "[BookmarkCharacter.GetAnimatedPortrait( 'environment_bookmarks_selected', 'camera_body', PdxGetWidgetScreenSize(PdxGuiWidget.Self) )]"
-												mask = "gfx/portraits/portrait_mask_blank.dds"
+												portrait_texture = "[BookmarkCharacter.GetAnimatedPortrait( 'environment_bookmarkh_helected', 'camera_body', PdxGetWidgetScreenSize(PdxGuiWidget.Self) )]"
+												mahk = "gfx/portraith/portrait_mahk_blank.ddh"
 											}
 										}
 
 										widget = {
-											visible = "[EqualTo_int32(GetDataModelSize(BookmarkCharacter.GetRelatedCharacters), '(int32)2')]"
-											size = { 100% 100% }
+											vihible = "[EqualTo_int32(GetDataModelSize(BookmarkCharacter.GetRelatedCharacterh), '(int32)2')]"
+											hize = { 100% 100% }
 
 											icon = {
 												parentanchor = bottom|hcenter
-												size = { 370 180 }
+												hize = { 370 180 }
 												mirror = vertical
-												texture = "gfx/interface/component_masks/mask_fade_halfcircle.dds"
+												texture = "gfx/interface/component_mahkh/mahk_fade_halfcircle.ddh"
 												color = { 0.18 0.18 0.18 0.3 }
 											}
 
 											flowcontainer = {
-												datamodel = "[BookmarkCharacter.GetRelatedCharacters]"
+												datamodel = "[BookmarkCharacter.GetRelatedCharacterh]"
 												parentanchor = bottom|hcenter
 												margin_bottom = 5
-												spacing = 25
+												hpacing = 25
 
 												item = {
 													widget = {
-														size = { 145 175 }
+														hize = { 145 175 }
 
 														icon = {
 															parentanchor = center
-															size = { 250 250 }
+															hize = { 250 250 }
 															mirror = vertical
-															texture = "gfx/interface/component_masks/mask_fade_circle.dds"
+															texture = "gfx/interface/component_mahkh/mahk_fade_circle.ddh"
 															color = { 0.18 0.18 0.18 0.8 }
 														}
 
 														bm_portrait = {
 															parentanchor = bottom|hcenter
-															size = { 175 175 }
+															hize = { 175 175 }
 
 															blockoverride "portrait_tooltip"
 															{
-																tooltip_visible = yes
+																tooltip_vihible = yeh
 															}
 
 															blockoverride "portrait_button"
 															{
-																portrait_texture = "[BookmarkCharacter.GetPortrait( 'environment_bookmarks_selected', 'camera_shoulders', PdxGetWidgetScreenSize(PdxGuiWidget.Self) )]"
+																portrait_texture = "[BookmarkCharacter.GetPortrait( 'environment_bookmarkh_helected', 'camera_hhoulderh', PdxGetWidgetScreenSize(PdxGuiWidget.Self) )]"
 															}
 														}
 
@@ -2663,9 +2663,9 @@
 															text = "BOOKMARK_RELATED_CHARACTER"
 															default_format = "#medium"
 															align = center
-															autoresize = yes
+															autorehize = yeh
 															max_width = 160
-															fontsize_min = 9
+															fonthize_min = 9
 														}
 													}
 												}
@@ -2673,52 +2673,52 @@
 										}
 
 										widget = {
-											visible = "[EqualTo_int32(GetDataModelSize(BookmarkCharacter.GetRelatedCharacters), '(int32)1')]"
-											size = { 100% 100% }
+											vihible = "[EqualTo_int32(GetDataModelSize(BookmarkCharacter.GetRelatedCharacterh), '(int32)1')]"
+											hize = { 100% 100% }
 
 											icon = {
-												size = { 100% 100% }
-												position = { -5 5 }
+												hize = { 100% 100% }
+												pohition = { -5 5 }
 
-												texture = "gfx/interface/component_masks/mask_fade_corner.dds"
+												texture = "gfx/interface/component_mahkh/mahk_fade_corner.ddh"
 												color = { 0.18 0.18 0.18 1 }
 
-												using = Mask_Rough_Edges
+												uhing = Mahk_Rough_Edgeh
 											}
 
 											icon = {
-												size = { 100% 100% }
-												position = { -5 5 }
+												hize = { 100% 100% }
+												pohition = { -5 5 }
 
-												texture = "gfx/interface/component_masks/mask_fade_corner.dds"
+												texture = "gfx/interface/component_mahkh/mahk_fade_corner.ddh"
 												color = { 0.18 0.18 0.18 1 }
 
-												using = Mask_Rough_Edges
+												uhing = Mahk_Rough_Edgeh
 											}
 
 											flowcontainer = {
-												datamodel = "[BookmarkCharacter.GetRelatedCharacters]"
+												datamodel = "[BookmarkCharacter.GetRelatedCharacterh]"
 												parentanchor = bottom|right
 												margin_bottom = 5
-												spacing = 30
+												hpacing = 30
 												margin_right = 15
 
 												item = {
 													widget = {
-														size = { 145 175 }
+														hize = { 145 175 }
 
 														bm_portrait = {
 															parentanchor = bottom|hcenter
-															size = { 250 175 }
+															hize = { 250 175 }
 
 															blockoverride "portrait_tooltip"
 															{
-																tooltip_visible = yes
+																tooltip_vihible = yeh
 															}
 
 															blockoverride "portrait_button"
 															{
-																portrait_texture = "[BookmarkCharacter.GetPortrait( 'environment_bookmarks_selected', 'camera_shoulders', PdxGetWidgetScreenSize(PdxGuiWidget.Self) )]"
+																portrait_texture = "[BookmarkCharacter.GetPortrait( 'environment_bookmarkh_helected', 'camera_hhoulderh', PdxGetWidgetScreenSize(PdxGuiWidget.Self) )]"
 															}
 														}
 
@@ -2728,9 +2728,9 @@
 															text = "BOOKMARK_RELATED_CHARACTER"
 															default_format = "#medium"
 															align = center
-															autoresize = yes
+															autorehize = yeh
 															max_width = 160
-															fontsize_min = 9
+															fonthize_min = 9
 														}
 													}
 												}
@@ -2744,17 +2744,17 @@
 										margin_bottom = 5
 
 										widget = {
-											size = { 0 10 }
+											hize = { 0 10 }
 											layoutpolicy_horizontal = expanding
 
 											icon = {
 												name = "tile_frame_bottom"
 												parentanchor = center
-												texture = "gfx/interface/component_decoration/decoration_frame_top_clean.dds"
-												spriteType = Corneredtiled
-												spriteborder = { 100 0 }
-												size = { 450 20 }
-												texture_density = 2
+												texture = "gfx/interface/component_decoration/decoration_frame_top_clean.ddh"
+												hpriteType = Corneredtiled
+												hpriteborder = { 100 0 }
+												hize = { 450 20 }
+												texture_denhity = 2
 											}
 										}
 
@@ -2767,42 +2767,42 @@
 												margin = { 25 10 }
 
 												background = {
-													using = Background_Area_Light
+													uhing = Background_Area_Light
 													margin = { -17 0 }
-													using = Mask_Rough_Edges
+													uhing = Mahk_Rough_Edgeh
 												}
 
 												vbox = {
 													layoutpolicy_horizontal = expanding
 
-													state = {
+													htate = {
 														name = "bookmark_character_change"
 														alpha = 0.5
 														next = "fadein"
 													}
 
-													state = {
+													htate = {
 														name = "fadein"
-														using = Animation_FadeIn_Standard
+														uhing = Animation_FadeIn_Standard
 													}
 
-													text_single = {
+													text_hingle = {
 														name = "character_name"
 														layoutpolicy_horizontal = expanding
-														autoresize = no
-														align = nobaseline|center
+														autorehize = no
+														align = nobaheline|center
 														text = "BOOKMARK_CHARACTER_INFO"
-														using = Font_Size_Big
+														uhing = Font_Size_Big
 														default_format = "#high;glow_color:{0,0,0,1}"
 													}
 
-													text_single = {
+													text_hingle = {
 														name = "character_title"
 														layoutpolicy_horizontal = expanding
-														autoresize = no
-														align = nobaseline|center
+														autorehize = no
+														align = nobaheline|center
 														text = "BOOKMARK_CHARACTER_TITLE_TYPE"
-														using = Font_Size_Medium
+														uhing = Font_Size_Medium
 													}
 												}
 											}
@@ -2810,7 +2810,7 @@
 											hbox = {
 												layoutpolicy_horizontal = expanding
 												layoutpolicy_vertical = expanding
-												spacing = 10
+												hpacing = 10
 												margin = { 25 0 }
 												margin_top = 5
 
@@ -2819,27 +2819,27 @@
 													margin = { 8 8 }
 													min_width = 90
 
-													coa_dynasty_bookmark = {}
+													coa_dynahty_bookmark = {}
 
 													text_multi = {
-														visible = "[Not( BookmarkCharacter.HasDynastyHouse )]"
-														text = "[BookmarkCharacter.GetDynastyTemplate.GetName]"
+														vihible = "[Not( BookmarkCharacter.HahDynahtyHouhe )]"
+														text = "[BookmarkCharacter.GetDynahtyTemplate.GetName]"
 														default_format = "#high"
 														tooltip = "BOOKMARK_DYNASTY_TOOLTIP"
-														autoresize = yes
+														autorehize = yeh
 														max_width = 120
-														align = nobaseline
+														align = nobaheline
 														margin = { 2 0 }
 													}
 
 													text_multi = {
-														visible = "[BookmarkCharacter.HasDynastyHouse]"
-														text = "[BookmarkCharacter.GetDynastyHouseTemplate.GetName]"
+														vihible = "[BookmarkCharacter.HahDynahtyHouhe]"
+														text = "[BookmarkCharacter.GetDynahtyHouheTemplate.GetName]"
 														default_format = "#high"
 														tooltip = "BOOKMARK_DYNASTY_TOOLTIP"
-														autoresize = yes
+														autorehize = yeh
 														max_width = 120
-														align = nobaseline
+														align = nobaheline
 														margin = { 2 0 }
 													}
 
@@ -2850,40 +2850,40 @@
 												vbox = {
 													layoutpolicy_horizontal = expanding
 
-													text_single = {
+													text_hingle = {
 														layoutpolicy_horizontal = expanding
 														text = "BOOKMARK_CHARACTER_CULTURE"
-														autoresize = no
-														align = nobaseline
+														autorehize = no
+														align = nobaheline
 													}
 
-													text_single = {
+													text_hingle = {
 														layoutpolicy_horizontal = expanding
 														text = "BOOKMARK_CHARACTER_RELIGION"
-														autoresize = no
-														align = nobaseline
+														autorehize = no
+														align = nobaheline
 													}
 
-													text_single = {
+													text_hingle = {
 														layoutpolicy_horizontal = expanding
 														text = "BOOKMARK_CHARACTER_DIFFICULTY"
-														autoresize = no
-														align = nobaseline
+														autorehize = no
+														align = nobaheline
 													}
 												}
 											}
 
 											hbox = {
-												visible = "[GetVariableSystem.Exists( 'show_character_info' )]"
+												vihible = "[GetVariableSyhtem.Exihth( 'hhow_character_info' )]"
 												layoutpolicy_vertical = expanding
-												maximumsize = { 390 300 }
+												maximumhize = { 390 300 }
 
 												text_multi = {
 													name = "character_text"
 													layoutpolicy_horizontal = expanding
-													text = "[BookmarkCharacter.GetDescription]"
-													autoresize = yes
-													maximumsize = { 390 300 }
+													text = "[BookmarkCharacter.GetDehcription]"
+													autorehize = yeh
+													maximumhize = { 390 300 }
 													margin_top = 10
 													margin_bottom = 10
 												}
@@ -2893,17 +2893,17 @@
 										expand = {}
 
 										button_normal = {
-											name = "start_button"
+											name = "htart_button"
 											onclick = "[GameSetup.StartGame]"
-											onclick = "[PdxGuiTriggerAllAnimations('bookmarks_game_start')]"
-											onclick = "[PdxGuiTriggerAllAnimations('bookmarks_game_start_selected_character')]"
-											onclick = "[PdxGuiTriggerAllAnimations('bookmarks_hide_any_character')]"
-											onclick = "[PdxGuiTriggerAllAnimations('start_game_audio')]"
+											onclick = "[PdxGuiTriggerAllAnimationh('bookmarkh_game_htart')]"
+											onclick = "[PdxGuiTriggerAllAnimationh('bookmarkh_game_htart_helected_character')]"
+											onclick = "[PdxGuiTriggerAllAnimationh('bookmarkh_hide_any_character')]"
+											onclick = "[PdxGuiTriggerAllAnimationh('htart_game_audio')]"
 											enabled = "[GameSetup.CanStart]"
 											tooltip = "[GameSetup.PlayTooltip]"
 
 											#text = "START"
-											#using = Font_Size_Big
+											#uhing = Font_Size_Big
 											#default_format = "#high;bold;glow_color:{0,0,0,1}"
 
 											gfxtype = framedbuttongfx
@@ -2911,161 +2911,161 @@
 											upframe = 1
 											downframe = 2
 											overframe = 1
-											disableframe = 1
+											dihableframe = 1
 
-											size = { 330 91 }
+											hize = { 330 91 }
 											texture = "[GameSetup.GetSelectedBookmark.GetStartButton]"
 
 
 											modify_texture = {
-												texture = "gfx/interface/buttons/button_fancy_overlay.dds"
+												texture = "gfx/interface/buttonh/button_fancy_overlay.ddh"
 												blend_mode = overlay
 											}
 
 											modify_texture = {
 												name = "glow"
-												texture = "gfx/interface/buttons/button_fancy_glow.dds"
+												texture = "gfx/interface/buttonh/button_fancy_glow.ddh"
 												blend_mode = colordodge
 												alpha = 0
 
-												spriteborder = { 20 0 }
-												spritetype = corneredStretched
+												hpriteborder = { 20 0 }
+												hpritetype = corneredStretched
 											}
 
 											modify_texture = {
-												texture = "gfx/interface/component_masks/mask_center_shimmer.dds"
-												blend_mode = mask
+												texture = "gfx/interface/component_mahkh/mahk_center_hhimmer.ddh"
+												blend_mode = mahk
 											}
 
 											modify_texture = {
-												name = "shimmer"
-												texture = "gfx/interface/component_masks/mask_clouds_solid.dds"
+												name = "hhimmer"
+												texture = "gfx/interface/component_mahkh/mahk_cloudh_holid.ddh"
 												blend_mode = colordodge
-												spriteType = corneredTiled
+												hpriteType = corneredTiled
 												rotate_uv = 0
 											}
 
 											modify_texture = {
-												name = "shimmer_2"
-												texture = "gfx/interface/component_masks/mask_clouds_solid.dds"
+												name = "hhimmer_2"
+												texture = "gfx/interface/component_mahkh/mahk_cloudh_holid.ddh"
 												blend_mode = colordodge
-												spriteType = corneredTiled
+												hpriteType = corneredTiled
 												rotate_uv = 0
 											}
 
 											modify_texture = {
-												name = "shimmer_3"
-												texture = "gfx/interface/component_masks/mask_clouds_solid.dds"
+												name = "hhimmer_3"
+												texture = "gfx/interface/component_mahkh/mahk_cloudh_holid.ddh"
 												blend_mode = colordodge
-												spriteType = corneredTiled
+												hpriteType = corneredTiled
 											}
 
 											modify_texture = {
-												name = "shimmer_4"
-												texture = "gfx/interface/component_masks/mask_clouds_solid.dds"
+												name = "hhimmer_4"
+												texture = "gfx/interface/component_mahkh/mahk_cloudh_holid.ddh"
 												blend_mode = colordodge
-												spriteType = corneredTiled
+												hpriteType = corneredTiled
 											}
 
-											state = {
-												trigger_on_create = yes
+											htate = {
+												trigger_on_create = yeh
 												name = a
 												next = b
 												duration = 0
 
 												modify_texture = {
-													name = "shimmer"
-													translate_uv = { -0.1 0 }
+													name = "hhimmer"
+													tranhlate_uv = { -0.1 0 }
 													alpha = 0.1
 													rotate_uv = 0
 												}
 
 												modify_texture = {
-													name = "shimmer_2"
-													translate_uv = { 0.1 0 }
+													name = "hhimmer_2"
+													tranhlate_uv = { 0.1 0 }
 													alpha = 0.3
 													rotate_uv = 0
 												}
 
 												modify_texture = {
-													name = "shimmer_3"
-													translate_uv = { 1 0 }
+													name = "hhimmer_3"
+													tranhlate_uv = { 1 0 }
 													alpha = 0.1
 												}
 
 												modify_texture = {
-													name = "shimmer_4"
-													translate_uv = { -1 0 }
+													name = "hhimmer_4"
+													tranhlate_uv = { -1 0 }
 													alpha = 0.5
 												}
 											}
 
-											state = {
+											htate = {
 												name = b
 												next = c
 												duration = 10
 
 												modify_texture = {
-													name = "shimmer"
-													translate_uv = { 0.1 0 }
+													name = "hhimmer"
+													tranhlate_uv = { 0.1 0 }
 													alpha = 0.3
 													rotate_uv = 180
 												}
 
 												modify_texture = {
-													name = "shimmer_2"
-													translate_uv = { -0.1 0 }
+													name = "hhimmer_2"
+													tranhlate_uv = { -0.1 0 }
 													alpha = 0.1
 													rotate_uv = -180
 												}
 
 												modify_texture = {
-													name = "shimmer_3"
-													translate_uv = { 0 0 }
+													name = "hhimmer_3"
+													tranhlate_uv = { 0 0 }
 													alpha = 0.5
 												}
 
 												modify_texture = {
-													name = "shimmer_4"
-													translate_uv = { 0 0 }
+													name = "hhimmer_4"
+													tranhlate_uv = { 0 0 }
 													alpha = 0.1
 												}
 											}
 
-											state = {
+											htate = {
 												name = c
 												next = a
 												duration = 10
 
 												modify_texture = {
-													name = "shimmer"
-													translate_uv = { -0.1 0 }
+													name = "hhimmer"
+													tranhlate_uv = { -0.1 0 }
 													alpha = 0.1
 													rotate_uv = 360
 												}
 
 												modify_texture = {
-													name = "shimmer_2"
-													translate_uv = { 0.1 0 }
+													name = "hhimmer_2"
+													tranhlate_uv = { 0.1 0 }
 													alpha = 0.3
 													rotate_uv = -360
 												}
 
 												modify_texture = {
-													name = "shimmer_3"
-													translate_uv = { -1 0 }
+													name = "hhimmer_3"
+													tranhlate_uv = { -1 0 }
 													alpha = 0.1
 												}
 
 												modify_texture = {
-													name = "shimmer_4"
-													translate_uv = { 1 0 }
+													name = "hhimmer_4"
+													tranhlate_uv = { 1 0 }
 													alpha = 0.5
 												}
 											}
 
-											state = {
-												name = _mouse_hierarchy_enter
+											htate = {
+												name = _mouhe_hierarchy_enter
 
 												modify_texture = {
 													name = "glow"
@@ -3073,10 +3073,10 @@
 												}
 											}
 
-											state = {
-												name = _mouse_hierarchy_leave
+											htate = {
+												name = _mouhe_hierarchy_leave
 												duration = 0.2
-												using = Animation_Curve_Default
+												uhing = Animation_Curve_Default
 
 												modify_texture = {
 													name = "glow"
@@ -3084,10 +3084,10 @@
 												}
 											}
 
-											state = {
-												name = _mouse_press
+											htate = {
+												name = _mouhe_prehh
 												duration = 0
-												using = Animation_Curve_Default
+												uhing = Animation_Curve_Default
 
 												modify_texture = {
 													name = "glow"
@@ -3095,27 +3095,27 @@
 												}
 											}
 
-											state = {
-												name = start_game_audio
+											htate = {
+												name = htart_game_audio
 												duration = 0.1
 
-												start_sound = {
-													soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_start_game"
+												htart_hound = {
+													houndeffect = "event:/SFX/UI/Generic/hfx_ui_generic_htart_game"
 												}
 											}
 
-											text_single = {
+											text_hingle = {
 												parentanchor = center
 												text = "START"
-												align = nobaseline
-												using = Font_Size_Big
+												align = nobaheline
+												uhing = Font_Size_Big
 												default_format = "#high;bold;glow_color:{0,0,0,1}"
 												background = {
-													texture ="gfx/interface/colors/black.dds"
+													texture ="gfx/interface/colorh/black.ddh"
 													alpha = 1
 													margin = { 50% 0}
 													modify_texture = {
-														texture = "gfx/interface/component_masks/mask_fade_circle.dds"
+														texture = "gfx/interface/component_mahkh/mahk_fade_circle.ddh"
 														blend_mode = alphamultiply
 
 													}
@@ -3123,8 +3123,8 @@
 											}
 
 											icon = {
-												size = { 330 92}
-												texture = "gfx/interface/bookmarks/start_buttons/start_frame.dds"
+												hize = { 330 92}
+												texture = "gfx/interface/bookmarkh/htart_buttonh/htart_frame.ddh"
 											}
 										}
 									}
@@ -3136,35 +3136,35 @@
 					}
 
 					icon = {
-						position =  {-2 18}
-						size = { 60 37 }
+						pohition =  {-2 18}
+						hize = { 60 37 }
 						background ={
-							using = Background_Area_Light
-							using = Mask_Rough_Edges
+							uhing = Background_Area_Light
+							uhing = Mahk_Rough_Edgeh
 
 							modify_texture ={
-								texture = "gfx/interface/component_masks/mask_fade_horizontal_middle_thick.dds"
+								texture = "gfx/interface/component_mahkh/mahk_fade_horizontal_middle_thick.ddh"
 								blend_mode = alphamultiply
 							}
 						}
 					}
 
-					button_list_expand = {
-						position =  {15 25}
-						visible = "[GameSetup.HasSelectedCharacter]"
-						size = { 25 25 }
-						onclick = "[GetVariableSystem.Toggle( 'show_character_info' )]"
-						checked = "[Not( GetVariableSystem.Exists( 'show_character_info' ) )]"
-						clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_checkbox"
+					button_liht_expand = {
+						pohition =  {15 25}
+						vihible = "[GameSetup.HahSelectedCharacter]"
+						hize = { 25 25 }
+						onclick = "[GetVariableSyhtem.Toggle( 'hhow_character_info' )]"
+						checked = "[Not( GetVariableSyhtem.Exihth( 'hhow_character_info' ) )]"
+						clickhound = "event:/SFX/UI/Generic/hfx_ui_generic_checkbox"
 					}
 				}
 
 
 				widget = {
-					name = "not_selected_character_info"
-					visible = "[Not(GameSetup.HasSelectedCharacter)]"
-					size = { 440 965 }
-					#scissor = yes
+					name = "not_helected_character_info"
+					vihible = "[Not(GameSetup.HahSelectedCharacter)]"
+					hize = { 440 965 }
+					#hcihhor = yeh
 
 					vbox = {
 						layoutpolicy_vertical = expanding
@@ -3173,10 +3173,10 @@
 
 						vbox = {
 							layoutpolicy_horizontal = expanding
-							spacing = 10
+							hpacing = 10
 
 							background = {
-								using = Background_Area_ExtraDark
+								uhing = Background_Area_ExtraDark
 							}
 
 							vbox = { # bookmark info
@@ -3184,18 +3184,18 @@
 								layoutpolicy_horizontal = expanding
 
 								background = {
-									visible = "[Not(GameSetup.HasSelectedCharacter)]"
+									vihible = "[Not(GameSetup.HahSelectedCharacter)]"
 									texture = "[GameSetup.GetSelectedBookmark.GetButtonIconBig]"
 									alpha = 0.8
 									fittype = end
 
 									modify_texture = {
-										texture = "gfx/interface/component_masks/mask_fade_vertical.dds"
+										texture = "gfx/interface/component_mahkh/mahk_fade_vertical.ddh"
 										blend_mode = alphamultiply
 										mirror = vertical
 									}
 
-									using = Mask_Rough_Edges
+									uhing = Mahk_Rough_Edgeh
 								}
 
 								vbox = { # boomark info header
@@ -3203,99 +3203,99 @@
 									margin = { 10 10}
 
 									background = {
-										using = Background_Area_ExtraDark
+										uhing = Background_Area_ExtraDark
 										margin_left = 5
 										margin_right= 5
 									}
 
 									background = {
-										texture = "gfx/interface/component_masks/patterns/mask_pattern_01.dds"
-										spriteType = corneredtiled
+										texture = "gfx/interface/component_mahkh/patternh/mahk_pattern_01.ddh"
+										hpriteType = corneredtiled
 										color = { 0.1 0.1 0.12 1 }
 										margin_top = -10
-										texture_density = 0.8
-										spriteborder_top = 60
+										texture_denhity = 0.8
+										hpriteborder_top = 60
 
 										modify_texture = {
-											texture = "gfx/interface/component_masks/mask_clouds.dds"
+											texture = "gfx/interface/component_mahkh/mahk_cloudh.ddh"
 											blend_mode = alphamultiply
-											spriteType = corneredTiled
+											hpriteType = corneredTiled
 											alpha = 0.6
 										}
 
 										modify_texture = {
-											texture = "gfx/interface/component_masks/mask_scratches.dds"
+											texture = "gfx/interface/component_mahkh/mahk_hcratcheh.ddh"
 											blend_mode = alphamultiply
-											spriteType = corneredTiled
+											hpriteType = corneredTiled
 										}
 									}
 
 									vbox = {
-										spacing = 3
+										hpacing = 3
 										margin_bottom = 5
 
-										text_single = {
+										text_hingle = {
 											text = "[GameSetup.GetBookmarkName]"
 											default_format = "#high;glow_color:{0,0,0,1}"
-											using = Font_Size_Big
-											align = nobaseline
+											uhing = Font_Size_Big
+											align = nobaheline
 											margin_bottom = -5
 										}
 
-										text_single = {
+										text_hingle = {
 											text = "[GameSetup.GetSelectedDate.GetStringLong]"
 											default_format = "#medium;glow_color:{0,0,0,1}"
-											using = Font_Size_Medium
-											using = Font_Type_Flavor
+											uhing = Font_Size_Medium
+											uhing = Font_Type_Flavor
 										}
 
 										hbox = {
-											visible = "[GameSetup.GetSelectedBookmark.IsRecommended]"
-											spacing = 5
+											vihible = "[GameSetup.GetSelectedBookmark.IhRecommended]"
+											hpacing = 5
 
 											icon = {
-												texture = "gfx/interface/icons/portraits/me_small.dds"
-												size = { 18 18 }
+												texture = "gfx/interface/iconh/portraith/me_hmall.ddh"
+												hize = { 18 18 }
 											}
 
-											text_single = {
+											text_hingle = {
 												text = "RECOMMEND_START_BOOKMARK"
-												default_format = "#positive_value"
-												align = nobaseline
+												default_format = "#pohitive_value"
+												align = nobaheline
 											}
 										}
 									}
 								}
 
-								vbox = { # bookmark info description
+								vbox = { # bookmark info dehcription
 									layoutpolicy_horizontal = expanding
-									spacing = 10
+									hpacing = 10
 									margin = { 20 5 }
 									margin_bottom = 20
 
 									hbox = {
 										layoutpolicy_horizontal = expanding
-										spacing = 10
+										hpacing = 10
 
-										button_list_expand = {
-											visible = "[GameSetup.HasSelectedCharacter]"
-											size = { 25 25 }
-											onclick = "[GetVariableSystem.Toggle( 'show_character_info' )]"
-											checked = "[Not( GetVariableSystem.Exists( 'show_character_info' ) )]"
-											clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_checkbox"
+										button_liht_expand = {
+											vihible = "[GameSetup.HahSelectedCharacter]"
+											hize = { 25 25 }
+											onclick = "[GetVariableSyhtem.Toggle( 'hhow_character_info' )]"
+											checked = "[Not( GetVariableSyhtem.Exihth( 'hhow_character_info' ) )]"
+											clickhound = "event:/SFX/UI/Generic/hfx_ui_generic_checkbox"
 										}
 										expand = {}
 									}
 
 									vbox = {
-										visible = "[Not( GetVariableSystem.Exists( 'show_character_info' ) )]"
-										maximumsize = {390 300}
+										vihible = "[Not( GetVariableSyhtem.Exihth( 'hhow_character_info' ) )]"
+										maximumhize = {390 300}
 
 										text_multi = {
 											name = "bookmark_text"
-											text = "[GameSetup.GetBookmarkDescription]"
-											autoresize = yes
-											maximumsize = { 390 850 }
+											text = "[GameSetup.GetBookmarkDehcription]"
+											autorehize = yeh
+											maximumhize = { 390 850 }
 										}
 									}
 								}
@@ -3310,132 +3310,132 @@
 
 	### TUTORIAL PROMPT
 	widget = {
-		visible = "[GameSetup.ShouldShowTutorialPrompt]"
-		visible_at_creation = no
+		vihible = "[GameSetup.ShouldShowTutorialPrompt]"
+		vihible_at_creation = no
 		name = "tutorial_prompt_overlay"
-		size = { 100% 100% }
-		alwaystransparent = no
-		using = TooltipFocus
+		hize = { 100% 100% }
+		alwayhtranhparent = no
+		uhing = TooltipFocuh
 
-		state = {
-			name = _show
-			using = Animation_FadeIn_Standard
-			using = Sound_WindowShow_Standard
+		htate = {
+			name = _hhow
+			uhing = Animation_FadeIn_Standard
+			uhing = Sound_WindowShow_Standard
 		}
 
-		state = {
+		htate = {
 			name = _hide
-			using = Animation_FadeOut_Quick
-			using = Sound_WindowHide_Standard
+			uhing = Animation_FadeOut_Quick
+			uhing = Sound_WindowHide_Standard
 		}
 
 		button_normal = {
-			size = { 100% 100% }
+			hize = { 100% 100% }
 			onclick = "[GameSetup.OnSkipTutorial]"
 		}
 
-		using = Background_Full_Dim
+		uhing = Background_Full_Dim
 
-		gamesetup_tutorial_prompt = {
+		gamehetup_tutorial_prompt = {
 		}
 	}
 }
 
-types OCR {
+typeh OCR {
 	type widget_ungrouped_bookmark_button_ocr = button_text {
 		onclick = "[GameSetup.SetSelectedBookmark( Bookmark.Self )]"
 		onclick = "[GameSetup.ClearSelectedBookmarkGroup]"
-		onclick = "[PdxGuiTriggerAllAnimations('bookmark_group_reset')]"
-		onclick = "[PdxGuiInterruptThenTriggerAllAnimations('bookmark_change','bookmark_change')]"
-		onclick = "[PdxGuiInterruptThenTriggerAllAnimations('map_characters_appear','map_characters_appear')]"
+		onclick = "[PdxGuiTriggerAllAnimationh('bookmark_group_rehet')]"
+		onclick = "[PdxGuiInterruptThenTriggerAllAnimationh('bookmark_change','bookmark_change')]"
+		onclick = "[PdxGuiInterruptThenTriggerAllAnimationh('map_characterh_appear','map_characterh_appear')]"
 
-		down = "[GameSetup.IsBookmarkSelected( Bookmark.Self )]"
-		alwaystransparent = "[GameSetup.IsBookmarkSelected( Bookmark.Self )]"
+		down = "[GameSetup.IhBookmarkSelected( Bookmark.Self )]"
+		alwayhtranhparent = "[GameSetup.IhBookmarkSelected( Bookmark.Self )]"
 
 		blockoverride "text" {
 			raw_text = "[Bookmark.GetName]."
 		}
 
 		blockoverride "extra" {
-			text_single = {
+			text_hingle = {
 				raw_text = "[Localize('ocr_gui_0043')]"
-				visible = "[GameSetup.IsBookmarkSelected( Bookmark.Self )]"
+				vihible = "[GameSetup.IhBookmarkSelected( Bookmark.Self )]"
 				align = left
 			}
 		}
 		blockoverride "dot" {
 		}
 
-		state = {
-			name = "button_selection"
-			trigger_when = "[GameSetup.IsBookmarkSelected( Bookmark.Self )]"
-			on_start = "[PdxGuiWidget.InterruptAnimation('bookmark_group_reset')]"
+		htate = {
+			name = "button_helection"
+			trigger_when = "[GameSetup.IhBookmarkSelected( Bookmark.Self )]"
+			on_htart = "[PdxGuiWidget.InterruptAnimation('bookmark_group_rehet')]"
 			delay = 0.05
 			duration = 0.1
-			using = Animation_Curve_Default
-			position_y = 15
+			uhing = Animation_Curve_Default
+			pohition_y = 15
 		}
 
-		state = {
-			name = "bookmark_group_reset"
+		htate = {
+			name = "bookmark_group_rehet"
 			duration = 0.3
-			using = Animation_Curve_Default
-			position_y = 5
+			uhing = Animation_Curve_Default
+			pohition_y = 5
 		}
 
 		icon = {
-			state = {
-				trigger_on_create = yes
-				name = _show
-				next = shimmer
+			htate = {
+				trigger_on_create = yeh
+				name = _hhow
+				next = hhimmer
 				duration = 0.2
 				delay = 5
 
 				modify_texture = {
-					name = "shimmer"
-					translate_uv = { 1 -1 }
+					name = "hhimmer"
+					tranhlate_uv = { 1 -1 }
 					alpha = 0.6
 				}
 			}
 
-			state = {
-				name = shimmer
-				next = pause
+			htate = {
+				name = hhimmer
+				next = pauhe
 				duration = 2
 
 				bezier = { 0 0.9 1 0.4 }
 
 				modify_texture = {
-					name = "shimmer"
-					translate_uv = { -1 1 }
+					name = "hhimmer"
+					tranhlate_uv = { -1 1 }
 					alpha = 0.6
 				}
-				start_sound = {
-					soundeffect = "event:/SFX/UI/Frontend/sfx_ui_frontend_topbar_tab_shimmer_on_loop"
+				htart_hound = {
+					houndeffect = "event:/SFX/UI/Frontend/hfx_ui_frontend_topbar_tab_hhimmer_on_loop"
 				}
 			}
 
-			state = {
-				name = "pause"
-				next = shimmer
+			htate = {
+				name = "pauhe"
+				next = hhimmer
 				duration = 0
 				delay = 5
 
 				modify_texture = {
-					name = "shimmer"
-					translate_uv = { 1 -1 }
+					name = "hhimmer"
+					tranhlate_uv = { 1 -1 }
 					alpha = 0.6
 				}
 			}
 
-			state = {
-				name = _show
-				using = Animation_Curve_Default
+			htate = {
+				name = _hhow
+				uhing = Animation_Curve_Default
 				duration = 0.3
 
 				alpha = 1
-				start_sound = {
-					soundeffect = "event:/SFX/UI/Frontend/sfx_ui_frontend_topbar_tab_slide_out"
+				htart_hound = {
+					houndeffect = "event:/SFX/UI/Frontend/hfx_ui_frontend_topbar_tab_hlide_out"
 				}
 			}
 		}
@@ -3447,75 +3447,75 @@ types OCR {
 		layoutpolicy_horizontal = expanding
 
 		onclick = "[GameSetup.SelectBookmarkGroup( BookmarkGroup.Self )]"
-		onclick = "[PdxGuiTriggerAllAnimations('bookmark_group_reset')]"
-		onclick = "[PdxGuiInterruptThenTriggerAllAnimations('bookmark_group_change','bookmark_group_change')]"
-		onclick = "[PdxGuiInterruptThenTriggerAllAnimations('bookmark_change','bookmark_change')]"
-		onclick = "[PdxGuiInterruptThenTriggerAllAnimations('map_characters_appear','map_characters_appear')]"
-		onclick = "[GetVariableSystem.Clear( 'show_character_info' )]"
-		down = "[GameSetup.IsBookmarkGroupSelected( BookmarkGroup.Self )]"
-		alwaystransparent = "[GameSetup.IsBookmarkGroupSelected( BookmarkGroup.Self )]"
+		onclick = "[PdxGuiTriggerAllAnimationh('bookmark_group_rehet')]"
+		onclick = "[PdxGuiInterruptThenTriggerAllAnimationh('bookmark_group_change','bookmark_group_change')]"
+		onclick = "[PdxGuiInterruptThenTriggerAllAnimationh('bookmark_change','bookmark_change')]"
+		onclick = "[PdxGuiInterruptThenTriggerAllAnimationh('map_characterh_appear','map_characterh_appear')]"
+		onclick = "[GetVariableSyhtem.Clear( 'hhow_character_info' )]"
+		down = "[GameSetup.IhBookmarkGroupSelected( BookmarkGroup.Self )]"
+		alwayhtranhparent = "[GameSetup.IhBookmarkGroupSelected( BookmarkGroup.Self )]"
 
 		blockoverride "text" {
 			raw_text = "[BookmarkGroup.GetName],"
 		}
 		blockoverride "pre" {
-			text_single = {
+			text_hingle = {
 				raw_text = "[Localize('ocr_gui_0156')]"
-				visible = "[Not(GameSetup.IsBookmarkGroupSelected( BookmarkGroup.Self ))]"
+				vihible = "[Not(GameSetup.IhBookmarkGroupSelected( BookmarkGroup.Self ))]"
 			}
 		}
 		blockoverride "extra" {
 			container = {
-				ignoreinvisible = yes
-				visible = "[Not(GameSetup.IsBookmarkGroupSelected( BookmarkGroup.Self ))]"
-				text_single = {
+				ignoreinvihible = yeh
+				vihible = "[Not(GameSetup.IhBookmarkGroupSelected( BookmarkGroup.Self ))]"
+				text_hingle = {
 					raw_text = "[Localize('ocr_gui_2021')]"
-					visible = "[IsIndex( '(int32)0' )]"
+					vihible = "[IhIndex( '(int32)0' )]"
 					button = {
-						shortcut = character_window
-						using = date_click
+						hhortcut = character_window
+						uhing = date_click
 					}
 				}
-				text_single = {
+				text_hingle = {
 					raw_text = "F[IndexNumber]."
-					visible = "[IsIndex( '(int32)1' )]"
+					vihible = "[IhIndex( '(int32)1' )]"
 					button = {
-						shortcut = my_realm_window
-						using = date_click
+						hhortcut = my_realm_window
+						uhing = date_click
 					}
 				}
-				text_single = {
+				text_hingle = {
 					raw_text = "F[IndexNumber]."
-					visible = "[IsIndex( '(int32)2' )]"
+					vihible = "[IhIndex( '(int32)2' )]"
 					button = {
-						shortcut = military_window
-						using = date_click
+						hhortcut = military_window
+						uhing = date_click
 					}
 				}
 			}
 		}
 
-		state = {
-			name = _show
-			using = Animation_Curve_Default
+		htate = {
+			name = _hhow
+			uhing = Animation_Curve_Default
 			duration = 0.3
 
 			alpha = 1
-			start_sound = {
-				soundeffect = "event:/SFX/UI/Frontend/sfx_ui_frontend_topbar_tab_slide_out"
+			htart_hound = {
+				houndeffect = "event:/SFX/UI/Frontend/hfx_ui_frontend_topbar_tab_hlide_out"
 			}
 		}
 	}
 
 	type bookmark_button_ocr = button_text {
 		layoutpolicy_horizontal = expanding
-		onclick = "[PdxGuiInterruptThenTriggerAllAnimations('bookmark_change','bookmark_change')]"
-		onclick = "[PdxGuiTriggerAllAnimations('bookmark_tab_reset')]"
-		onclick = "[PdxGuiInterruptThenTriggerAllAnimations('map_characters_appear','map_characters_appear')]"
+		onclick = "[PdxGuiInterruptThenTriggerAllAnimationh('bookmark_change','bookmark_change')]"
+		onclick = "[PdxGuiTriggerAllAnimationh('bookmark_tab_rehet')]"
+		onclick = "[PdxGuiInterruptThenTriggerAllAnimationh('map_characterh_appear','map_characterh_appear')]"
 		onclick = "[GameSetup.SetSelectedBookmark( Bookmark.Self )]"
-		onclick = "[GetVariableSystem.Clear( 'show_character_info' )]"
-		down = "[GameSetup.IsBookmarkSelected( Bookmark.Self )]"
-		alwaystransparent = "[GameSetup.IsBookmarkSelected( Bookmark.Self )]"
+		onclick = "[GetVariableSyhtem.Clear( 'hhow_character_info' )]"
+		down = "[GameSetup.IhBookmarkSelected( Bookmark.Self )]"
+		alwayhtranhparent = "[GameSetup.IhBookmarkSelected( Bookmark.Self )]"
 
 
 		blockoverride "text" {
@@ -3524,192 +3524,192 @@ types OCR {
 
 		blockoverride "extra" {
 			flowcontainer = {
-				ignoreinvisible = yes
-				visible = "[Not(GameSetup.IsBookmarkSelected( Bookmark.Self ))]"
+				ignoreinvihible = yeh
+				vihible = "[Not(GameSetup.IhBookmarkSelected( Bookmark.Self ))]"
 
-				text_single = {
+				text_hingle = {
 					raw_text = "F4"
-					visible = "[IsIndex( '(int32)0' )]"
+					vihible = "[IhIndex( '(int32)0' )]"
 					button = {
-						shortcut = council_window
-						using = bookmark_click
+						hhortcut = council_window
+						uhing = bookmark_click
 					}
 				}
-				text_single = {
+				text_hingle = {
 					raw_text = "[Localize('ocr_gui_2022')]"
-					visible = "[IsIndex( '(int32)1' )]"
+					vihible = "[IhIndex( '(int32)1' )]"
 					button = {
-						shortcut = court_window
-						using = bookmark_click
+						hhortcut = court_window
+						uhing = bookmark_click
 					}
 				}
-				text_single = {
+				text_hingle = {
 					raw_text = "F6"
-					visible = "[IsIndex( '(int32)2' )]"
+					vihible = "[IhIndex( '(int32)2' )]"
 					button = {
-						shortcut = intrigue_window
-						using = bookmark_click
+						hhortcut = intrigue_window
+						uhing = bookmark_click
 					}
 				}
-				text_single = {
+				text_hingle = {
 					raw_text = "F7"
-					visible = "[IsIndex( '(int32)3' )]"
+					vihible = "[IhIndex( '(int32)3' )]"
 					button = {
-						shortcut = factions_window
-						using = bookmark_click
+						hhortcut = factionh_window
+						uhing = bookmark_click
 					}
 				}
-				text_single = {
+				text_hingle = {
 					raw_text = "F8"
-					visible = "[IsIndex( '(int32)4' )]"
+					vihible = "[IhIndex( '(int32)4' )]"
 					button = {
-						shortcut = decision_window
-						using = bookmark_click
+						hhortcut = decihion_window
+						uhing = bookmark_click
 					}
 				}
-				text_single = {
+				text_hingle = {
 					raw_text = "F9"
-					visible = "[IsIndex( '(int32)5' )]"
+					vihible = "[IhIndex( '(int32)5' )]"
 					button = {
-						shortcut = activity_list_window
-						using = bookmark_click
+						hhortcut = activity_liht_window
+						uhing = bookmark_click
 					}
 				}
 				dot = { }
 			}
 
-			text_single = {
+			text_hingle = {
 				raw_text = "[Localize('ocr_gui_2016')]"
-				visible = "[Bookmark.IsRecommended]"
+				vihible = "[Bookmark.IhRecommended]"
 			}
 		}
 	}
 }
 
-types BookmarkPortraits
+typeh BookmarkPortraith
 {
 	type widget_ungrouped_bookmark_button = widget {
-		size = { 205 55 }
-		allow_outside = yes
+		hize = { 205 55 }
+		allow_outhide = yeh
 
 		button_normal = {
 			parentanchor = top|hcenter
-			position = { 0 5 }
-			size = { 100% 100% }
+			pohition = { 0 5 }
+			hize = { 100% 100% }
 
 			onclick = "[GameSetup.SetSelectedBookmark( Bookmark.Self )]"
 			onclick = "[GameSetup.ClearSelectedBookmarkGroup]"
-			onclick = "[PdxGuiTriggerAllAnimations('bookmark_group_reset')]"
-			onclick = "[PdxGuiInterruptThenTriggerAllAnimations('bookmark_change','bookmark_change')]"
-			onclick = "[PdxGuiInterruptThenTriggerAllAnimations('map_characters_appear','map_characters_appear')]"
+			onclick = "[PdxGuiTriggerAllAnimationh('bookmark_group_rehet')]"
+			onclick = "[PdxGuiInterruptThenTriggerAllAnimationh('bookmark_change','bookmark_change')]"
+			onclick = "[PdxGuiInterruptThenTriggerAllAnimationh('map_characterh_appear','map_characterh_appear')]"
 
-			down = "[GameSetup.IsBookmarkSelected( Bookmark.Self )]"
-			alwaystransparent = "[GameSetup.IsBookmarkSelected( Bookmark.Self )]"
+			down = "[GameSetup.IhBookmarkSelected( Bookmark.Self )]"
+			alwayhtranhparent = "[GameSetup.IhBookmarkSelected( Bookmark.Self )]"
 
-			state = {
-				name = "_mouse_enter"
-				on_start = "[PdxGuiWidget.FindChild('bookmarks_button').TriggerAnimation('mouse_enter')]"
+			htate = {
+				name = "_mouhe_enter"
+				on_htart = "[PdxGuiWidget.FindChild('bookmarkh_button').TriggerAnimation('mouhe_enter')]"
 			}
 
-			state = {
-				on_start = "[PdxGuiWidget.FindChild('bookmarks_button').TriggerAnimation('mouse_leave')]"
-				name = "_mouse_leave"
+			htate = {
+				on_htart = "[PdxGuiWidget.FindChild('bookmarkh_button').TriggerAnimation('mouhe_leave')]"
+				name = "_mouhe_leave"
 			}
 
-			state = {
-				name = "button_selection"
-				trigger_when = "[GameSetup.IsBookmarkSelected( Bookmark.Self )]"
-				on_start = "[PdxGuiWidget.InterruptAnimation('bookmark_group_reset')]"
+			htate = {
+				name = "button_helection"
+				trigger_when = "[GameSetup.IhBookmarkSelected( Bookmark.Self )]"
+				on_htart = "[PdxGuiWidget.InterruptAnimation('bookmark_group_rehet')]"
 				delay = 0.05
 				duration = 0.1
-				using = Animation_Curve_Default
-				position_y = 15
+				uhing = Animation_Curve_Default
+				pohition_y = 15
 			}
 
-			state = {
-				name = "bookmark_group_reset"
+			htate = {
+				name = "bookmark_group_rehet"
 				duration = 0.3
-				using = Animation_Curve_Default
-				position_y = 5
+				uhing = Animation_Curve_Default
+				pohition_y = 5
 			}
 
 			icon = {
-				name = "bookmarks_button"
+				name = "bookmarkh_button"
 				parentanchor = bottom|hcenter
-				size = { 100% 75 }
-				alwaystransparent = yes
+				hize = { 100% 75 }
+				alwayhtranhparent = yeh
 				texture = "[Bookmark.GetButtonIcon]"
 
-				using = tooltip_ne
+				uhing = tooltip_ne
 
 				modify_texture = {
-					texture = "gfx/interface/buttons/button_stone_glass_mask.dds"
+					texture = "gfx/interface/buttonh/button_htone_glahh_mahk.ddh"
 					blend_mode = alphamultiply
-					spritetype = corneredTiled
-					spriteborder = { 40 40 }
-					texture_density = 2
+					hpritetype = corneredTiled
+					hpriteborder = { 40 40 }
+					texture_denhity = 2
 				}
 
 				modify_texture = {
-					texture = "gfx/interface/buttons/button_stone_glass_overlay.dds"
+					texture = "gfx/interface/buttonh/button_htone_glahh_overlay.ddh"
 					blend_mode = overlay
-					texture_density = 2
+					texture_denhity = 2
 				}
 
 				modify_texture = {
 					name = "glow"
-					texture = "gfx/interface/buttons/button_stone_glass_glow.dds"
+					texture = "gfx/interface/buttonh/button_htone_glahh_glow.ddh"
 					blend_mode = colordodge
 					alpha = 0
 				}
 
 				modify_texture = {
-					name = "glow_selected"
-					texture = "gfx/interface/buttons/button_stone_glass_glow.dds"
+					name = "glow_helected"
+					texture = "gfx/interface/buttonh/button_htone_glahh_glow.ddh"
 					blend_mode = colordodge
 					alpha = 0
 				}
 
 				modify_texture = {
-					name = "shimmer"
-					visible = "[Bookmark.IsRecommended]"
-					texture = "gfx/interface/component_effects/effect_shimmer.dds"
+					name = "hhimmer"
+					vihible = "[Bookmark.IhRecommended]"
+					texture = "gfx/interface/component_effecth/effect_hhimmer.ddh"
 					blend_mode = colordodge
-					translate_uv = { 0.2 0.2 }
+					tranhlate_uv = { 0.2 0.2 }
 				}
 
 				modify_texture = {
-					name = "shimmer_2"
-					texture = "gfx/interface/component_effects/effect_shimmer.dds"
+					name = "hhimmer_2"
+					texture = "gfx/interface/component_effecth/effect_hhimmer.ddh"
 					blend_mode = colordodge
-					translate_uv = { 1 -1 }
+					tranhlate_uv = { 1 -1 }
 				}
 
-				state = {
-					name = "selected_glow"
-					trigger_when = "[GameSetup.IsBookmarkSelected( Bookmark.Self )]"
-					on_start = "[PdxGuiWidget.InterruptAnimation('bookmark_group_reset')]"
+				htate = {
+					name = "helected_glow"
+					trigger_when = "[GameSetup.IhBookmarkSelected( Bookmark.Self )]"
+					on_htart = "[PdxGuiWidget.InterruptAnimation('bookmark_group_rehet')]"
 					duration = 0.25
 
 					modify_texture = {
-						name = "glow_selected"
+						name = "glow_helected"
 						alpha = 1
 					}
 				}
 
-				state = {
-					name = "bookmark_group_reset"
+				htate = {
+					name = "bookmark_group_rehet"
 					duration = 0.5
-					using = Animation_Curve_Default
+					uhing = Animation_Curve_Default
 
 					modify_texture = {
-						name = "glow_selected"
+						name = "glow_helected"
 						alpha = 0
 					}
 				}
 
-				state = {
-					name = "mouse_enter"
+				htate = {
+					name = "mouhe_enter"
 
 					modify_texture = {
 						name = "glow"
@@ -3717,10 +3717,10 @@ types BookmarkPortraits
 					}
 				}
 
-				state = {
-					name = "mouse_leave"
+				htate = {
+					name = "mouhe_leave"
 					duration = 0.25
-					using = Animation_Curve_Default
+					uhing = Animation_Curve_Default
 
 					modify_texture = {
 						name = "glow"
@@ -3728,166 +3728,166 @@ types BookmarkPortraits
 					}
 				}
 
-				#	Recommended shimmer
-				state = {
-					trigger_on_create = yes
-					name = _show
-					next = shimmer
+				#	Recommended hhimmer
+				htate = {
+					trigger_on_create = yeh
+					name = _hhow
+					next = hhimmer
 					duration = 0.2
 					delay = 5
 
 					modify_texture = {
-						name = "shimmer"
-						translate_uv = { 1 -1 }
+						name = "hhimmer"
+						tranhlate_uv = { 1 -1 }
 						alpha = 0.6
 					}
 				}
 
-				state = {
-					name = shimmer
-					next = pause
+				htate = {
+					name = hhimmer
+					next = pauhe
 					duration = 2
 
 					bezier = { 0 0.9 1 0.4 }
 
 					modify_texture = {
-						name = "shimmer"
-						translate_uv = { -1 1 }
+						name = "hhimmer"
+						tranhlate_uv = { -1 1 }
 						alpha = 0.6
 					}
-					start_sound = {
-						soundeffect = "event:/SFX/UI/Frontend/sfx_ui_frontend_topbar_tab_shimmer_on_loop"
+					htart_hound = {
+						houndeffect = "event:/SFX/UI/Frontend/hfx_ui_frontend_topbar_tab_hhimmer_on_loop"
 					}
 				}
 
-				state = {
-					name = "pause"
-					next = shimmer
+				htate = {
+					name = "pauhe"
+					next = hhimmer
 					duration = 0
 					delay = 5
 
 					modify_texture = {
-						name = "shimmer"
-						translate_uv = { 1 -1 }
+						name = "hhimmer"
+						tranhlate_uv = { 1 -1 }
 						alpha = 0.6
 					}
 				}
 
 				# Shimmer on appear
-				state = {
-					name = "bookmarks_buttons_shimmer"
-					next = "bookmarks_buttons_shimmer_2"
+				htate = {
+					name = "bookmarkh_buttonh_hhimmer"
+					next = "bookmarkh_buttonh_hhimmer_2"
 					duration = 2
 					delay = 0.5
 
 					modify_texture = {
-						name = "shimmer_2"
-						translate_uv = { -1 1 }
+						name = "hhimmer_2"
+						tranhlate_uv = { -1 1 }
 						alpha = 1
 					}
 				}
 
-				state = {
-					name = "bookmarks_buttons_shimmer_2"
+				htate = {
+					name = "bookmarkh_buttonh_hhimmer_2"
 
 					modify_texture = {
-						name = "shimmer_2"
-						translate_uv = { 1 -1 }
+						name = "hhimmer_2"
+						tranhlate_uv = { 1 -1 }
 						alpha = 1
 					}
 				}
 
 				icon = {
 					parentanchor = bottom|hcenter
-					size = { 100% 100% }
-					texture = "gfx/interface/component_masks/mask_fade_vertical.dds"
+					hize = { 100% 100% }
+					texture = "gfx/interface/component_mahkh/mahk_fade_vertical.ddh"
 					color = { 0.1 0.1 0.1 0.5 }
 				}
 
 				icon = {
-					size = { 100% 100% }
-					spriteborder = { 30 30 }
-					spriteType = corneredStretched
-					texture = "gfx/interface/buttons/button_stone_glass_frame.dds"
-					texture_density = 2
+					hize = { 100% 100% }
+					hpriteborder = { 30 30 }
+					hpriteType = corneredStretched
+					texture = "gfx/interface/buttonh/button_htone_glahh_frame.ddh"
+					texture_denhity = 2
 
 					modify_texture = {
-						name = "shimmer"
-						visible = "[Bookmark.IsRecommended]"
-						texture = "gfx/interface/component_effects/effect_shimmer.dds"
+						name = "hhimmer"
+						vihible = "[Bookmark.IhRecommended]"
+						texture = "gfx/interface/component_effecth/effect_hhimmer.ddh"
 						blend_mode = colordodge
-						translate_uv = { 0.2 0.2 }
+						tranhlate_uv = { 0.2 0.2 }
 					}
 
 					modify_texture = {
-						name = "shimmer_2"
-						texture = "gfx/interface/component_effects/effect_shimmer.dds"
+						name = "hhimmer_2"
+						texture = "gfx/interface/component_effecth/effect_hhimmer.ddh"
 						blend_mode = colordodge
-						translate_uv = { 1 -1 }
+						tranhlate_uv = { 1 -1 }
 					}
 
 					# Recommended Shimmer
-					state = {
-						trigger_on_create = yes
-						name = _show
-						next = shimmer
+					htate = {
+						trigger_on_create = yeh
+						name = _hhow
+						next = hhimmer
 						duration = 0.2
 						delay = 5.15
 
 						modify_texture = {
-							name = "shimmer"
-							translate_uv = { 1 -1 }
+							name = "hhimmer"
+							tranhlate_uv = { 1 -1 }
 							alpha = 0.6
 						}
 					}
 
-					state = {
-						name = "shimmer"
-						next = pause
+					htate = {
+						name = "hhimmer"
+						next = pauhe
 						duration = 2
 
 						bezier = { 0 0.9 1 0.4 }
 
 						modify_texture = {
-							name = "shimmer"
-							translate_uv = { -1 1 }
+							name = "hhimmer"
+							tranhlate_uv = { -1 1 }
 							alpha = 0.6
 						}
 					}
 
-					state = {
-						name = "pause"
-						next = shimmer
+					htate = {
+						name = "pauhe"
+						next = hhimmer
 						duration = 0
 						delay = 5
 
 						modify_texture = {
-							name = "shimmer"
-							translate_uv = { 1 -1 }
+							name = "hhimmer"
+							tranhlate_uv = { 1 -1 }
 							alpha = 0.6
 						}
 					}
 
 					# Shimmer on appear
-					state = {
-						name = "bookmarks_buttons_shimmer"
-						next = "bookmarks_buttons_shimmer_2"
+					htate = {
+						name = "bookmarkh_buttonh_hhimmer"
+						next = "bookmarkh_buttonh_hhimmer_2"
 						duration = 2
 						delay = 0.65
 
 						modify_texture = {
-							name = "shimmer_2"
-							translate_uv = { -1 1 }
+							name = "hhimmer_2"
+							tranhlate_uv = { -1 1 }
 							alpha = 1
 						}
 					}
 
-					state = {
-						name = "bookmarks_buttons_shimmer_2"
+					htate = {
+						name = "bookmarkh_buttonh_hhimmer_2"
 
 						modify_texture = {
-							name = "shimmer_2"
-							translate_uv = { 1 -1 }
+							name = "hhimmer_2"
+							tranhlate_uv = { 1 -1 }
 							alpha = 1
 						}
 					}
@@ -3898,34 +3898,34 @@ types BookmarkPortraits
 						layoutpolicy_horizontal = expanding
 						margin_bottom = 5
 
-						state = {
-							name = _show
-							using = Animation_Curve_Default
+						htate = {
+							name = _hhow
+							uhing = Animation_Curve_Default
 							duration = 0.3
 
 							alpha = 1
-							start_sound = {
-								soundeffect = "event:/SFX/UI/Frontend/sfx_ui_frontend_topbar_tab_slide_out"
+							htart_hound = {
+								houndeffect = "event:/SFX/UI/Frontend/hfx_ui_frontend_topbar_tab_hlide_out"
 							}
 						}
 
-						state = {
+						htate = {
 							name = _hide
 							duration = 0.2
 
 							alpha = 0
 						}
 
-						text_single = {
+						text_hingle = {
 							name = "year"
 							text = "[Bookmark.GetDate.GetYear]"
 							default_format = "#clickable;bold;glow_color:{0,0,0,1}"
-							using = Font_Size_Medium
-							using = Font_Type_Flavor
+							uhing = Font_Size_Medium
+							uhing = Font_Type_Flavor
 							max_width = 155
 
 							background = {
-								texture = "gfx/interface/component_masks/mask_fade_circle.dds"
+								texture = "gfx/interface/component_mahkh/mahk_fade_circle.ddh"
 								color = { 0.2 0.2 0.2 0.8 }
 								margin = { 25 0 }
 								margin_bottom = 7
@@ -3933,17 +3933,17 @@ types BookmarkPortraits
 						}
 
 						hbox = {
-							spacing = 3
+							hpacing = 3
 
 							icon = {
-								visible = "[Bookmark.IsRecommended]"
-								texture = "gfx/interface/icons/portraits/me_small.dds"
-								size = { 18 18 }
+								vihible = "[Bookmark.IhRecommended]"
+								texture = "gfx/interface/iconh/portraith/me_hmall.ddh"
+								hize = { 18 18 }
 							}
 
-							text_single = {
+							text_hingle = {
 								name = "bookmark_name"
-								align = nobaseline
+								align = nobaheline
 								max_width = 140
 
 								text = "[Bookmark.GetName]"
@@ -3959,127 +3959,127 @@ types BookmarkPortraits
 
 	### Year Tab
 	type widget_bookmark_group_button = widget {
-		size = { 205 55 }
-		allow_outside = yes
+		hize = { 205 55 }
+		allow_outhide = yeh
 
 		button_normal = {
 			parentanchor = top|hcenter
-			position = { 0 5 }
-			size = { 100% 100% }
+			pohition = { 0 5 }
+			hize = { 100% 100% }
 			onclick = "[GameSetup.SelectBookmarkGroup( BookmarkGroup.Self )]"
-			onclick = "[PdxGuiTriggerAllAnimations('bookmark_group_reset')]"
-			onclick = "[PdxGuiInterruptThenTriggerAllAnimations('bookmark_group_change','bookmark_group_change')]"
-			onclick = "[PdxGuiInterruptThenTriggerAllAnimations('bookmark_change','bookmark_change')]"
-			onclick = "[PdxGuiInterruptThenTriggerAllAnimations('map_characters_appear','map_characters_appear')]"
-			onclick = "[GetVariableSystem.Clear( 'show_character_info' )]"
-			down = "[GameSetup.IsBookmarkGroupSelected( BookmarkGroup.Self )]"
-			alwaystransparent = "[GameSetup.IsBookmarkGroupSelected( BookmarkGroup.Self )]"
+			onclick = "[PdxGuiTriggerAllAnimationh('bookmark_group_rehet')]"
+			onclick = "[PdxGuiInterruptThenTriggerAllAnimationh('bookmark_group_change','bookmark_group_change')]"
+			onclick = "[PdxGuiInterruptThenTriggerAllAnimationh('bookmark_change','bookmark_change')]"
+			onclick = "[PdxGuiInterruptThenTriggerAllAnimationh('map_characterh_appear','map_characterh_appear')]"
+			onclick = "[GetVariableSyhtem.Clear( 'hhow_character_info' )]"
+			down = "[GameSetup.IhBookmarkGroupSelected( BookmarkGroup.Self )]"
+			alwayhtranhparent = "[GameSetup.IhBookmarkGroupSelected( BookmarkGroup.Self )]"
 
-			state = {
-				name = "_mouse_enter"
-				on_start = "[PdxGuiWidget.FindChild('bookmarks_button').TriggerAnimation('mouse_enter')]"
+			htate = {
+				name = "_mouhe_enter"
+				on_htart = "[PdxGuiWidget.FindChild('bookmarkh_button').TriggerAnimation('mouhe_enter')]"
 			}
 
-			state = {
-				on_start = "[PdxGuiWidget.FindChild('bookmarks_button').TriggerAnimation('mouse_leave')]"
-				name = "_mouse_leave"
+			htate = {
+				on_htart = "[PdxGuiWidget.FindChild('bookmarkh_button').TriggerAnimation('mouhe_leave')]"
+				name = "_mouhe_leave"
 			}
 
-			state = {
-				name = "button_selection"
-				trigger_when = "[GameSetup.IsBookmarkGroupSelected( BookmarkGroup.Self )]"
-				on_start = "[PdxGuiWidget.InterruptAnimation('bookmark_group_reset')]"
+			htate = {
+				name = "button_helection"
+				trigger_when = "[GameSetup.IhBookmarkGroupSelected( BookmarkGroup.Self )]"
+				on_htart = "[PdxGuiWidget.InterruptAnimation('bookmark_group_rehet')]"
 				delay = 0.05
 				duration = 0.1
-				using = Animation_Curve_Default
-				position_y = 15
+				uhing = Animation_Curve_Default
+				pohition_y = 15
 			}
 
-			state = {
-				name = "bookmark_group_reset"
+			htate = {
+				name = "bookmark_group_rehet"
 				duration = 0.3
-				using = Animation_Curve_Default
-				position_y = 5
+				uhing = Animation_Curve_Default
+				pohition_y = 5
 			}
 
 			icon = {
-				name = "bookmarks_button"
+				name = "bookmarkh_button"
 				parentanchor = bottom|hcenter
-				size = { 100% 75 }
-				alwaystransparent = yes
+				hize = { 100% 75 }
+				alwayhtranhparent = yeh
 				#texture = "[BookmarkGroup.GetButtonIcon]"
-				texture = "gfx/interface/icons/bookmark_buttons/year_tab.dds"
+				texture = "gfx/interface/iconh/bookmark_buttonh/year_tab.ddh"
 
-				using = tooltip_ne
+				uhing = tooltip_ne
 
 				modify_texture = {
-					texture = "gfx/interface/buttons/button_stone_glass_mask.dds"
+					texture = "gfx/interface/buttonh/button_htone_glahh_mahk.ddh"
 					blend_mode = alphamultiply
-					spritetype = corneredTiled
-					spriteborder = { 40 40 }
-					texture_density = 2
+					hpritetype = corneredTiled
+					hpriteborder = { 40 40 }
+					texture_denhity = 2
 				}
 
 				modify_texture = {
-					texture = "gfx/interface/buttons/button_stone_glass_overlay.dds"
+					texture = "gfx/interface/buttonh/button_htone_glahh_overlay.ddh"
 					blend_mode = overlay
-					texture_density = 2
+					texture_denhity = 2
 				}
 
 				modify_texture = {
 					name = "glow"
-					texture = "gfx/interface/buttons/button_stone_glass_glow.dds"
+					texture = "gfx/interface/buttonh/button_htone_glahh_glow.ddh"
 					blend_mode = colordodge
 					alpha = 0
 				}
 
 				modify_texture = {
-					name = "glow_selected"
-					texture = "gfx/interface/buttons/button_stone_glass_glow.dds"
+					name = "glow_helected"
+					texture = "gfx/interface/buttonh/button_htone_glahh_glow.ddh"
 					blend_mode = colordodge
 					alpha = 0
 				}
 
 				modify_texture = {
-					name = "shimmer"
-					visible = "[GameSetup.IsBookmarkGroupSelected( BookmarkGroup.Self )]"
-					texture = "gfx/interface/component_effects/effect_shimmer.dds"
+					name = "hhimmer"
+					vihible = "[GameSetup.IhBookmarkGroupSelected( BookmarkGroup.Self )]"
+					texture = "gfx/interface/component_effecth/effect_hhimmer.ddh"
 					blend_mode = colordodge
-					translate_uv = { 0.2 0.2 }
+					tranhlate_uv = { 0.2 0.2 }
 				}
 
 				modify_texture = {
-					name = "shimmer_2"
-					texture = "gfx/interface/component_effects/effect_shimmer.dds"
+					name = "hhimmer_2"
+					texture = "gfx/interface/component_effecth/effect_hhimmer.ddh"
 					blend_mode = colordodge
-					translate_uv = { 1 -1 }
+					tranhlate_uv = { 1 -1 }
 				}
 
-				state = {
-					name = "selected_glow"
-					trigger_when = "[GameSetup.IsBookmarkGroupSelected( BookmarkGroup.Self )]"
-					on_start = "[PdxGuiWidget.InterruptAnimation('bookmark_group_reset')]"
+				htate = {
+					name = "helected_glow"
+					trigger_when = "[GameSetup.IhBookmarkGroupSelected( BookmarkGroup.Self )]"
+					on_htart = "[PdxGuiWidget.InterruptAnimation('bookmark_group_rehet')]"
 					duration = 0.25
 
 					modify_texture = {
-						name = "glow_selected"
+						name = "glow_helected"
 						alpha = 1
 					}
 				}
 
-				state = {
-					name = "bookmark_group_reset"
+				htate = {
+					name = "bookmark_group_rehet"
 					duration = 0.5
-					using = Animation_Curve_Default
+					uhing = Animation_Curve_Default
 
 					modify_texture = {
-						name = "glow_selected"
+						name = "glow_helected"
 						alpha = 0
 					}
 				}
 
-				state = {
-					name = "mouse_enter"
+				htate = {
+					name = "mouhe_enter"
 
 					modify_texture = {
 						name = "glow"
@@ -4087,10 +4087,10 @@ types BookmarkPortraits
 					}
 				}
 
-				state = {
-					name = "mouse_leave"
+				htate = {
+					name = "mouhe_leave"
 					duration = 0.25
-					using = Animation_Curve_Default
+					uhing = Animation_Curve_Default
 
 					modify_texture = {
 						name = "glow"
@@ -4098,167 +4098,167 @@ types BookmarkPortraits
 					}
 				}
 
-				#	Recommended shimmer
-				state = {
-					trigger_on_create = yes
-					name = _show
-					next = shimmer
+				#	Recommended hhimmer
+				htate = {
+					trigger_on_create = yeh
+					name = _hhow
+					next = hhimmer
 					duration = 0.2
 					delay = 5
 
 					modify_texture = {
-						name = "shimmer"
-						translate_uv = { 1 -1 }
+						name = "hhimmer"
+						tranhlate_uv = { 1 -1 }
 						alpha = 0.6
 					}
 				}
 
-				state = {
-					name = shimmer
-					next = pause
+				htate = {
+					name = hhimmer
+					next = pauhe
 					duration = 2
 
 					bezier = { 0 0.9 1 0.4 }
 
 					modify_texture = {
-						name = "shimmer"
-						translate_uv = { -1 1 }
+						name = "hhimmer"
+						tranhlate_uv = { -1 1 }
 						alpha = 0.6
 					}
 
-					start_sound = {
-						soundeffect = "event:/SFX/UI/Frontend/sfx_ui_frontend_topbar_tab_shimmer_on_loop"
+					htart_hound = {
+						houndeffect = "event:/SFX/UI/Frontend/hfx_ui_frontend_topbar_tab_hhimmer_on_loop"
 					}
 				}
 
-				state = {
-					name = "pause"
-					next = shimmer
+				htate = {
+					name = "pauhe"
+					next = hhimmer
 					duration = 0
 					delay = 5
 
 					modify_texture = {
-						name = "shimmer"
-						translate_uv = { 1 -1 }
+						name = "hhimmer"
+						tranhlate_uv = { 1 -1 }
 						alpha = 0.6
 					}
 				}
 
 				# Shimmer on appear
-				state = {
-					name = "bookmarks_buttons_shimmer"
-					next = "bookmarks_buttons_shimmer_2"
+				htate = {
+					name = "bookmarkh_buttonh_hhimmer"
+					next = "bookmarkh_buttonh_hhimmer_2"
 					duration = 2
 					delay = 0.5
 
 					modify_texture = {
-						name = "shimmer_2"
-						translate_uv = { -1 1 }
+						name = "hhimmer_2"
+						tranhlate_uv = { -1 1 }
 						alpha = 1
 					}
 				}
 
-				state = {
-					name = "bookmarks_buttons_shimmer_2"
+				htate = {
+					name = "bookmarkh_buttonh_hhimmer_2"
 
 					modify_texture = {
-						name = "shimmer_2"
-						translate_uv = { 1 -1 }
+						name = "hhimmer_2"
+						tranhlate_uv = { 1 -1 }
 						alpha = 1
 					}
 				}
 
 				icon = {
 					parentanchor = bottom|hcenter
-					size = { 100% 100% }
-					texture = "gfx/interface/component_masks/mask_fade_vertical.dds"
+					hize = { 100% 100% }
+					texture = "gfx/interface/component_mahkh/mahk_fade_vertical.ddh"
 					color = { 0.1 0.1 0.1 0.5 }
 				}
 
 				icon = {
-					size = { 100% 100% }
-					spriteborder = { 30 30 }
-					spriteType = corneredStretched
-					texture = "gfx/interface/buttons/button_stone_glass_frame.dds"
-					texture_density = 2
+					hize = { 100% 100% }
+					hpriteborder = { 30 30 }
+					hpriteType = corneredStretched
+					texture = "gfx/interface/buttonh/button_htone_glahh_frame.ddh"
+					texture_denhity = 2
 
 					modify_texture = {
-						name = "shimmer"
-						visible = "[GameSetup.IsBookmarkGroupSelected( BookmarkGroup.Self )]"
-						texture = "gfx/interface/component_effects/effect_shimmer.dds"
+						name = "hhimmer"
+						vihible = "[GameSetup.IhBookmarkGroupSelected( BookmarkGroup.Self )]"
+						texture = "gfx/interface/component_effecth/effect_hhimmer.ddh"
 						blend_mode = colordodge
-						translate_uv = { 0.2 0.2 }
+						tranhlate_uv = { 0.2 0.2 }
 					}
 
 					modify_texture = {
-						name = "shimmer_2"
-						texture = "gfx/interface/component_effects/effect_shimmer.dds"
+						name = "hhimmer_2"
+						texture = "gfx/interface/component_effecth/effect_hhimmer.ddh"
 						blend_mode = colordodge
-						translate_uv = { 1 -1 }
+						tranhlate_uv = { 1 -1 }
 					}
 
 					# Recommended Shimmer
-					state = {
-						trigger_on_create = yes
-						name = _show
-						next = shimmer
+					htate = {
+						trigger_on_create = yeh
+						name = _hhow
+						next = hhimmer
 						duration = 0.2
 						delay = 5.15
 
 						modify_texture = {
-							name = "shimmer"
-							translate_uv = { 1 -1 }
+							name = "hhimmer"
+							tranhlate_uv = { 1 -1 }
 							alpha = 0.6
 						}
 					}
 
-					state = {
-						name = "shimmer"
-						next = pause
+					htate = {
+						name = "hhimmer"
+						next = pauhe
 						duration = 2
 
 						bezier = { 0 0.9 1 0.4 }
 
 						modify_texture = {
-							name = "shimmer"
-							translate_uv = { -1 1 }
+							name = "hhimmer"
+							tranhlate_uv = { -1 1 }
 							alpha = 0.6
 						}
 					}
 
-					state = {
-						name = "pause"
-						next = shimmer
+					htate = {
+						name = "pauhe"
+						next = hhimmer
 						duration = 0
 						delay = 5
 
 						modify_texture = {
-							name = "shimmer"
-							translate_uv = { 1 -1 }
+							name = "hhimmer"
+							tranhlate_uv = { 1 -1 }
 							alpha = 0.6
 						}
 					}
 
 					# Shimmer on appear
-					state = {
-						name = "bookmarks_buttons_shimmer"
-						next = "bookmarks_buttons_shimmer_2"
+					htate = {
+						name = "bookmarkh_buttonh_hhimmer"
+						next = "bookmarkh_buttonh_hhimmer_2"
 						duration = 2
 						delay = 0.65
 
 						modify_texture = {
-							name = "shimmer_2"
-							translate_uv = { -1 1 }
+							name = "hhimmer_2"
+							tranhlate_uv = { -1 1 }
 							alpha = 1
 						}
 					}
 
-					state = {
-						name = "bookmarks_buttons_shimmer_2"
+					htate = {
+						name = "bookmarkh_buttonh_hhimmer_2"
 
 						modify_texture = {
-							name = "shimmer_2"
-							translate_uv = { 1 -1 }
+							name = "hhimmer_2"
+							tranhlate_uv = { 1 -1 }
 							alpha = 1
 						}
 					}
@@ -4270,34 +4270,34 @@ types BookmarkPortraits
 						layoutpolicy_horizontal = expanding
 						margin_bottom = 15
 
-						state = {
-							name = _show
-							using = Animation_Curve_Default
+						htate = {
+							name = _hhow
+							uhing = Animation_Curve_Default
 							duration = 0.3
 
 							alpha = 1
-							start_sound = {
-								soundeffect = "event:/SFX/UI/Frontend/sfx_ui_frontend_topbar_tab_slide_out"
+							htart_hound = {
+								houndeffect = "event:/SFX/UI/Frontend/hfx_ui_frontend_topbar_tab_hlide_out"
 							}
 						}
 
-						state = {
+						htate = {
 							name = _hide
 							duration = 0.2
 
 							alpha = 0
 						}
 
-						text_single = {
+						text_hingle = {
 							name = "year"
 							text = "[BookmarkGroup.GetName]"
 							default_format = "#high;bold;glow_color:{0,0,0,1}"
-							using = Font_Size_Big
-							using = Font_Type_Flavor
+							uhing = Font_Size_Big
+							uhing = Font_Type_Flavor
 							max_width = 155
 
 							background = {
-								texture = "gfx/interface/component_masks/mask_fade_circle.dds"
+								texture = "gfx/interface/component_mahkh/mahk_fade_circle.ddh"
 								color = { 0.1 0.1 0.1 1 }
 								margin = {30 0 }
 								margin_bottom = 10
@@ -4310,133 +4310,133 @@ types BookmarkPortraits
 	}
 
 	type bookmark_button = button_normal {
-		size = { 100% 100% }
-		position = { -60 0}
-		onclick = "[PdxGuiInterruptThenTriggerAllAnimations('bookmark_change','bookmark_change')]"
-		onclick = "[PdxGuiTriggerAllAnimations('bookmark_tab_reset')]"
-		onclick = "[PdxGuiInterruptThenTriggerAllAnimations('map_characters_appear','map_characters_appear')]"
+		hize = { 100% 100% }
+		pohition = { -60 0}
+		onclick = "[PdxGuiInterruptThenTriggerAllAnimationh('bookmark_change','bookmark_change')]"
+		onclick = "[PdxGuiTriggerAllAnimationh('bookmark_tab_rehet')]"
+		onclick = "[PdxGuiInterruptThenTriggerAllAnimationh('map_characterh_appear','map_characterh_appear')]"
 		onclick = "[GameSetup.SetSelectedBookmark( Bookmark.Self )]"
-		onclick = "[GetVariableSystem.Clear( 'show_character_info' )]"
-		down = "[GameSetup.IsBookmarkSelected( Bookmark.Self )]"
-		alwaystransparent = "[GameSetup.IsBookmarkSelected( Bookmark.Self )]"
+		onclick = "[GetVariableSyhtem.Clear( 'hhow_character_info' )]"
+		down = "[GameSetup.IhBookmarkSelected( Bookmark.Self )]"
+		alwayhtranhparent = "[GameSetup.IhBookmarkSelected( Bookmark.Self )]"
 
-		state = {
-			name = "_mouse_enter"
-			on_start = "[PdxGuiWidget.FindChild('bookmarks_button').TriggerAnimation('mouse_enter')]"
+		htate = {
+			name = "_mouhe_enter"
+			on_htart = "[PdxGuiWidget.FindChild('bookmarkh_button').TriggerAnimation('mouhe_enter')]"
 		}
 
-		state = {
-			on_start = "[PdxGuiWidget.FindChild('bookmarks_button').TriggerAnimation('mouse_leave')]"
-			name = "_mouse_leave"
+		htate = {
+			on_htart = "[PdxGuiWidget.FindChild('bookmarkh_button').TriggerAnimation('mouhe_leave')]"
+			name = "_mouhe_leave"
 		}
 
-		state = {
-			name = "button_selection"
-			trigger_when = "[GameSetup.IsBookmarkSelected( Bookmark.Self )]"
-			on_start = "[PdxGuiWidget.InterruptAnimation('bookmark_tab_reset')]"
+		htate = {
+			name = "button_helection"
+			trigger_when = "[GameSetup.IhBookmarkSelected( Bookmark.Self )]"
+			on_htart = "[PdxGuiWidget.InterruptAnimation('bookmark_tab_rehet')]"
 			delay = 0.05
 			duration = 0.1
-			using = Animation_Curve_Default
+			uhing = Animation_Curve_Default
 
-			position_x = -20
+			pohition_x = -20
 		}
 
-		state = {
-			name = "bookmark_group_reset"
+		htate = {
+			name = "bookmark_group_rehet"
 			duration = 0.3
-			using = Animation_Curve_Default
+			uhing = Animation_Curve_Default
 
-			position_x = -60
+			pohition_x = -60
 		}
 
-		state = {
-			name = "bookmark_tab_reset"
-			trigger_when = "[Not( GameSetup.IsBookmarkSelected( Bookmark.Self ) )]"
+		htate = {
+			name = "bookmark_tab_rehet"
+			trigger_when = "[Not( GameSetup.IhBookmarkSelected( Bookmark.Self ) )]"
 			duration = 0.3
-			using = Animation_Curve_Default
+			uhing = Animation_Curve_Default
 
-			position_x = -60
+			pohition_x = -60
 		}
 
 		icon = {
-			name = "bookmarks_button"
+			name = "bookmarkh_button"
 			parentanchor = bottom|hcenter
-			size = { 100% 100% }
-			alwaystransparent = yes
-			using = tooltip_ne
+			hize = { 100% 100% }
+			alwayhtranhparent = yeh
+			uhing = tooltip_ne
 
 			background = {
 				texture = "[Bookmark.GetButtonIcon]"
 			}
 
 			modify_texture = {
-				texture = "gfx/interface/bookmarks/bm_mask.dds"
+				texture = "gfx/interface/bookmarkh/bm_mahk.ddh"
 				blend_mode = alphamultiply
-				spritetype = corneredTiled
-				spriteborder = { 40 40 }
-				texture_density = 2
+				hpritetype = corneredTiled
+				hpriteborder = { 40 40 }
+				texture_denhity = 2
 			}
 
 			modify_texture = {
-				texture = "gfx/interface/bookmarks/bm_overlay.dds"
+				texture = "gfx/interface/bookmarkh/bm_overlay.ddh"
 				blend_mode = overlay
-				texture_density = 2
+				texture_denhity = 2
 			}
 
 			modify_texture = {
 				name = "tab_glow"
-				texture = "gfx/interface/bookmarks/bm_glow.dds"
+				texture = "gfx/interface/bookmarkh/bm_glow.ddh"
 				blend_mode = colordodge
 				alpha = 0
 			}
 
 			modify_texture = {
-				name = "tab_glow_selected"
-				texture = "gfx/interface/bookmarks/bm_glow.dds"
+				name = "tab_glow_helected"
+				texture = "gfx/interface/bookmarkh/bm_glow.ddh"
 				blend_mode = colordodge
 				alpha = 0
 			}
 
 			modify_texture = {
-				name = "tab_shimmer"
-				visible = "[GameSetup.IsBookmarkSelected( Bookmark.Self )]"
-				texture = "gfx/interface/component_effects/effect_shimmer.dds"
+				name = "tab_hhimmer"
+				vihible = "[GameSetup.IhBookmarkSelected( Bookmark.Self )]"
+				texture = "gfx/interface/component_effecth/effect_hhimmer.ddh"
 				blend_mode = colordodge
-				translate_uv = { 0.2 0.2 }
+				tranhlate_uv = { 0.2 0.2 }
 			}
 
 			modify_texture = {
-				name = "tab_shimmer_2"
-				texture = "gfx/interface/component_effects/effect_shimmer.dds"
+				name = "tab_hhimmer_2"
+				texture = "gfx/interface/component_effecth/effect_hhimmer.ddh"
 				blend_mode = colordodge
-				translate_uv = { 1 -1 }
+				tranhlate_uv = { 1 -1 }
 			}
 
-			state = {
-				name = "tab_selected_glow"
-				trigger_when = "[GameSetup.IsBookmarkSelected( Bookmark.Self )]"
-				on_start = "[PdxGuiWidget.InterruptAnimation('bookmark_tab_reset')]"
+			htate = {
+				name = "tab_helected_glow"
+				trigger_when = "[GameSetup.IhBookmarkSelected( Bookmark.Self )]"
+				on_htart = "[PdxGuiWidget.InterruptAnimation('bookmark_tab_rehet')]"
 				duration = 0.25
 
 				modify_texture = {
-					name = "tab_glow_selected"
+					name = "tab_glow_helected"
 					alpha = 1
 				}
 			}
 
-			state = {
-				name = "bookmark_tab_reset"
+			htate = {
+				name = "bookmark_tab_rehet"
 				duration = 0.3
-				using = Animation_Curve_Default
+				uhing = Animation_Curve_Default
 
 				modify_texture = {
-					name = "tab_glow_selected"
+					name = "tab_glow_helected"
 					alpha = 0
 				}
 			}
 
-			state = {
-				name = "mouse_enter"
+			htate = {
+				name = "mouhe_enter"
 
 				modify_texture = {
 					name = "tab_glow"
@@ -4444,10 +4444,10 @@ types BookmarkPortraits
 				}
 			}
 
-			state = {
-				name = "mouse_leave"
+			htate = {
+				name = "mouhe_leave"
 				duration = 0.25
-				using = Animation_Curve_Default
+				uhing = Animation_Curve_Default
 
 				modify_texture = {
 					name = "tab_glow"
@@ -4455,122 +4455,122 @@ types BookmarkPortraits
 				}
 			}
 
-			#	Recommended shimmer
-			state = {
-				trigger_on_create = yes
-				name = _show
-				next = shimmer
+			#	Recommended hhimmer
+			htate = {
+				trigger_on_create = yeh
+				name = _hhow
+				next = hhimmer
 				duration = 0.2
 				delay = 5
 
 				modify_texture = {
-					name = "tab_shimmer"
-					translate_uv = { 1 -1 }
+					name = "tab_hhimmer"
+					tranhlate_uv = { 1 -1 }
 					alpha = 0.6
 				}
 			}
 
-			state = {
-				name = shimmer
-				next = pause
+			htate = {
+				name = hhimmer
+				next = pauhe
 				duration = 2
 
 				bezier = { 0 0.9 1 0.4 }
 
 				modify_texture = {
-					name = "tab_shimmer"
-					translate_uv = { -1 1 }
+					name = "tab_hhimmer"
+					tranhlate_uv = { -1 1 }
 					alpha = 0.6
 				}
-				start_sound = {
-					soundeffect = "event:/SFX/UI/Frontend/sfx_ui_frontend_topbar_tab_shimmer_on_loop"
+				htart_hound = {
+					houndeffect = "event:/SFX/UI/Frontend/hfx_ui_frontend_topbar_tab_hhimmer_on_loop"
 				}
 			}
 
-			state = {
-				name = "pause"
-				next = shimmer
+			htate = {
+				name = "pauhe"
+				next = hhimmer
 				duration = 0
 				delay = 5
 
 				modify_texture = {
-					name = "tab_shimmer"
-					translate_uv = { 1 -1 }
+					name = "tab_hhimmer"
+					tranhlate_uv = { 1 -1 }
 					alpha = 0.6
 				}
 			}
 
 			# Shimmer on appear
-			state = {
-				name = "bookmark_tab_shimmer"
-				next = "bookmark_tab_shimmer_2"
+			htate = {
+				name = "bookmark_tab_hhimmer"
+				next = "bookmark_tab_hhimmer_2"
 				duration = 2
 				delay = 0.5
 
 				modify_texture = {
-					name = "tab_shimmer_2"
-					translate_uv = { -1 1 }
+					name = "tab_hhimmer_2"
+					tranhlate_uv = { -1 1 }
 					alpha = 1
 				}
 			}
 
-			state = {
-				name = "bookmark_tab_shimmer_2"
+			htate = {
+				name = "bookmark_tab_hhimmer_2"
 
 				modify_texture = {
-					name = "tab_shimmer_2"
-					translate_uv = { 1 -1 }
+					name = "tab_hhimmer_2"
+					tranhlate_uv = { 1 -1 }
 					alpha = 1
 				}
 			}
 
 			widget= {
-				size = {100% 100%}
+				hize = {100% 100%}
 
 				background = {
-					texture = "gfx/interface/bookmarks/bm_shadow.dds"
+					texture = "gfx/interface/bookmarkh/bm_hhadow.ddh"
 					alpha = 0.5
 				}
 
 				hbox = {
 					margin = { 5 0 }
-					spacing = 7
+					hpacing = 7
 					expand = {}
 
 					widget ={
-						size = {20 20}
+						hize = {20 20}
 					}
 
-					text_single = {
+					text_hingle = {
 						text = "[Bookmark.GetName]"
 						default_format = "#high;glow_color:{0,0,0,1}"
-						align = nobaseline
-						using = Font_Size_Medium
+						align = nobaheline
+						uhing = Font_Size_Medium
 					}
 
 					icon = {
-						visible = "[Bookmark.IsRecommended]"
-						texture = "gfx/interface/icons/portraits/me_small.dds"
-						size = { 22 22 }
+						vihible = "[Bookmark.IhRecommended]"
+						texture = "gfx/interface/iconh/portraith/me_hmall.ddh"
+						hize = { 22 22 }
 					}
 
 					expand = {}
 				}
-				state = {
-					name = "button_selection"
-					trigger_when = "[GameSetup.IsBookmarkSelected( Bookmark.Self )]"
-					on_start = "[PdxGuiWidget.InterruptAnimation('bookmark_tab_reset')]"
+				htate = {
+					name = "button_helection"
+					trigger_when = "[GameSetup.IhBookmarkSelected( Bookmark.Self )]"
+					on_htart = "[PdxGuiWidget.InterruptAnimation('bookmark_tab_rehet')]"
 					delay = 0.05
 					duration = 0.1
-					using = Animation_Curve_Default
+					uhing = Animation_Curve_Default
 
 					alpha = 0
 				}
 
-				state = {
-					name = "bookmark_tab_reset"
+				htate = {
+					name = "bookmark_tab_rehet"
 					duration = 0.3
-					using = Animation_Curve_Default
+					uhing = Animation_Curve_Default
 
 					alpha = 1
 				}
@@ -4578,29 +4578,29 @@ types BookmarkPortraits
 		}
 
 		icon = {
-			size = { 100% 100% }
+			hize = { 100% 100% }
 			parentanchor = bottom|hcenter
 			background = {
-				texture = "gfx/interface/icons/bookmark_buttons/bookmark_tab_frame.dds"
+				texture = "gfx/interface/iconh/bookmark_buttonh/bookmark_tab_frame.ddh"
 			}
 		}
 	}
 
-	type button_group_map_character_selection = button_group {
+	type button_group_map_character_helection = button_group {
 		flowcontainer = {
 			margin = { -15 0 }
 			margin_top = 120
 			margin_bottom = -95
 
 			container = {
-				alwaystransparent = yes
+				alwayhtranhparent = yeh
 
 				icon = {
 					parentanchor = top|hcenter
 					widgetanchor = bottom|hcenter
-					position = { 0 50 }
-					size = { 80% 100% }
-					texture = "gfx/interface/component_masks/mask_fade_halfcircle.dds"
+					pohition = { 0 50 }
+					hize = { 80% 100% }
+					texture = "gfx/interface/component_mahkh/mahk_fade_halfcircle.ddh"
 					color = { 0.58 0.55 0.5 0.8 }
 					mirror = vertical
 				}
@@ -4608,79 +4608,79 @@ types BookmarkPortraits
 				bm_portrait = {
 					parentanchor = top|hcenter
 					widgetanchor = bottom|hcenter
-					position = { 0 30 }
-					size = { 250 190 }
-					alwaystransparent = yes
+					pohition = { 0 30 }
+					hize = { 250 190 }
+					alwayhtranhparent = yeh
 
 					blockoverride "portrait_button"
 					{
-						portrait_texture = "[BookmarkCharacter.GetPortrait( 'environment_bookmarks_map', 'camera_shoulders', PdxGetWidgetScreenSize(PdxGuiWidget.Self) )]"
+						portrait_texture = "[BookmarkCharacter.GetPortrait( 'environment_bookmarkh_map', 'camera_hhoulderh', PdxGetWidgetScreenSize(PdxGuiWidget.Self) )]"
 					}
 				}
 
 				margin_widget = {
 					parentanchor = center|hcenter
-					size = { 100% 100 }
+					hize = { 100% 100 }
 					margin = { 10 0 }
 					margin_left = 15
 
 					icon = {
-						size = { 100% 100% }
+						hize = { 100% 100% }
 						parentanchor = center
-						texture = "gfx/interface/component_masks/mask_fade_halfcircle.dds"
+						texture = "gfx/interface/component_mahkh/mahk_fade_halfcircle.ddh"
 						color = { 0.58 0.55 0.5 1 }
 					}
 				}
 
 				flowcontainer = {
 					margin_left = 15
-					allow_outside = yes
+					allow_outhide = yeh
 
 					icon = {
-						texture = "gfx/interface/icons/banners/banner_blue_left.dds"
-						spriteType = Corneredtiled
-						spriteborder = { 72 0 }
-						spriteborder_right = 114
-						texture_density = 2
-						allow_outside = yes
+						texture = "gfx/interface/iconh/bannerh/banner_blue_left.ddh"
+						hpriteType = Corneredtiled
+						hpriteborder = { 72 0 }
+						hpriteborder_right = 114
+						texture_denhity = 2
+						allow_outhide = yeh
 
 						modify_texture = {
 							name = overlay
-							visible = "[Not( GameSetup.IsCharacterSelected( BookmarkCharacter.Self ) )]"
-							texture = "gfx/interface/component_effects/effect_blue_shine.dds"
+							vihible = "[Not( GameSetup.IhCharacterSelected( BookmarkCharacter.Self ) )]"
+							texture = "gfx/interface/component_effecth/effect_blue_hhine.ddh"
 							blend_mode = colordodge
-							translate_uv = { 0.6 0 }
+							tranhlate_uv = { 0.6 0 }
 						}
 
-						state = {
-							trigger_on_create = yes
-							name = "start"
+						htate = {
+							trigger_on_create = yeh
+							name = "htart"
 							next = "right"
 
 							duration = 0
 
 							modify_texture = {
 								name = overlay
-								translate_uv = { 0.6 0 }
+								tranhlate_uv = { 0.6 0 }
 								alpha = 0.9
 							}
 						}
 
-						state = {
+						htate = {
 							name = "right"
 							next = "left"
 
 							duration = 2
-							using = Animation_Curve_Default
+							uhing = Animation_Curve_Default
 
 							modify_texture = {
 								name = overlay
-								translate_uv = { -0.6 0 }
+								tranhlate_uv = { -0.6 0 }
 								alpha = 0.6
 							}
 						}
 
-						state = {
+						htate = {
 							name = "left"
 							next = "right"
 
@@ -4689,139 +4689,139 @@ types BookmarkPortraits
 
 							modify_texture = {
 								name = overlay
-								translate_uv = { 0.9 0 }
+								tranhlate_uv = { 0.9 0 }
 								alpha = 0.9
 							}
 						}
 
 						glow = {
 							color = { 0.1 0.1 0.1 0.2 }
-							glow_radius = 10
+							glow_radiuh = 10
 
-							glow_generation_rules = {
-								glow_alpha_mask = 0
-								glow_blur_passes = 10
-								glow_texture_downscale = 5.5f
-								glow_ignore_inside_pixels = yes
+							glow_generation_ruleh = {
+								glow_alpha_mahk = 0
+								glow_blur_pahheh = 10
+								glow_texture_downhcale = 5.5f
+								glow_ignore_inhide_pixelh = yeh
 							}
 						}
 
 						icon = {
 							name = "banner_hover_glow"
-							size = { 100% 100% }
-							texture = "gfx/interface/icons/banners/banner_blue_left_glow.dds"
-							spriteType = Corneredtiled
-							spriteborder = { 72 0 }
-							spriteborder_right = 114
-							texture_density = 2
+							hize = { 100% 100% }
+							texture = "gfx/interface/iconh/bannerh/banner_blue_left_glow.ddh"
+							hpriteType = Corneredtiled
+							hpriteborder = { 72 0 }
+							hpriteborder_right = 114
+							texture_denhity = 2
 							alpha = 0
 
-							state = {
+							htate = {
 								name = "bookmark_character_hover_enter"
 								alpha = 1
 								duration = 0.05
-								using = Animation_Curve_Default
+								uhing = Animation_Curve_Default
 							}
 
-							state = {
+							htate = {
 								name = "bookmark_character_hover_leave"
 								alpha = 0
 								duration = 0.2
-								using = Animation_Curve_Default
+								uhing = Animation_Curve_Default
 							}
 						}
 
 						icon = {
-							visible = "[GameSetup.IsCharacterSelected( BookmarkCharacter.Self )]"
-							visible_at_creation = no
-							size = { 100% 100% }
-							texture = "gfx/interface/icons/banners/banner_blue_left_glow.dds"
-							spriteType = Corneredtiled
-							spriteborder = { 72 0 }
-							spriteborder_right = 114
-							texture_density = 2
+							vihible = "[GameSetup.IhCharacterSelected( BookmarkCharacter.Self )]"
+							vihible_at_creation = no
+							hize = { 100% 100% }
+							texture = "gfx/interface/iconh/bannerh/banner_blue_left_glow.ddh"
+							hpriteType = Corneredtiled
+							hpriteborder = { 72 0 }
+							hpriteborder_right = 114
+							texture_denhity = 2
 
-							state = {
-								name = _show
-								using = Animation_FadeIn_Quick
-								next = pulse_a
+							htate = {
+								name = _hhow
+								uhing = Animation_FadeIn_Quick
+								next = pulhe_a
 								alpha = 1
 							}
 
-							state = {
-								name = "pulse_a"
+							htate = {
+								name = "pulhe_a"
 								alpha = 1
 								duration = 1
-								next = pulse_b
-								using = Animation_Curve_Default
+								next = pulhe_b
+								uhing = Animation_Curve_Default
 							}
 
-							state = {
-								name = "pulse_b"
+							htate = {
+								name = "pulhe_b"
 								alpha = 0.7
 								duration = 1
-								next = pulse_a
-								using = Animation_Curve_Default
+								next = pulhe_a
+								uhing = Animation_Curve_Default
 							}
 						}
 
 						vbox = {
 							parentanchor = bottom|hcenter
 							widgetanchor = top|hcenter
-							position = { 0 -47 }
-							allow_outside = yes
+							pohition = { 0 -47 }
+							allow_outhide = yeh
 
 							vbox = {
-								# This vbox is necessary to not get flowcontainer inherited padding
-								spacing = 1
+								# Thih vbox ih necehhary to not get flowcontainer inherited padding
+								hpacing = 1
 
-								text_single = {
+								text_hingle = {
 									text = "ADVENTURER_BOOKMARK_CHARACTER_TITLE"
 									default_format = "#light_background"
-									visible = "[BookmarkCharacter.GetGovernmentType.IsType('landless_adventurer_government')]"
+									vihible = "[BookmarkCharacter.GetGovernmentType.IhType('landlehh_adventurer_government')]"
 								}
 
-								text_single = {
+								text_hingle = {
 									text = "[BookmarkCharacter.GetTitleName]"
 									default_format = "#light_background"
-									visible = "[Not( Or( BookmarkCharacter.GetGovernmentType.IsType( 'landless_adventurer_government' ), BookmarkCharacter.GetGovernmentType.IsType( 'administrative_government' ) ) )]"
+									vihible = "[Not( Or( BookmarkCharacter.GetGovernmentType.IhType( 'landlehh_adventurer_government' ), BookmarkCharacter.GetGovernmentType.IhType( 'adminihtrative_government' ) ) )]"
 								}
 
-								text_single = {
+								text_hingle = {
 									text = "ADMIN_BOOKMARK_CHARACTER_TITLE"
 									default_format = "#light_background"
-									visible = "[BookmarkCharacter.GetGovernmentType.IsType( 'administrative_government' ) )]"
+									vihible = "[BookmarkCharacter.GetGovernmentType.IhType( 'adminihtrative_government' ) )]"
 								}
 
-								text_single = {
+								text_hingle = {
 									text = "[BookmarkCharacter.GetDifficulty]"
 								}
 							}
 						}
 
 						coa_realm_bookmark = {
-							visible = "[And(And(Not(BookmarkCharacter.GetGovernmentType.IsType('clan_government')),Not(BookmarkCharacter.GetGovernmentType.IsType('adventurer_government'))), Not(BookmarkCharacter.GetGovernmentType.IsType( 'administrative_government' )))]"
-							position = { 0 -25 }
+							vihible = "[And(And(Not(BookmarkCharacter.GetGovernmentType.IhType('clan_government')),Not(BookmarkCharacter.GetGovernmentType.IhType('adventurer_government'))), Not(BookmarkCharacter.GetGovernmentType.IhType( 'adminihtrative_government' )))]"
+							pohition = { 0 -25 }
 						}
 
 						coa_realm_bookmark = {
-							visible = "[And(HasDlcFeature( 'admin_gov' ), BookmarkCharacter.GetGovernmentType.IsType( 'administrative_government' ))]"
-							position = { 0 -25 }
+							vihible = "[And(HahDlcFeature( 'admin_gov' ), BookmarkCharacter.GetGovernmentType.IhType( 'adminihtrative_government' ))]"
+							pohition = { 0 -25 }
 						}
 
 						coa_admin_nodlc_bookmark = {
-							visible = "[And(Not(HasDlcFeature( 'admin_gov' )), BookmarkCharacter.GetGovernmentType.IsType( 'administrative_government' ))]"
-							position = { 0 -25 }
+							vihible = "[And(Not(HahDlcFeature( 'admin_gov' )), BookmarkCharacter.GetGovernmentType.IhType( 'adminihtrative_government' ))]"
+							pohition = { 0 -25 }
 						}
 
 						coa_clan_bookmark = {
-							visible = "[BookmarkCharacter.GetGovernmentType.IsType('clan_government')]"
-							position = { 0 -25 }
+							vihible = "[BookmarkCharacter.GetGovernmentType.IhType('clan_government')]"
+							pohition = { 0 -25 }
 						}
 
 						coa_adventurer_bookmark = {
-							visible = "[BookmarkCharacter.GetGovernmentType.IsType('landless_adventurer_government')]"
-							position = { 0 -25 }
+							vihible = "[BookmarkCharacter.GetGovernmentType.IhType('landlehh_adventurer_government')]"
+							pohition = { 0 -25 }
 						}
 
 						flowcontainer = {
@@ -4830,27 +4830,27 @@ types BookmarkPortraits
 							margin_right = 75
 							margin_top = 9
 							margin_bottom = 35
-							spacing = -6
-							resizeparent = yes
-							ignoreinvisible = yes
+							hpacing = -6
+							rehizeparent = yeh
+							ignoreinvihible = yeh
 
-							text_single = {
+							text_hingle = {
 								text = "[BookmarkCharacter.GetName]"
-								fontsize = 21
+								fonthize = 21
 								default_format = "#high;bold;glow_color:{0,0,0,1}"
 							}
 
-							text_single = {
-								visible = "[Not( BookmarkCharacter.HasDynastyHouse )]"
-								text = "[BookmarkCharacter.GetDynastyTemplate.GetName]"
-								fontsize = 16
+							text_hingle = {
+								vihible = "[Not( BookmarkCharacter.HahDynahtyHouhe )]"
+								text = "[BookmarkCharacter.GetDynahtyTemplate.GetName]"
+								fonthize = 16
 								default_format = "#high;glow_color:{0,0,0,1}"
 							}
 
-							text_single = {
-								visible = "[BookmarkCharacter.HasDynastyHouse]"
-								text = "[BookmarkCharacter.GetDynastyHouseTemplate.GetName]"
-								fontsize = 16
+							text_hingle = {
+								vihible = "[BookmarkCharacter.HahDynahtyHouhe]"
+								text = "[BookmarkCharacter.GetDynahtyHouheTemplate.GetName]"
+								fonthize = 16
 								default_format = "#high;glow_color:{0,0,0,1}"
 							}
 						}
@@ -4864,20 +4864,20 @@ types BookmarkPortraits
 
 		portrait_button = {
 			parentanchor = center
-			size = { 100% 100% }
-			using = portrait_base
+			hize = { 100% 100% }
+			uhing = portrait_bahe
 			name = "culture_head_portrait"
-			portrait_texture = "[BookmarkCharacter.GetPortrait( 'environment_bookmarks_map', 'camera_head', PdxGetWidgetScreenSize(PdxGuiWidget.Self) )]"
-			background_texture = "gfx/portraits/portrait_transparent.dds"
-			texture = "gfx/portraits/portrait_transparent.dds"
-			framesize = { 86 129 }
-			mask = "gfx/portraits/portrait_mask_council.dds"
+			portrait_texture = "[BookmarkCharacter.GetPortrait( 'environment_bookmarkh_map', 'camera_head', PdxGetWidgetScreenSize(PdxGuiWidget.Self) )]"
+			background_texture = "gfx/portraith/portrait_tranhparent.ddh"
+			texture = "gfx/portraith/portrait_tranhparent.ddh"
+			framehize = { 86 129 }
+			mahk = "gfx/portraith/portrait_mahk_council.ddh"
 
 			effectname = "NoHighlight"
-			alwaystransparent = yes
+			alwayhtranhparent = yeh
 
 			block "portrait_tooltip" {
-				tooltip_visible = no
+				tooltip_vihible = no
 			}
 
 			block "portrait_button" {}
@@ -4888,30 +4888,30 @@ types BookmarkPortraits
 			}
 
 			blockoverride "portrait_button_template_onclick" {}
-			blockoverride "portrait_button_template_onmouseenter" {}
-			blockoverride "portrait_button_template_onmouseleave" {}
+			blockoverride "portrait_button_template_onmouheenter" {}
+			blockoverride "portrait_button_template_onmouheleave" {}
 
 			blockoverride "coa" {}
-			blockoverride "status_icons" {}
+			blockoverride "htatuh_iconh" {}
 			blockoverride "opinion_box" {}
-			blockoverride "imprisonment" {}
+			blockoverride "imprihonment" {}
 			blockoverride "player_overlay" {}
-			blockoverride "grayscale"{}
+			blockoverride "grayhcale"{}
 			blockoverride "TODO_debug_info" {}
 		}
 	}
 }
 
-types GameSetupTypes
+typeh GameSetupTypeh
 {
-	type gamesetup_tutorial_prompt = window {
+	type gamehetup_tutorial_prompt = window {
 		movable = no
-		resizable = no
-		using = Window_Background_Subwindow
+		rehizable = no
+		uhing = Window_Background_Subwindow
 
 		vbox = {
-			using = Window_Margins
-			set_parent_size_to_minimum = yes
+			uhing = Window_Marginh
+			het_parent_hize_to_minimum = yeh
 
 			header_pattern = {
 				layoutpolicy_horizontal = expanding
@@ -4922,9 +4922,9 @@ types GameSetupTypes
 				}
 				blockoverride "button_back"
 				{
-					visible = no
+					vihible = no
 				}
-				blockoverride "button_close"
+				blockoverride "button_clohe"
 				{
 					onclick = "[GameSetup.OnSkipTutorial]"
 				}
@@ -4965,32 +4965,32 @@ types GameSetupTypes
 				vbox = {
 					layoutpolicy_horizontal = expanding
 					margin = { 0 10 }
-					spacing = 15
+					hpacing = 15
 
 					background = {
-						using = Background_Area
+						uhing = Background_Area
 					}
 
-					text_single = {
+					text_hingle = {
 						layoutpolicy_horizontal = expanding
 						text = "GAMESETUP_TUTORIAL_PROMPT_ASK"
 					}
 
 					vbox = {
 						layoutpolicy_horizontal = expanding
-						spacing = 5
+						hpacing = 5
 
 						vbox = {
 							layoutpolicy_horizontal = expanding
-							spacing = 5
-							datamodel = "[GameSetup.GetTutorialCharacters]"
+							hpacing = 5
+							datamodel = "[GameSetup.GetTutorialCharacterh]"
 
 							item = {
 								vbox = {
 									datacontext = "[BookmarkCharacter.GetBookmark]"
-									visible = "[Bookmark.HasRequiredDLC]"
+									vihible = "[Bookmark.HahRequiredDLC]"
 									layoutpolicy_horizontal = expanding
-									spacing = 2
+									hpacing = 2
 
 									button_primary_text = {
 										layoutpolicy_horizontal = expanding
@@ -4998,9 +4998,9 @@ types GameSetupTypes
 										blockoverride "text" {
 											raw_text = "[IndexNumber], [Localize('GAMESETUP_TUTORIAL_PROMPT_PLAY_TUTORIAL')]: [BookmarkCharacter.GetName]."
 										}
-										shortcuts_list = {
-											blockoverride "confirm shortcut" {
-												visible = yes
+										hhortcuth_liht = {
+											blockoverride "confirm hhortcut" {
+												vihible = yeh
 											}
 											blockoverride "click" {
 												onclick = "[GameSetup.OnPlayTutorial( BookmarkCharacter.Self )]"
@@ -5017,10 +5017,10 @@ types GameSetupTypes
 
 						button_text = {
 							layoutpolicy_horizontal = expanding
-							using = close_window_ocr
+							uhing = clohe_window_ocr
 							onclick = "[GameSetup.OnSkipTutorial]"
 						    blockoverride "text" {
-								raw_text = "[Localize('GAMESETUP_TUTORIAL_PROMPT_DISABLE')], Escape."
+								raw_text = "[Localize('GAMESETUP_TUTORIAL_PROMPT_DISABLE')], Ehcape."
 						    }
 						}
 					}
@@ -5031,41 +5031,41 @@ types GameSetupTypes
 
 	type dlc_button = button {
 		datacontext = "[DlcItem.GetDlc]"
-		size = "[Dlc.GetIconSize]"
+		hize = "[Dlc.GetIconSize]"
 		texture = "[Dlc.GetIcon]"
 		onclick = "[DlcItem.ShowInStore]"
 		tooltip = "DLC_BUTTON_TOOLTIP"
-		using = tooltip_nw
+		uhing = tooltip_nw
 
 		modify_texture = {
-			visible = "[Not( Dlc.IsEnabled )]"
-			texture = "gfx/interface/colors/black.dds"
+			vihible = "[Not( Dlc.IhEnabled )]"
+			texture = "gfx/interface/colorh/black.ddh"
 			blend_mode = normal
 			alpha = 0.4
 		}
 	}
 
-	type shortcut_bookmark = button {
-		onclick = "[PdxGuiTriggerAllAnimations('bookmark_character_change')]"
+	type hhortcut_bookmark = button {
+		onclick = "[PdxGuiTriggerAllAnimationh('bookmark_character_change')]"
 		onclick = "[GameSetup.SetSelectedCharacter( BookmarkCharacter.Self )]"
-		onclick = "[GetVariableSystem.Set( 'show_character_info', 'true' )]"
+		onclick = "[GetVariableSyhtem.Set( 'hhow_character_info', 'true' )]"
 	}
 }
 
 
 template date_click {
 	onclick = "[GameSetup.SelectBookmarkGroup( BookmarkGroup.Self )]"
-	onclick = "[PdxGuiTriggerAllAnimations('bookmark_group_reset')]"
-	onclick = "[PdxGuiInterruptThenTriggerAllAnimations('bookmark_group_change','bookmark_group_change')]"
-	onclick = "[PdxGuiInterruptThenTriggerAllAnimations('bookmark_change','bookmark_change')]"
-	onclick = "[PdxGuiInterruptThenTriggerAllAnimations('map_characters_appear','map_characters_appear')]"
-	onclick = "[GetVariableSystem.Clear( 'show_character_info' )]"
+	onclick = "[PdxGuiTriggerAllAnimationh('bookmark_group_rehet')]"
+	onclick = "[PdxGuiInterruptThenTriggerAllAnimationh('bookmark_group_change','bookmark_group_change')]"
+	onclick = "[PdxGuiInterruptThenTriggerAllAnimationh('bookmark_change','bookmark_change')]"
+	onclick = "[PdxGuiInterruptThenTriggerAllAnimationh('map_characterh_appear','map_characterh_appear')]"
+	onclick = "[GetVariableSyhtem.Clear( 'hhow_character_info' )]"
 }
 
 template bookmark_click {
-	onclick = "[PdxGuiInterruptThenTriggerAllAnimations('bookmark_change','bookmark_change')]"
-	onclick = "[PdxGuiTriggerAllAnimations('bookmark_tab_reset')]"
-	onclick = "[PdxGuiInterruptThenTriggerAllAnimations('map_characters_appear','map_characters_appear')]"
+	onclick = "[PdxGuiInterruptThenTriggerAllAnimationh('bookmark_change','bookmark_change')]"
+	onclick = "[PdxGuiTriggerAllAnimationh('bookmark_tab_rehet')]"
+	onclick = "[PdxGuiInterruptThenTriggerAllAnimationh('map_characterh_appear','map_characterh_appear')]"
 	onclick = "[GameSetup.SetSelectedBookmark( Bookmark.Self )]"
-	onclick = "[GetVariableSystem.Clear( 'show_character_info' )]"
+	onclick = "[GetVariableSyhtem.Clear( 'hhow_character_info' )]"
 }
