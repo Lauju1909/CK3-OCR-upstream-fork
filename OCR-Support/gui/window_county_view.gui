@@ -2210,7 +2210,7 @@ window = {
 								button_text = {
 									datacontext = "[Scope.GetProvince.GetHolding]"
 									blockoverride "text" {
-										raw_text = "[AddTextIf(Not(Holding.IsEmpty), Concatenate(Holding.GetPrimaryBuildingType.GetTypeName, ' '))][Holding.GetNameNoTooltip],"
+										raw_text = "[AddTextIf(Not(Holding.IsEmpty), Concatenate(Holding.GetType.GetName, ' '))][Holding.GetNameNoTooltip],"
 									}
 									blockoverride "pre" {
 										spacing = 3
@@ -2575,9 +2575,9 @@ window = {
 									raw_text = "[GetDataModelSize(HoldingView.GetCountyModifiers)] [Localize('ocr_gui_1058')]"
 								}
 
-								dynamicgridbox = {
-									datamodel_wrap = 3
+								vbox = {
 									datamodel = "[HoldingView.GetCountyModifiers]"
+									spacing = 2
 
 									item = {
 										modifier_item_ocr = {}
@@ -3505,7 +3505,7 @@ window = {
 								button_text = {
 									datacontext = "[Scope.GetProvince.GetHolding]"
 									blockoverride "text" {
-										raw_text = "[AddTextIf(Not(Holding.IsEmpty), Concatenate(Holding.GetPrimaryBuildingType.GetTypeName, ' '))][Holding.GetNameNoTooltip],"
+										raw_text = "[AddTextIf(Not(Holding.IsEmpty), Concatenate(Holding.GetType.GetName, ' '))][Holding.GetNameNoTooltip],"
 									}
 									blockoverride "pre" {
 										spacing = 3
@@ -3839,7 +3839,7 @@ window = {
 	name = "holding_tracks_view"
 	size = { 100% 100% }
 	movable = no
-	layer = middle
+	layer = top
 	datacontext = "[HoldingView.GetHolder]"
 	alwaystransparent = yes
 
@@ -3867,14 +3867,12 @@ window = {
 				blockoverride "button_close"
 				{
 					onclick = "[HoldingView.CloseTracksView]"
-					onclick = "[HoldingView.CloseSubwindows]"
 				}
 			}
 
 			button = {
 				using = close_window_ocr
 				onclick = "[HoldingView.CloseTracksView]"
-				onclick = "[HoldingView.CloseSubwindows]"
 			}
 		}
 		blockoverride "ocr_content" {
@@ -4165,7 +4163,7 @@ window = {
 											}
 											blockoverride "disabled" {
 												visible = "[Not(GUITrackItem.CanConstructNextBuilding)]"
-												tooltip = "[GUITrackItem.GetNextBuildingTooltip]"
+												tooltip = "[GUITrackItem.GetNextBuildingTooltip( GetPlayer.Self )]"
 
 											}
 											blockoverride "hotkey" {
@@ -4180,7 +4178,7 @@ window = {
 											autoresize = yes
 											max_width = 700
 											visible = "[And(GUITrackItem.HasNextBuilding, Not(GUITrackItem.CanConstructNextBuilding))]"
-											raw_text = "[Select_CString(Not(StringIsEmpty(GUITrackItem.GetSelectedBuildingBlockReasons)), GUITrackItem.GetSelectedBuildingBlockReasons, GUITrackItem.GetNextBuildingTooltip)]"
+											raw_text = "[Select_CString(Not(StringIsEmpty(GUITrackItem.GetSelectedBuildingBlockReasons)), GUITrackItem.GetSelectedBuildingBlockReasons, GUITrackItem.GetNextBuildingTooltip( GetPlayer.Self ))]"
 										}
 										hbox = {
 											layoutpolicy_horizontal = expanding
@@ -4314,12 +4312,11 @@ window = {
 											layoutpolicy_horizontal = expanding
 
 											text_multi = {
-												datacontext = "[HoldingView.GetProvince.GetCounty.GetCulture]"
 												layoutpolicy_horizontal = expanding
 												autoresize = yes
 												max_width = 700
 												min_width = 330
-												raw_text = "[Localize('ocr_gui_1107')] [GUITrackItem.GetNextBuilding.GetEffectDescriptionAtProvinceWithoutNeedsOrMarketEffect( GetPlayer.Self, HoldingView.GetProvince )]"
+												raw_text = "[GUITrackItem.GetNextBuildingTooltip( GetPlayer.Self )]"
 											}
 
 											expand = {}
@@ -4458,12 +4455,11 @@ window = {
 											layoutpolicy_horizontal = expanding
 
 											text_multi = {
-												datacontext = "[HoldingView.GetProvince.GetCounty.GetCulture]"
 												layoutpolicy_horizontal = expanding
 												autoresize = yes
 												max_width = 700
 												min_width = 330
-												raw_text = "[Localize('ocr_gui_1107')] [GUITrackItem.GetSelectedBuilding.GetEffectDescriptionAtProvinceWithoutNeedsOrMarketEffect( GetPlayer.Self, HoldingView.GetProvince )]"
+												raw_text = "[GUITrackItem.GetCurrentBuildingTooltip]"
 											}
 
 											expand = {}
@@ -5128,7 +5124,7 @@ types OCR {
 	type building_in_vassal_warning_hbox = hbox
 	{
 		name = "vassal_warning"
-		visible = "[Not( ObjectsEqual( HoldingView.GetHolder, GetPlayer ) )]"
+		visible = "[And( Not( ObjectsEqual( HoldingView.GetHolder, GetPlayer ) ), HoldingView.GetHolder.IsVassalOf( GetPlayer ) )]"
 		layoutpolicy_horizontal = expanding
 		margin = { 5 0 }
 
@@ -5493,7 +5489,7 @@ types CountyViewTypes
 	type building_in_vassal_warning_hbox = hbox
 	{
 		name = "vassal_warning"
-		visible = "[Not( ObjectsEqual( HoldingView.GetHolder, GetPlayer ) )]"
+		visible = "[And( Not( ObjectsEqual( HoldingView.GetHolder, GetPlayer ) ), HoldingView.GetHolder.IsVassalOf( GetPlayer ) )]"
 
 		coa_title_tiny = {
 			datacontext = "[HoldingView.GetHolder.GetPrimaryTitle]"

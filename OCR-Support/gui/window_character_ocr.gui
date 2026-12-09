@@ -2432,6 +2432,27 @@ types OCR {
 							}
 						}
 
+						flowcontainer = {
+							ignoreinvisible = yes
+							spacing = 3
+							visible = "[Character.HasTreasury]"
+
+							text_single = {
+								raw_text = "[treasury|E]: [Character.GetTreasury|0]."
+							}
+						}
+
+						flowcontainer = {
+							ignoreinvisible = yes
+							spacing = 3
+							visible = "[Character.ShouldShowMerit]"
+
+							text_single = {
+								tooltip = "[Character.GetMeritTooltipWithBalance]"
+								raw_text = "[merit|E]: [Character.GetTotalMerit|0], [Character.GetMeritBalance|1=] [Localize('ocr_gui_per_month')], [merit_level|E]: [GetMeritLevelShortNameNoTooltip( Character.GetMeritLevel )] ([Character.GetMeritProgressTowardNextLevel|0]%)."
+							}
+						}
+
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							using = agot_char_legitimacy

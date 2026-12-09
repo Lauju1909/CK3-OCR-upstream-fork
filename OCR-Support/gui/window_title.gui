@@ -642,7 +642,7 @@ window = {
 
 								text_multi = {
 									visible = "[TitleViewWindow.GetTitle.HasHolder]"
-									raw_text = "[TitleViewWindow.GetSuccessionDescription]."
+									raw_text = "[Title.GetSuccessionDescription]."
 									layoutpolicy_horizontal = expanding
 									max_width = 570
 									autoresize = yes
@@ -1056,7 +1056,7 @@ window = {
 												onclick = "[ToggleGameViewData( 'title_appointment', Title.GetID )]"
 												shortcut = mapmode_culture_secondary
 												blockoverride "text" {
-													raw_text = "TITLE_VIEW_APPOINTMENT"
+													text = "TITLE_VIEW_APPOINTMENT"
 												}
 												blockoverride "extra" {
 													comma = {}
@@ -1088,7 +1088,7 @@ window = {
 														visible = "[Not(Character.IsPlayerInteractionValid('influence_candidacy_interaction'))]"
 													}
 													blockoverride "text" {
-														raw_text = "ADMIN_VASSAL_DETAILS_VOTE_FOR_SUCCESSOR_BUTTON"
+														text = "ADMIN_VASSAL_DETAILS_VOTE_FOR_SUCCESSOR_BUTTON"
 													}
 													blockoverride "extra" {
 														comma = {}
@@ -1119,7 +1119,7 @@ window = {
 														visible = "[Not(Character.IsPlayerInteractionValid('influence_candidacy_interaction'))]"
 													}
 													blockoverride "text" {
-														raw_text = "ADMIN_VASSAL_DETAILS_VOTE_FOR_SUCCESSOR_BUTTON"
+														text = "ADMIN_VASSAL_DETAILS_VOTE_FOR_SUCCESSOR_BUTTON"
 													}
 													blockoverride "extra" {
 														comma = {}
