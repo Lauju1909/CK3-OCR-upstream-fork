@@ -274,8 +274,8 @@
 		, = {}
 
 		text_single = {
-			text = "[CourtPosition.GetSalaryText]"
-			tooltip = "[CourtPosition.GetSalaryBreakdownTooltip]"
+			text = "[CourtPosition.GetEmployerSalaryText]"
+			tooltip = "[CourtPosition.GetEmployerSalaryBreakdownTooltip]"
 		}
 
 		dot_l = {}

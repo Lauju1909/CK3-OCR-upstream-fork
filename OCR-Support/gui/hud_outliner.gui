@@ -2142,7 +2142,7 @@ types Outliner {
 
 				flowcontainer = {
 					ignoreinvisible = yes
-					visible = "[Holding.IsConstructionInProgress]"
+					visible = "[Holding.IsHoldingConstructionInProgress]"
 					text_single = {
 						max_width = 300
 						name = "construction_name"
@@ -2157,14 +2157,14 @@ types Outliner {
 
 					flowcontainer = {
 						ignoreinvisible = yes
-						visible = "[Not(Holding.IsConstructionInProgress)]"
+						visible = "[Not(Holding.IsHoldingConstructionInProgress)]"
 
 						text_single = {
 							visible = "[GreaterThan_CFixedPoint(Holding.GetProvince.MakeScope.ScriptValue('free_building_slots_sval'), '(CFixedPoint)0')]"
 							raw_text = "[Holding.GetProvince.MakeScope.ScriptValue('free_building_slots_sval')] [Localize('ocr_gui_0353')]"
 						}
 					}
-					# visible = "[Not(Holding.IsConstructionInProgress)]"
+					# visible = "[Not(Holding.IsHoldingConstructionInProgress)]"
 
 					flowcontainer = {
 						ignoreinvisible = yes
@@ -2183,7 +2183,7 @@ types Outliner {
 
 					flowcontainer = {
 						spacing = 3
-						visible = "[And( Not( Holding.IsConstructionInProgress ), IsNomad( GetPlayer ) )]"
+						visible = "[And( Not( Holding.IsHoldingConstructionInProgress ), IsNomad( GetPlayer ) )]"
 
 						text_single = {
 							text = "HOLDING_COUNTY_FERTILITY"
@@ -2770,7 +2770,7 @@ types Outliner {
 					progressbar_standard_transparent = {
 						name = "progress_bar"
 						size = { 100% 100% }
-						visible = "[Holding.IsConstructionInProgress]"
+						visible = "[Holding.IsHoldingConstructionInProgress]"
 						value = "[Holding.GetConstructionProgress]"
 						alpha = 0.8
 					}
@@ -2807,7 +2807,7 @@ types Outliner {
 						expand = {}
 
 						hbox = {
-							visible = "[Holding.IsConstructionInProgress]"
+							visible = "[Holding.IsHoldingConstructionInProgress]"
 							text_single = {
 								max_width = 120
 								name = "construction_name"
@@ -2818,7 +2818,7 @@ types Outliner {
 						}
 
 						hbox = {
-							visible = "[Not(Holding.IsConstructionInProgress)]"
+							visible = "[Not(Holding.IsHoldingConstructionInProgress)]"
 
 							text_single = {
 								text = "HOLDING_TAX_VALUE"

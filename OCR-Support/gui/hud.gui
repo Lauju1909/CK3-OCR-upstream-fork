@@ -725,7 +725,6 @@ widget = {
 						texture = "gfx/interface/skinned/hud_maintab/maintab_activities.dds"
 
 						onclick = "[ToggleGameView('activity_list_window')]"
-						shortcut = "activity_list_window"
 						shortcut = "_shift_f9"
 						tooltip = "ACTIVITY_LIST_BUTTON"
 						down = "[IsGameViewOpen('activity_list_window')]"
@@ -1294,7 +1293,6 @@ widget = {
 						texture = "gfx/interface/skinned/hud_maintab/maintab_activities.dds"
 
 						onclick = "[ToggleGameView('activity_list_window')]"
-						shortcut = "activity_list_window"
 						shortcut = "_shift_f9"
 						tooltip = "ACTIVITY_LIST_BUTTON"
 						down = "[IsGameViewOpen('activity_list_window')]"

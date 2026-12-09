@@ -1168,7 +1168,7 @@ window = {
 																		text_single = {
 																			raw_text = "[HoldingItem.GetHolding.GetConstructionProgress|0]%."
 																		}
-																		visible = "[HoldingItem.GetHolding.IsConstructionInProgress]"
+																		visible = "[HoldingItem.GetHolding.IsHoldingConstructionInProgress]"
 																	}
 
 																    expand = { }
@@ -1196,7 +1196,7 @@ window = {
 																	blockoverride "text" {
 																		margin_left = -3
 																		raw_text = "[HoldingItem.GetBarony.GetNameNoTierNoTooltip],"
-																		visible = "[Not(Or(HoldingItem.GetHolding.CanConstructAnyBuilding(GetPlayer), HoldingItem.GetHolding.IsConstructionInProgress))]"
+																		visible = "[Not(Or(HoldingItem.GetHolding.CanConstructAnyBuilding(GetPlayer), HoldingItem.GetHolding.IsHoldingConstructionInProgress))]"
 																		align = left
 																	}
 																	blockoverride "extra" {
@@ -1205,7 +1205,7 @@ window = {
 																			visible = "[HoldingItem.GetHolding.CanConstructAnyBuilding(GetPlayer)]"
 																		}
 																		text_single = {
-																			visible = "[HoldingItem.GetHolding.IsConstructionInProgress]"
+																			visible = "[HoldingItem.GetHolding.IsHoldingConstructionInProgress]"
 																			raw_text = "[Localize('ocr_gui_1481')] [HoldingItem.GetHolding.GetConstructionProgress|0]%."
 																		}
 																	}
