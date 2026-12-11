@@ -3038,3 +3038,4 @@
  ocr_gui_trp_trader:0 "Select trader."
  ocr_gui_trp_create_enter:0 "Create trade route, Enter."
  ocr_gui_trp_discard_esc:0 "Discard, Escape."
+ ocr_gui_house_aspiration_btn:0 "House Aspiration"

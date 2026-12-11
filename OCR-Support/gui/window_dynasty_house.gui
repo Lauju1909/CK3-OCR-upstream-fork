@@ -135,6 +135,16 @@ window = {
 						}
 					}
 
+					button_text = {
+						layoutpolicy_horizontal = expanding
+						visible = "[DynastyHouse.UsesHouseAspirations]"
+						shortcut = _a
+						onclick = "[ToggleGameViewData( 'house_aspiration_window', DynastyHouse.Self )]"
+						blockoverride "text" {
+							raw_text = "[Localize('ocr_gui_house_aspiration_btn')]: [DynastyHouse.GetHouseAspiration.GetName], A."
+						}
+					}
+
 					vbox = {
 						layoutpolicy_horizontal = expanding
 						visible = "[Isnt('house_details')]"
