@@ -93,7 +93,7 @@ window = {
 					shortcut = _s
 					onclick = "[OpenGameView( 'situations' )]"
 					blockoverride "text" {
-						raw_text = "[Localize('SITUATIONS_WINDOW_HEADER')], S."
+						raw_text = "[Localize('ocr_gui_all_situations_s')]"
 					}
 				}
 
