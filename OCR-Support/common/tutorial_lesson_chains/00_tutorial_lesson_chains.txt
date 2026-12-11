@@ -14,13 +14,36 @@
 
 ### PAUSED INTRO TUTORIAL
 
-lesson_chain_basics = { #Welcome, Camera, HUD
+lesson_chain_basics = { #Welcome, Camera, HUD (Ireland / Murchad only)
 	save_progress_in_gamestate = yes
+	trigger = {
+		primary_title = title:d_munster
+	}
 }
+
+# Quick China Tutorial (Qin Guan / All Under Heaven)
+lesson_chain_china = {
+	save_progress_in_gamestate = yes
+	trigger = {
+		primary_title = title:c_nf_qin_79E6_4
+	}
+}
+
+# Quick Ireland Tutorial
+lesson_chain_basics_quick_continued = {
+	save_progress_in_gamestate = yes
+	trigger = {
+		has_character_flag = quick_tutorial_selected
+	}
+}
+
 lesson_chain_basics_map = {
 	save_progress_in_gamestate = yes
 	trigger = {
-		is_tutorial_lesson_chain_completed = lesson_chain_basics
+		OR = {
+			is_tutorial_lesson_chain_completed = lesson_chain_basics
+			has_character_flag = full_tutorial_selected
+		}
 	}
 }
 lesson_chain_basics_characters = {
