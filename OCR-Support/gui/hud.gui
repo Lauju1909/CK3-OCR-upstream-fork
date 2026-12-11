@@ -6992,6 +6992,7 @@ types OCR {
 
 	type button_situation_banner_ocr = button_text {
 		visible = "[Not( Situation.UsesMigration )]"
+		shortcut = "_shift_c"
 		onclick = "[ToggleGameViewData(Situation.GetWindowName, Situation.GetID)]"
 
 		#onmousehierarchyenter = "[HighlightSituation( Situation.Self )]"
@@ -7006,7 +7007,7 @@ types OCR {
 				raw_text = "[Situation.GetType][Localize('ocr_gui_2081')]"
 			}
 			text_single = {
-				raw_text = "[SituationPhase.GetName][Localize('ocr_gui_2082')]"
+				raw_text = "[SituationPhase.GetName][Localize('ocr_gui_2082')][Localize('ocr_gui_shift_c')]"
 			}
 		}
 	}

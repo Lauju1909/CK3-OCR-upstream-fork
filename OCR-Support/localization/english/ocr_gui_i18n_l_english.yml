@@ -3026,3 +3026,4 @@
  ocr_gui_trade_profit_routes:0 "Profit routes:"
  ocr_gui_trade_markets:0 "Relevant trade markets:"
  ocr_gui_trade_no_routes:0 "No active trade routes."
+ ocr_gui_shift_c:0 ", Shift C."
