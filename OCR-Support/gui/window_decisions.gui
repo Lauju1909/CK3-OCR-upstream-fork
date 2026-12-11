@@ -44,7 +44,7 @@
 
 						text_single = {
 							visible = "[Has('decision_tab', 'decision')]"
-							text = "DECISIONS_VIEW_DECISION_TAB_TITLE"
+							text = "DECISIONS_VIEW_TITLE"
 						}
 
 						text_single = {
@@ -88,7 +88,7 @@
 						raw_text = "[Localize('ocr_gui_0991')]"
 					}
 					text_single = {
-						text = "DECISIONS_VIEW_DECISION_TAB_TITLE"
+						text = "DECISIONS_VIEW_TITLE"
 					}
 					, = {}
 					text_single = {
