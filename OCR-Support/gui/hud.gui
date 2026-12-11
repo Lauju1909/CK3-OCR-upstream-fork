@@ -610,6 +610,20 @@ widget = {
 						down = "[IsGameViewOpen('council_window')]"
 					}
 				}
+
+				widget_hud_main_tab = {
+					name = "tab_trade"
+					visible = "[Or( GetPlayer.GetGovernment.HasRule( 'profit_trade_routes' ), GetPlayer.IsLandedRuler )]"
+
+					blockoverride "maintab_button"
+					{
+						texture = "gfx/interface/icons/hud_maintab/maintab_trade.dds"
+						onclick = "[ToggleGameView('trade_window')]"
+						shortcut = "trade_window"
+						tooltip = "TRADE_BUTTON"
+						down = "[IsGameViewOpen('trade_window')]"
+					}
+				}
 			}
 
 			widget = {
@@ -1176,6 +1190,20 @@ widget = {
 						shortcut = "council_window"
 						tooltip = "COUNCIL_BUTTON"
 						down = "[IsGameViewOpen('council_window')]"
+					}
+				}
+
+				widget_hud_main_tab = {
+					name = "tab_trade"
+					visible = "[Or( GetPlayer.GetGovernment.HasRule( 'profit_trade_routes' ), GetPlayer.IsLandedRuler )]"
+
+					blockoverride "maintab_button"
+					{
+						texture = "gfx/interface/icons/hud_maintab/maintab_trade.dds"
+						onclick = "[ToggleGameView('trade_window')]"
+						shortcut = "trade_window"
+						tooltip = "TRADE_BUTTON"
+						down = "[IsGameViewOpen('trade_window')]"
 					}
 				}
 			}
@@ -3450,6 +3478,16 @@ widget = {
 							shortcut = "council_window"
 							onclick = "[Clear('extra_window')]"
 							visible = "[Not( IsLandlessAdventurer( GetPlayer ) )]"
+						}
+
+						button_text = {
+							blockoverride "text" {
+								raw_text = "[Localize('TRADE')], F5."
+							}
+							onclick = "[ToggleGameView('trade_window')]"
+							shortcut = "trade_window"
+							onclick = "[Clear('extra_window')]"
+							visible = "[Or( GetPlayer.GetGovernment.HasRule( 'profit_trade_routes' ), GetPlayer.IsLandedRuler )]"
 						}
 
 						button_text = {

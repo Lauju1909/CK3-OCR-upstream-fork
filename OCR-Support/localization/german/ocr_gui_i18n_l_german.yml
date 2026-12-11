@@ -3022,3 +3022,7 @@
  ocr_gui_play_without_tutorial:0 "Spiel ohne Tutorial (Häuser und Lesezeichen wählen), Enter."
  ocr_gui_play_with_tutorial:0 "Tutorial spielen (Tutorial-Szenario wählen), T."
  ocr_gui_back_to_main:0 "Zurück zum Hauptmenü, Escape."
+ ocr_gui_trade_dist_routes:0 "Verteilungsrouten:"
+ ocr_gui_trade_profit_routes:0 "Gewinnrouten:"
+ ocr_gui_trade_markets:0 "Relevante Handelsmärkte:"
+ ocr_gui_trade_no_routes:0 "Keine aktiven Handelsrouten."
