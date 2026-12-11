@@ -324,24 +324,6 @@
 						}
 					}
 
-					button_text = {
-						blockoverride "text" {
-							raw_text = "GAMESETUP_PLAY_TUTORIAL"
-						}
-						blockoverride "extra" {
-							text_single = {
-								margin_left = -3
-								raw_text = ", T"
-							}
-						}
-						shortcut = map_mode_cultures
-						onclick = "[GameSetup.OnShowTutorialPrompt]"
-						name = "play_tutorial"
-						blockoverride "dot" {
-
-						}
-					}
-
 					flowcontainer = {
 				    ignoreinvisible = yes
 
