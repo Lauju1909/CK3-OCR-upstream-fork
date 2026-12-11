@@ -49,7 +49,7 @@
  lesson_china_decisions_open_prompt: "Öffne die Entscheidungen mit Taste F9"
  lesson_china_decisions_desc: "Das Entscheidungen-Fenster (F9) ist offen!\n\nAufgabe zum Ausprobieren: Wähle die Entscheidung „$tgp_china_study_confucian_classics_decision|V$“ aus und starte dein Studium (du kannst auch Überspringen wählen)."
  lesson_china_stress_desc: "Stark – dein Studium läuft!\n\nDas Studieren erhöht deine [stress|E] (Anspannung). Deinen aktuellen Anspannungswert liest du jederzeit im Charakterfenster (F 1) oder in den Ressourcen (Taste R). Vermeide Stufe 3, indem du rechtzeitig pausierst oder Aktivitäten (Umschalt F9) besuchst."
- lesson_china_schemes_open_desc: "Dein Studium läuft als [scheme|E] (Komplott) im Hintergrund.\n\nAufgabe zum Ausprobieren: Drücke jetzt Taste F7, um das Ränkespiel-Fenster zu öffnen und dein aktives Komplott zu prüfen!"
+ lesson_china_schemes_open_desc: "Dein Studium läuft als [scheme|E] im Hintergrund.\n\nAufgabe zum Ausprobieren: Drücke jetzt Taste F7, um das Ränkespiel-Fenster zu öffnen und dein aktives Komplott zu prüfen!"
  lesson_china_schemes_open_prompt: "Öffne das Ränkespiel-Fenster mit Taste F7"
  lesson_china_schemes_list_desc: "Hier im Ränkespiel-Fenster (F7) siehst du dein aktives [scheme|E] „$study_confucian_classics$“ samt Erfolgschance und Fortschritt.\n\nWenn deine Anspannung zu hoch wird, kannst du das Komplott hier jederzeit abbrechen. Im zweiten Reiter von F7 findest du außerdem Geheimnisse und Druckmittel. Drücke Enter für Weiter."
  lesson_china_ocr_tools: "Wichtige CK3-1.21- & OCR-Tasten"
