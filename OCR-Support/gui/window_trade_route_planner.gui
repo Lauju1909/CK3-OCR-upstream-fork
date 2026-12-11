@@ -13,6 +13,8 @@
 	datacontext = "[TradeRoutePlanner.AccessTraderCharacterList]"
 
 	text_label_center = {
+		visible_at_creation = no
+		visible = "[Is('ocr')]"
 		text = "TRADE_ROUTE_PLANNER_MARKET_STOP_HINT"
 		parentanchor = hcenter
 		align = nobaseline|hcenter
@@ -24,19 +26,13 @@
 
 	state = {
 		name = _show
-
-		using = Animation_FadeIn_Standard
 		using = Sound_WindowShow_Standard
 		using = Sound_TradeRoutePlanner_Snapshot
-		using = Animation_FadeIn_BottomLeft
 	}
 
 	state = {
 		name = _hide
-
-		using = Animation_FadeOut_Standard
 		using = Sound_WindowHide_Standard
-		using = Animation_FadeOut_BottomLeft
 	}
 
 	window_ocr = {
@@ -45,7 +41,7 @@
 			header_text = {
 				layoutpolicy_horizontal = expanding
 				blockoverride "header_text" {
-					raw_text = "[Localize('TRADE_WINDOW_CREATE_ROUTE_BUTTON')]."
+					raw_text = "[Localize('TRADE_WINDOW_CREATE_ROUTE_BUTTON')]"
 				}
 			}
 
@@ -210,6 +206,7 @@
 
 	# bottom right window
 	hbox = {
+		visible_at_creation = no
 		visible = "[And( Is('ocr'), Not(IsRightWindowOpen) )]"
 		expand = {}
 
@@ -250,7 +247,10 @@
 		}
 	}
 
-	window_trade_route_planner_needs = {}
+	window_trade_route_planner_needs = {
+		visible_at_creation = no
+		visible = "[Is('ocr')]"
+	}
 
 	trader_character_list_window = {
 		datacontext = "[TradeRoutePlanner.AccessTraderCharacterList]"
@@ -265,7 +265,8 @@
 
 	# Recommended goods / all goods share one panel. Toggle swaps the list in place. See [TIT-74388]
 	widget = {
-		visible = "[Not( IsLeftWindowOpen )]"
+		visible_at_creation = no
+		visible = "[And( Is('ocr'), Not( IsLeftWindowOpen ) )]"
 		parentanchor = left|bottom
 		position = { -10 10 }
 		alwaystransparent = no

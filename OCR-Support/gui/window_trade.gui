@@ -6,28 +6,23 @@ window = {
 	name = "trade_window"
 	widgetid = "trade_window"
 
-	parentanchor = top|right
+	size = { 100% 100% }
 	movable = no
 	allow_outside = yes
+	alwaystransparent = yes
 	layer = windows_layer
 
 	datacontext = "[GetPlayer]"
 	datacontext = "[TradeWindow.AccessTraderCharacterList]"
 
-	using = Window_Size_MainTab
-
 	state = {
 		name = _show
-		using = Animation_FadeIn_Quick
 		using = Sound_WindowShow_Standard
-		using = Window_Position_MainTab
 	}
 
 	state = {
 		name = _hide
-		using = Animation_FadeOut_Quick
 		using = Sound_WindowHide_Standard
-		using = Window_Position_MainTab_Hide
 	}
 
 	state = {
@@ -236,8 +231,10 @@ window = {
 	}
 
 	margin_widget = {
+		visible_at_creation = no
 		visible = "[Is('ocr')]"
-		size = { 100% 100% }
+		parentanchor = top|right
+		using = Window_Size_MainTab
 		margin = { 0 30 }
 		margin_right = 13
 
