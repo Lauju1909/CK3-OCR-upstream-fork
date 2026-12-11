@@ -312,6 +312,14 @@ ra_legends_1_desc: "[legends|E] sind Erzählungen über berühmte Taten eines [c
 
 ra_legends_3_desc: "Im Fenster $action_reactive_advice_legends$ findest du Grundkosten, Unterhalt, aktive Effekte und die Legendenqualität.\nWähle eine Legende aus der Liste für weitere Details."
 
+### CK3 1.21 & OCR Mastery
+lesson_basics_ck3_121_windows: "Neue CK3-1.21-Fenster und F-Tasten"
+lesson_basics_ck3_121_windows_desc: "Bevor wir die Zeit starten, lernst du noch die wichtigsten Fenster und neuen Tasten seit CK3 1.21 kennen:\n\nF5: Handel (Silk & Silver)\nF6: Hof · F7: Ränkespiel (Komplotte, Druckmittel, Geheimnisse) · F8: Fraktionen\nF9: Entscheidungen – und darin Taste P für Großvorhaben (Great Projects: Beiträge anklicken und mit Enter finanzieren!)\nUmschalt F9: Aktivitäten (Feste, Jagden, Turniere, Pilgerreisen, Prüfungen)\nF10: Enzyklopädie · Riten & Persönliche Überzeugungen findest du im Glaubensfenster.\n\nAufgabe zum Ausprobieren: Drücke jetzt Taste F9, um das Entscheidungen-Fenster zu öffnen (oder wähle Überspringen)!"
+lesson_basics_ck3_121_windows_prompt: "Öffne das Entscheidungen-Fenster mit Taste F9"
+
+lesson_basics_ocr_mastery: "Profi-Tasten der OCR-Mod und DLCs"
+lesson_basics_ocr_mastery_desc: "Hier noch die wichtigsten Komfort-Tasten deiner OCR-Mod zum Merken:\n\nTab: Vorschläge (empfohlene Aktionen).\nUmschalt A: Warnungen (Zifferntasten 1 bis 5 zum Öffnen).\nO: Übersicht (Outliner für Besitztümer, Armeen und angepinnte Charaktere).\nR: Ressourcen (Gold, Prestige, Frömmigkeit, Ruhm, Schatzkammer, Verdienst, Strahlkraft).\nStrg T oder Strg Z: Alle Tooltips im Spiel global aus- oder einblenden.\nUmschalt H: Zeigt jederzeit das komplette Tastenkürzel-Menü.\nZiffernblock 0 bis 9: Funktioniert überall zusätzlich zu den normalen Zifferntasten.\nArmeen in einem Schritt bewegen: Alt Minus (deutsches Skript) bzw. Alt plus Klick-Taste (Universal-EXE) direkt auf dem Ziel.\n\nDLC-Sondertasten: Strg Q (Anwesen oder Lager), J (Verwaltung/Kaiserrat), H (Haus und Hausausrichtung), C (Dynastischer Zyklus), M (Politische Bewegungen), S (Alle Situationen).\n\nDrücke Enter für Weiter!"
+
 
  ra_laamp_contract_move_2_desc: "Wir haben eine Grafschaft geöffnet, die etwas weiter von deinem aktuellen [camp|E] entfernt liegt.\n\nDu kannst die [travel|E] direkt aus der [county|E]-Ansicht zu jeder ausgewählten [barony|E] der Grafschaft planen."
 

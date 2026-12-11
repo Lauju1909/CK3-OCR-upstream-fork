@@ -1,5 +1,6 @@
 ﻿window = {
 	name = "decisions_view"
+	widgetid = "decisions_view"
 	layer = windows_layer
 	movable = no
 

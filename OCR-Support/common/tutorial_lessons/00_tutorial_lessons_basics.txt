@@ -1103,18 +1103,76 @@ lesson_basics_war = {
 	}
 }
 
-### XVIII - Unpause...
+### XVIII - CK3 1.21 Features, OCR Mastery & Unpause...
 lesson_basics_unpause = {
 	chain = lesson_chain_basics_unpause
 
-	# How to unpause + effects of that...
-	lesson_basics_pausing_2 = {
-		text = "lesson_basics_pausing_2_desc"
-		header_info = "lesson_step_1_of_2"
+	# Interactive CK3 1.21+ Windows & Shortcuts
+	lesson_basics_ck3_121_windows = {
+		text = "lesson_basics_ck3_121_windows_desc"
+		header_info = "lesson_step_1_of_4"
 		force_pause_game = yes
 
 		effect = {
 			close_all_views = yes
+		}
+
+		gui_transition = {
+			button_id = "skip"
+			button_text = "tutorial_lesson_button_skip"
+			target = lesson_basics_ocr_mastery
+		}
+
+		trigger_transition = {
+			button_id = "next"
+			button_text = "tutorial_lesson_button_next"
+			target = lesson_basics_ocr_mastery
+			trigger = {
+				custom_tooltip = {
+					text = "lesson_basics_ck3_121_windows_prompt"
+					is_widgetid_open = "decisions_view"
+				}
+			}
+		}
+	}
+
+	# OCR Mod Power Tools & DLC Hotkeys
+	lesson_basics_ocr_mastery = {
+		text = "lesson_basics_ocr_mastery_desc"
+		header_info = "lesson_step_2_of_4"
+		force_pause_game = yes
+
+		effect = {
+			close_all_views = yes
+		}
+
+		gui_transition = {
+			button_id = "back"
+			button_text = "tutorial_lesson_button_back"
+			target = lesson_basics_ck3_121_windows
+		}
+
+		gui_transition = {
+			button_id = "next"
+			button_text = "tutorial_lesson_button_next"
+			target = lesson_basics_pausing_2
+		}
+	}
+
+	# How to unpause + effects of that...
+	lesson_basics_pausing_2 = {
+		text = "lesson_basics_pausing_2_desc"
+		header_info = "lesson_step_3_of_4"
+		force_pause_game = yes
+
+		effect = {
+			close_all_views = yes
+		}
+
+		gui_transition = {
+			button_id = "back"
+			button_text = "tutorial_lesson_button_back"
+			target = lesson_basics_ocr_mastery
 		}
 
 		gui_transition = {
@@ -1132,7 +1190,7 @@ lesson_basics_unpause = {
 	# How to unpause + effects of that...
 	lesson_basics_pausing_3 = {
 		text = "lesson_basics_pausing_3_desc"
-		header_info = "lesson_step_2_of_2"
+		header_info = "lesson_step_4_of_4"
 		force_pause_game = no
 
 		gui_transition = {

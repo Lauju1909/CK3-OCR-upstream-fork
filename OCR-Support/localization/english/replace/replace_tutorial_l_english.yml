@@ -312,6 +312,14 @@ ra_legends_1_desc: "[legends|E] are tales of famous deeds a [character|E] perfor
 
 ra_legends_3_desc: "Information included in the $action_reactive_advice_legends$ panel includes base cost, maintenance, active effects and Legend Quality.\nSelect a legend from the list to see more details."
 
+### CK3 1.21 & OCR Mastery
+lesson_basics_ck3_121_windows: "CK3 1.21 Windows and Updated F-Keys"
+lesson_basics_ck3_121_windows_desc: "Before we unpause, let's review the updated CK3 1.21 windows and F-key shortcuts:\n\nF5: Trade (Silk & Silver)\nF6: Court · F7: Intrigue (Schemes, Hooks & Secrets) · F8: Factions\nF9: Decisions — and inside F9 press P for Great Projects (click contributions and press Enter to fund!)\nShift F9: Activities (Feasts, Hunts, Tournaments, Pilgrimages, Examinations)\nF10: Encyclopedia · Rites & Personal Beliefs are in the Faith window.\n\nTry it out: Press F9 now to open the Decisions window (or press Skip)!"
+lesson_basics_ck3_121_windows_prompt: "Open the Decisions window with F9"
+
+lesson_basics_ocr_mastery: "OCR Mod Power Tools & DLC Hotkeys"
+lesson_basics_ocr_mastery_desc: "Here are the most useful OCR mod hotkeys to remember:\n\nTab: Suggestions (recommended actions).\nShift A: Alerts (number keys 1 to 5 to open).\nO: Outliner (Domain holdings, armies, pinned characters).\nR: Resources (Gold, Prestige, Piety, Renown, Treasury, Merit, Radiance).\nCtrl T or Ctrl Z: Toggle all tooltips globally on/off.\nShift H: Open the complete in-game shortcut list anytime.\nNumpad 0 to 9: Works everywhere alongside regular number keys.\n1-Step Army March: Alt + click key next to Right Shift (CK3-OCR-AHK-Universal.exe) directly on any target in the Army list.\n\nDLC Hotkeys: Ctrl Q (Estate or Camp), J (Administrative / Celestial Government), H (House & House Aspiration), C (Dynastic Cycle), M (Political Movements), S (All Situations).\n\nPress Enter to continue!"
+
 
  ra_laamp_contract_move_2_desc: "We've opened a county that is a destination a fair distance away from your current [camp|E] location.\n\nYou may plan the [travel|E] directly from the [county|E] view, to any selected [barony|E] in the County."
 

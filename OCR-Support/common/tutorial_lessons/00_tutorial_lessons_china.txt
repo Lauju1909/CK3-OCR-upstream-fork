@@ -599,6 +599,11 @@ lesson_chain_china_paused = {
 			button_text = "tutorial_lesson_button_back"
 			target = lesson_china_relationships
 		}
+		gui_transition = {
+			button_id = "skip"
+			button_text = "tutorial_lesson_button_skip"
+			target = lesson_china_liege_introduction_good_job
+		}
 		trigger_transition = {
 			button_id = "next"
 			button_text = "tutorial_lesson_button_next"
@@ -763,6 +768,11 @@ lesson_chain_china_paused = {
 			button_text = "tutorial_lesson_button_back"
 			target = lesson_china_resources_renown
 		}
+		gui_transition = {
+			button_id = "skip"
+			button_text = "tutorial_lesson_button_skip"
+			target = lesson_china_estate_summary
+		}
 
 		trigger_transition = {
 			button_id = "next"
@@ -790,15 +800,22 @@ lesson_chain_china_paused = {
 			button_text = "tutorial_lesson_button_back"
 			target = lesson_china_open_estate
 		}
+		gui_transition = {
+			button_id = "skip"
+			button_text = "tutorial_lesson_button_skip"
+			target = lesson_china_estate_manor
+		}
 
 		trigger_transition = {
 			button_id = "next"
 			button_text = "tutorial_lesson_button_next"
-			target = lesson_china_estate_build_list
+			target = lesson_china_estate_manor
 			trigger = {
 				custom_tooltip = {
-					text = "lesson_china_estate_intro_prompt"
-					is_widgetid_open = "construct_building_list"
+					text = "lesson_china_estate_build_list_prompt"
+					domicile = {
+						has_ongoing_domicile_construction = yes
+					}
 				}
 			}
 		}
@@ -812,19 +829,6 @@ lesson_chain_china_paused = {
 				}
 			}
 		}
-
-		# Skip ahead if you already are building (avoids getting stuck)
-		trigger_transition = {
-			target = lesson_china_estate_manor
-			trigger = {
-				domicile = {
-					has_ongoing_domicile_construction = yes
-				}
-			}
-		}
-
-
-		
 	}
 
 	lesson_china_estate_build_list = {
@@ -892,29 +896,13 @@ lesson_chain_china_paused = {
 		gui_transition = {
 			button_id = "back"
 			button_text = "tutorial_lesson_button_back"
-			target = lesson_china_estate_build_list
+			target = lesson_china_estate_intro
 		}
 
-		trigger_transition = {
+		gui_transition = {
 			button_id = "next"
 			button_text = "tutorial_lesson_button_next"
-			target = lesson_china_estate_manor_selected
-			trigger = {
-				custom_tooltip = {
-					text = "lesson_china_estate_manor_prompt"
-					is_widgetid_open = "domicile_upgrade_panel"
-				}
-			}
-		}
-
-		# Player closed Domicile, they have to reopen
-		trigger_transition = {
-			target = lesson_china_open_estate
-			trigger = {
-				NOT = {
-					is_widgetid_open = "domicile_window"
-				}
-			}
+			target = lesson_china_estate_close
 		}
 	}
 
@@ -1069,6 +1057,11 @@ lesson_chain_china_paused = {
 			button_text = "tutorial_lesson_button_back"
 			target = lesson_china_admin_merit
 		}
+		gui_transition = {
+			button_id = "skip"
+			button_text = "tutorial_lesson_button_skip"
+			target = lesson_china_exam
+		}
 		trigger_transition = {
 			button_id = "next"
 			button_text = "tutorial_lesson_button_next"
@@ -1076,8 +1069,7 @@ lesson_chain_china_paused = {
 			trigger = {
 				custom_tooltip = {
 					text = "lesson_china_admin_open_prompt"
-					is_widgetid_open = "government_panel_exam_area"
-					
+					is_widgetid_open = "government_administration_window"
 				}
 			}
 		}
@@ -1098,7 +1090,40 @@ lesson_chain_china_paused = {
 		gui_transition = {
 			button_id = "next"
 			button_text = "tutorial_lesson_button_next"
+			target = lesson_china_dynastic_cycle
+		}
+	}
+
+	lesson_china_dynastic_cycle = {
+		text = "lesson_china_dynastic_cycle_desc"
+		force_pause_game = yes
+		shown_in_encyclopedia = no
+		animation = center
+
+		effect = {
+			close_all_views = yes
+		}
+
+		gui_transition = {
+			button_id = "back"
+			button_text = "tutorial_lesson_button_back"
+			target = lesson_china_exam
+		}
+		gui_transition = {
+			button_id = "skip"
+			button_text = "tutorial_lesson_button_skip"
 			target = lesson_china_decisions_open
+		}
+		trigger_transition = {
+			button_id = "next"
+			button_text = "tutorial_lesson_button_next"
+			target = lesson_china_decisions_open
+			trigger = {
+				custom_tooltip = {
+					text = "lesson_china_dynastic_cycle_prompt"
+					is_widgetid_open = "window_tgp_dynastic_cycle"
+				}
+			}
 		}
 	}
 
@@ -1120,7 +1145,12 @@ lesson_chain_china_paused = {
 		gui_transition = {
 			button_id = "back"
 			button_text = "tutorial_lesson_button_back"
-			target = lesson_china_exam
+			target = lesson_china_dynastic_cycle
+		}
+		gui_transition = {
+			button_id = "skip"
+			button_text = "tutorial_lesson_button_skip"
+			target = lesson_china_stress
 		}
 		trigger_transition = {
 			button_id = "next"
@@ -1129,7 +1159,7 @@ lesson_chain_china_paused = {
 			trigger = {
 				custom_tooltip = {
 					text = "lesson_china_decisions_open_prompt"
-					is_widgetid_open = "decisions_panel_decisions_scrollarea"
+					is_widgetid_open = "decisions_view"
 				}
 			}
 			
@@ -1149,6 +1179,11 @@ lesson_chain_china_paused = {
 			button_id = "back"
 			button_text = "tutorial_lesson_button_back"
 			target = lesson_china_decisions_open
+		}
+		gui_transition = {
+			button_id = "skip"
+			button_text = "tutorial_lesson_button_skip"
+			target = lesson_china_stress
 		}
 		trigger_transition = {
 			button_id = "next"
@@ -1210,6 +1245,11 @@ lesson_chain_china_paused = {
 			button_text = "tutorial_lesson_button_back"
 			target = lesson_china_stress
 		}
+		gui_transition = {
+			button_id = "skip"
+			button_text = "tutorial_lesson_button_skip"
+			target = lesson_china_ocr_tools
+		}
 
 		trigger_transition = {
 			button_id = "next"
@@ -1219,7 +1259,7 @@ lesson_chain_china_paused = {
 			trigger = {
 				custom_tooltip = {
 					text = "lesson_china_schemes_open_prompt"
-					is_widgetid_open = "my_own_personal_schemes"
+					is_widgetid_open = "intrigue_window"
 				}
 			}			
 		}
@@ -1241,15 +1281,37 @@ lesson_chain_china_paused = {
 		gui_transition = {
 			button_id = "next"
 			button_text = "tutorial_lesson_button_next"
-			target = lesson_china_unpause
+			target = lesson_china_ocr_tools
 		}
 
 		# rewind if view is closed
 		trigger_transition = {
 			target = lesson_china_schemes_open
 			trigger = {
-				NOT = { is_widgetid_open = my_own_personal_schemes }
+				NOT = { is_widgetid_open = "intrigue_window" }
 			}
+		}
+	}
+
+	lesson_china_ocr_tools = {
+		text = "lesson_china_ocr_tools_desc"
+		force_pause_game = yes
+		shown_in_encyclopedia = no
+		animation = center
+
+		effect = {
+			close_all_views = yes
+		}
+
+		gui_transition = {
+			button_id = "back"
+			button_text = "tutorial_lesson_button_back"
+			target = lesson_china_schemes_open
+		}
+		gui_transition = {
+			button_id = "next"
+			button_text = "tutorial_lesson_button_next"
+			target = lesson_china_unpause
 		}
 	}
 
