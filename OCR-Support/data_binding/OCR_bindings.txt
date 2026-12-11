@@ -21,11 +21,11 @@ macro = {
 }
 macro = {
 	definition = "Collapse(GUI)"
-	replace_with = "Select_CString(Is(GUI), 'Collapsed,', 'Expanded,')"
+	replace_with = "SelectLocalization(Is(GUI), 'ocr_gui_collapsed_comma', 'ocr_gui_expanded_comma')"
 }
 macro = {
 	definition = "CollapseIf(CONDITION)"
-	replace_with = "Select_CString(CONDITION, 'Collapsed,', 'Expanded,')"
+	replace_with = "SelectLocalization(CONDITION, 'ocr_gui_collapsed_comma', 'ocr_gui_expanded_comma')"
 }
 macro = {
 	definition = "Click(GUI)"

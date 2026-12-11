@@ -7,6 +7,7 @@
 		using = Animation_FadeIn_Standard
 		on_start = "[PdxGuiTriggerAllAnimations('bookmarks_bars_appear')]"
 		on_start = "[GetVariableSystem.Clear( 'show_character_info')]"
+		on_start = "[GetVariableSystem.Clear( 'ocr_bookmarks_entered')]"
 		on_finish = "[PdxGuiTriggerAllAnimations('bookmarks_buttons_shimmer')]"
 		on_finish = "[SetIronmanEnabledStatus( '(bool)no' )]"
 		on_finish = "[GetVariableSystem.Set('set_last_applied_ironman_mode', 'true' )]"
@@ -217,9 +218,53 @@
 			# scale = "[ScaleToFitElementInside('(int32)1920', '(int32)1080')]"
 			allow_outside = yes
 
+			### Step 1: Choose Tutorial vs Normal Game (Houses & Bookmarks)
+			vbox = {
+				visible = "[And( Not( GetVariableSystem.Exists( 'ocr_bookmarks_entered' ) ), Not( GameSetup.ShouldShowTutorialPrompt ) )]"
+				margin = { 10 10 }
+				spacing = 8
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					raw_text = "[Localize('ocr_gui_new_game_mode_title')]"
+				}
+
+				button_primary_text = {
+					layoutpolicy_horizontal = expanding
+					shortcut = "confirm"
+					onclick = "[GetVariableSystem.Set( 'ocr_bookmarks_entered', 'yes' )]"
+					blockoverride "text" {
+						raw_text = "[Localize('ocr_gui_play_without_tutorial')]"
+					}
+				}
+
+				button_text = {
+					layoutpolicy_horizontal = expanding
+					shortcut = map_mode_cultures
+					onclick = "[GameSetup.OnShowTutorialPrompt]"
+					blockoverride "text" {
+						raw_text = "[Localize('ocr_gui_play_with_tutorial')]"
+					}
+				}
+
+				button_text = {
+					layoutpolicy_horizontal = expanding
+					shortcut = "close_window"
+					onclick = "[GameSetup.OnBack]"
+					blockoverride "text" {
+						raw_text = "[Localize('ocr_gui_back_to_main')]"
+					}
+				}
+
+				expand = { }
+			}
+
 			### Top Bar
 			####################################################################
 			vbox = {
+				visible = "[And( GetVariableSystem.Exists( 'ocr_bookmarks_entered' ), Not( GameSetup.ShouldShowTutorialPrompt ) )]"
 				margin = { 5 5 }
 				layoutpolicy_horizontal = expanding
 				layoutpolicy_vertical = expanding
@@ -4947,16 +4992,6 @@ types GameSetupTypes
 							text = "GAMESETUP_TUTORIAL_PROMPT_RECOMMEND"
 						}
 
-						hbox = {
-							layoutpolicy_horizontal = expanding
-
-							text_multi_wide = {
-								text = "GAMESETUP_TUTORIAL_PROMPT_ABOUT_RULER"
-							}
-
-							expand = {}
-						}
-
 						expand = {}
 					}
 
@@ -5019,6 +5054,7 @@ types GameSetupTypes
 							layoutpolicy_horizontal = expanding
 							using = close_window_ocr
 							onclick = "[GameSetup.OnSkipTutorial]"
+							onclick = "[GetVariableSystem.Set( 'ocr_bookmarks_entered', 'yes' )]"
 						    blockoverride "text" {
 								raw_text = "[Localize('GAMESETUP_TUTORIAL_PROMPT_DISABLE')], Escape."
 						    }
