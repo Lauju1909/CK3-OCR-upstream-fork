@@ -5034,9 +5034,6 @@ types GameSetupTypes
 											raw_text = "[IndexNumber], [Localize('GAMESETUP_TUTORIAL_PROMPT_PLAY_TUTORIAL')]: [BookmarkCharacter.GetName]."
 										}
 										shortcuts_list = {
-											blockoverride "confirm shortcut" {
-												visible = yes
-											}
 											blockoverride "click" {
 												onclick = "[GameSetup.OnPlayTutorial( BookmarkCharacter.Self )]"
 											}

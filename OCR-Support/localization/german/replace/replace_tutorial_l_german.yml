@@ -300,8 +300,6 @@ click_to_open_lesson:1 ""
 GAMESETUP_TUTORIAL_PROMPT_HEADER:1 "Willkommen bei Crusader Kings 3"
 GAMESETUP_TUTORIAL_PROMPT_INTRO:0 "Dies ist ein tiefgründiges Strategiespiel voller Dynastien und Intrigen!"
 GAMESETUP_TUTORIAL_PROMPT_RECOMMEND:0 "Wenn du neu bist, empfehlen wir dir das Tutorial – es ist vollständig barrierefrei und erklärt auch die Bedienung der Mod."
-GAMESETUP_TUTORIAL_PROMPT_ABOUT_RULER:0 "Im Tutorial startest du als $bookmark_rags_to_riches_petty_king_murchad$, ein Herrscher in Irland. Führe deine Familie und Dynastie zum Sieg und werde König von Irland!"
-GAMESETUP_TUTORIAL_PROMPT_ASK:0 "Das Spiel als $bookmark_rags_to_riches_petty_king_murchad$ erlernen?"
 
 reactive_advice_encyclopedia_desc:0 "Crusader Kings 3 enthält viele Begriffe und Konzepte. Wenn du etwas nachschlagen möchtest, öffne die Enzyklopädie mit F10.\n\n#TUT In der Kategorie 'Tutorial-Lektionen' der Enzyklopädie findest du viele Abschnitte zum Nachlesen. #!"
 
