@@ -839,7 +839,7 @@
 												layoutpolicy_horizontal = expanding
 												text_single = {
 													name = "character_title"
-													text = "BOOKMARK_CHARACTER_TITLE_TYPE"
+													raw_text = "[BookmarkCharacter.GetTitleName] ([BookmarkCharacter.GetGovernmentType.GetNameNoTooltip])"
 													visible = "[Not( Or(BookmarkCharacter.GetGovernmentType.IsType( 'landless_adventurer_government' ), BookmarkCharacter.GetGovernmentType.IsType( 'nomad_government' ) ) )]"
 												}
 												text_single = {
