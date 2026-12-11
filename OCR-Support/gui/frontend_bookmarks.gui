@@ -483,7 +483,7 @@
 							}
 
 					    blockoverride "text" {
-								raw_text = "[BookmarkCharacter.GetName],"
+								raw_text = "[BookmarkCharacter.GetName] — [BookmarkCharacter.GetGovernmentType.GetNameNoTooltip],"
 					    }
 
 
@@ -3563,10 +3563,10 @@ types OCR {
 					}
 				}
 				text_single = {
-					raw_text = "[Localize('ocr_gui_2022')]"
+					raw_text = "F5"
 					visible = "[IsIndex( '(int32)1' )]"
 					button = {
-						shortcut = court_window
+						shortcut = trade_window
 						using = bookmark_click
 					}
 				}
@@ -3574,7 +3574,7 @@ types OCR {
 					raw_text = "F6"
 					visible = "[IsIndex( '(int32)2' )]"
 					button = {
-						shortcut = intrigue_window
+						shortcut = court_window
 						using = bookmark_click
 					}
 				}
@@ -3582,7 +3582,7 @@ types OCR {
 					raw_text = "F7"
 					visible = "[IsIndex( '(int32)3' )]"
 					button = {
-						shortcut = factions_window
+						shortcut = intrigue_window
 						using = bookmark_click
 					}
 				}
@@ -3590,7 +3590,7 @@ types OCR {
 					raw_text = "F8"
 					visible = "[IsIndex( '(int32)4' )]"
 					button = {
-						shortcut = decision_window
+						shortcut = factions_window
 						using = bookmark_click
 					}
 				}
@@ -3598,7 +3598,15 @@ types OCR {
 					raw_text = "F9"
 					visible = "[IsIndex( '(int32)5' )]"
 					button = {
-						shortcut = _shift_f9
+						shortcut = decision_window
+						using = bookmark_click
+					}
+				}
+				text_single = {
+					raw_text = "F10"
+					visible = "[IsIndex( '(int32)6' )]"
+					button = {
+						shortcut = encyclopedia
 						using = bookmark_click
 					}
 				}
