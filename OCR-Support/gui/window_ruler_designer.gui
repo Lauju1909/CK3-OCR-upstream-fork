@@ -177,22 +177,35 @@
 											layoutpolicy_horizontal = expanding
 
 											item = {
-												button_text = {
+												vbox = {
 													layoutpolicy_horizontal = expanding
-													blockoverride "text" {
-														raw_text = "[Faith.GetNameNoTooltip],"
-														align = left
-													}
-													blockoverride "extra" {
-														text_single = {
-															visible = "[EqualTo_int32(GetDataModelSize(Religion.GetFaiths), '(int32)1')]"
-															raw_text = "[Faith.GetReligion.GetAdjectiveNoTooltip] [Localize('ocr_gui_1561')]"
+													datamodel = "[Faith.GetRites]"
+
+													item = {
+														button_text = {
+															layoutpolicy_horizontal = expanding
+															visible = "[Not( Rite.IsHistoricalOnly )]"
+															blockoverride "text" {
+																raw_text = "[Faith.GetNameNoTooltip][AddTextIf( Not( EqualTo_string( Faith.GetNameNoTooltip, Rite.GetNameNoTooltip ) ), Concatenate( ' - ', Rite.GetNameNoTooltip ) )],"
+																align = left
+															}
+															blockoverride "extra" {
+																text_single = {
+																	visible = "[EqualTo_int32(GetDataModelSize(Religion.GetFaiths), '(int32)1')]"
+																	raw_text = "[Faith.GetReligion.GetAdjectiveNoTooltip] [Localize('ocr_gui_1561')]"
+																}
+															}
+															enabled = "[Not( ObjectsEqual( Rite.Self, RulerDesignerWindow.GetRite ) )]"
+															tooltip_visible = "[GetVariableSystem.Exists('show_designer_tooltips')]"
+															tooltipwidget = {
+																rite_tooltip_ruler_designer = {
+																	datacontext = "[Rite.GetFaith]"
+																}
+															}
+															onclick = "[RulerDesignerWindow.SetRite( Rite.Self )]"
+															using = Button_Close_Select_Faith
 														}
 													}
-													enabled = "[Not( ObjectsEqual( Faith.Self, RulerDesignerWindow.GetRite.GetFaith ) )]"
-													tooltip_visible = "[GetVariableSystem.Exists('show_designer_tooltips')]"
-													tooltipwidget = { faith_tooltip_ruler_designer = { } }
-													using = Button_Select_Faith
 												}
 											}
 										}
@@ -3280,7 +3293,7 @@ template Button_Close_Select_Faith
 
 template Button_Select_Faith
 {
-	onclick = "[RulerDesignerWindow.SetFaith( Faith.Self )]"
+	onclick = "[RulerDesignerWindow.SetRite( Rite.Self )]"
 	using = Button_Close_Select_Faith
 }
 

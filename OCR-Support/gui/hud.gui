@@ -1707,6 +1707,33 @@ widget = {
 					expand = {}
 				}
 
+				hbox = {
+					name = "mandala_radiance"
+					layoutpolicy_horizontal = expanding
+					spacing = 6
+					datacontext = "[GetPlayer.GetRadianceBreakdown]"
+					visible = "[GetPlayer.ShouldShowRadiance]"
+					tooltip = "[GetPlayer.GetRadianceValueTooltip]"
+
+					text_single = {
+						raw_text = "[mandala_radiance|E]: [GetPlayer.GetRadianceValueNoTooltip|0]/[GetDefine( 'NMandala', 'MAX_RADIANCE' )|0]."
+					}
+					expand = {}
+				}
+
+				hbox = {
+					name = "mandala_radiance_locked"
+					layoutpolicy_horizontal = expanding
+					spacing = 6
+					visible = "[And( GetPlayer.GetGovernment.IsType( 'mandala_government' ), Not( GetPlayer.ShouldShowRadiance ) )]"
+					tooltip = "RADIANCE_TOOLTIP_DISABLED"
+
+					text_single = {
+						raw_text = "[mandala_radiance|E]: [Localize('ocr_gui_radiance_locked')]."
+					}
+					expand = {}
+				}
+
 				button = {
 					datacontext = "[GetPlayer]"
 					layoutpolicy_horizontal = expanding

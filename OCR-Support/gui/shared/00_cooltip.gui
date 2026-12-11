@@ -1424,7 +1424,7 @@ template character_trait_tooltip {
 
 		blockoverride "description_text" {
 			block "actual_description_text" {
-				text = "[Trait.GetFullDescription( Character.Self, Faith.Self )]"
+				text = "[Trait.GetFullDescription( Character.Self, Character.GetRite.Self )]"
 			}
 		}
 

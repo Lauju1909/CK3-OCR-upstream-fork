@@ -65,7 +65,7 @@ window = {
 							layoutpolicy_horizontal = expanding
 							onclick = "[HouseAspirationWindow.SelectHouseAspiration( HouseAspiration.Self )]"
 							blockoverride "text" {
-								raw_text = "[HouseAspiration.GetName]."
+								raw_text = "[HouseAspiration.GetName][AddTextIf( ObjectsEqual( HouseAspiration.Self, HouseAspirationWindow.GetDynastyHouse.GetHouseAspiration.Self ), Concatenate( ' (', Concatenate( Localize('ocr_gui_house_aspiration_current'), ')' ) ) )]."
 							}
 						}
 					}
@@ -80,6 +80,7 @@ window = {
 						layoutpolicy_horizontal = expanding
 						autoresize = yes
 						max_width = 650
+						visible = "[Not( StringIsEmpty( HouseAspiration.GetHouseAspirationChangeEffectDesc ) )]"
 						raw_text = "[HouseAspiration.GetHouseAspirationChangeEffectDesc]"
 					}
 
@@ -89,33 +90,104 @@ window = {
 						datamodel = "[HouseAspiration.GetLevels]"
 
 						item = {
-							text_multi = {
+							vbox = {
 								layoutpolicy_horizontal = expanding
-								autoresize = yes
-								max_width = 650
-								raw_text = "[HouseAspiration.GetLevelName( PdxGuiWidget.GetIndexInDataModel )]: [HouseAspiration.GetLevelDesc( PdxGuiWidget.GetIndexInDataModel )]"
+								spacing = 2
+
+								text_single = {
+									layoutpolicy_horizontal = expanding
+									visible = "[HouseAspiration.HasMultipleLevels]"
+									raw_text = "[HouseAspiration.GetLevelName( PdxGuiWidget.GetIndexInDataModel )][AddTextIf( And( HouseAspirationWindow.IsCurrentHouseAspirationSelected, EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, DynastyHouse.GetHouseAspirationLevelIndex ) ), Concatenate( ' (', Concatenate( Localize('FAMILY_ATTRIBUTE_WINDOW_CURRENT_LEVEL'), ')' ) ) )]:"
+								}
+
+								text_multi = {
+									layoutpolicy_horizontal = expanding
+									autoresize = yes
+									max_width = 650
+									text = "[HouseAspiration.GetLevelDesc( DynastyHouse.Self, PdxGuiWidget.GetIndexInDataModel )]"
+								}
 							}
 						}
 					}
 
-					button_primary_text = {
+					text_multi = {
 						layoutpolicy_horizontal = expanding
-						shortcut = "confirm"
-						visible = "[And( HouseAspirationWindow.CanEdit, Not( HouseAspirationWindow.IsCurrentHouseAspirationSelected ) )]"
-						onclick = "[HouseAspirationWindow.ConfirmHouseAspiration]"
-						blockoverride "text" {
-							raw_text = "[Localize('CONFIRM')], Enter."
-						}
+						autoresize = yes
+						max_width = 650
+						visible = "[Not( StringIsEmpty( HouseAspirationWindow.GetSelectedHouseAspirationCanUpgradeDesc ) )]"
+						text = "[HouseAspirationWindow.GetSelectedHouseAspirationCanUpgradeDesc]"
+					}
+
+					text_multi = {
+						layoutpolicy_horizontal = expanding
+						autoresize = yes
+						max_width = 650
+						visible = "[HouseAspirationWindow.ShouldShowCooldownNotification]"
+						text = "FAMILY_ATTRIBUTE_WINDOW_COOLDOWN_ALERT"
+					}
+
+					text_multi = {
+						layoutpolicy_horizontal = expanding
+						autoresize = yes
+						max_width = 650
+						visible = "[And( GreaterThan_int32( GetDataModelSize( HouseAspiration.GetLevels ), '(int32)1' ), DynastyHouse.IsHouseAttributeInactive )]"
+						text = "FAMILY_ATTRIBUTE_WINDOW_HOUSE_ASPIRATION_ALERT"
+					}
+
+					text_multi = {
+						layoutpolicy_horizontal = expanding
+						autoresize = yes
+						max_width = 650
+						visible = "[And( Not( GreaterThan_int32( GetDataModelSize( HouseAspiration.GetLevels ), '(int32)1' ) ), DynastyHouse.IsHouseAttributeInactive )]"
+						text = "FAMILY_ATTRIBUTE_WINDOW_ALERT"
+					}
+
+					text_single = {
+						layoutpolicy_horizontal = expanding
+						visible = "[And( HouseAspirationWindow.CanEdit, Not( And3( HouseAspirationWindow.IsCurrentHouseAspirationSelected, IsRepublican( GetPlayer ), HouseAspirationWindow.HasSelectedHouseAspirationCost ) ) )]"
+						text = "FAMILY_ATTRIBUTE_WINDOW_HOUSE_POWER_COST"
 					}
 
 					button_primary_text = {
 						layoutpolicy_horizontal = expanding
 						shortcut = "confirm"
-						visible = "[And( HouseAspirationWindow.CanEdit, HouseAspirationWindow.IsCurrentHouseAspirationSelected )]"
-						onclick = "[HouseAspirationWindow.UpgradeHouseAspiration]"
+						visible = "[And( HouseAspirationWindow.CanEdit, Not( And( HouseAspirationWindow.IsCurrentHouseAspirationSelected, HouseAspiration.HasMultipleLevels ) ) )]"
+						enabled = "[IsValidCommand( HouseAspirationWindow.ConfirmHouseAspiration )]"
+						onclick = "[CreateCommandPopup( HouseAspirationWindow.ConfirmHouseAspiration )]"
+						onclick = "[HouseAspirationWindow.Close]"
+						tooltip = "[SelectLocalization( IsValidCommand( HouseAspirationWindow.ConfirmHouseAspiration ), HouseAspiration.GetHouseAspirationChangeEffectDesc, GetCommandDesc( HouseAspirationWindow.ConfirmHouseAspiration ) )]"
 						blockoverride "text" {
-							raw_text = "[Localize('UPGRADE')], Enter."
+							raw_text = "[Localize('ocr_gui_house_aspiration_confirm')]"
 						}
+					}
+
+					text_multi = {
+						layoutpolicy_horizontal = expanding
+						autoresize = yes
+						max_width = 650
+						visible = "[And3( HouseAspirationWindow.CanEdit, Not( And( HouseAspirationWindow.IsCurrentHouseAspirationSelected, HouseAspiration.HasMultipleLevels ) ), Not( IsValidCommand( HouseAspirationWindow.ConfirmHouseAspiration ) ) )]"
+						raw_text = "[Localize('ocr_gui_house_aspiration_cant_confirm')] [GetCommandDesc( HouseAspirationWindow.ConfirmHouseAspiration )]"
+					}
+
+					button_primary_text = {
+						layoutpolicy_horizontal = expanding
+						shortcut = "confirm"
+						visible = "[And3( HouseAspirationWindow.CanEdit, And( HouseAspirationWindow.IsCurrentHouseAspirationSelected, HouseAspiration.HasMultipleLevels ), Not( HouseAspiration.UpgradesAutomatically ) )]"
+						enabled = "[IsValidCommand( HouseAspirationWindow.UpgradeHouseAspiration )]"
+						onclick = "[CreateCommandPopup( HouseAspirationWindow.UpgradeHouseAspiration )]"
+						onclick = "[HouseAspirationWindow.Close]"
+						tooltip = "[SelectLocalization( IsValidCommand( HouseAspirationWindow.UpgradeHouseAspiration ), HouseAspiration.GetHouseAspirationUpgradeEffectDesc, GetCommandDesc( HouseAspirationWindow.UpgradeHouseAspiration ) )]"
+						blockoverride "text" {
+							raw_text = "[Localize('ocr_gui_house_aspiration_upgrade')]"
+						}
+					}
+
+					text_multi = {
+						layoutpolicy_horizontal = expanding
+						autoresize = yes
+						max_width = 650
+						visible = "[And3( HouseAspirationWindow.CanEdit, And3( HouseAspirationWindow.IsCurrentHouseAspirationSelected, HouseAspiration.HasMultipleLevels, Not( HouseAspiration.UpgradesAutomatically ) ), Not( IsValidCommand( HouseAspirationWindow.UpgradeHouseAspiration ) ) )]"
+						raw_text = "[Localize('ocr_gui_house_aspiration_cant_upgrade')] [GetCommandDesc( HouseAspirationWindow.UpgradeHouseAspiration )]"
 					}
 				}
 			}

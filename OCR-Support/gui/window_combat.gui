@@ -538,7 +538,7 @@
 							item = {
 								text_single = {
 									margin_left = 3
-									tooltip = "[Trait.GetFullDescription( CombatWindow.GetLeftSideCommander.Self, CombatWindow.GetLeftSideCommander.GetFaith.Self )]"
+									tooltip = "[Trait.GetFullDescription( CombatWindow.GetLeftSideCommander.Self, CombatWindow.GetLeftSideCommander.GetRite.Self )]"
 									raw_text = "[Trait.GetNameNoTooltip( GetPlayer )],"
 								}
 							}
@@ -579,7 +579,7 @@
 							item = {
 								text_single = {
 									margin_left = 3
-									tooltip = "[Trait.GetFullDescription( CombatWindow.GetRightSideCommander.Self, CombatWindow.GetRightSideCommander.GetFaith.Self )]"
+									tooltip = "[Trait.GetFullDescription( CombatWindow.GetRightSideCommander.Self, CombatWindow.GetRightSideCommander.GetRite.Self )]"
 									raw_text = "[Trait.GetNameNoTooltip( GetPlayer )],"
 								}
 							}
