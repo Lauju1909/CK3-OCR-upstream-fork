@@ -389,7 +389,7 @@
 
 									text_single = {
 										layoutpolicy_horizontal = expanding
-										raw_text = "[Localize('ocr_gui_1314')] [PageStart('admin_page')] [Localize('ocr_gui_0057')] [PageEnd('admin_page', '(CFixedPoint)10', AdministrativeHouseItem.GetControlledThemes)]."
+										raw_text = "[Localize('ocr_gui_1314')] [PageStart('admin_page')] [Localize('ocr_gui_range_to')] [PageEnd('admin_page', '(CFixedPoint)10', AdministrativeHouseItem.GetControlledThemes)]."
 										margin_left = 5
 									}
 
@@ -523,7 +523,7 @@
 
 									text_single = {
 										layoutpolicy_horizontal = expanding
-										raw_text = "[Localize('ocr_gui_1314')] [PageStart('admin_page')] [Localize('ocr_gui_0057')] [PageEnd('admin_page', '(CFixedPoint)10', AdministrativeHouseItem.GetControlledThemes)]."
+										raw_text = "[Localize('ocr_gui_1314')] [PageStart('admin_page')] [Localize('ocr_gui_range_to')] [PageEnd('admin_page', '(CFixedPoint)10', AdministrativeHouseItem.GetControlledThemes)]."
 										margin_left = 5
 									}
 
@@ -1923,7 +1923,7 @@ types OCR
 					layoutpolicy_horizontal = expanding
 
 					text_single = {
-						raw_text = "[Localize('ocr_gui_1332')] [PageStart('noble_families_page')] [Localize('ocr_gui_0057')] [PageEnd('noble_families_page', GetPlayer.MakeScope.Var('noble_families_page_size').GetValue, AdminFamilyGroupItem.GetFamilyItems)],"
+						raw_text = "[Localize('ocr_gui_1332')] [PageStart('noble_families_page')] [Localize('ocr_gui_range_to')] [PageEnd('noble_families_page', GetPlayer.MakeScope.Var('noble_families_page_size').GetValue, AdminFamilyGroupItem.GetFamilyItems)],"
 					}
 
 					button_text = {

@@ -54,7 +54,7 @@ window = {
 			header_text = {
 				layoutpolicy_horizontal = expanding
 				blockoverride "header_text" {
-					raw_text = "[Localize('TRADE')]."
+					raw_text = "[Localize('TRADE')]"
 				}
 			}
 

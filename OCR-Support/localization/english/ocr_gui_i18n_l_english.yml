@@ -1313,6 +1313,7 @@
  ocr_gui_1312:0 "Affected vassals:"
  ocr_gui_1313:0 "Escape to clear."
  ocr_gui_1314:0 "Showing items from"
+ ocr_gui_range_to:0 "to"
  ocr_gui_1315:0 "Previous 10, Z."
  ocr_gui_1316:0 "Next 10, X."
  ocr_gui_1317:0 "V, Change directive for all"
