@@ -1,9 +1,9 @@
-texticon = {
+﻿texticon = {
 	icon = legitimacy_icon
 	iconsize = {
 		texture = "gfx/texticons/legitimacy.png"
 		size = { 75 19 }
-		offset = { 0 5 }
+		offset = { 0 4 }
 		fontsize = 15
 	}
 }
@@ -13,7 +13,17 @@ texticon = {
 	iconsize = {
 		texture = "gfx/texticons/legitimacy.png"
 		size = { 75 19 }
-		offset = { 0 5 }
+		offset = { 0 4 }
+		fontsize = 15
+	}
+}
+
+texticon = {
+	icon = legitimacy_icon_mandate
+	iconsize = {
+		texture = "gfx/texticons/legitimacy.png"
+		size = { 75 19 }
+		offset = { 0 4 }
 		fontsize = 15
 	}
 }
