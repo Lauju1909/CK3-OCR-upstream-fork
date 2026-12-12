@@ -1392,6 +1392,8 @@
  ocr_gui_1390:0 "Tax"
  ocr_gui_1391:0 "View holding."
  ocr_gui_1392:0 "Change protagonist, G."
+ ocr_gui_legend_protag_you:0 " are the "
+ ocr_gui_legend_protag_other:0 " is the "
  ocr_gui_1393:0 "Showing effects of"
  ocr_gui_1394:0 "Show descriptions, Shift D."
  ocr_gui_1395:0 "Rescan the screen if there are no items."

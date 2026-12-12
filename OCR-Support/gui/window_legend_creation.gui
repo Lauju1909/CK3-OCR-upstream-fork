@@ -54,7 +54,7 @@
 					}
 					blockoverride "extra" {
 						text_single = {
-							raw_text = "[CharAreIs( Character) ][Localize('ocr_gui_2732')][legend_protagonist|e]."
+							raw_text = "[SelectLocalization( Character.IsLocalPlayer, 'ocr_gui_legend_protag_you', 'ocr_gui_legend_protag_other' )][legend_protagonist|e]."
 						}
 					}
 				}
@@ -83,7 +83,7 @@
 						}
 						blockoverride "extra" {
 							text_single = {
-								raw_text = "[Localize('ocr_gui_2733')]"
+								raw_text = " [Localize('ocr_gui_2733')]"
 							}
 						}
 						blockoverride "disabled" {
