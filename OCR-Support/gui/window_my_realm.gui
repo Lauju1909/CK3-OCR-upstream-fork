@@ -722,8 +722,9 @@ window = {
 									layoutpolicy_horizontal = expanding
 									blockoverride "pre" {
 										text_single = {
+											visible = "[EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, '(int32)0' )]"
 											alwaystransparent = yes
-											raw_text = "[GetPlayer.GetActiveLawInGroupWithFlag( 'realm_law' ).GetNameNoTooltip]"
+											raw_text = "[GetPlayer.GetActiveLawInGroupWithFlag( 'realm_law' ).GetNameNoTooltip]: "
 										}
 									}
 									blockoverride "text" {
