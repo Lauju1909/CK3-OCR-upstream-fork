@@ -5674,7 +5674,7 @@ types CountyViewTypes
 
 			text_single = {
 				margin_left = -3
-				raw_text = "[GUIPotentialItem.GetBuilding.GetTypeName]."
+				raw_text = "[GUIPotentialItem.GetBuilding.CalcTriggeredNameNoTooltip( HoldingView.GetProvince )]."
 			}
 
 			text_single = {
@@ -5697,7 +5697,7 @@ types CountyViewTypes
 					flowcontainer = {
 						ignoreinvisible = yes
 						spacing = 3
-						datacontext = "[GUIPotentialItem.GetGoldCost]"
+						datacontext = "[GUIPotentialItem.GetGoldCost( GetPlayer.Self )]"
 						visible = "[GUIPotentialItem.HasGoldCost]"
 
 						text_single = {
@@ -5719,7 +5719,7 @@ types CountyViewTypes
 					flowcontainer = {
 						ignoreinvisible = yes
 						spacing = 3
-						datacontext = "[GUIPotentialItem.GetPrestigeCost]"
+						datacontext = "[GUIPotentialItem.GetPrestigeCost( GetPlayer.Self )]"
 						visible = "[GUIPotentialItem.HasPrestigeCost]"
 
 						text_single = {
@@ -5740,7 +5740,7 @@ types CountyViewTypes
 
 					flowcontainer = {
 						ignoreinvisible = yes
-						datacontext = "[GUIPotentialItem.GetPietyCost]"
+						datacontext = "[GUIPotentialItem.GetPietyCost( GetPlayer.Self )]"
 						visible = "[GUIPotentialItem.HasPietyCost]"
 						spacing = 3
 
