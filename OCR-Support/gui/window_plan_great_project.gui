@@ -95,13 +95,33 @@
 				button_primary_text = {
 					layoutpolicy_horizontal = expanding
 					shortcut = "confirm"
+					visible = "[Not( GreatProjectType.NeedLocationSelection )]"
 					enabled = "[IsValidCommand( PlanGreatProjectWindow.GetPlanner.StartPlanningGreatProject( GreatProjectType.Self, Province.Self ) )]"
-					onclick = "[Execute( PlanGreatProjectWindow.GetPlanner.StartPlanningGreatProject( GreatProjectType.Self, Province.Self ) )]"
+					onclick = "[PostCommand( PlanGreatProjectWindow.GetPlanner.StartPlanningGreatProject( GreatProjectType.Self, Province.Self ) )]"
+					onclick = "[PlanGreatProjectWindow.Close]"
+					tooltip_visible = "[Not( IsValidCommand( PlanGreatProjectWindow.GetPlanner.StartPlanningGreatProject( GreatProjectType.Self, Province.Self ) ) )]"
+					tooltip = "[GreatProjectType.GetCannotPlanReason( Province.Self, PlanGreatProjectWindow.GetPlanner.Self )]"
 					blockoverride "disabled" {
 						visible = "[Not( IsValidCommand( PlanGreatProjectWindow.GetPlanner.StartPlanningGreatProject( GreatProjectType.Self, Province.Self ) ) )]"
 					}
 					blockoverride "text" {
-						raw_text = "[Localize('CONFIRM')], Enter."
+						raw_text = "[Localize('START_GREAT_PROJECT')],"
+					}
+				}
+
+				button_primary_text = {
+					layoutpolicy_horizontal = expanding
+					shortcut = "confirm"
+					visible = "[GreatProjectType.NeedLocationSelection]"
+					enabled = "[PlanGreatProjectWindow.CanOpenPlanMapMode]"
+					onclick = "[PlanGreatProjectWindow.ShowPlanGreatProjectMapMode]"
+					tooltip_visible = "[Not( PlanGreatProjectWindow.CanOpenPlanMapMode )]"
+					tooltip = "[PlanGreatProjectWindow.GetCannotOpenPlanMapModeReason]"
+					blockoverride "disabled" {
+						visible = "[Not( PlanGreatProjectWindow.CanOpenPlanMapMode )]"
+					}
+					blockoverride "text" {
+						raw_text = "[Localize('CHOOSE_GREAT_PROJECT_LOCATION')],"
 					}
 				}
 			}

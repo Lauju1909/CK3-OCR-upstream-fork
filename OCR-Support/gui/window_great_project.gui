@@ -43,6 +43,19 @@ window = {
 					raw_text = "[Province.GetNameNoTooltip]."
 				}
 
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					visible = "[GreatProject.IsUnderConstruction]"
+					text = "GREAT_PROJECT_CONSTRUCTION_TIME_UNTIL_COMPLETION"
+					tooltip = "[GreatProject.GetConstructionEndDateDesc]"
+				}
+
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					visible = "[GreatProject.IsUnderConstruction]"
+					raw_text = "[GreatProject.GetConstructionEndDateDesc]."
+				}
+
 				text_multi_wide = {
 					layoutpolicy_horizontal = expanding
 					text = "[GreatProject.GetProjectCompletedEffectsDescription]"
@@ -166,7 +179,7 @@ window = {
 					onclick = "[GreatProjectWindow.ShowCancelGreatProjectConfirmation]"
 
 					blockoverride "text" {
-						text = "GREAT_PROJECT_CANCEL_PROJECT"
+						text = "GREAT_PROJECT_CANCEL_LABEL"
 					}
 				}
 
