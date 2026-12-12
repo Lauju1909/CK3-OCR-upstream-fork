@@ -768,7 +768,7 @@ window = {
 					}
 
 					text_multi_wide = {
-						raw_text = "game_concept_fervor_desc"
+						text = "game_concept_fervor_desc"
 					}
 
 				}

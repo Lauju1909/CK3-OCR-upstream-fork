@@ -768,7 +768,7 @@ types OCR
 
 				text_single = {
 					visible = "[Scheme.IsExposed]"
-					raw_text = "game_concept_exposed"
+					text = "game_concept_exposed"
 					tooltip = "SCHEME_WINDOW_EXPOSED_TOOLTIP"
 					alwaystransparent = yes
 				}
@@ -1114,7 +1114,7 @@ types OCR
 				visible = "[Not(SchemeAgentSlotItem.IsFilled)]"
 			}
 			text_single = {
-				raw_text = "game_concept_exposed"
+				text = "game_concept_exposed"
 				tooltip = "INTRIGUE_WINDOW_AGENT_DISCOVERED_TT"
 				visible = "[SchemeAgentSlotItem.IsExposed]"
 				alwaystransparent = yes

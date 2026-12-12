@@ -489,7 +489,7 @@ window = {
 					}
 
 					text_multi_wide = {
-						raw_text = "game_concept_cultural_acceptance_desc"
+						text = "game_concept_cultural_acceptance_desc"
 					}
 				}
 

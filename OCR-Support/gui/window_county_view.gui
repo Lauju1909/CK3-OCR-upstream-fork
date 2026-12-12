@@ -2427,7 +2427,7 @@ window = {
 										onclick = "[OpenGameViewData( 'culture_window', Culture.GetID )]"
 										blockoverride "extra" {
 											text_single = {
-												raw_text = "game_concept_culture"
+												text = "game_concept_culture"
 											}
 
 											comma = {}

@@ -25,7 +25,7 @@
 				blockoverride "extra" {
 					text_single = {
 						visible = "[Scheme.IsExposed]"
-						raw_text = "game_concept_exposed"
+						text = "game_concept_exposed"
 					}
 
 					text_single = {

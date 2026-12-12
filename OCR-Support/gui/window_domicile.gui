@@ -263,7 +263,7 @@
 						}
 						blockoverride "extra" {
 							text_single = {
-								raw_text = "game_concept_contact_list_contacts"
+								text = "game_concept_contact_list_contacts"
 							}
 							comma = {}
 

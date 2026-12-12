@@ -1701,19 +1701,7 @@ widget = {
 					visible = "[GetPlayer.GetGovernment.HasRule( 'administrative' )]"
 
 					text_single = {
-						raw_text = "[Localize('ocr_gui_0237')] [GetPlayer.GetInfluence|0],"
-					}
-					text_single = {
-						raw_text = "[PlayerValueItem.GetBalance|1=] [Localize('ocr_gui_per_month')]"
-					}
-
-					text_single = {
-						raw_text = "[PlayerValueItem.GetCurrentLevelName],"
-					}
-
-					text_single = {
-						visible = "[PlayerValueItem.HasNextLevel]"
-						raw_text = "[PlayerValueItem.GetProgressTooltip]."
+						raw_text = "[Localize('ocr_gui_0237')] [GetPlayer.GetInfluence|0], [PlayerValueItem.GetBalance|1=] [Localize('ocr_gui_per_month')] [PlayerValueItem.GetCurrentLevelName], [PlayerValueItem.GetProgressTooltip]."
 					}
 
 					tooltipwidget = {
@@ -1815,37 +1803,13 @@ widget = {
 
 					#TODO remove progress form localization instead of this weird scissoring
 
-					flowcontainer = {
-						spacing = 6
-						text_single = {
-							raw_text = "Prestige:"
-						}
-
-						text_single = {
-							name = "prestige_value"
-							raw_text = "[GetPlayer.GetPrestige|0],"
-						}
-
-						text_single = {
-							datacontext = "[InGameTopbar.GetPrestigeItem]"
-							raw_text = "[PlayerValueItem.GetBalance|1=] [Localize('ocr_gui_per_month')]"
-						}
-
-						text_single = {
-							raw_text = "[GetPrestigeLevelName(GetPlayer.GetPrestigeLevel)],"
-							tooltipwidget = {
-								widget_resource_value_tooltip = { }
-							}
-						}
-					}
-
 					text_single = {
-						visible = "[PlayerValueItem.HasNextLevel]"
+						name = "prestige_value"
+						datacontext = "[InGameTopbar.GetPrestigeItem]"
+						raw_text = "Prestige: [GetPlayer.GetPrestige|0], [PlayerValueItem.GetBalance|1=] [Localize('ocr_gui_per_month')] [GetPrestigeLevelName(GetPlayer.GetPrestigeLevel)], [PlayerValueItem.GetProgressTooltip]."
 						tooltipwidget = {
 							widget_resource_value_tooltip = { }
 						}
-						datacontext = "[InGameTopbar.GetPrestigeItem]"
-						raw_text = " [PlayerValueItem.GetProgressTooltip]."
 					}
 
 					expand = { }
@@ -1877,27 +1841,9 @@ widget = {
 						resizeparent = yes
 						spacing = 6
 						text_single = {
-							raw_text = "[Localize('ocr_gui_piety')]:"
-						}
-
-						text_single = {
 							name = "piety_value"
-							raw_text = "[GetPlayer.GetPiety|0],"
-						}
-
-						text_single = {
 							datacontext = "[InGameTopbar.GetPietyItem]"
-							raw_text = "[PlayerValueItem.GetBalance|1=] [Localize('ocr_gui_per_month')]"
-						}
-
-						text_single = {
-							raw_text = "[GetPietyLevelName(GetPlayer.GetPietyLevel)],"
-						}
-
-						text_single = {
-							visible = "[PlayerValueItem.HasNextLevel]"
-							datacontext = "[InGameTopbar.GetPietyItem]"
-							raw_text = "[PlayerValueItem.GetProgressTooltip]."
+							raw_text = "[Localize('ocr_gui_piety')]: [GetPlayer.GetPiety|0], [PlayerValueItem.GetBalance|1=] [Localize('ocr_gui_per_month')] [GetPietyLevelName(GetPlayer.GetPietyLevel)], [PlayerValueItem.GetProgressTooltip]."
 						}
 					}
 				}
@@ -1954,7 +1900,7 @@ widget = {
 							blockoverride "header" {
 								text_single = {
 									layoutpolicy_horizontal = expanding
-									raw_text = "Bekanntheits-Zuwachs:"
+									raw_text = "[Localize('ocr_gui_renown_gain')]"
 								}
 							}
 						}
@@ -1966,60 +1912,10 @@ widget = {
 						spacing = 6
 
 						text_single = {
-							raw_text = "[Localize('ocr_gui_renown')]:"
-						}
-
-						flowcontainer = {
-							visible = "[GetPlayer.IsDynast]"
-							spacing = 3
-
-							text_single = {
-								name = "prestige_value"
-								raw_text = "[GetPlayer.GetDynasty.GetPrestige|0],"
-							}
-						}
-
-						flowcontainer = {
-							visible = "[Not(GetPlayer.IsDynast)]"
-							spacing = 3
-
-							text_single = {
-								name = "prestige_value_nodynast"
-								raw_text = "[GetPlayer.GetDynasty.GetPrestige|0],"
-							}
-						}
-
-						text_single = {
-							datacontext = "[InGameTopbar.GetDynastyPrestigeItem]"
 							name = "gained_value"
-							raw_text = "[PlayerValueItem.GetBalance|2=] [Localize('ocr_gui_per_month')]"
-						}
-
-
-						widget = {
-							scissor = yes
-							visible = "[Or(EqualTo_int32(GetPlayer.GetDynasty.GetPrestigeLevel, '(int32)2'), EqualTo_int32(GetPlayer.GetDynasty.GetPrestigeLevel, '(int32)3'))]"
-
-							text_single = {
-								raw_text = " [GetDynastyPrestigeLevelName(GetPlayer.GetDynasty.GetPrestigeLevel)],"
-							}
-						}
-
-						text_single = {
-							visible = "[Not(Or(EqualTo_int32(GetPlayer.GetDynasty.GetPrestigeLevel, '(int32)2'), EqualTo_int32(GetPlayer.GetDynasty.GetPrestigeLevel, '(int32)3')))]"
-							raw_text = "[GetDynastyPrestigeLevelName(GetPlayer.GetDynasty.GetPrestigeLevel)],"
-						}
-
-						text_single = {
-							tooltipwidget = {
-								widget_resource_value_tooltip = { }
-							}
-							visible = "[PlayerValueItem.HasNextLevel]"
 							datacontext = "[InGameTopbar.GetDynastyPrestigeItem]"
-							raw_text = "[PlayerValueItem.GetProgressTooltip]."
+							raw_text = "[Localize('ocr_gui_renown')]: [GetPlayer.GetDynasty.GetPrestige|0], [PlayerValueItem.GetBalance|2=] [Localize('ocr_gui_per_month')] [GetDynastyPrestigeLevelName(GetPlayer.GetDynasty.GetPrestigeLevel)], [PlayerValueItem.GetProgressTooltip]."
 						}
-
-						# expand = { }
 					}
 				}
 			}
@@ -3158,7 +3054,7 @@ widget = {
 								blockoverride "extra" {
 									text_single = {
 										visible = "[Scheme.IsExposed]"
-										raw_text = "game_concept_exposed"
+										text = "game_concept_exposed"
 									}
 
 
