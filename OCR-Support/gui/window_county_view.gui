@@ -4459,7 +4459,7 @@ window = {
 												autoresize = yes
 												max_width = 700
 												min_width = 330
-												raw_text = "[GUITrackItem.GetCurrentBuildingTooltip]"
+												raw_text = "[GUITrackItem.GetCurrentBuildingTooltip( GetPlayer.Self )]"
 											}
 
 											expand = {}
