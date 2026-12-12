@@ -312,7 +312,7 @@
 				name = "setting_value_scrollbar"
 				direction = horizontal
 				parentanchor = left
-				size = { 145 25 }
+				size = { 240 25 }
 				minimumsize = { -1 14 }
 				value = "[PdxValueSetting.GetValue(PdxSetting.GetSetting)]"
 				block "setting_value_scrollbar" { }
@@ -327,7 +327,7 @@
 
 				dec_button = {
 					button = {
-						size = { 70 30 }
+						size = { 110 30 }
 						text_single = {
 							position = { 1 1 }
 							autoresize = yes
@@ -338,7 +338,7 @@
 
 				inc_button = {
 					button = {
-						size = { 70 30 }
+						size = { 110 30 }
 						text_single = {
 							position = { 1 1 }
 							autoresize = yes
