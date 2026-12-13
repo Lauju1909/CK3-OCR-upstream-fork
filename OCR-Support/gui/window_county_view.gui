@@ -4006,8 +4006,8 @@ window = {
 										button_select_building_ocr = {
 											visible = "[EqualTo_string(HoldingView.GetTracksViewPrompt, Localize('REPLACE_BUILDING_PROMPT'))]"
 											blockoverride "click" {
-												enabled = "[GUIPotentialItem.CanConstruct]"
-												onclick = "[GUIPotentialItem.Construct]"
+												enabled = "[GUIPotentialBuildingItem.CanConstruct]"
+												onclick = "[GUIPotentialBuildingItem.Queue]"
 											}
 											blockoverride "preview" {
 												raw_text = "[Localize('ocr_gui_2508')]"
@@ -5661,7 +5661,7 @@ types CountyViewTypes
 {
 	type button_select_building_ocr = button_text {
 		layoutpolicy_horizontal = expanding
-		tooltip = "[GUIPotentialItem.GetTooltip]"
+		tooltip = "[GUIPotentialBuildingItem.GetTooltip( GetPlayer.Self )]"
 		block "click" {
 		}
 		blockoverride "num" {
@@ -5678,7 +5678,7 @@ types CountyViewTypes
 			}
 
 			text_single = {
-				visible = "[Not(GUIPotentialItem.CanConstruct)]"
+				visible = "[Not(GUIPotentialBuildingItem.CanConstruct)]"
 				raw_text = "[Localize('ocr_gui_0461')]"
 			}
 
@@ -5698,7 +5698,7 @@ types CountyViewTypes
 						ignoreinvisible = yes
 						spacing = 3
 						datacontext = "[GUIPotentialItem.GetGoldCost( GetPlayer.Self )]"
-						visible = "[GUIPotentialItem.HasGoldCost]"
+						visible = "[GUIPotentialItem.HasCost]"
 
 						text_single = {
 							# layoutpolicy_horizontal = expanding
