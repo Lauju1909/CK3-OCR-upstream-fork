@@ -1585,7 +1585,8 @@ window = {
 										spacing = 3
 
 										button_text = {
-											onclick = "[OpenSuccessionLawChangeWindow(GuiLawGroup.Self)]"
+											onclick = "[OpenGameViewData( 'law_change', GuiLawGroup.Self )]"
+											onclick = "[GetVariableSystem.Set( 'law_change_open_group', GuiLawGroup.GetLawGroup.GetKey )]"
 											onclick = "[MyRealmWindow.SendButtonClickedTelemetry( PdxGuiTabs.GetActiveTab.GetKey, GuiLawGroup.GetLawGroup.GetKey )]"
 											blockoverride "text" {
 												text = "MRW_CHANGE_LAW"
@@ -1635,7 +1636,7 @@ window = {
 									}
 									tooltip = "MRW_DESIGNATE_HEIR_TT"
 									enabled = "[MyRealmWindow.CanDesignateHeir]"
-									onclick = "[OpenDesignateHeirWindow]"
+									onclick = "[OpenGameView( 'designate_heir' )]"
 									blockoverride "extra" {
 										flowcontainer = {
 										    ignoreinvisible = yes

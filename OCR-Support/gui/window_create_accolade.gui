@@ -41,7 +41,6 @@ window = {
 			button = {
 				using = close_window_ocr
 				onclick = "[CreateAccoladeView.Close]"
-				onclick = "[OpenGameView( 'knights' )]"
 			}
 		}
 
@@ -54,7 +53,6 @@ window = {
 				vbox = {
 					layoutpolicy_horizontal = expanding
 					layoutpolicy_vertical = expanding
-					visible = "[Not(CreateAccoladeView.IsChangingType)]"
 
 					vbox = {
 						visible = "[CreateAccoladeView.GetSelectedKnight.IsValid]"
@@ -170,6 +168,7 @@ window = {
 								}
 								enabled = "[CreateAccoladeView.CanCreateAccolade]"
 								onclick = "[CreateAccoladeView.CreateAccolade]"
+								onclick = "[CreateAccoladeView.Close]"
 
 								tooltip = "[CreateAccoladeView.GetCreateAccoladeTooltip]"
 								blockoverride "text" {
@@ -202,35 +201,13 @@ window = {
 
 									vbox = {
 										layoutpolicy_horizontal = expanding
-										datacontext = "[CreateAccoladeView.GetSelectedPrimaryType]"
+										datacontext = "[CreateAccoladeView.GetSelectedInitialType]"
+										visible = "[AccoladeType.IsValid]"
+										spacing = 3
 
-										button_text = {
+										text_single = {
 											layoutpolicy_horizontal = expanding
-											enabled = "[GreaterThan_int32( GetDataModelSize( CreateAccoladeView.GetPotentialTypes ), '(int32)2')]"
-											onclick = "[CreateAccoladeView.ToggleChangingPrimaryType]"
-											tooltip = "[CreateAccoladeView.GetChangePrimaryTypeTooltip]"
-											tooltip_visible = "[Not(GreaterThan_int32( GetDataModelSize( CreateAccoladeView.GetPotentialTypes ), '(int32)2'))]"
-											shortcut = speed_1
-											shortcut = _kp_1
-											blockoverride "pre" {
-												text_single = {
-													visible = "[GreaterThan_int32( GetDataModelSize( CreateAccoladeView.GetPotentialTypes ), '(int32)2')]"
-													raw_text = "1,"
-												}
-											}
-											blockoverride "text" {
-												raw_text = "[AccoladeType.GetName][Localize('ocr_gui_2536')]"
-											}
-											blockoverride "extra" {
-												text_single = {
-													visible = "[Not(GreaterThan_int32( GetDataModelSize( CreateAccoladeView.GetPotentialTypes ), '(int32)2'))]"
-													raw_text = "[Localize('ocr_gui_1140')]"
-												}
-												text_single = {
-													visible = "[GreaterThan_int32( GetDataModelSize( CreateAccoladeView.GetPotentialTypes ), '(int32)2')]"
-													raw_text = "[Localize('ocr_gui_1141')]"
-												}
-											}
+											raw_text = "[Localize('ocr_gui_1506')] [AccoladeType.GetName]."
 										}
 
 										text_single = {
@@ -247,57 +224,27 @@ window = {
 
 									vbox = {
 										layoutpolicy_horizontal = expanding
-										datacontext = "[CreateAccoladeView.GetSelectedSecondaryType]"
+										datamodel = "[CreateAccoladeView.GetPotentialTypes]"
+										spacing = 2
 
-										button_text = {
-											layoutpolicy_horizontal = expanding
-											enabled = "[GreaterThan_int32( GetDataModelSize( CreateAccoladeView.GetPotentialTypes ), '(int32)2')]"
-											onclick = "[CreateAccoladeView.ToggleChangingSecondaryType]"
-											tooltip = "[CreateAccoladeView.GetChangeSecondaryTypeTooltip]"
-											tooltip_visible = "[Not(GreaterThan_int32( GetDataModelSize( CreateAccoladeView.GetPotentialTypes ), '(int32)2'))]"
-											shortcut = speed_2
-											shortcut = _kp_2
-											blockoverride "pre" {
-												text_single = {
-													visible = "[GreaterThan_int32( GetDataModelSize( CreateAccoladeView.GetPotentialTypes ), '(int32)2')]"
-													raw_text = "2,"
+										item = {
+											button_text = {
+												layoutpolicy_horizontal = expanding
+												onclick = "[CreateAccoladeView.SetSelectedInitialType( AccoladeType.Self )]"
+												shortcuts_list = {}
+												blockoverride "num" {}
+												blockoverride "text" {
+													raw_text = "[AccoladeType.GetName]."
 												}
-											}
-											blockoverride "text" {
-												raw_text = "[AccoladeType.GetName][Localize('ocr_gui_2538')]"
-											}
-											blockoverride "extra" {
-												text_single = {
-													visible = "[Not(GreaterThan_int32( GetDataModelSize( CreateAccoladeView.GetPotentialTypes ), '(int32)2'))]"
-													raw_text = "[Localize('ocr_gui_1140')]"
-												}
-												text_single = {
-													visible = "[GreaterThan_int32( GetDataModelSize( CreateAccoladeView.GetPotentialTypes ), '(int32)2')]"
-													raw_text = "[Localize('ocr_gui_1141')]"
+												tooltipwidget = {
+													object_tooltip_pop_out = {
+														blockoverride "title_text" {
+															text = "[AccoladeType.GetName]"
+														}
+													}
 												}
 											}
 										}
-
-										text_single = {
-											layoutpolicy_horizontal = expanding
-											raw_text = "[Localize('ocr_gui_1142')] [MenAtArmsType.GetNameNoTooltip][Localize('ocr_gui_2539')]"
-											visible = "[AccoladeType.GetPrimaryMaaUnlock.IsValid]"
-											datacontext = "[AccoladeType.GetPrimaryMaaUnlock]"
-
-											tooltipwidget = {
-												using = maa_type_container_tooltip
-											}
-										}
-									}
-
-									button_text = {
-										layoutpolicy_horizontal = expanding
-										shortcut = action_list
-										blockoverride "text" {
-											raw_text = "[Localize('ocr_gui_1143')]"
-										}
-										visible = "[GreaterThan_int32( GetDataModelSize( CreateAccoladeView.GetPotentialTypes ), '(int32)1')]"
-										onclick = "[CreateAccoladeView.SwapSelectedAttributeTypes]"
 									}
 
 									text_single = {
@@ -306,18 +253,11 @@ window = {
 									}
 
 									vbox_accolade_rank = {
-										datacontext = "[CreateAccoladeView.GetSelectedPrimaryType]"
+										datacontext = "[CreateAccoladeView.GetSelectedInitialType]"
+										visible = "[AccoladeType.IsValid]"
 										blockoverride "prev" {}
 										blockoverride "index" {
 											index = 0
-										}
-									}
-
-									vbox_accolade_rank = {
-										datacontext = "[CreateAccoladeView.GetSelectedSecondaryType]"
-										blockoverride "prev" {}
-										blockoverride "index" {
-											index = 1
 										}
 									}
 

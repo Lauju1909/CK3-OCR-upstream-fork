@@ -2164,6 +2164,8 @@
  ocr_gui_2077:0 "advantages "
  ocr_gui_2078:0 "can execute."
  ocr_gui_renown_gain:0 "Renown Gain:"
+ ocr_gui_gold_to_treasury:0 "Transfer Gold to Treasury (left-click small, right-click large, Ctrl+click huge)."
+ ocr_gui_treasury_to_gold:0 "Extract Gold from Treasury."
  ocr_gui_2079:0 ", In transition, "
  ocr_gui_2080:0 "Low grandeur."
  ocr_gui_2081:0 " situation,"

@@ -2164,6 +2164,8 @@
  ocr_gui_2077:0 "Vorteile "
  ocr_gui_2078:0 "kann ausführen."
  ocr_gui_renown_gain:0 "Bekanntheits-Zuwachs:"
+ ocr_gui_gold_to_treasury:0 "Gold in Schatzkammer übertragen (Klick klein, Rechtsklick groß, Strg+Klick riesig)."
+ ocr_gui_treasury_to_gold:0 "Gold aus Schatzkammer entnehmen."
  ocr_gui_2079:0 ", Im Übergang, "
  ocr_gui_2080:0 "Niedrige Pracht."
  ocr_gui_2081:0 " Situation,"

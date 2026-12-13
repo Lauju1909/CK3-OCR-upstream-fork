@@ -1679,6 +1679,43 @@ widget = {
 				}
 
 				hbox = {
+					name = "treasury_transfer_ocr"
+					layoutpolicy_horizontal = expanding
+					spacing = 6
+					visible = "[GetPlayer.HasTreasury]"
+
+					button_text = {
+						enabled = "[GetPlayer.CanSendPlayerInteraction('transfer_small_gold_amount_to_treasury_interaction')]"
+						onclick = "[GetPlayer.SendPlayerInteraction( Select_CString( IsCtrlDown, 'transfer_huge_gold_amount_to_treasury_interaction', 'transfer_small_gold_amount_to_treasury_interaction' ) )]"
+						onrightclick = "[GetPlayer.SendPlayerInteraction( 'transfer_large_gold_amount_to_treasury_interaction' )]"
+						tooltip = "TRANSFER_GOLD_TO_TREASURY_INTERACTION_TOOLTIP"
+						blockoverride "disabled" {
+							visible = "[Not( GetPlayer.CanSendPlayerInteraction('transfer_small_gold_amount_to_treasury_interaction') )]"
+						}
+						blockoverride "text" {
+							raw_text = "[Localize('ocr_gui_gold_to_treasury')]"
+						}
+					}
+
+					button_text = {
+						datacontext = "[GetDecisionWithKey( 'extract_gold_from_treasury' )]"
+						visible = "[Decision.IsShownForPlayer]"
+						enabled = "[Decision.IsPossibleForPlayer]"
+						onclick = "[OpenGameViewData( 'decision_detail', Decision.Self )]"
+						onclick = "[Clear('resources')]"
+						tooltip = "TRANSFER_TREASURY_TO_GOLD_DECISION_TOOLTIP"
+						blockoverride "disabled" {
+							visible = "[Not( Decision.IsPossibleForPlayer )]"
+						}
+						blockoverride "text" {
+							raw_text = "[Localize('ocr_gui_treasury_to_gold')]"
+						}
+					}
+
+					expand = {}
+				}
+
+				hbox = {
 					name = "provisions"
 					layoutpolicy_horizontal = expanding
 					visible = "[IsLandlessAdventurer( GetPlayer )]"
