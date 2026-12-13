@@ -1565,7 +1565,7 @@ texticon = {
 	icon = time_icon
 	iconsize = {
 		texture = "gfx/interface/icons/icon_time.dds"
-		size = { 25 25 }
+		size = { 1 1 }
 		offset = { 0 6 }
 		fontsize = 16
 	}
@@ -2800,7 +2800,7 @@ texticon = {
 	icon = scheme_success_max_icon 	# Name referenced in code
 	iconsize = {
 		texture = "gfx/interface/icons/schemes/icon_scheme_max_success.dds"
-		size = { 25 25 }
+		size = { 1 1 }
 		offset = { 0 6 }
 		fontsize = 16
 	}
@@ -2830,7 +2830,7 @@ texticon = {
 	icon = scheme_opportunity_icon
 	iconsize = {
 		texture = "gfx/interface/icons/schemes/icon_scheme_opportunity.dds"
-		size = { 25 25 }
+		size = { 1 1 }
 		offset = { 0 6 }
 		fontsize = 16
 	}
@@ -3157,7 +3157,7 @@ texticon = {
 	icon = time_icon
 	iconsize = {
 		texture = "gfx/interface/icons/icon_time.dds"
-		size = { 24 24 }
+		size = { 1 1 }
 		offset = { 0 6 }
 		fontsize = 16
 	}

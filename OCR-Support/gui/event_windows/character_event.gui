@@ -1781,19 +1781,11 @@ types OCR {
 				visible = "[EventOption.HasFlag('dangerous')]"
 			}
 
-			text_single = {
-				raw_text = "Option"
-			}
-
-			text_single = {
-				raw_text = "[IndexNumber],"
-			}
-
 			block "number" {}
 
 			text_single = {
-				raw_text = "[EventOption.GetText]"
-				max_width = 800
+				raw_text = "Option [IndexNumber], [EventOption.GetText]"
+				max_width = 860
 			}
 
 			shortcuts_list = {
