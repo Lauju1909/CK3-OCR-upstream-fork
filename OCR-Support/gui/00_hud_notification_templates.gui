@@ -2258,7 +2258,7 @@ types Notifications {
               }
 
               text_single = {
-                raw_text = "[Localize('ocr_gui_0024')][AddTextIf( GreaterThan_int32(GetDataModelSize(MessageFeedHandler.GetItems), '(int32)1'), 's' )],"
+                raw_text = "[SelectLocalization( GreaterThan_int32(GetDataModelSize(MessageFeedHandler.GetItems), '(int32)1'), 'ocr_gui_0024_plural', 'ocr_gui_0024' )],"
               }
 
               text_single = {
@@ -2318,7 +2318,7 @@ types Notifications {
             }
 
             text_single = {
-              raw_text = "[Localize('ocr_gui_0024')][AddTextIf( GreaterThan_int32(GetDataModelSize(MessageFeedHandler.GetItems), '(int32)1'), 's' )],"
+              raw_text = "[SelectLocalization( GreaterThan_int32(GetDataModelSize(MessageFeedHandler.GetItems), '(int32)1'), 'ocr_gui_0024_plural', 'ocr_gui_0024' )],"
             }
           }
 
