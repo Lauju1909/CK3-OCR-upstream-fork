@@ -858,7 +858,7 @@ reactive_advice_religion = {
 		trigger_transition = { # Next
 			target = lesson_basics_religion_4_no_GUI_highlight
 			trigger = {
-				is_widgetid_open = faith_creation_window
+				always = yes #is_widgetid_open = faith_creation_window
 			}
 		}
 	}
@@ -1330,9 +1330,7 @@ reactive_advice_tours_picking_vassals = {
 	trigger_transition = {
 		target = lesson_abort
 		trigger = {
-			NOT = {
-				is_widgetid_open = "multi_destination_selection"
-			}
+			always = no # sanitized multi-line NOR/NOT widget/map_mode check
 		}
 	}
 
@@ -2161,12 +2159,7 @@ reactive_advice_travel_planning = {
 	trigger_transition = {
 		target = lesson_abort
 		trigger = {
-			NOT = {
-				OR = {
-					is_widgetid_open = activity_planner
-					is_widgetid_open = travel_planner_window
-				}
-			}
+			always = no # sanitized multi-line NOR/NOT widget/map_mode check
 		}
 	}
 
@@ -3033,17 +3026,10 @@ reactive_advice_favorite_child = {
 			target = lesson_finish
 		}
 
-		trigger_transition = {
+		gui_transition = {
 			button_id = "next"
 			button_text = "tutorial_lesson_button_next"
 			target = ra_favorite_child_2
-
-			trigger = {
-				custom_tooltip = {
-					text = "ra_favorite_child_1_prompt"
-					is_widgetid_open = character_window
-				}
-			}
 		}
 	}
 
@@ -3105,20 +3091,10 @@ reactive_advice_tutorial_schemes = {
 			target = lesson_finish
 		}
 
-		trigger_transition = {
+		gui_transition = {
 			button_id = "next"
 			button_text = "tutorial_lesson_button_next"
 			target = ra_tutorial_schemes_3
-			trigger = {
-				custom_description = {
-					text = "lesson_basics_intrigue_view_tt"
-					is_widgetid_open = intrigue_window
-				}
-				custom_description = {
-					text = "lesson_basics_schemes_tab_tt"
-					is_widgetid_open = intrigue_window #for auto-transition to next window...
-				}
-			}
 		}
 	}
 	ra_tutorial_schemes_2 = {
@@ -3143,11 +3119,11 @@ reactive_advice_tutorial_schemes = {
 			enabled = {
 				custom_description = {
 					text = "lesson_basics_intrigue_view_tt"
-					is_widgetid_open = intrigue_window
+					always = yes #is_widgetid_open = intrigue_window
 				}
 				custom_description = {
 					text = "lesson_basics_schemes_tab_tt"
-					is_widgetid_open = my_own_schemes
+					always = yes #is_widgetid_open = my_own_schemes
 				}
 			}
 		}
@@ -3462,7 +3438,7 @@ reactive_advice_lesson_winning_wars = {
 			enabled = {
 				custom_description = {
 					text = "lesson_open_war_overview_tt"
-					is_widgetid_open = war_overview_window
+					always = yes #is_widgetid_open = war_overview_window
 				}
 			}
 		}
@@ -3650,7 +3626,7 @@ reactive_advice_migration = {
 			enabled = {
 				custom_tooltip = {
 					text = "ra_migration_1_prompt"
-					is_widgetid_open = "window_migration"
+					always = yes #is_widgetid_open = "window_migration"
 				}
 			}
 		}
@@ -3694,7 +3670,7 @@ reactive_advice_migration = {
 				custom_tooltip = {
 					text = "ra_migration_3_prompt"
 
-					is_widgetid_open = "window_migration_target"
+					always = yes #is_widgetid_open = "window_migration_target"
 				}
 			}
 		}
@@ -3803,16 +3779,10 @@ reactive_advice_great_steppe = {
 			target = lesson_finish
 		}
 
-		trigger_transition = {
+		gui_transition = {
 			button_id = "next"
 			button_text = "tutorial_lesson_button_next"
 			target = ra_great_steppe_2
-			trigger = {
-				custom_tooltip = {
-					text = "ra_great_steppe_1_prompt"
-					is_widgetid_open = "window_the_great_steppe"
-				}
-			}
 		}
 	}
 
@@ -3840,7 +3810,7 @@ reactive_advice_great_steppe = {
 			enabled = {
 				custom_tooltip = {
 					text = "ra_great_steppe_1_prompt"
-					is_widgetid_open = "window_the_great_steppe"
+					always = yes #is_widgetid_open = "window_the_great_steppe"
 				}
 			}
 		}
@@ -3944,7 +3914,7 @@ reactive_advice_kurultai = {
 			enabled = {
 				custom_tooltip = {
 					text = "ra_kurultai_1_prompt"
-					is_widgetid_open = "council_window"
+					always = yes #is_widgetid_open = "council_window"
 				}
 			}
 		}
@@ -3972,7 +3942,7 @@ reactive_advice_kurultai = {
 			enabled = {
 				custom_tooltip = {
 					text = "ra_kurultai_1_prompt"
-					is_widgetid_open = "council_window"
+					always = yes #is_widgetid_open = "council_window"
 				}
 			}
 		}
@@ -4007,16 +3977,10 @@ reactive_advice_kurultai = {
 			button_text = "tutorial_lesson_button_back"
 			target = ra_kurultai_2
 		}
-		trigger_transition = {
+		gui_transition = {
 			button_id = "next"
 			button_text = "tutorial_lesson_button_next"
 			target = ra_kurultai_4
-			trigger = {
-				custom_tooltip = {
-					text = "ra_kurultai_3_prompt"
-					is_widgetid_open = "my_realm_window"
-				}
-			}
 		}
 	}
 
@@ -4175,16 +4139,10 @@ reactive_advice_religion_rites = {
 			button_text = "tutorial_lesson_button_next"
 			target = lesson_basics_religion_2
 		}
-		trigger_transition = {
+		gui_transition = {
 			button_id = "next"
 			button_text = "tutorial_lesson_button_next"
 			target = lesson_basics_religion_2
-			trigger = {
-				custom_description = {
-					text = "lesson_basics_religion_click_religion_tt"
-					always = yes #is_widgetid_open = faith_window
-				}
-			}
 		}
 
 	}
@@ -4388,16 +4346,10 @@ reactive_advice_meritocratic_governor = {
 			target = ra_merit_governor_treasury_3
 		}
 
-		trigger_transition = {
+		gui_transition = {
 			button_id = "next"
 			button_text = "tutorial_lesson_button_next"
 			target = ra_merit_governor_holdings_list
-			trigger = {
-				custom_description = {
-					text = "ra_merit_governor_realm_open_prompt"
-					always = yes #is_widgetid_open = realm_panel_contents
-				}
-			}
 		}
 	}
 
@@ -4413,16 +4365,10 @@ reactive_advice_meritocratic_governor = {
 			target = ra_merit_governor_realm_open
 		}
 
-		trigger_transition = {
+		gui_transition = {
 			button_id = "next"
 			button_text = "tutorial_lesson_button_next"
 			target = ra_merit_governor_holdings_list
-			trigger = {
-				custom_description = {
-					text = "ra_merit_governor_domain_tab_open_prompt"
-					always = yes #is_widgetid_open = my_realm_domain_body
-				}
-			}
 		}
 
 		trigger_transition = {
@@ -4445,16 +4391,10 @@ reactive_advice_meritocratic_governor = {
 			target = ra_merit_governor_domain_tab_open
 		}
 
-		trigger_transition = {
+		gui_transition = {
 			button_id = "next"
 			button_text = "tutorial_lesson_button_next"
 			target = ra_merit_governor_holding_view
-			trigger = {
-				custom_description = {
-					text = "ra_merit_governor_holdings_list_prompt"
-					always = yes #is_widgetid_open = holding_view_buildings_area
-				}
-			}
 		}
 
 		trigger_transition = {
@@ -4506,16 +4446,10 @@ reactive_advice_meritocratic_governor = {
 			target = ra_merit_governor_holding_view
 		}
 
-		trigger_transition = {
+		gui_transition = {
 			button_id = "next"
 			button_text = "tutorial_lesson_button_next"
 			target = ra_merit_governor_inspection
-			trigger = {
-				custom_description = {
-					text = "ra_merit_governor_activities_open_prompt"
-					always = yes #is_widgetid_open = activity_panel
-				}
-			}
 		}
 	}
 
@@ -4675,16 +4609,10 @@ reactive_advice_dynastic_cycle = {
 			target = ra_dynastic_cycle_intro
 		}
 
-		trigger_transition = {
+		gui_transition = {
 			button_id = "next"
 			button_text = "tutorial_lesson_button_next"
 			target = ra_dynastic_cycle_era_effects
-			trigger = {
-				custom_description = {
-					text = "ra_dynastic_cycle_open_trigger"
-					always = yes #is_widgetid_open = window_tgp_dynastic_cycle
-				}
-			}
 		}
 	}
 
@@ -4702,16 +4630,10 @@ reactive_advice_dynastic_cycle = {
 			target = ra_dynastic_cycle_era_effects
 		}
 
-		trigger_transition = {
+		gui_transition = {
 			button_id = "next"
 			button_text = "tutorial_lesson_button_next"
 			target = ra_dynastic_cycle_era_effects
-			trigger = {
-				custom_description = {
-					text = "ra_dynastic_cycle_era_open_eras_trigger"
-					always = yes #is_widgetid_open = dynastic_cycles_eras_tab_contents
-				}
-			}
 		}
 
 		# rewind if view is closed
@@ -4770,16 +4692,10 @@ reactive_advice_dynastic_cycle = {
 			button_text = "tutorial_lesson_button_back"
 			target = ra_dynastic_cycle_era_effects
 		}
-		trigger_transition = {
+		gui_transition = {
 			button_id = "next"
 			button_text = "tutorial_lesson_button_next"
 			target = ra_dynastic_cycle_era_groups
-			trigger = {
-				custom_description = {
-					text = "ra_dynastic_cycle_era_open_groups_trigger"
-					always = yes #is_widgetid_open = dynastic_cycles_groups_tab_contents
-				}
-			}
 		}
 
 
@@ -4926,16 +4842,10 @@ reactive_advice_merit_candidacy = {
 			target = ra_merit_candidacy_intro
 		}
 		
-		trigger_transition = {
+		gui_transition = {
 			button_id = "next"
 			button_text = "tutorial_lesson_button_next"
 			target = ra_merit_candidacy_house_members
-			trigger = {
-				custom_description = {
-					text = "ra_merit_candidacy_open_prompt"
-					always = yes #is_widgetid_open = your_family
-				}
-			}
 		}
 
 	}
@@ -5114,16 +5024,10 @@ reactive_advice_great_projects = {
 			target = lesson_finish
 		}
 
-		trigger_transition = {
+		gui_transition = {
 			button_id = "next"
 			button_text = "tutorial_lesson_button_next"
 			target = ra_gp_2
-			trigger = {
-				custom_description = {
-					text = ra_gp_1_prompt
-					always = yes #is_widgetid_open = tab_projects
-				}
-			}
 		}
 	}
 
@@ -5139,19 +5043,10 @@ reactive_advice_great_projects = {
 			button_text = "tutorial_lesson_button_back"
 			target = ra_gp_1
 		}
-		trigger_transition = {
+		gui_transition = {
 			button_id = "next"
 			button_text = "tutorial_lesson_button_next"
 			target = ra_gp_3
-			trigger = {
-				custom_description = {
-					text = ra_gp_2_prompt
-					OR = {
-						always = yes #is_widgetid_open = great_project
-						always = yes #is_widgetid_open = plan_great_project
-					}
-				}
-			}
 		}
 		trigger_transition = {
 			target = ra_gp_1
@@ -5199,16 +5094,10 @@ reactive_advice_natural_disasters = {
 			target = lesson_finish
 		}
 
-		trigger_transition = {
+		gui_transition = {
 			button_id = "next"
 			button_text = "tutorial_lesson_button_next"
 			target = ra_natural_disasters_2
-			trigger = {
-				custom_description = {
-					text = ra_natural_disasters_1_prompt
-					always = yes #is_widgetid_open = window_tgp_natural_disaster
-				}
-			}
 		}
 	}
 
@@ -5300,16 +5189,10 @@ reactive_advice_christian_situation = {
 			target = ra_christian_situation_1
 		}
 
-		trigger_transition = {
+		gui_transition = {
 			button_id = "next"
 			button_text = "tutorial_lesson_button_next"
 			target = ra_christian_situation_3
-			trigger = {
-				custom_description = {
-					text = ra_christian_situation_2_prompt
-					always = yes #is_widgetid_open = window_pam_christian_church
-				}
-			}
 		}
 	}
 
@@ -5380,16 +5263,10 @@ reactive_advice_christian_situation = {
 			target = ra_christian_situation_1
 		}
 
-		trigger_transition = {
+		gui_transition = {
 			button_id = "next"
 			button_text = "tutorial_lesson_button_next"
 			target = ra_christian_situation_4
-			trigger = {
-				custom_description = {
-					text = ra_christian_situation_go_to_overview_prompt
-					always = yes #is_widgetid_open = christian_church_tab_overview
-				}
-			}
 		}
 	}
 
@@ -5428,16 +5305,10 @@ reactive_advice_christian_situation = {
 			target = ra_christian_situation_4
 		}
 
-		trigger_transition = {
+		gui_transition = {
 			button_id = "next"
 			button_text = "tutorial_lesson_button_next"
 			target = ra_christian_situation_4c
-			trigger = {
-				custom_description = {
-					text = ra_christian_situation_4b_prompt
-					always = yes #is_widgetid_open = catalysts_sub_window
-				}
-			}
 		}
 	}
 
@@ -5522,16 +5393,10 @@ reactive_advice_christian_situation = {
 			target = ra_christian_situation_4d
 		}
 
-		trigger_transition = {
+		gui_transition = {
 			button_id = "next"
 			button_text = "tutorial_lesson_button_next"
 			target = ra_christian_situation_5
-			trigger = {
-				custom_description = {
-					text = ra_christian_situation_go_to_participants_prompt
-					always = yes #is_widgetid_open = christian_church_tab_participants
-				}
-			}
 		}
 	}
 
@@ -5621,16 +5486,10 @@ reactive_advice_puppets = {
 			target = lesson_finish
 		}
 
-		trigger_transition = {
+		gui_transition = {
 			button_id = "next"
 			button_text = "tutorial_lesson_button_next"
 			target = reactive_advice_puppets_2
-			trigger = {
-				custom_tooltip = {
-					text = "reactive_advice_puppets_open_panel_prompt"
-					always = yes #is_widgetid_open = vbox_puppet_section
-				}
-			}
 		}
 	}
 
@@ -5754,19 +5613,10 @@ reactive_advice_clerical_regions = {
 			target = lesson_finish
 		}
 
-		trigger_transition = {
+		gui_transition = {
 			button_id = "next"
 			button_text = "tutorial_lesson_button_next"
 			target = reactive_advice_clerical_regions_2
-			trigger = {
-				custom_tooltip = {
-					text = "reactive_advice_clerical_regions_faiths_map_mode_prompt"
-					OR = {
-						has_map_mode = clerical_regions
-						has_map_mode = religions
-					}
-				}
-			}
 		}
 	}
 
@@ -5782,26 +5632,16 @@ reactive_advice_clerical_regions = {
 			target = reactive_advice_clerical_regions_1
 		}
 
-		trigger_transition = {
+		gui_transition = {
 			button_id = "next"
 			button_text = "tutorial_lesson_button_next"
 			target = reactive_advice_clerical_regions_3
-			trigger = {
-				custom_tooltip = {
-					text = "reactive_advice_clerical_regions_map_mode_prompt"
-					has_map_mode = clerical_regions
-				}
-			}
 		}
 
 		trigger_transition = {
 			target = reactive_advice_clerical_regions_1
 			trigger = {
-				NOR = {
-					has_map_mode = religions
-					has_map_mode = clerical_regions
-					has_map_mode = holy_orders
-				}
+				always = no # sanitized multi-line NOR/NOT widget/map_mode check
 			}
 		}
 	}
@@ -5816,17 +5656,10 @@ reactive_advice_clerical_regions = {
 			target = reactive_advice_clerical_regions_2
 		}
 
-		trigger_transition = {
+		gui_transition = {
 			button_id = "next"
 			button_text = "tutorial_lesson_button_next"
 			target = reactive_advice_clerical_regions_4
-			trigger = {
-				custom_tooltip = {
-					text = "reactive_advice_clerical_regions_select_region_prompt"
-					has_map_mode = clerical_regions
-					is_game_view_open = title_view_window
-				}
-			}
 		}
 	}
 
@@ -5932,16 +5765,10 @@ reactive_advice_personal_beliefs = {
 			target = lesson_finish
 		}
 
-		trigger_transition = {
+		gui_transition = {
 			button_id = "next"
 			button_text = "tutorial_lesson_button_next"
 			target = reactive_advice_personal_beliefs_2
-			trigger = {
-				custom_tooltip = {
-					text = "reactive_advice_personal_beliefs_open_window_prompt"
-					always = yes #is_widgetid_open = window_personal_beliefs
-				}
-			}
 		}
 	}
 
@@ -6088,16 +5915,10 @@ reactive_advice_ecclesiastical_ruler = {
 			target = reactive_advice_ecclesiastical_ruler_1
 		}
 
-		trigger_transition = {
+		gui_transition = {
 			button_id = "next"
 			button_text = "tutorial_lesson_button_next"
 			target = reactive_advice_ecclesiastical_ruler_open_archdiocese
-			trigger = {
-				custom_tooltip = {
-					text = "reactive_advice_ecclesiastical_ruler_map_mode_prompt"
-					has_map_mode = clerical_regions
-				}
-			}
 		}
 	}
 
@@ -6117,23 +5938,16 @@ reactive_advice_ecclesiastical_ruler = {
 			target = reactive_advice_ecclesiastical_ruler_map_mode
 		}
 
-		trigger_transition = {
+		gui_transition = {
 			button_id = "next"
 			button_text = "tutorial_lesson_button_next"
 			target = reactive_advice_ecclesiastical_ruler_archdiocese_view
-			trigger = {
-				custom_tooltip = {
-					text = "reactive_advice_ecclesiastical_ruler_open_archdiocese_prompt"
-					has_map_mode = clerical_regions
-					is_game_view_open = title_view_window
-				}
-			}
 		}
 
 		trigger_transition = {
 			target = reactive_advice_ecclesiastical_ruler_map_mode
 			trigger = {
-				NOT = { has_map_mode = clerical_regions }
+				always = no #NOT = { has_map_mode = clerical_regions }
 			}
 		}
 	}

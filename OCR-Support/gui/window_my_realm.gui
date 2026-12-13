@@ -1041,7 +1041,7 @@ window = {
 															datacontext = "[CountyGroup.AccessBreakdowns]"
 															space = 3
 															text_single = {
-																raw_text = "[Localize('game_concept_development')]"
+																raw_text = "[development|E]"
 															}
 															text_single = {
 																name = "development"

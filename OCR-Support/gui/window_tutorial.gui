@@ -479,6 +479,12 @@
 					onclick = "[Set('hide_tutorial', 'yes')]"
 				}
 				button = {
+					onclick = "[OpenGameView('trade_window')]"
+					shortcut = "trade_window"
+					visible = "[Or( GetPlayer.GetGovernment.HasRule( 'profit_trade_routes' ), GetPlayer.IsLandedRuler )]"
+					onclick = "[Set('hide_tutorial', 'yes')]"
+				}
+				button = {
 					onclick = "[OpenGameViewData( 'court_window', GetPlayer.GetID )]"
 					shortcut = "court_window"
 					onclick = "[Set('hide_tutorial', 'yes')]"

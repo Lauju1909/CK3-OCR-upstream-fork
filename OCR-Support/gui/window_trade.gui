@@ -104,9 +104,21 @@ window = {
 						onclick = "[TradeWindow.PlanNewTradeRoute]"
 						tooltip = "TRADE_WINDOW_CREATE_ROUTE_BUTTON_TT"
 						tooltip_when_disabled = "[TradeWindow.GetPlanNewTradeRouteDisabledTooltip]"
+						blockoverride "disabled" {
+							visible = "[Not( TradeWindow.CanPlanNewTradeRoute )]"
+						}
+						blockoverride "hotkey" {
+							visible = "[TradeWindow.CanPlanNewTradeRoute]"
+						}
 						blockoverride "text" {
 							raw_text = "[Localize('TRADE_WINDOW_CREATE_ROUTE_BUTTON')]."
 						}
+					}
+
+					text_multi_wide = {
+						layoutpolicy_horizontal = expanding
+						visible = "[Not( TradeWindow.CanPlanNewTradeRoute )]"
+						raw_text = "[TradeWindow.GetPlanNewTradeRouteDisabledTooltip]"
 					}
 
 					text_single = {

@@ -3726,6 +3726,11 @@ types OCR {
         visible = "[Not( IsLandlessAdventurer( GetPlayer ) )]"
       }
       button = {
+        onclick = "[ToggleGameView('trade_window')]"
+        shortcut = "trade_window"
+        visible = "[Or( GetPlayer.GetGovernment.HasRule( 'profit_trade_routes' ), GetPlayer.IsLandedRuler )]"
+      }
+      button = {
         onclick = "[ToggleGameViewData( 'court_window', GetPlayer.GetID )]"
         shortcut = "court_window"
       }
