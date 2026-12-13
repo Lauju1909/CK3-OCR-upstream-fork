@@ -1938,28 +1938,8 @@ widget = {
 						ignoreinvisible = yes
 
 						text_single = {
-							raw_text = "[Localize('ocr_gui_0244')]"
-						}
-
-						flowcontainer = {
-							spacing = 3
-
-							flowcontainer = {
-
-								text_single = {
-									name = "strength"
-									raw_text = "[ArmyComposition.GetSoldierCountString]"
-								}
-
-								text_single = {
-									raw_text = " [Localize('ocr_gui_0081')] [ArmyComposition.GetMaxNumberOfSoldiers]."
-								}
-
-								text_single = {
-									margin_left = 5
-									raw_text = "[ArmyComposition.GetArmyQualityName]."
-								}
-							}
+							name = "strength"
+							raw_text = "[Localize('ocr_gui_0244')] [ArmyComposition.GetSoldierCountString] [Localize('ocr_gui_0081')] [ArmyComposition.GetMaxNumberOfSoldiers], [ArmyComposition.GetArmyQualityName]."
 						}
 					}
 				}

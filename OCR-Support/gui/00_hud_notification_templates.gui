@@ -1343,7 +1343,7 @@ types Notifications {
           spacing = 15
           ignoreinvisible = yes
 
-          @sug_width = 700
+          @sug_width = 1050
 
           vbox = {
             name = "suggestions"
