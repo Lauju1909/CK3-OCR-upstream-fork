@@ -391,7 +391,7 @@ window = {
 					layoutpolicy_horizontal = expanding
 					onclick = "[Set('faith_view_tabs', 'holy sites')]"
 					blockoverride "text" {
-						raw_text = "[GetDataModelSize(FaithWindow.GetHolySites)][Localize('ocr_gui_2632')]"
+						raw_text = "[Add_int32( Add_int32( GetDataModelSize( FaithWindow.GetSelectedRiteHolySiteItems ), GetDataModelSize( FaithWindow.GetOtherRiteHolySiteItems ) ), GetDataModelSize( FaithWindow.GetOtherFaithHolySiteItems ) )][Localize('ocr_gui_2632')]"
 					}
 					blockoverride "extra" {
 						text_single = {
@@ -979,7 +979,7 @@ window = {
 						spacing = 3
 
 						text_single = {
-							raw_text = "[GetDataModelSize(FaithWindow.GetHolySites)][Localize('ocr_gui_2632')]"
+							raw_text = "[Add_int32( Add_int32( GetDataModelSize( FaithWindow.GetSelectedRiteHolySiteItems ), GetDataModelSize( FaithWindow.GetOtherRiteHolySiteItems ) ), GetDataModelSize( FaithWindow.GetOtherFaithHolySiteItems ) )][Localize('ocr_gui_2632')]"
 						}
 						text_single = {
 							visible = "[GetScriptedGui('all_holy_sites_held_by_faith').IsShown( GuiScope.SetRoot( Faith.MakeScope ).End )]"
@@ -1023,25 +1023,44 @@ window = {
 
 					button_text = {
 						layoutpolicy_horizontal = expanding
-						visible = "[GreaterThan_CFixedPoint(Faith.MakeScope.ScriptValue('faith_holy_sites_held'), '(CFixedPoint)0')]"
+						visible = "[Not( IsDataModelEmpty( FaithWindow.GetSelectedRiteHolySiteItems ) )]"
 						blockoverride "text" {
-							raw_text = "[Faith.MakeScope.ScriptValue('faith_holy_sites_held')] [Localize('ocr_gui_1263')] [Faith.GetAdherentNamePlural]:"
-						}
-					}
-
-					vbox_holy_sites_ocr = {}
-
-					button_text = {
-						visible = "[GreaterThan_CFixedPoint(Faith.MakeScope.ScriptValue('faith_holy_sites_not_held'), '(CFixedPoint)0')]"
-						layoutpolicy_horizontal = expanding
-						blockoverride "text" {
-							raw_text = "[Faith.MakeScope.ScriptValue('faith_holy_sites_not_held')] [Localize('ocr_gui_1264')] [Faith.GetAdherentNamePlural]:"
+							raw_text = "[GetDataModelSize( FaithWindow.GetSelectedRiteHolySiteItems )] [Localize('ocr_gui_1263')] [Faith.GetAdherentNamePlural]:"
 						}
 					}
 
 					vbox_holy_sites_ocr = {
-						blockoverride "visible" {
-							visible = "[Not(GuiHolySiteItem.IsHeldByFaith)]"
+						blockoverride "datamodel" {
+							datamodel = "[FaithWindow.GetSelectedRiteHolySiteItems]"
+						}
+					}
+
+					button_text = {
+						layoutpolicy_horizontal = expanding
+						visible = "[Not( IsDataModelEmpty( FaithWindow.GetOtherRiteHolySiteItems ) )]"
+						blockoverride "text" {
+							text = "FAITH_OTHER_RITES_HOLY_SITES_HEADER"
+						}
+					}
+
+					vbox_holy_sites_ocr = {
+						visible = "[Not( IsDataModelEmpty( FaithWindow.GetOtherRiteHolySiteItems ) )]"
+						blockoverride "datamodel" {
+							datamodel = "[FaithWindow.GetOtherRiteHolySiteItems]"
+						}
+					}
+
+					button_text = {
+						visible = "[Not( IsDataModelEmpty( FaithWindow.GetOtherFaithHolySiteItems ) )]"
+						layoutpolicy_horizontal = expanding
+						blockoverride "text" {
+							raw_text = "[GetDataModelSize( FaithWindow.GetOtherFaithHolySiteItems )] [Localize('ocr_gui_1264')] [Faith.GetAdherentNamePlural]:"
+						}
+					}
+
+					vbox_holy_sites_ocr = {
+						blockoverride "datamodel" {
+							datamodel = "[FaithWindow.GetOtherFaithHolySiteItems]"
 						}
 					}
 				}
@@ -1807,15 +1826,14 @@ types OCR {
 
 	type vbox_holy_sites_ocr = vbox {
 		layoutpolicy_horizontal = expanding
-		datamodel = "[FaithWindow.GetHolySites]"
+		block "datamodel" {
+			datamodel = "[FaithWindow.GetSelectedRiteHolySiteItems]"
+		}
 
 		item = {
 			vbox = {
-				datacontext = "[GuiHolySiteItem.GetHolySite]"
+				datacontext = "[HolySiteItem.GetHolySite]"
 				datacontext = "[HolySite.GetBarony]"
-				block "visible" {
-					visible = "[GuiHolySiteItem.IsHeldByFaith]"
-				}
 				layoutpolicy_horizontal = expanding
 
 				vbox = {
@@ -1893,11 +1911,18 @@ types OCR {
 
 				vbox = {
 					layoutpolicy_vertical = expanding
+					visible = "[Isnt('holy_site_effects')]"
 
 					text_multi_wide = {
-						visible = "[Isnt('holy_site_effects')]"
+						visible = "[HolySite.IsActive]"
 						layoutpolicy_horizontal = expanding
-						raw_text = "[AddTextIf(Not(GuiHolySiteItem.IsHeldByFaith), Localize('ocr_gui_2654'))][Localize('ocr_gui_1272')] [HolySite.GetEffectDesc( GuiHolySiteItem.GetFaith )]"
+						raw_text = "[AddTextIf(Not(HolySiteItem.IsHeldByFaith), Localize('ocr_gui_2654'))][Localize('ocr_gui_1272')] [HolySite.GetType.GetRegularEffectDesc( Faith.Self, HolySiteItem.GetHolySite.GetBarony.Self, IntToFixedPoint( HolySite.GetTotalActiveArtifactRarity ) )]"
+					}
+
+					text_multi_wide = {
+						visible = "[Not( HolySite.IsActive )]"
+						layoutpolicy_horizontal = expanding
+						raw_text = "[AddTextIf(Not(HolySiteItem.IsHeldByFaith), Localize('ocr_gui_2654'))][Localize('ocr_gui_1272')] [HolySite.GetInactiveEffectDesc( Faith.Self )]"
 					}
 				}
 			}

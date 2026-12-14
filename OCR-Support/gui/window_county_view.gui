@@ -4316,7 +4316,7 @@ window = {
 												autoresize = yes
 												max_width = 700
 												min_width = 330
-												raw_text = "[GUITrackItem.GetNextBuildingTooltip( GetPlayer.Self )]"
+												text = "[GUITrackItem.GetNextBuilding.GetEffectDescriptionAtProvinceWithoutNeedsOrMarketEffect( GetPlayer.Self, HoldingView.GetProvince )]"
 											}
 
 											expand = {}
@@ -4459,7 +4459,7 @@ window = {
 												autoresize = yes
 												max_width = 700
 												min_width = 330
-												raw_text = "[GUITrackItem.GetCurrentBuildingTooltip( GetPlayer.Self )]"
+												text = "[GUITrackItem.GetSelectedBuilding.GetEffectDescriptionAtProvinceWithoutNeedsOrMarketEffect( GetPlayer.Self, HoldingView.GetProvince )]"
 											}
 
 											expand = {}

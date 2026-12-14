@@ -1033,16 +1033,10 @@ window = {
 						expand = {}
 					}
 
-					scrollbox = {
+					vbox = {
 						name = "houses"
 						layoutpolicy_horizontal = expanding
-						layoutpolicy_vertical = expanding
-
-						blockoverride "scrollbox_content"
-						{
-							vbox = {
-								layoutpolicy_horizontal = expanding
-								datamodel = "[DynastyHouseView.GetDynastyHouses]"
+						datamodel = "[DynastyHouseView.GetDynastyHouses]"
 
 								item = {
 									button_standard_hover = {
@@ -1119,8 +1113,6 @@ window = {
 										}
 									}
 								}
-							}
-						}
 					}
 				}
 			}

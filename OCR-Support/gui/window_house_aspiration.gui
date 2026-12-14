@@ -1,4 +1,4 @@
-﻿###############################
+###############################
 ### House Aspiration Window ###
 ###############################
 
@@ -7,16 +7,12 @@ window = {
 	widgetid = "window_house_aspiration"
 	datacontext = "[HouseAspirationWindow.GetDynastyHouse]"
 
-	size = { 880 910 }
-	parentanchor = center
+	size = { 100% 100% }
+	movable = no
 	resizable = no
-	layer = middle
+	layer = top
 	allow_outside = yes
-
-	using = Window_Movable
-	using = Window_Background
-	using = Window_Decoration
-	using = Window_Size_CharacterList
+	using = base_ocr_window
 
 	state = {
 		name = _show
@@ -79,7 +75,7 @@ window = {
 					text_multi = {
 						layoutpolicy_horizontal = expanding
 						autoresize = yes
-						max_width = 650
+						max_width = 1000
 						visible = "[Not( StringIsEmpty( HouseAspiration.GetHouseAspirationChangeEffectDesc ) )]"
 						raw_text = "[HouseAspiration.GetHouseAspirationChangeEffectDesc]"
 					}
@@ -103,7 +99,7 @@ window = {
 								text_multi = {
 									layoutpolicy_horizontal = expanding
 									autoresize = yes
-									max_width = 650
+									max_width = 1000
 									text = "[HouseAspiration.GetLevelDesc( DynastyHouse.Self, PdxGuiWidget.GetIndexInDataModel )]"
 								}
 							}
@@ -113,7 +109,7 @@ window = {
 					text_multi = {
 						layoutpolicy_horizontal = expanding
 						autoresize = yes
-						max_width = 650
+						max_width = 1000
 						visible = "[Not( StringIsEmpty( HouseAspirationWindow.GetSelectedHouseAspirationCanUpgradeDesc ) )]"
 						text = "[HouseAspirationWindow.GetSelectedHouseAspirationCanUpgradeDesc]"
 					}
@@ -121,7 +117,7 @@ window = {
 					text_multi = {
 						layoutpolicy_horizontal = expanding
 						autoresize = yes
-						max_width = 650
+						max_width = 1000
 						visible = "[HouseAspirationWindow.ShouldShowCooldownNotification]"
 						text = "FAMILY_ATTRIBUTE_WINDOW_COOLDOWN_ALERT"
 					}
@@ -129,7 +125,7 @@ window = {
 					text_multi = {
 						layoutpolicy_horizontal = expanding
 						autoresize = yes
-						max_width = 650
+						max_width = 1000
 						visible = "[And( GreaterThan_int32( GetDataModelSize( HouseAspiration.GetLevels ), '(int32)1' ), DynastyHouse.IsHouseAttributeInactive )]"
 						text = "FAMILY_ATTRIBUTE_WINDOW_HOUSE_ASPIRATION_ALERT"
 					}
@@ -137,7 +133,7 @@ window = {
 					text_multi = {
 						layoutpolicy_horizontal = expanding
 						autoresize = yes
-						max_width = 650
+						max_width = 1000
 						visible = "[And( Not( GreaterThan_int32( GetDataModelSize( HouseAspiration.GetLevels ), '(int32)1' ) ), DynastyHouse.IsHouseAttributeInactive )]"
 						text = "FAMILY_ATTRIBUTE_WINDOW_ALERT"
 					}
@@ -164,7 +160,7 @@ window = {
 					text_multi = {
 						layoutpolicy_horizontal = expanding
 						autoresize = yes
-						max_width = 650
+						max_width = 1000
 						visible = "[And3( HouseAspirationWindow.CanEdit, Not( And( HouseAspirationWindow.IsCurrentHouseAspirationSelected, HouseAspiration.HasMultipleLevels ) ), Not( IsValidCommand( HouseAspirationWindow.ConfirmHouseAspiration ) ) )]"
 						raw_text = "[Localize('ocr_gui_house_aspiration_cant_confirm')] [GetCommandDesc( HouseAspirationWindow.ConfirmHouseAspiration )]"
 					}
@@ -185,7 +181,7 @@ window = {
 					text_multi = {
 						layoutpolicy_horizontal = expanding
 						autoresize = yes
-						max_width = 650
+						max_width = 1000
 						visible = "[And3( HouseAspirationWindow.CanEdit, And3( HouseAspirationWindow.IsCurrentHouseAspirationSelected, HouseAspiration.HasMultipleLevels, Not( HouseAspiration.UpgradesAutomatically ) ), Not( IsValidCommand( HouseAspirationWindow.UpgradeHouseAspiration ) ) )]"
 						raw_text = "[Localize('ocr_gui_house_aspiration_cant_upgrade')] [GetCommandDesc( HouseAspirationWindow.UpgradeHouseAspiration )]"
 					}

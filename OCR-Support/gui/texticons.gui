@@ -1544,7 +1544,7 @@ texticon = {
 texticon = {
 	icon = advantage_icon
 	iconsize = {
-		size = { 24 24 }
+		size = { 1 1 }
 		offset = { 0 4 }
 		texture = "gfx/interface/icons/icon_battle_advantage.dds"
 		fontsize = 16
@@ -2368,7 +2368,7 @@ texticon = {
 	icon = commander_advantage_icon
 	iconsize = {
 		texture = "gfx/interface/icons/icon_commander_advantage.dds"
-		size = { 25 25 }
+		size = { 1 1 }
 		offset = { 0 6 }
 		fontsize = 16
 	}
@@ -5581,7 +5581,7 @@ texticon = {
 	icon = movement_power_icon
 	iconsize = {
 		texture = "gfx/interface/icons/group_power.dds"
-		size = { 28 28 }
+		size = { 1 1 }
 		offset = { 0 8 }
 		fontsize = 16
 	}
