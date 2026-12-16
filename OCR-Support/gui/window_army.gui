@@ -332,7 +332,7 @@ window = {
 								}
 
 								button_text = {
-									visible = "[And(Not(Army.GetCommander.IsValid), Not( Army.GetOwner.HasActiveCompanionAISetting('assign_commanders') ))]"
+									visible = "[And(Not(Army.GetCommander.IsValid), Not( Army.GetOwner.HasActiveWarfareAutomationSetting('assign_commanders') ))]"
 									blockoverride "text" {
 										raw_text = "[Localize('ocr_gui_0648')]"
 									}
@@ -727,7 +727,7 @@ window = {
 									}
 
 									button_text = {
-										visible = "[And(Not(Army.GetCommander.IsValid), Not( Army.GetOwner.HasActiveCompanionAISetting('assign_commanders') ))]"
+										visible = "[And(Not(Army.GetCommander.IsValid), Not( Army.GetOwner.HasActiveWarfareAutomationSetting('assign_commanders') ))]"
 										blockoverride "text" {
 											raw_text = "[Localize('ocr_gui_0648')]"
 										}
@@ -2281,7 +2281,7 @@ window = {
 												button_text = {
 													shortcut = speed_2
 													shortcut = _kp_2
-													visible = "[And(Not( Character.IsValid ), Not( Army.GetOwner.HasActiveCompanionAISetting('assign_commanders') ))]"
+													visible = "[And(Not( Character.IsValid ), Not( Army.GetOwner.HasActiveWarfareAutomationSetting('assign_commanders') ))]"
 													blockoverride "text" {
 														raw_text = "[Localize('ocr_gui_0713')]"
 													}
@@ -2345,7 +2345,7 @@ window = {
 													}
 
 													button_text = {
-														visible = "[Not( Army.GetOwner.HasActiveCompanionAISetting('assign_commanders') )]"
+														visible = "[Not( Army.GetOwner.HasActiveWarfareAutomationSetting('assign_commanders') )]"
 														shortcut = speed_2
 														shortcut = _kp_2
 														blockoverride "text" {

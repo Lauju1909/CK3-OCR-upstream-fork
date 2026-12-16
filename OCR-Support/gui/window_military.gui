@@ -279,8 +279,8 @@ window = {
 						ignoreinvisible = yes
 
 						button_text = {
-							onclick = "[PostCommand( GetToggleCompanionAICommand )]"
-							visible = "[GetPlayer.HasCompanionAI]"
+							onclick = "[PostCommand( GetToggleCompanionAIModuleCommand('warfare') )]"
+							visible = "[GetPlayer.HasCompanionAIModule('warfare')]"
 							clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_checkbox"
 							shortcut = map_mode_dejure_kingdoms
 							blockoverride "text" {
@@ -289,7 +289,7 @@ window = {
 						}
 
 						button_text = {
-							visible = "[Not(GetPlayer.HasActiveCompanionAISetting('raise_armies'))]"
+							visible = "[Not(GetPlayer.HasActiveWarfareAutomationSetting('raise_armies'))]"
 							shortcut = map_mode_epidemics
 					    blockoverride "text" {
 				        raw_text = "RAISE_ALL"
@@ -323,7 +323,7 @@ window = {
 					    }
 							datacontext = "[GetPlayer]"
 							onclick = "[PlayerRaiseAllRegiments]"
-							visible = "[And(Not(GetPlayer.HasActiveCompanionAISetting('raise_armies')), PlayerCanRaiseAnyRallyPoint)]"
+							visible = "[And(Not(GetPlayer.HasActiveWarfareAutomationSetting('raise_armies')), PlayerCanRaiseAnyRallyPoint)]"
 							onclick = "[MilitaryView.Close]"
 							# onclick = "[OpenGameView('outliner')]"
 							clicksound = "event:/SFX/UI/Unit/Army/sfx_ui_raise_army"
@@ -382,7 +382,7 @@ window = {
 								visible = "[Not(PlayerCanDisbandAll)]"
 							}
 							datacontext = "[GetPlayer]"
-							visible = "[Not(GetPlayer.HasActiveCompanionAISetting('raise_armies'))]"
+							visible = "[Not(GetPlayer.HasActiveWarfareAutomationSetting('raise_armies'))]"
 							onclick = "[PlayerDisbandAll]"
 							enabled = "[PlayerCanDisbandAll]"
 							tooltip = "[GetDisbandAllTooltip]"
@@ -391,8 +391,8 @@ window = {
 						}
 
 						button_text = {
-							onclick = "[PostCommand( GetToggleCompanionAICommand )]"
-							visible = "[Not(GetPlayer.HasCompanionAI)]"
+							onclick = "[PostCommand( GetToggleCompanionAIModuleCommand('warfare') )]"
+							visible = "[Not(GetPlayer.HasCompanionAIModule('warfare'))]"
 							clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_confirm"
 							shortcut = map_mode_dejure_kingdoms
 							blockoverride "text" {
@@ -423,7 +423,7 @@ window = {
 					vbox = {
 						name = "rally_points"
 						layoutpolicy_horizontal = expanding
-						visible = "[And(GetVariableSystem.HasValue( 'military_view_tabs', 'armies' ), Not(GetPlayer.HasActiveCompanionAISetting('raise_armies')))]"
+						visible = "[And(GetVariableSystem.HasValue( 'military_view_tabs', 'armies' ), Not(GetPlayer.HasActiveWarfareAutomationSetting('raise_armies')))]"
 
 						button_text = {
 							layoutpolicy_horizontal = expanding
@@ -3159,8 +3159,8 @@ types OCR {
 		ignoreinvisible = yes
 
 		button_text = {
-			onclick = "[PostCommand( GetToggleCompanionAICommand )]"
-			visible = "[GetPlayer.HasCompanionAI]"
+			onclick = "[PostCommand( GetToggleCompanionAIModuleCommand('warfare') )]"
+			visible = "[GetPlayer.HasCompanionAIModule('warfare')]"
 			clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_checkbox"
 			shortcut = map_mode_dejure_kingdoms
 			blockoverride "text" {
@@ -3169,8 +3169,8 @@ types OCR {
 		}
 
 		button_text = {
-			onclick = "[PostCommand( GetToggleCompanionAICommand )]"
-			visible = "[Not(GetPlayer.HasCompanionAI)]"
+			onclick = "[PostCommand( GetToggleCompanionAIModuleCommand('warfare') )]"
+			visible = "[Not(GetPlayer.HasCompanionAIModule('warfare'))]"
 			clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_confirm"
 			shortcut = map_mode_dejure_kingdoms
 			blockoverride "text" {

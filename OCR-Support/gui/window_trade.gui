@@ -98,6 +98,18 @@ window = {
 					spacing = 4
 					visible = "[TradeWindow.IsShowTradeRoutes]"
 
+					button_text = {
+						layoutpolicy_horizontal = expanding
+						visible = "[Or( Not( TradeWindow.IsInProfitTradeMode ), GetPlayer.HasCompanionAIModule('distribution_routes') )]"
+						enabled = "[IsValidCommand( GetToggleCompanionAIModuleCommand('distribution_routes') )]"
+						onclick = "[PostCommand( GetToggleCompanionAIModuleCommand('distribution_routes') )]"
+						shortcut = army_merge
+						tooltip = "TRADE_WINDOW_AUTOMATE_DISTRIBUTION_ROUTES_TT"
+						blockoverride "text" {
+							raw_text = "[Select_CString( GetPlayer.HasCompanionAIModule('distribution_routes'), Localize('ocr_gui_checked'), Localize('ocr_gui_unchecked') )], [Localize('TRADE_WINDOW_AUTOMATE_DISTRIBUTION_ROUTES')]."
+						}
+					}
+
 					button_primary_text = {
 						layoutpolicy_horizontal = expanding
 						enabled = "[TradeWindow.CanPlanNewTradeRoute]"

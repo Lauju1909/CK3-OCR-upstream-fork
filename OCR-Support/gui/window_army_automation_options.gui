@@ -1,4 +1,4 @@
-﻿##################################################################
+##################################################################
 ################# ARMY AUTOMATION OPTIONS VIEW ###################
 ##################################################################
 
@@ -320,15 +320,15 @@ window = {
 					hbox = {
 						layoutpolicy_horizontal = expanding
 						text_multi_wide = {
-							visible = "[Not(GetPlayer.HasCompanionAI)]"
+							visible = "[Not(GetPlayer.HasCompanionAIModule('warfare'))]"
 							text = "AOV_COMPANION_OFF_WARNING"
 						}
 					}
 
 					button_text = {
 						layoutpolicy_horizontal = expanding
-						onclick = "[PostCommand( GetToggleCompanionAICommand )]"
-						visible = "[Not(GetPlayer.HasCompanionAI)]"
+						onclick = "[PostCommand( GetToggleCompanionAIModuleCommand('warfare') )]"
+						visible = "[Not(GetPlayer.HasCompanionAIModule('warfare'))]"
 						clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_confirm"
 						shortcut = map_mode_dejure_kingdoms
 						blockoverride "text" {
@@ -338,8 +338,8 @@ window = {
 
 					button_text = {
 						layoutpolicy_horizontal = expanding
-						onclick = "[PostCommand( GetToggleCompanionAICommand )]"
-						visible = "[GetPlayer.HasCompanionAI]"
+						onclick = "[PostCommand( GetToggleCompanionAIModuleCommand('warfare') )]"
+						visible = "[GetPlayer.HasCompanionAIModule('warfare')]"
 						clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_checkbox"
 						shortcut = map_mode_dejure_kingdoms
 						blockoverride "text" {

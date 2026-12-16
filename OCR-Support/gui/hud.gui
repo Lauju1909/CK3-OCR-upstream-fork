@@ -2752,7 +2752,7 @@ widget = {
 						spacing = 2
 						direction = vertical
 						ignoreinvisible = yes
-						visible = "[Not(GetPlayer.HasActiveCompanionAISetting('raise_armies'))]"
+						visible = "[Not(GetPlayer.HasActiveWarfareAutomationSetting('raise_armies'))]"
 
 						button_text = {
 							background = { using = Background_Area_Solid margin = { 5 3 } }
@@ -2827,7 +2827,7 @@ widget = {
 					flowcontainer = {
 						ignoreinvisible = yes
 						spacing = 3
-						visible = "[GetPlayer.HasActiveCompanionAISetting('raise_armies')]"
+						visible = "[GetPlayer.HasActiveWarfareAutomationSetting('raise_armies')]"
 
 						text_single = {
 							raw_text = "[Localize('ocr_gui_0278')]"
@@ -2861,7 +2861,7 @@ widget = {
 					}
 
 					container = {
-						visible = "[And(GetPlayer.HasRaisedRegiments, GetPlayer.HasActiveCompanionAISetting('raise_armies'))]"
+						visible = "[And(GetPlayer.HasRaisedRegiments, GetPlayer.HasActiveWarfareAutomationSetting('raise_armies'))]"
 
 						state = {
 							name = _show

@@ -1,4 +1,4 @@
-﻿
+
 hbox = {
 	name = "layer_hbox"
 
@@ -417,7 +417,7 @@ container = {
 
 	button_rally_point = {
 		datacontext = "[RallyPointMapIcon.GetRallyPoint]"
-		visible = "[And( RallyPointMapIcon.ShouldBeShown, Not(GetPlayer.HasActiveCompanionAISetting('raise_armies')))]"
+		visible = "[And( RallyPointMapIcon.ShouldBeShown, Not(GetPlayer.HasActiveWarfareAutomationSetting('raise_armies')))]"
 		alwaystransparent = "[Not( RallyPointMapIcon.CanClick )]" # Ignore the clicks if we are moving or placing a rally point so it filters through to the map to handle it instead of trying to show the info of the not existing rally point
 	}
 }
@@ -3434,7 +3434,7 @@ types MapIcons
 			datacontext = "[ProvinceIcon.GetRallyPoint]"
 
 
-			visible = "[And( ProvinceIcon.HasRallyPoint, Not(GetPlayer.HasActiveCompanionAISetting('raise_armies')))]"
+			visible = "[And( ProvinceIcon.HasRallyPoint, Not(GetPlayer.HasActiveWarfareAutomationSetting('raise_armies')))]"
 			parentanchor = vcenter
 
 			blockoverride "rally_point_click" {

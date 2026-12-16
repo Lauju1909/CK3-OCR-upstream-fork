@@ -1,4 +1,4 @@
-﻿######################################################
+######################################################
 ################### COUNTY VIEW ######################
 ######################################################
 
@@ -4859,7 +4859,7 @@ types OCR {
 			}
 
 			text_single = {
-				visible = "[GUIDistrictItem.HasImmediatelyUpgradableBuilding]"
+				visible = "[GUIDistrictItem.HasImmediatelyConstructableBuilding]"
 				raw_text = "[Localize('ocr_gui_district_upgradable')]"
 			}
 

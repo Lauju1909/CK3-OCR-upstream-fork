@@ -94,7 +94,7 @@ vbox = {
 		}
 
 		button_text = {
-			onclick = "[EventWindowWidgetNameCharacter.SetCurrentNameCultural( EventWindowWidgetNameCharacter.GetRandomAvailableAncestorName )]"
+			onclick = "[EventWindowWidgetNameCharacter.SetCurrentNameFromRandomAncestor]"
 			onclick = "[PdxGuiTriggerAllAnimations('name_refresh')]"
 			using = tooltip_se
 			blockoverride "text" {

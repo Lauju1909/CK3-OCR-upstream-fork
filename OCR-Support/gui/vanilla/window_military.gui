@@ -1,4 +1,4 @@
-﻿###################################################
+###################################################
 ################### MILTARY VIEW #####################
 ######################################################
 
@@ -319,7 +319,7 @@ types OCR {
 							layoutpolicy_horizontal = expanding
 							margin = { 25 10 }
 							spacing = 5
-							visible = "[Not(GetPlayer.HasActiveCompanionAISetting('raise_armies'))]"
+							visible = "[Not(GetPlayer.HasActiveWarfareAutomationSetting('raise_armies'))]"
 
 							text_single = {
 								layoutpolicy_horizontal = expanding
@@ -2786,8 +2786,8 @@ types MilitaryView
 	type button_toggle_companion_ai = button_standard {
 		size = { 40 40 }
 
-		onclick = "[PostCommand( GetToggleCompanionAICommand )]"
-		down = "[GetPlayer.HasCompanionAI]"
+		onclick = "[PostCommand( GetToggleCompanionAIModuleCommand('warfare') )]"
+		down = "[GetPlayer.HasCompanionAIModule('warfare')]"
 
 		tooltip = "MV_AUTOMATION_TOGGLE_TT"
 		using = tooltip_sw
@@ -2797,14 +2797,14 @@ types MilitaryView
 			alwaystransparent = yes
 			size = { 32 32 }
 
-			visible = "[Not(GetPlayer.HasCompanionAI)]"
+			visible = "[Not(GetPlayer.HasCompanionAIModule('warfare'))]"
 		}
 
 		army_automation_on_flat = {
 			parentanchor = center
 			alwaystransparent = yes
 
-			visible = "[GetPlayer.HasCompanionAI]"
+			visible = "[GetPlayer.HasCompanionAIModule('warfare')]"
 		}
 	}
 
